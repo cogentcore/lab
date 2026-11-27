@@ -31,8 +31,7 @@ func TestNotebookOutput(t *testing.T) {
 	b.Update()
 	require.NoError(t, nb.Open("testdata/example.md"))
 	core.AssertRender(t, b, "output", func() {
-		nb.tabs.SelectTabIndex(1)
-		nb.output.show()
+		nb.tabs.SelectTabIndex(1) // as a click on the tab, which shows it
 	})
 }
 

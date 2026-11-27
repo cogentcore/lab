@@ -10,6 +10,7 @@ import (
 	"cogentcore.org/core/base/strcase"
 	"cogentcore.org/core/content"
 	"cogentcore.org/core/core"
+	"cogentcore.org/core/events"
 	"cogentcore.org/core/styles"
 )
 
@@ -34,6 +35,10 @@ func newOutput(parent *core.Frame, nb *Notebook) *output {
 	op.content.SetSplits(0, 1)
 	op.content.Styler(func(s *styles.Style) {
 		s.Grow.Set(1, 1)
+	})
+	// the tab of the output is shown when it is selected
+	parent.OnShow(func(e events.Event) {
+		op.show()
 	})
 	return op
 }

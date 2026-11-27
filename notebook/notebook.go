@@ -95,11 +95,6 @@ func (nb *Notebook) Init() {
 			nb.cellsFrame.Maker(nb.makeCells)
 			of, _ := w.NewTab("Output")
 			nb.output = newOutput(of, nb)
-			w.OnChange(func(e events.Event) {
-				if _, idx := w.CurrentTab(); idx == 1 { // Output
-					nb.output.show()
-				}
-			})
 		})
 	})
 }
