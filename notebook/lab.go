@@ -24,6 +24,7 @@ func NewTab(ts lab.Tabber, label, filename string) *Notebook {
 	nb := lab.NewTab(ts, label, func(tab *core.Frame) *Notebook {
 		tb := core.NewToolbar(tab)
 		nb := NewNotebook(tab)
+		nb.tabber = ts
 		tb.Maker(nb.MakeToolbar)
 		return nb
 	})

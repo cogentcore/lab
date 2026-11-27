@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"cogentcore.org/core/core"
+	"cogentcore.org/lab/lab"
+	"cogentcore.org/lab/tensorfs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -25,13 +27,18 @@ func TestNotebook(t *testing.T) {
 	core.AssertRender(t, b, "example")
 }
 
+func TestNotebookLab(t *testing.T) {
+	b, br := lab.NewBasicWindow(tensorfs.CurRoot, ".")
+	nb := NewTab(br.Tabs, "example", "testdata/example.md")
+	require.NotNil(t, nb)
+	core.AssertRender(t, b, "lab")
+}
+
 func TestNotebookOutput(t *testing.T) {
-	b := core.NewBody()
-	nb := NewNotebook(b)
-	b.Update()
-	require.NoError(t, nb.Open("testdata/example.md"))
+	b, br := lab.NewBasicWindow(tensorfs.CurRoot, ".")
+	nb := NewTab(br.Tabs, "example", "testdata/example.md")
 	core.AssertRender(t, b, "output", func() {
-		nb.tabs.SelectTabIndex(1) // as a click on the tab, which shows it
+		nb.ShowOutput()
 	})
 }
 

@@ -23,6 +23,7 @@ import (
 	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/tree"
+	"cogentcore.org/lab/lab"
 	_ "cogentcore.org/lab/mvmlab" // the Goal interpreter
 )
 
@@ -31,8 +32,10 @@ import (
 // and the cells on the right, with their output below them. Goal code runs
 // when it is edited (Command+Enter), in an interpreter that the cells of the
 // notebook share, so that the variables and data made by a cell can be used
-// in the cells after it. The Output tab shows the whole notebook rendered as
-// a content page, which can be saved as a PDF.
+// in the cells after it. Its [Output] shows the whole notebook rendered as
+// a content page, which can be saved as a PDF. In the tabs of a lab browser
+// (see [NewTab]), the data of the cells, in tensorfs, is in its data tree,
+// and the output is in another tab.
 type Notebook struct {
 	core.Frame
 
@@ -55,11 +58,12 @@ type Notebook struct {
 	// cellsFrame has the views of the visible cells.
 	cellsFrame *core.Frame
 
-	// tabs has the cells and the output.
-	tabs *core.Tabs
+	// tabber is the lab tabs that the notebook is in, if it is in lab
+	// tabs (see [NewTab]), in which its output is in another tab.
+	tabber lab.Tabber
 
-	// output shows the notebook as a content page.
-	output *output
+	// output is the output of the notebook, if it has been shown.
+	output *Output
 }
 
 func (nb *Notebook) Init() {
@@ -83,18 +87,14 @@ func (nb *Notebook) Init() {
 				nb.scrollToCell(nb.visibleCell(w.SelectedIndex))
 			})
 		})
-		tree.AddChild(w, func(w *core.Tabs) {
-			nb.tabs = w
-			cf, _ := w.NewTab("Cells")
-			nb.cellsFrame = core.NewFrame(cf)
-			nb.cellsFrame.Styler(func(s *styles.Style) {
+		tree.AddChild(w, func(w *core.Frame) {
+			nb.cellsFrame = w
+			w.Styler(func(s *styles.Style) {
 				s.Direction = styles.Column
 				s.Grow.Set(1, 1)
 				s.Overflow.Y = styles.OverflowAuto
 			})
-			nb.cellsFrame.Maker(nb.makeCells)
-			of, _ := w.NewTab("Output")
-			nb.output = newOutput(of, nb)
+			w.Maker(nb.makeCells)
 		})
 	})
 }
@@ -129,7 +129,6 @@ func (nb *Notebook) scrollToCell(c *Cell) {
 	if c == nil || c.view == nil {
 		return
 	}
-	nb.tabs.SelectTabIndex(0)
 	c.view.ScrollThisToTop()
 }
 
@@ -329,18 +328,56 @@ func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 	})
 	tree.Add(p, func(w *core.Separator) {})
 	tree.Add(p, func(w *core.FuncButton) {
+		w.SetFunc(nb.ShowOutput).SetText("Output").SetIcon(icons.Article)
+	})
+	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.PDF).SetIcon(icons.PictureAsPdf)
 	})
+}
+
+// ShowOutput shows the output of the notebook: in another tab of its lab
+// tabs, if it is in lab tabs, and otherwise in a new window.
+func (nb *Notebook) ShowOutput() *Output { //types:add
+	if nb.tabber != nil {
+		op := lab.NewTab(nb.tabber, "Output: "+nb.name(), func(tab *core.Frame) *Output {
+			tb := core.NewToolbar(tab)
+			op := NewOutput(tab).SetNotebook(nb)
+			tb.Maker(op.MakeToolbar)
+			return op
+		})
+		if op != nil {
+			nb.output = op
+			ts := nb.tabber.AsLab()
+			ts.SelectTabByName("Output: " + nb.name())
+			ts.Update() // makes the content of a new output
+			op.Refresh()
+		}
+		return op
+	}
+	if nb.output != nil && nb.output.Scene != nil && nb.output.Scene.Stage != nil {
+		nb.output.Refresh()
+		return nb.output
+	}
+	b := core.NewBody("Output: " + nb.name())
+	op := NewOutput(b).SetNotebook(nb)
+	b.AddTopBar(func(bar *core.Frame) {
+		core.NewToolbar(bar).Maker(op.MakeToolbar)
+	})
+	nb.output = op
+	b.RunWindow()
+	return op
 }
 
 // PDF saves the output of the notebook as a PDF, in the directory of its
 // file, and opens it.
 func (nb *Notebook) PDF() error { //types:add
-	dir := ""
-	if nb.Filename != "" {
-		dir = filepath.Dir(string(nb.Filename))
+	return nb.ShowOutput().PDF()
+}
+
+// dataChanged updates the data tree of the lab browser that the notebook
+// is in, if any, after a cell runs, which can make data in tensorfs.
+func (nb *Notebook) dataChanged() {
+	if nb.tabber != nil && lab.LabBrowser != nil && lab.LabBrowser.Files != nil {
+		lab.LabBrowser.UpdateFiles()
 	}
-	nb.tabs.SelectTabIndex(1)
-	nb.output.show()
-	return nb.output.content.PagePDF(dir)
 }

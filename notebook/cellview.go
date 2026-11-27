@@ -167,6 +167,7 @@ func (cv *cellView) run() {
 	}
 	content.ShowCodeErrors(cv.editor, out, err)
 	out.Update()
+	nb.dataChanged()
 }
 
 // setText sets the text of the editor, which is not an edit that runs
