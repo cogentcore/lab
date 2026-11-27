@@ -12,7 +12,6 @@ import (
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/styles"
-	"cogentcore.org/core/tree"
 )
 
 // output shows a notebook as a content page, which runs its code as
@@ -26,17 +25,15 @@ type output struct {
 
 	// shown is the markdown that content shows.
 	shown string
-
-	// tabs are the tabs of content whose tab bar is hidden.
-	tabs *core.Tabs
 }
 
 // newOutput returns a new output of the given notebook in the given parent.
 func newOutput(parent *core.Frame, nb *Notebook) *output {
 	op := &output{notebook: nb}
 	op.content = content.NewContent(parent)
-	// no sidebar of contents and pages: the notebook is one page
+	// the notebook is one page: no sidebar of contents and pages, or tabs
 	op.content.SetSplits(0, 1)
+	op.content.SetNoTabs(true)
 	op.content.Styler(func(s *styles.Style) {
 		s.Grow.Set(1, 1)
 	})
@@ -58,29 +55,4 @@ func (op *output) show() {
 	file := name + ".md"
 	op.content.SetSource(fstest.MapFS{file: {Data: []byte(md)}})
 	op.content.Open(strcase.ToKebab(strcase.ToSentence(name)))
-	op.hideTabBar()
-	op.content.Defer(op.hideTabBar) // once content has made its tabs
-}
-
-// hideTabBar hides the bar of the tabs of content, which has only the tab
-// of the page of the notebook.
-func (op *output) hideTabBar() {
-	op.content.WidgetWalkDown(func(cw core.Widget, cwb *core.WidgetBase) bool {
-		ts, ok := cw.(*core.Tabs)
-		if !ok {
-			return tree.Continue
-		}
-		if ts != op.tabs {
-			op.tabs = ts
-			if bar := ts.ChildByName("tabs"); bar != nil {
-				bw := core.AsWidget(bar)
-				bw.Styler(func(s *styles.Style) {
-					s.Display = styles.DisplayNone
-				})
-				bw.Restyle()
-				ts.NeedsLayout()
-			}
-		}
-		return tree.Break
-	})
 }
