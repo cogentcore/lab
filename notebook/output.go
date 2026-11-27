@@ -30,6 +30,8 @@ type output struct {
 func newOutput(parent *core.Frame, nb *Notebook) *output {
 	op := &output{notebook: nb}
 	op.content = content.NewContent(parent)
+	// no sidebar of contents and pages: the notebook is one page
+	op.content.SetSplits(0, 1)
 	op.content.Styler(func(s *styles.Style) {
 		s.Grow.Set(1, 1)
 	})
