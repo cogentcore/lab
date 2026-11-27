@@ -40,6 +40,11 @@ var (
 	// RunScriptCode is set if labscripts is imported.
 	// Runs given code on browser's interpreter.
 	RunScriptCode func(br *Browser, code string) error
+
+	// OpenNotebook is set if cogentcore.org/lab/notebook is imported.
+	// It opens a notebook of the given markdown file, or a new one if the
+	// file name is empty, in a tab with the given label.
+	OpenNotebook func(ts Tabber, label, filename string)
 )
 
 // Browser holds all the elements of a data browser, for browsing data
@@ -165,6 +170,15 @@ func (br *Browser) MakeToolbar(p *tree.Plan) {
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(br.UpdateScripts).SetText("").SetIcon(icons.Code)
 	})
+	if OpenNotebook != nil {
+		tree.Add(p, func(w *core.Button) {
+			w.SetText("Notebook").SetIcon(icons.Notes).
+				SetTooltip("Open a new notebook of markdown and Goal code").
+				OnClick(func(e events.Event) {
+					OpenNotebook(br.Tabs, "Notebook", "")
+				})
+		})
+	}
 	br.MakeScriptsToolbar(p)
 }
 
