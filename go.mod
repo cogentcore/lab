@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	cogentcore.org/core v0.5.53
-	github.com/cogentcore/mvm v0.0.0-20261128105706-2f68ecbbcc00
+	github.com/cogentcore/mvm v0.0.0-20261128220831-b69c3e55c816
 	github.com/cogentcore/readline v0.1.4-0.20261119092756-95afccb36c85
 	github.com/hack-pad/hackpadfs v0.2.4
 	github.com/mattn/go-isatty v0.0.20
