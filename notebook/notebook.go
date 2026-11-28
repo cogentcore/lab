@@ -377,7 +377,11 @@ func (nb *Notebook) PDF() error { //types:add
 // dataChanged updates the data tree of the lab browser that the notebook
 // is in, if any, after a cell runs, which can make data in tensorfs.
 func (nb *Notebook) dataChanged() {
-	if nb.tabber != nil && lab.LabBrowser != nil && lab.LabBrowser.Files != nil {
-		lab.LabBrowser.UpdateFiles()
+	br := lab.LabBrowser
+	if nb.tabber == nil || br == nil || br.Files == nil || br.Tabs == nil {
+		return
+	}
+	if br.Tabs.AsLab() == nb.tabber.AsLab() { // the notebook is in its tabs
+		br.UpdateFiles()
 	}
 }

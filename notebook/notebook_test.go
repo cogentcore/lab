@@ -5,11 +5,14 @@
 package notebook
 
 import (
+	"image"
 	"os"
 	"path/filepath"
 	"testing"
 
 	"cogentcore.org/core/core"
+	"cogentcore.org/core/events"
+	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/lab"
 	"cogentcore.org/lab/tensorfs"
 	"github.com/stretchr/testify/assert"
@@ -55,4 +58,35 @@ func TestNotebookSave(t *testing.T) {
 	orig, err := os.ReadFile("testdata/example.md")
 	require.NoError(t, err)
 	assert.Equal(t, string(orig), string(saved))
+}
+
+// TestNotebookMenu tests the Notebook menu button of a toolbar: New makes
+// a new notebook in a new tab each time, and OpenTab (of Open) opens a
+// file in a tab labeled with its name.
+func TestNotebookMenu(t *testing.T) {
+	b := core.NewBody()
+	ts := lab.NewTabs(b)
+	b.AddTopBar(func(bar *core.Frame) {
+		core.NewToolbar(bar).Maker(func(p *tree.Plan) {
+			MakeMenuButton(p, ts)
+		})
+	})
+	core.AssertRender(t, b, "menu", func() {
+		bt := core.ButtonByText(b.Scene, "Notebook")
+		require.NotNil(t, bt)
+		require.NotNil(t, bt.Menu)
+		m := core.NewScene()
+		bt.Menu(m, image.Point{})
+		nw := core.ButtonByText(m, "New")
+		require.NotNil(t, nw)
+		require.NotNil(t, core.ButtonByText(m, "Open"))
+		nw.Send(events.Click)
+		nw.Send(events.Click)
+		assert.NotNil(t, ts.TabByName("Notebook"))
+		assert.NotNil(t, ts.TabByName("Notebook 2"))
+		nb := OpenTab(ts, "testdata/example.md")
+		require.NotNil(t, nb)
+		assert.NotNil(t, ts.TabByName("example"))
+		assert.Equal(t, "testdata/example.md", string(nb.Filename))
+	})
 }
