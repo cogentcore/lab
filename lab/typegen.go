@@ -20,7 +20,7 @@ var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.Basic", IDName: 
 // to run the goal shell of the app with cogentcore.org/lab/mvmlab.InteractiveTerminal.
 func NewBasic(parent ...tree.Node) *Basic { return tree.New[Basic](parent...) }
 
-var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.Browser", IDName: "browser", Doc: "Browser holds all the elements of a data browser, for browsing data\neither on an OS filesystem or as a tensorfs virtual data filesystem.\nNotebooks of markdown and Goal code (cogentcore.org/lab/notebook) can be\nopened in its tabs, to process and plot the data.\nIt is not a [core.Widget] itself, and is intended to be incorporated into\na [core.Frame] widget, potentially along with other custom elements.\nSee [Basic] for a basic implementation.", Directives: []types.Directive{{Tool: "types", Directive: "add", Args: []string{"-setters"}}}, Methods: []types.Method{{Name: "UpdateFiles", Doc: "UpdateFiles Updates the files list.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}}, Fields: []types.Field{{Name: "FS", Doc: "FS is the filesystem, if browsing an FS."}, {Name: "DataRoot", Doc: "DataRoot is the path to the root of the data to browse."}, {Name: "StartDir", Doc: "StartDir is the starting directory, where the app was originally started."}, {Name: "Files", Doc: "Files is the [DataTree] tree browser of the tensorfs or files."}, {Name: "Tabs", Doc: "Tabs is the [Tabs] element managing tabs of data views."}, {Name: "Terminal", Doc: "Terminal is the terminal, if used, such as for the goal shell of\nthe app (see cogentcore.org/lab/mvmlab.InteractiveTerminal)."}, {Name: "Toolbar", Doc: "Toolbar is the top-level toolbar for the browser, if used."}, {Name: "Splits", Doc: "Splits is the overall [core.Splits] for the browser."}}})
+var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.Browser", IDName: "browser", Doc: "Browser holds all the elements of a data browser, for browsing data\neither on an OS filesystem or as a tensorfs virtual data filesystem.\nNotebooks of markdown and Goal code (cogentcore.org/lab/notebook) can be\nopened in its tabs, to process and plot the data.\nIt is not a [core.Widget] itself, and is intended to be incorporated into\na [core.Frame] widget, potentially along with other custom elements.\nSee [Basic] for a basic implementation.", Directives: []types.Directive{{Tool: "types", Directive: "add", Args: []string{"-setters"}}}, Methods: []types.Method{{Name: "UpdateFiles", Doc: "UpdateFiles Updates the files list.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}}, Fields: []types.Field{{Name: "FS", Doc: "FS is the filesystem, if browsing an FS."}, {Name: "DataRoot", Doc: "DataRoot is the path to the root of the data to browse."}, {Name: "StartDir", Doc: "StartDir is the starting directory, where the app was originally started."}, {Name: "Files", Doc: "Files is the [DataTree] tree browser of the tensorfs or files."}, {Name: "DataFiles", Doc: "DataFiles is a [DataTree] of the data in tensorfs (tensorfs.CurRoot),\nif it is shown in addition to the [Browser.Files] of the filesystem,\nas in an app whose Files are the files of a project, with notebooks\nthat make data in tensorfs. [Browser.UpdateFiles] updates it."}, {Name: "Tabs", Doc: "Tabs is the [Tabs] element managing tabs of data views."}, {Name: "Terminal", Doc: "Terminal is the terminal, if used, such as for the goal shell of\nthe app (see cogentcore.org/lab/mvmlab.InteractiveTerminal)."}, {Name: "Toolbar", Doc: "Toolbar is the top-level toolbar for the browser, if used."}, {Name: "Splits", Doc: "Splits is the overall [core.Splits] for the browser."}}})
 
 // SetFS sets the [Browser.FS]:
 // FS is the filesystem, if browsing an FS.
@@ -37,6 +37,13 @@ func (t *Browser) SetStartDir(v string) *Browser { t.StartDir = v; return t }
 // SetFiles sets the [Browser.Files]:
 // Files is the [DataTree] tree browser of the tensorfs or files.
 func (t *Browser) SetFiles(v *DataTree) *Browser { t.Files = v; return t }
+
+// SetDataFiles sets the [Browser.DataFiles]:
+// DataFiles is a [DataTree] of the data in tensorfs (tensorfs.CurRoot),
+// if it is shown in addition to the [Browser.Files] of the filesystem,
+// as in an app whose Files are the files of a project, with notebooks
+// that make data in tensorfs. [Browser.UpdateFiles] updates it.
+func (t *Browser) SetDataFiles(v *DataTree) *Browser { t.DataFiles = v; return t }
 
 // SetTabs sets the [Browser.Tabs]:
 // Tabs is the [Tabs] element managing tabs of data views.

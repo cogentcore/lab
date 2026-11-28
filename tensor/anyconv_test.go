@@ -5,6 +5,7 @@
 package tensor
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -58,7 +59,7 @@ func TestIter(t *testing.T) {
 	collect := func(v any) (idxs []int, vals []float64) {
 		for i, v := range Iter(v) {
 			idxs = append(idxs, i)
-			vals = append(vals, v)
+			vals = append(vals, v.Float1D(0))
 		}
 		return
 	}
@@ -72,6 +73,20 @@ func TestIter(t *testing.T) {
 	assert.Equal(t, []float64{7, 8}, vals)
 	_, vals = collect([]int{1, 2})
 	assert.Equal(t, []float64{1, 2}, vals)
+
+	// the values are scalar tensors of the type of the values
+	var strs []string
+	for _, v := range Iter([]string{"a", "b"}) {
+		assert.True(t, v.IsString())
+		strs = append(strs, v.String1D(0))
+	}
+	assert.Equal(t, []string{"a", "b"}, strs)
+	for _, v := range Iter(NewIntFromValues(4)) {
+		assert.Equal(t, reflect.Int, v.DataType())
+	}
+	for _, v := range Iter(NewFloat32FromValues(1.5)) {
+		assert.Equal(t, reflect.Float64, v.DataType())
+	}
 
 	// stopping early
 	n := 0

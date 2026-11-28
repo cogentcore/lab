@@ -438,7 +438,8 @@ func TestMathGo(t *testing.T) {
 		{"}", `}`},
 		{"}", `}`},
 		{"for i, v := range a {", `for i, v := range tensor.Iter(a) {`},
-		{"y += v", `y += v`},
+		{"for i, v := range [1., 2.] {", `for i, v := range tensor.Iter(tensor.NewFloat64FromValues([]float64 { 1., 2. }  ...)) {`},
+		{"y += v", `tmath.AddAssignVar( & y, v)`}, // v is a scalar tensor of tensor.Iter
 		{"}", `}`},
 		{"for i := 0; i < n; i++ {", `for i := 0; i < n; i++ {`},
 		{"}", `}`},

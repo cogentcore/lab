@@ -16,6 +16,7 @@ import (
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/text/terminal"
 	"cogentcore.org/core/tree"
+	"cogentcore.org/lab/tensorfs"
 )
 
 var (
@@ -47,6 +48,12 @@ type Browser struct { //types:add -setters
 
 	// Files is the [DataTree] tree browser of the tensorfs or files.
 	Files *DataTree
+
+	// DataFiles is a [DataTree] of the data in tensorfs (tensorfs.CurRoot),
+	// if it is shown in addition to the [Browser.Files] of the filesystem,
+	// as in an app whose Files are the files of a project, with notebooks
+	// that make data in tensorfs. [Browser.UpdateFiles] updates it.
+	DataFiles *DataTree
 
 	// Tabs is the [Tabs] element managing tabs of data views.
 	Tabs *Tabs
@@ -95,6 +102,10 @@ func (br *Browser) UpdateFiles() { //types:add
 		files.OpenPathFS(br.FS, br.DataRoot)
 	} else {
 		files.OpenPath(br.DataRoot)
+	}
+	if br.DataFiles != nil {
+		br.DataFiles.FSSort = dirsort.Sort{By: dirsort.ModTime} // (the order they were made in)
+		br.DataFiles.OpenPathFS(tensorfs.CurRoot, ".")
 	}
 }
 

@@ -16,7 +16,6 @@ import (
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/keymap"
-	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/abilities"
 	"cogentcore.org/core/styles/states"
@@ -25,7 +24,7 @@ import (
 	"cogentcore.org/core/tree"
 )
 
-// cellView is the view of a [Cell] in a [Notebook]: a separator above it,
+// cellView is the view of a [Cell] in a [Page]: a separator above it,
 // which is dragged to move the cell and has its menu, the editor of its
 // markdown or Goal code, and, for Goal code, its output below: the widgets
 // that the code makes and what it prints. A drop of a dragged cell on the
@@ -33,7 +32,8 @@ import (
 type cellView struct {
 	core.Frame
 
-	notebook *Notebook
+	// page is the page that the cell is in.
+	page *Page
 
 	cell *Cell
 
@@ -60,7 +60,7 @@ func (cv *cellView) Init() {
 		s.Gap.Y.Dp(2)
 		s.SetAbilities(true, abilities.Droppable)
 	})
-	dropTarget(cv, func() int { return cv.notebook.cellIndex(cv.cell) })
+	dropTarget(cv, func() int { return cv.page.cellIndex(cv.cell) })
 	cv.Maker(func(p *tree.Plan) {
 		tree.AddAt(p, "separator", func(w *separator) {
 			w.cell = cv
@@ -78,7 +78,7 @@ func (cv *cellView) Init() {
 				w.Lines.Settings.LineNumbers = cv.cell.Kind == Goal
 			})
 			w.OnFocus(func(e events.Event) {
-				cv.notebook.current = cv.cell
+				cv.page.current = cv.cell
 			})
 			// Change is sent when the editor loses the focus, even without
 			// edits: a Goal cell runs then only if its code changed
@@ -92,7 +92,7 @@ func (cv *cellView) Init() {
 				case keymap.Accept: // Command+Enter: run, and go to the next cell
 					e.SetHandled()
 					cv.edited(true)
-					cv.notebook.focusCell(cv.notebook.cellIndex(cv.cell) + 1)
+					cv.page.focusCell(cv.page.cellIndex(cv.cell) + 1)
 				case keymap.Insert:
 					e.SetHandled()
 					cv.promptInsert(0)
@@ -142,11 +142,11 @@ func dropTarget(w core.Widget, index func() int) {
 			return
 		}
 		e.SetHandled()
-		nb := tree.ParentByType[*Notebook](wb)
-		if nb == nil {
+		pg := tree.ParentByType[*Page](wb)
+		if pg == nil {
 			return
 		}
-		nb.dropCell(c, index(), de.DropMod == events.DropCopy)
+		pg.dropCell(c, index(), de.DropMod == events.DropCopy)
 	})
 }
 
@@ -182,7 +182,7 @@ func (cv *cellView) edited(force bool) {
 // cursor of the editor, and inserts it before the cell (offset 0) or
 // after it (offset 1).
 func (cv *cellView) promptInsert(offset int) {
-	nb := cv.notebook
+	pg := cv.page
 	c := cv.cell
 	where := "above"
 	if offset > 0 {
@@ -193,7 +193,7 @@ func (cv *cellView) promptInsert(offset int) {
 	core.NewMenu(func(m *core.Scene, _ image.Point) {
 		for _, k := range []CellKinds{Markdown, Goal} {
 			core.NewButton(m).SetText(k.String() + " " + where).SetIcon(k.icon()).OnClick(func(e events.Event) {
-				nb.InsertCell(nb.cellIndex(c)+offset, &Cell{Kind: k})
+				pg.InsertCell(pg.cellIndex(c)+offset, &Cell{Kind: k})
 			})
 		}
 	}, ed, pos).Run()
@@ -208,16 +208,14 @@ func (cv *cellView) run() {
 	}
 	cv.ran = c.Source
 	out.DeleteChildren()
-	nb := cv.notebook
+	nb := cv.page.notebook
 	in, err := nb.interpreter()
 	if err != nil {
 		core.ErrorSnackbar(cv, err)
 		return
 	}
-	nb.startCell()
-	mvmcore.SetParent(out)
 	// a program that runs a window adds it to out, but only while it runs
-	defer func() { core.ExternalParent = nil }()
+	defer nb.beginRun(out)()
 	nb.out.Reset()
 	err = func() (err error) {
 		defer func() {
@@ -372,37 +370,37 @@ func (sp *separator) makeParts(p *tree.Plan) {
 
 // makeMenu makes the menu of the cell.
 func (cv *cellView) makeMenu(m *core.Scene) {
-	nb := cv.notebook
+	pg := cv.page
 	c := cv.cell
-	idx := func() int { return nb.cellIndex(c) }
+	idx := func() int { return pg.cellIndex(c) }
 	core.NewButton(m).SetText("Insert markdown above").SetIcon(icons.Notes).OnClick(func(e events.Event) {
-		nb.InsertCell(idx(), &Cell{Kind: Markdown})
+		pg.InsertCell(idx(), &Cell{Kind: Markdown})
 	})
 	core.NewButton(m).SetText("Insert Goal above").SetIcon(icons.Code).OnClick(func(e events.Event) {
-		nb.InsertCell(idx(), &Cell{Kind: Goal})
+		pg.InsertCell(idx(), &Cell{Kind: Goal})
 	})
 	core.NewButton(m).SetText("Insert markdown below").SetIcon(icons.Notes).OnClick(func(e events.Event) {
-		nb.InsertCell(idx()+1, &Cell{Kind: Markdown})
+		pg.InsertCell(idx()+1, &Cell{Kind: Markdown})
 	})
 	core.NewButton(m).SetText("Insert Goal below").SetIcon(icons.Code).OnClick(func(e events.Event) {
-		nb.InsertCell(idx()+1, &Cell{Kind: Goal})
+		pg.InsertCell(idx()+1, &Cell{Kind: Goal})
 	})
 	core.NewSeparator(m)
 	core.NewButton(m).SetText("Duplicate").SetIcon(icons.ContentCopy).OnClick(func(e events.Event) {
-		nb.DuplicateCell(c)
+		pg.DuplicateCell(c)
 	})
 	core.NewButton(m).SetText("Move up").SetIcon(icons.ArrowUpward).OnClick(func(e events.Event) {
-		nb.MoveCell(c, idx()-1)
+		pg.MoveCell(c, idx()-1)
 	})
 	core.NewButton(m).SetText("Move down").SetIcon(icons.ArrowDownward).OnClick(func(e events.Event) {
-		nb.MoveCell(c, idx()+2)
+		pg.MoveCell(c, idx()+2)
 	})
 	other := Goal
 	if c.Kind == Goal {
 		other = Markdown
 	}
 	core.NewButton(m).SetText("Change to " + other.String()).SetIcon(icons.SwapHoriz).OnClick(func(e events.Event) {
-		nb.SetKind(c, other)
+		pg.SetKind(c, other)
 	})
 	if c.Kind == Goal {
 		core.NewButton(m).SetText("Run").SetIcon(icons.PlayArrow).OnClick(func(e events.Event) {
@@ -412,17 +410,18 @@ func (cv *cellView) makeMenu(m *core.Scene) {
 	}
 	core.NewSeparator(m)
 	core.NewButton(m).SetText("Delete").SetIcon(icons.Delete).OnClick(func(e events.Event) {
-		nb.DeleteCell(c)
+		pg.DeleteCell(c)
 	})
 }
 
-// endBar is the end of a [Notebook], after its cells, with buttons to add
+// endBar is the end of a [Page], after its cells, with buttons to add
 // cells at the end, and a separator on which a dragged cell is dropped at
 // the end.
 type endBar struct {
 	core.Frame
 
-	notebook *Notebook
+	// page is the page that it ends.
+	page *Page
 
 	separator *separator
 }
@@ -434,7 +433,7 @@ func (eb *endBar) Init() {
 		s.Grow.Set(1, 0)
 		s.SetAbilities(true, abilities.Droppable)
 	})
-	dropTarget(eb, func() int { return len(eb.notebook.Cells) })
+	dropTarget(eb, func() int { return len(eb.page.Cells) })
 	tree.AddChildAt(eb, "separator", func(w *separator) {
 		eb.separator = w
 	})
@@ -446,14 +445,14 @@ func (eb *endBar) Init() {
 			w.SetType(core.ButtonTonal).SetText("Markdown").SetIcon(icons.Add)
 			w.SetTooltip("Add a markdown cell at the end")
 			w.OnClick(func(e events.Event) {
-				eb.notebook.InsertCell(len(eb.notebook.Cells), &Cell{Kind: Markdown})
+				eb.page.InsertCell(len(eb.page.Cells), &Cell{Kind: Markdown})
 			})
 		})
 		tree.AddChildAt(w, "goal", func(w *core.Button) {
 			w.SetType(core.ButtonTonal).SetText("Goal").SetIcon(icons.Add)
 			w.SetTooltip("Add a Goal cell at the end")
 			w.OnClick(func(e events.Event) {
-				eb.notebook.InsertCell(len(eb.notebook.Cells), &Cell{Kind: Goal})
+				eb.page.InsertCell(len(eb.page.Cells), &Cell{Kind: Goal})
 			})
 		})
 	})

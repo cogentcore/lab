@@ -45,6 +45,20 @@ Use [[doc:tensorfs.DirFromTable]] to set the contents of a directory from a tabl
 
 Use [[doc:tensorfs.Tar]] and [[doc:tensorfs.Untar]] if you want to save and reload a full directory structure in an efficient manner (also doesn't depend on row alignment).
 
+## Saving data
+
+Values and directories can be marked as persistent, so that they are saved in permanent storage: `nd.SetPersist(true)` on a [[doc:tensorfs.Node]], or the `persist` command of [[math]] mode (`persist jobs`). A persistent directory is saved with everything in it, including the values that are added to it later. [[doc:tensorfs.Node.SaveDir]] saves the persistent values of a directory into a data directory of plain files, and [[doc:tensorfs.Node.LoadDir]] loads them back, as persistent values, so that they are saved again.
+
+The data directory mirrors the structure of the tensorfs directories: each directory is a directory of files, and its values are in tab-separated values (`.tsv`) tables, with a column for each value, as a [[table]] saves them, with the type and cell shape of each column in its header (`#` for float64, `%` for float32, `|` for int, `$` for string and `^` for bool):
+
+```
+#In67	|Run	$RunName
+0.5	0	r0
+0.3333333333333333	1	r1
+```
+
+The values with the same number of rows (outer dimension) are in one table: `values.tsv` if all of the values of the directory have the same number of rows, and otherwise `values_<rows>.tsv` for each number of rows. The files can be read and compared as text, and a data directory can be archived and shared as a `.tar.gz` file.
+
 ## Directories
 
 A given [[doc:tensorfs.Node]] can either have a [[tensor]] value or be a _subdirectory_ containing a list of other node lements.

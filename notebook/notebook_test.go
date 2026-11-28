@@ -59,7 +59,7 @@ func TestNotebookSave(t *testing.T) {
 	require.NoError(t, nb.Open("testdata/example.md"))
 	fn := filepath.Join(t.TempDir(), "saved")
 	require.NoError(t, nb.SaveAs(core.Filename(fn)))
-	assert.Equal(t, fn+".md", string(nb.Filename))
+	assert.Equal(t, fn+".md", string(nb.Pages[0].Filename))
 	saved, err := os.ReadFile(fn + ".md")
 	require.NoError(t, err)
 	orig, err := os.ReadFile("testdata/example.md")
@@ -94,7 +94,7 @@ func TestNotebookMenu(t *testing.T) {
 		nb := OpenTab(ts, "testdata/example.md")
 		require.NotNil(t, nb)
 		assert.NotNil(t, ts.TabByName("example"))
-		assert.Equal(t, "testdata/example.md", string(nb.Filename))
+		assert.Equal(t, "testdata/example.md", string(nb.Pages[0].Filename))
 	})
 }
 
@@ -106,9 +106,10 @@ func TestNotebookCells(t *testing.T) {
 	nb := NewNotebook(b)
 	a, g, m := &Cell{Kind: Markdown, Source: "a"}, &Cell{Kind: Goal, Source: "x := 1"}, &Cell{Kind: Markdown, Source: "m"}
 	nb.SetCells([]*Cell{a, g, m})
+	pg := nb.Pages[0]
 	sources := func() []string {
 		var s []string
-		for _, c := range nb.Cells {
+		for _, c := range pg.Cells {
 			s = append(s, c.Source)
 		}
 		return s
@@ -116,7 +117,7 @@ func TestNotebookCells(t *testing.T) {
 	drop := func(target core.Widget, c *Cell, mods key.Modifiers) {
 		me := events.NewMouse(events.MouseUp, events.Left, image.Point{}, mods)
 		de := events.NewDragDrop(events.Drop, me)
-		de.DropMod = events.DropModFor(mods, nb.DragMovesDefault())
+		de.DropMod = events.DropModFor(mods, pg.DragMovesDefault())
 		de.Data = c
 		target.AsWidget().HandleEvent(de)
 	}
@@ -125,32 +126,32 @@ func TestNotebookCells(t *testing.T) {
 		assert.NotNil(t, g.view.output, "a Goal cell has an output")
 		assert.Nil(t, a.view.output, "a markdown cell does not")
 
-		nb.MoveCell(m, 0)
+		pg.MoveCell(m, 0)
 		assert.Equal(t, []string{"m", "a", "x := 1"}, sources())
-		nb.MoveCell(m, 3)
+		pg.MoveCell(m, 3)
 		assert.Equal(t, []string{"a", "x := 1", "m"}, sources())
 
 		drop(a.view, m, 0) // moves before a
 		assert.Equal(t, []string{"m", "a", "x := 1"}, sources())
-		eb := nb.ChildByName("end").(*endBar)
+		eb := pg.ChildByName("end").(*endBar)
 		drop(eb, m, 0) // moves to the end
 		assert.Equal(t, []string{"a", "x := 1", "m"}, sources())
 		var shift key.Modifiers
 		shift.SetFlag(true, key.Shift)
 		drop(a.view, g, shift) // copies before a
 		assert.Equal(t, []string{"x := 1", "a", "x := 1", "m"}, sources())
-		assert.NotSame(t, g, nb.Cells[0])
+		assert.NotSame(t, g, pg.Cells[0])
 
-		nb.DeleteCell(nb.Cells[0])
-		nb.DuplicateCell(a)
+		pg.DeleteCell(pg.Cells[0])
+		pg.DuplicateCell(a)
 		assert.Equal(t, []string{"a", "a", "x := 1", "m"}, sources())
-		nb.DeleteCell(nb.Cells[1])
+		pg.DeleteCell(pg.Cells[1])
 
 		m.view.editor.Lines.SetString("# M") // an edit that is not yet stored
-		nb.SetKind(m, Goal)
+		pg.SetKind(m, Goal)
 		assert.Equal(t, Goal, m.Kind)
 		assert.Equal(t, "# M", m.Source)
-		nb.Update()
+		pg.Update()
 		assert.NotNil(t, m.view.output)
 
 		sp := a.view.ChildByName("separator").(*separator)
@@ -158,9 +159,9 @@ func TestNotebookCells(t *testing.T) {
 		a.view.makeMenu(menu)
 		require.NotNil(t, core.ButtonByText(menu, "Insert Goal below"))
 		core.ButtonByText(menu, "Insert Goal below").Send(events.Click)
-		assert.Len(t, nb.Cells, 4)
-		assert.Equal(t, Goal, nb.Cells[1].Kind)
-		assert.Same(t, nb.Cells[1], nb.current)
+		assert.Len(t, pg.Cells, 4)
+		assert.Equal(t, Goal, pg.Cells[1].Kind)
+		assert.Same(t, pg.Cells[1], pg.current)
 		assert.NotNil(t, sp.ChildByName("menu"), "the menu button of the separator")
 
 		assert.Equal(t, "a\n\n```Goal\n\n```\n\n```Goal\nx := 1\n```\n\n```Goal\n# M\n```\n", nb.Markdown())
@@ -194,7 +195,7 @@ func TestNotebookDrag(t *testing.T) {
 		time.Sleep(200 * time.Millisecond)
 		b.AsyncLock()
 		defer b.AsyncUnlock()
-		assert.Equal(t, []*Cell{g, a, m}, nb.Cells)
+		assert.Equal(t, []*Cell{g, a, m}, nb.Pages[0].Cells)
 	})
 }
 
@@ -243,8 +244,8 @@ func TestNotebookKeys(t *testing.T) {
 		require.NotNil(t, bt)
 		require.NotNil(t, core.ButtonByText(menu, "Markdown above"))
 		bt.Send(events.Click)
-		assert.Len(t, nb.Cells, 3)
-		assert.Equal(t, Goal, nb.Cells[1].Kind, "inserted above the markdown cell")
+		assert.Len(t, nb.Pages[0].Cells, 3)
+		assert.Equal(t, Goal, nb.Pages[0].Cells[1].Kind, "inserted above the markdown cell")
 		b.AsyncUnlock()
 	})
 }
@@ -265,7 +266,7 @@ func TestNotebookData(t *testing.T) {
 		assert.NotNil(t, sine.Node("x"))
 		assert.NotNil(t, sine.Node("y"))
 
-		nb.Cells[1].view.edited(true) // runs again, in the data directory
+		nb.Pages[0].Cells[1].view.edited(true) // runs again, in the data directory
 		assert.Nil(t, sine.Node("sine"), "not in sine")
 		assert.Same(t, dir, tensorfs.CurDir.Parent)
 

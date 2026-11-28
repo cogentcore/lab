@@ -113,12 +113,21 @@ func TestGoFile(t *testing.T) {
 
 // TestTensorfsCommands tests the tensorfs commands of math mode.
 func TestTensorfsCommands(t *testing.T) {
-	assert.Equal(t, []string{"cd", "ls", "mkdir"}, TensorfsCommands())
+	assert.Equal(t, []string{"cd", "ls", "mkdir", "persist", "popd", "pushd"}, TensorfsCommands())
 	for _, c := range []struct{ in, out string }{
 		{"# cd data", `tensorfs.Chdir("data")`},
 		{"# cd", `tensorfs.Chdir("")`},
 		{"# mkdir data", `tensorfs.Mkdir("data")`},
 		{"# ls a b", `tensorfs.List("a", "b")`},
+		{"# cd ..", `tensorfs.Chdir("..")`},
+		{"# cd {name}", `tensorfs.Chdir(name)`},
+		{`# mkdir {label + "/In67"}`, `tensorfs.Mkdir(label+"/In67")`},
+		{"# ls -l {dir}", `tensorfs.List("-l", dir)`},
+		{"# pushd jobs", `tensorfs.Pushd("jobs")`},
+		{"# pushd {filepath.Join(a, b)}", `tensorfs.Pushd(filepath.Join(a,b))`},
+		{"# popd", `tensorfs.Popd()`},
+		{"# persist jobs", `tensorfs.Persist("jobs")`},
+		{"# persist", `tensorfs.Persist("")`},
 	} {
 		st := NewState()
 		st.TranspileCode(c.in)

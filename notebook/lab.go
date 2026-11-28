@@ -9,7 +9,6 @@ import (
 	"image"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/core"
@@ -21,14 +20,19 @@ import (
 
 func init() {
 	lab.OpenNotebook = func(ts lab.Tabber, label, filename string) {
+		if filename != "" {
+			OpenTab(ts, filename)
+			return
+		}
 		NewTab(ts, label, filename)
 	}
 }
 
 // NewTab returns a notebook in a tab with the given label of the given
 // lab tabs, as in the lab browser, with its toolbar, recycling the tab if
-// it exists. If the file name is not empty, the notebook of that markdown
-// file is opened in it, unless it already has it.
+// it exists. If the file name is not empty, the notebook of that directory
+// or markdown file is opened in it (see [Notebook.Open]), unless it
+// already has it.
 func NewTab(ts lab.Tabber, label, filename string) *Notebook {
 	nb := lab.NewTab(ts, label, func(tab *core.Frame) *Notebook {
 		tb := core.NewToolbar(tab)
@@ -38,7 +42,7 @@ func NewTab(ts lab.Tabber, label, filename string) *Notebook {
 		return nb
 	})
 	ts.AsLab().Update()
-	if nb != nil && filename != "" && string(nb.Filename) != filename {
+	if nb != nil && filename != "" && !nb.has(filename) {
 		errors.Log(nb.Open(core.Filename(filename)))
 	}
 	return nb
@@ -76,8 +80,9 @@ func Menu(ts lab.Tabber) func(m *core.Scene) {
 	}
 }
 
-// OpenDialog prompts for a notebook markdown file, and opens it in a new
-// tab of the given lab tabs, labeled with the name of the file.
+// OpenDialog prompts for a notebook directory or markdown file, and opens
+// it in a new tab of the given lab tabs, labeled with its name: Open with
+// no file selected opens the notebook of the directory that is shown.
 func OpenDialog(ts lab.Tabber) {
 	d := core.NewBody("Open notebook")
 	d.DeleteChildByName("body-title") // file picker has its own title
@@ -88,7 +93,7 @@ func OpenDialog(ts lab.Tabber) {
 	})
 	open := func() {
 		fn := fp.SelectedFile()
-		if fn == "" || filepath.Ext(fn) == "" {
+		if fn == "" {
 			return
 		}
 		OpenTab(ts, fn)
@@ -106,11 +111,10 @@ func OpenDialog(ts lab.Tabber) {
 	d.RunWindowDialog(ts.AsLab())
 }
 
-// OpenTab opens the notebook of the given markdown file in a tab of the
-// given lab tabs, labeled with the name of the file.
+// OpenTab opens the notebook of the given directory or markdown file (see
+// [Notebook.Open]) in a tab of the given lab tabs, labeled with its name.
 func OpenTab(ts lab.Tabber, filename string) *Notebook {
-	base := filepath.Base(filename)
-	return NewTab(ts, strings.TrimSuffix(base, filepath.Ext(base)), filename)
+	return NewTab(ts, notebookName(filename), filename)
 }
 
 // newTabLabel returns the given label, or with a number after it if a tab

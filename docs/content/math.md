@@ -31,10 +31,10 @@ Math mode transpiles each line into Go on its own, based only on its syntax, so 
 
 All of Go can be used in math mode, including `for` loops, `if` and `switch` statements, `var` declarations, and composite and function literals:
 
-* The variables of `for` loops are Go values. In `for i := range n` and `for i, v := range x`, `i` is an `int`, and `v` is a `float64` if `x` is a tensor, while `n` and `x` can be either tensors or Go values. The init and post statements of a `for i := 0; i < n; i++` loop are Go.
+* In `for i := range n` and `for i, v := range x`, the index `i` is a Go `int`, while `n` and `x` can be either tensors or Go values. As in NumPy, `v` is each value of `x` (a tensor or a slice, of numbers or strings), as a scalar tensor of its type: a string, an int, or a float64 for other numbers, so that the same loop works on any values. The init and post statements of a `for i := 0; i < n; i++` loop are Go.
 * A `switch` with a tag compares Go values, so a tensor tag must be converted, as in `switch int(x)`.
 
-Operators on Go values that math mode knows about are Go operators, which are much faster than tensor operations. These are the variables of `for` loops, variables declared with `var`, variables defined with `:=` as a conversion such as `int(x)` or as an expression of other such Go values, and function parameters of basic types, as well as variables defined as a number outside of math mode, as in `n := 10`. As in Go, the types must match: an `int` times a `float64` is done with tensors (and `float64(i) * x` with Go).
+Operators on Go values that math mode knows about are Go operators, which are much faster than tensor operations. These are the index variables of `for` loops, variables declared with `var`, variables defined with `:=` as a conversion such as `int(x)` or as an expression of other such Go values, and function parameters of basic types, as well as variables defined as a number outside of math mode, as in `n := 10`. As in Go, the types must match: an `int` times a `float64` is done with tensors (and `float64(i) * x` with Go).
 
 ```Goal
 tau := 0.5 // a float64
@@ -483,11 +483,43 @@ Use `get` and `set` (aliases for `tensorfs.Get` and `tensorfs.Set`) to retrieve 
 
 * `set("path/to/item", x)` saves tensor data to given path, overwriting any existing value for that item if it already exists, and creating a new one if not. `x` can be any data expression.
 
+* `exists("path/to/item")` returns whether there is a value or directory at the given path.
+
+* `pwd()` returns the path of the current directory from the root (e.g., `/stats/rows`), which a function can `cd` or `pushd` to from any other directory.
+
+* `join("a", "b")` joins path elements into a path (`a/b`), for tensorfs or files, as `filepath.Join` does.
+
+A path can be a Go string or a string tensor: `pwd()` and `join` return string tensors, and `+` concatenates strings, as in `get(dir + "/Mean")`.
+
 You can use the standard shell commands to navigate around the data filesystem:
 
-* `cd <dir>` to change the current working directory. By default, new variables created in the shell are also recorded into the current working directory for later access.
+* `cd <dir>` to change the current working directory. By default, new variables created in the shell are also recorded into the current working directory for later access. `cd` without a directory goes to the root.
 
 * `ls [-l,r] [dir]` list the contents of a directory; without arguments, it shows the current directory. The `-l` option shows each element on a separate line with its shape. `-r` does a recursive list through subdirectories.
 
-* `mkdir <dir>` makes a new subdirectory.
+* `mkdir <dir>` makes a new subdirectory, including any missing directories in its path (`mkdir a/b/c`).
+
+* `persist [path]` marks the value or directory at the path (or the current directory) as persistent, so that it is saved in permanent storage (see [[tensorfs#Saving data]]).
+
+* `pushd <dir>` changes to the directory, making it if needed, after saving the current directory, and `popd` returns to it. These let code work in a directory of its own, for example a function that records its results in a directory named by an argument, without changing the directory of the code that calls it.
+
+The paths of the commands and functions are relative to the current directory, and can go up with `..` (`cd ..`, `get("../x")`), or start from the root with `/`. The argument of a command can be a Go expression in braces, as in shell mode, such as a variable with the name of a directory:
+
+```Goal
+func meanOf(x tensor.Tensor, name string) {
+	##
+	pushd {name}
+	Mean := x.mean(1) // recorded in the name directory
+	popd
+	##
+}
+
+##
+mkdir stats
+cd stats
+x := [[1., 3.], [5., 7.]]
+##
+meanOf(x, "rows")
+fmt.Println(# get("rows/Mean") #)
+```
 

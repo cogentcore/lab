@@ -5,8 +5,8 @@
 // Package notebook provides a notebook of markdown text and Goal code cells,
 // whose code runs as the code blocks of content pages do (as in the Cogent
 // Lab docs), sharing its variables and data from one cell to the next, with
-// what it makes, such as plots, shown below it. A notebook is saved as a
-// markdown content page, which can be read as content, and made into a PDF.
+// what it makes, such as plots, shown below it. A notebook is saved as
+// markdown content pages, which can be read as content, and made into a PDF.
 package notebook
 
 import (
@@ -28,28 +28,39 @@ import (
 	"cogentcore.org/lab/tensorfs"
 )
 
-// Notebook is a notebook of markdown text and Goal code cells, each edited
-// in its own editor, one after the other. Command+Enter goes to the next
-// cell, running Goal code, which also runs when its editor loses the focus,
-// if it changed, in an interpreter that the cells of the notebook share,
-// so that the variables and data made by a cell can be used in the cells
-// after it, and what it makes, such as plots, is shown below it. Each cell
-// has a separator above it, which can be dragged to move the cell (or copy
-// it, with Shift), and has a menu to insert, duplicate, and delete cells.
-// The insert keys (Control+I and Control+O) insert a cell before or after
-// the cell being edited, prompting for its kind.
-// Its [Output] shows the whole notebook rendered as a content page, with
-// the markdown rendered, which can be saved as a PDF. In the tabs of a lab
-// browser (see [NewTab]), the data of the cells, in tensorfs, is in its
-// data tree, and the output is in another tab.
+// Notebook is a notebook of markdown text and Goal code cells, in one or
+// more markdown files, each of which is a [Page] in a tab of the notebook,
+// under its toolbar (with no tabs shown for one file). The code of all of
+// its pages runs in one interpreter, so that the variables and data that
+// the cells make can be used in the cells after them, in the order that the
+// pages run (see [Meta]). The notebook of a directory has all of its
+// markdown files, its data in tensorfs are in a directory named for it (see
+// [Notebook.DataDir]), and the persistent data that it saves (see
+// [SaveData]) are in its data directory, from which they are loaded before
+// it runs, so that it is self-contained: it can be run anywhere, and shared
+// as is or as a .tar.gz file of it (see [Export]). Its [Output] shows the
+// whole notebook rendered as a content page, which can be saved as a PDF.
+// In the tabs of a lab browser (see [NewTab]), the data of the cells, in
+// tensorfs, is in its data tree, and the output is in another tab.
 type Notebook struct {
 	core.Frame
 
-	// Cells are the cells of the notebook.
-	Cells []*Cell `set:"-"`
+	// Pages are the pages of the notebook, one for each of its markdown
+	// files, in the order of their tabs.
+	Pages []*Page `set:"-"`
 
-	// Filename is the markdown file of the notebook, if it has one.
-	Filename core.Filename `set:"-"`
+	// Dir is the directory of the files of the notebook.
+	Dir string `set:"-"`
+
+	// isDir is whether the notebook is that of its directory, with all of
+	// its markdown files, which is named for it, and has its saved data.
+	isDir bool
+
+	// tabs has a tab for each page.
+	tabs *core.Tabs
+
+	// settingPages is whether the pages are being set (see setPages).
+	settingPages bool
 
 	// interp is the Goal interpreter that the cells share, made when a
 	// cell first runs.
@@ -57,10 +68,6 @@ type Notebook struct {
 
 	// out is the output of the interpreter, which is shown below each cell.
 	out bytes.Buffer
-
-	// current is the cell that was last edited, after which new cells
-	// are added.
-	current *Cell
 
 	// tabber is the lab tabs that the notebook is in, if it is in lab
 	// tabs (see [NewTab]), in which its output is in another tab.
@@ -75,32 +82,106 @@ func (nb *Notebook) Init() {
 	nb.Styler(func(s *styles.Style) {
 		s.Grow.Set(1, 1)
 		s.Direction = styles.Column
-		s.Overflow.Y = styles.OverflowAuto
 	})
-	if len(nb.Cells) == 0 {
-		nb.Cells = []*Cell{{Kind: Goal}}
-	}
-	nb.Maker(func(p *tree.Plan) {
-		for _, c := range nb.Cells {
-			tree.AddAt(p, fmt.Sprintf("%p", c), func(w *cellView) {
-				w.notebook = nb
-				w.cell = c
-				c.view = w
-			})
-		}
-		tree.AddAt(p, "end", func(w *endBar) {
-			w.notebook = nb
+	tree.AddChildAt(nb, "tabs", func(w *core.Tabs) {
+		nb.tabs = w
+		w.Styler(func(s *styles.Style) {
+			s.Grow.Set(1, 1)
 		})
+		w.Updater(func() {
+			// no tabs are shown for one page
+			if bar, ok := w.ChildByName("tabs").(*core.Frame); ok && bar.Property("notebook-styled") == nil {
+				bar.SetProperty("notebook-styled", true)
+				bar.Styler(func(s *styles.Style) {
+					if len(nb.Pages) <= 1 {
+						s.Display = styles.DisplayNone
+					}
+				})
+			}
+		})
+	})
+	nb.Updater(func() {
+		if len(nb.Pages) == 0 && !nb.settingPages { // a new notebook
+			nb.setPages([]string{""}, "")
+		}
 	})
 }
 
-// DragMovesDefault returns that a drag of a cell moves it, and copies it
-// with Shift (see [core.DragMover]).
-func (nb *Notebook) DragMovesDefault() bool { return true }
+// ensureTabs makes the tabs of the notebook, if they have not been made.
+func (nb *Notebook) ensureTabs() {
+	if nb.tabs == nil {
+		nb.Update()
+	}
+}
 
-// cellIndex returns the index of the given cell, or -1.
-func (nb *Notebook) cellIndex(c *Cell) int {
-	return slices.Index(nb.Cells, c)
+// setPages sets the pages of the notebook to new pages for the given
+// markdown files (or one without a file, for ""), in tabs labeled with
+// their names, selecting that of the given file, if any.
+func (nb *Notebook) setPages(files []string, sel string) {
+	nb.settingPages = true
+	defer func() { nb.settingPages = false }()
+	nb.ensureTabs()
+	for nb.tabs.NumTabs() > 0 {
+		nb.tabs.DeleteTabIndex(0)
+	}
+	nb.Pages = nil
+	for _, f := range files {
+		label := "Notebook"
+		if f != "" {
+			label = pageName(f)
+		}
+		fr, _ := nb.tabs.NewTab(label)
+		fr.Styler(func(s *styles.Style) {
+			s.Grow.Set(1, 1)
+		})
+		pg := NewPage(fr)
+		pg.notebook = nb
+		if f != "" {
+			pg.Filename = core.Filename(f)
+		}
+		nb.Pages = append(nb.Pages, pg)
+	}
+	selIndex := slices.IndexFunc(files, func(f string) bool { return f == sel })
+	nb.tabs.SelectTabIndex(max(selIndex, 0))
+	nb.Update()
+}
+
+// has returns whether the notebook has the given directory or markdown
+// file: as its directory, for the notebook of a directory, or one of its
+// files.
+func (nb *Notebook) has(path string) bool {
+	abs := func(p string) string { a, _ := filepath.Abs(p); return a }
+	ap := abs(path)
+	if nb.isDir && abs(nb.Dir) == ap {
+		return true
+	}
+	for _, pg := range nb.Pages {
+		if pg.Filename != "" && abs(string(pg.Filename)) == ap {
+			return true
+		}
+	}
+	return false
+}
+
+// CurrentPage returns the page of the selected tab.
+func (nb *Notebook) CurrentPage() *Page {
+	if nb.tabs == nil || len(nb.Pages) == 0 {
+		return nil
+	}
+	_, idx := nb.tabs.CurrentTab()
+	if idx < 0 || idx >= len(nb.Pages) {
+		return nb.Pages[0]
+	}
+	return nb.Pages[idx]
+}
+
+// SetCells sets the cells of the notebook to the given cells, in one
+// page without a file.
+func (nb *Notebook) SetCells(cells []*Cell) *Notebook {
+	nb.setPages([]string{""}, "")
+	nb.Pages[0].SetCells(cells)
+	nb.ResetInterpreter()
+	return nb
 }
 
 // interpreter returns the Goal interpreter of the notebook, making it if
@@ -124,258 +205,290 @@ func (nb *Notebook) ResetInterpreter() {
 	nb.interp = nil
 }
 
+// name returns the name of the notebook: the name of its directory, for
+// the notebook of a directory, and otherwise that of its file, or Notebook.
+func (nb *Notebook) name() string {
+	if nb.isDir {
+		return filepath.Base(nb.Dir)
+	}
+	if len(nb.Pages) > 0 {
+		return nb.Pages[0].name()
+	}
+	return "Notebook"
+}
+
 // DataDir returns the directory of the data of the notebook in tensorfs,
-// in its root (tensorfs.CurRoot), named as the notebook (its file name,
-// or Notebook), which is the current directory of each cell when it
-// starts, so that the data that the cells make, as of the # x := ...
-// definitions of Goal math, goes there, as in its subdirectories that the
-// cells make (with mkdir and cd). [Notebook.RunAll] deletes all of it.
+// in its root (tensorfs.CurRoot), named as the notebook (its directory, for
+// the notebook of a directory, and otherwise its file name, or Notebook),
+// which is the current directory of each cell when it starts, so that the
+// data that the cells make, as of the # x := ... definitions of Goal math,
+// goes there, as in its subdirectories that the cells make (with mkdir and
+// cd). [Notebook.RunAll] deletes all of it first.
 func (nb *Notebook) DataDir() *tensorfs.Node {
 	return tensorfs.CurRoot.Dir(nb.name())
 }
 
-// startCell sets the current directory of tensorfs to the data directory
-// of the notebook, before a cell runs.
-func (nb *Notebook) startCell() {
-	tensorfs.CurDir = nb.DataDir()
-}
+// running is the notebook whose cell is running, if any, for the functions
+// that the code of a cell calls, such as [Dir] and [SaveData].
+var running *Notebook
 
-// RunAll runs all of the Goal cells, in order, in a new interpreter, after
-// deleting all of the data of the notebook (see [Notebook.DataDir]).
-func (nb *Notebook) RunAll() { //types:add
-	nb.ResetInterpreter()
-	errors.Log(nb.DataDir().DeleteAll())
-	for i, c := range nb.Cells {
-		if c.Kind != Goal {
-			continue
-		}
-		if c.view != nil && c.view.output != nil {
-			c.view.run()
-		} else { // no view yet to show its output
-			nb.runHidden(i, c)
+// beginRun prepares to run a cell of the notebook, with its output in the
+// given parent widget (b in the code): the current directory of tensorfs is
+// the data directory of the notebook, and it is the running notebook. It
+// returns a function that restores what was before, after the cell runs, so
+// that a cell can run other notebooks (see [Run]) and go on: the current
+// directory of tensorfs is restored only then, and otherwise is where the
+// cell left it.
+func (nb *Notebook) beginRun(parent *core.Frame) func() {
+	prevNB, prevDir, prevParent := running, tensorfs.CurDir, core.ExternalParent
+	running = nb
+	tensorfs.CurDir = nb.DataDir()
+	mvmcore.SetParent(parent)
+	return func() {
+		running = prevNB
+		if prevNB != nil { // a notebook run from a cell of another one
+			tensorfs.CurDir = prevDir
+		} // otherwise the current directory is where the cell left it
+		if fr, ok := prevParent.(*core.Frame); ok && fr != nil {
+			mvmcore.SetParent(fr)
+		} else {
+			core.ExternalParent = prevParent
 		}
 	}
 }
 
-// runHidden runs the code of the given Goal cell, at the given index,
-// which has no view, with its output in a frame that is not shown, so
-// that the cells after it have its variables.
-func (nb *Notebook) runHidden(idx int, c *Cell) {
+// RunAll runs all of the Goal cells of all of the pages, in the order of
+// the pages (see [Meta]), in a new interpreter, after deleting all of the
+// data of the notebook (see [Notebook.DataDir]), and loading its saved
+// data (see [SaveData]). A page whose Requires the interpreter does not
+// have does not run, as shown at its top. It does not run if the After of
+// the pages make a cycle.
+func (nb *Notebook) RunAll() error { //types:add
+	order, err := orderPages(nb.Pages)
+	if err != nil {
+		errors.Log(err)
+		core.ErrorSnackbar(nb, err)
+		return err
+	}
+	nb.ResetInterpreter()
+	errors.Log(nb.DataDir().DeleteAll())
+	nb.loadData()
 	in, err := nb.interpreter()
 	if err != nil {
 		core.ErrorSnackbar(nb, err)
-		return
-	}
-	fr := core.NewFrame()
-	nb.startCell()
-	mvmcore.SetParent(fr)
-	defer func() { core.ExternalParent = nil }()
-	nb.out.Reset()
-	if _, err := in.Eval(c.Source); err != nil {
-		core.ErrorSnackbar(nb, fmt.Errorf("cell %d: %w", idx+1, err))
-	}
-}
-
-// SetCells sets the cells of the notebook.
-func (nb *Notebook) SetCells(cells []*Cell) *Notebook {
-	nb.Cells = cells
-	nb.current = nil
-	nb.ResetInterpreter()
-	nb.Update()
-	return nb
-}
-
-// InsertCell inserts the given cell at the given index (clamped to the
-// cells), and focuses its editor.
-func (nb *Notebook) InsertCell(idx int, c *Cell) {
-	idx = max(0, min(idx, len(nb.Cells)))
-	nb.Cells = slices.Insert(nb.Cells, idx, c)
-	nb.current = c
-	nb.Update()
-	if c.view != nil && c.view.editor != nil {
-		c.view.editor.SetFocus()
-		c.view.ScrollThisToTop()
-	}
-}
-
-// focusCell focuses the editor of the cell at the given index, if any,
-// and scrolls to it.
-func (nb *Notebook) focusCell(idx int) {
-	if idx < 0 || idx >= len(nb.Cells) {
-		return
-	}
-	cv := nb.Cells[idx].view
-	if cv == nil || cv.editor == nil {
-		return
-	}
-	cv.editor.SetFocus()
-	cv.editor.ScrollThisToTop()
-}
-
-// AddCell adds a new cell of the given kind after the current cell (the
-// one last edited), or at the end, and returns it.
-func (nb *Notebook) AddCell(kind CellKinds) *Cell {
-	c := &Cell{Kind: kind}
-	idx := len(nb.Cells)
-	if i := nb.cellIndex(nb.current); i >= 0 {
-		idx = i + 1
-	}
-	nb.InsertCell(idx, c)
-	return c
-}
-
-// AddMarkdown adds a new markdown cell after the cell last edited.
-func (nb *Notebook) AddMarkdown() { //types:add
-	nb.AddCell(Markdown)
-}
-
-// AddGoal adds a new Goal cell after the cell last edited.
-func (nb *Notebook) AddGoal() { //types:add
-	nb.AddCell(Goal)
-}
-
-// DuplicateCell inserts a copy of the given cell after it.
-func (nb *Notebook) DuplicateCell(c *Cell) {
-	syncSource(c)
-	nb.InsertCell(nb.cellIndex(c)+1, c.clone())
-}
-
-// DeleteCell deletes the given cell. The last cell is not deleted.
-func (nb *Notebook) DeleteCell(c *Cell) {
-	i := nb.cellIndex(c)
-	if i < 0 {
-		return
-	}
-	nb.Cells = slices.Delete(nb.Cells, i, i+1)
-	if len(nb.Cells) == 0 {
-		nb.Cells = []*Cell{{Kind: Markdown}}
-	}
-	if nb.current == c {
-		nb.current = nil
-	}
-	nb.Update()
-}
-
-// MoveCell moves the given cell to the given index in the cells before
-// it is moved: the cell goes before the cell at that index, or at the end
-// if it is the number of cells.
-func (nb *Notebook) MoveCell(c *Cell, to int) {
-	i := nb.cellIndex(c)
-	if i < 0 {
-		return
-	}
-	to = max(0, min(to, len(nb.Cells)))
-	if to == i || to == i+1 {
-		return
-	}
-	nb.Cells = slices.Delete(nb.Cells, i, i+1)
-	if to > i {
-		to--
-	}
-	nb.Cells = slices.Insert(nb.Cells, to, c)
-	nb.Update()
-}
-
-// SetKind changes the given cell to the given kind of cell.
-func (nb *Notebook) SetKind(c *Cell, kind CellKinds) {
-	syncSource(c)
-	c.Kind = kind
-	if c.view != nil {
-		c.view.output = nil
-		c.view.Update()
-	}
-}
-
-// dropCell drops the given cell, dragged from this notebook, before the
-// cell at the given index (or at the end, if it is the number of cells),
-// moving it, or copying it if copy is true.
-func (nb *Notebook) dropCell(c *Cell, idx int, copy bool) {
-	if nb.cellIndex(c) < 0 {
-		return
-	}
-	if copy {
-		syncSource(c)
-		nb.InsertCell(idx, c.clone())
-		return
-	}
-	nb.MoveCell(c, idx)
-}
-
-// Markdown returns the markdown of the notebook, as a content page.
-func (nb *Notebook) Markdown() string {
-	nb.syncSources()
-	return ToMarkdown(nb.Cells)
-}
-
-// syncSources sets the sources of the cells from their editors.
-func (nb *Notebook) syncSources() {
-	for _, c := range nb.Cells {
-		syncSource(c)
-	}
-}
-
-// syncSource sets the source of the given cell from its editor.
-func syncSource(c *Cell) {
-	if c.view != nil && c.view.editor != nil && c.view.editor.Lines != nil {
-		c.Source = editorText(c.view.editor)
-	}
-}
-
-// Open opens the notebook of the given markdown file, and runs its cells.
-func (nb *Notebook) Open(filename core.Filename) error { //types:add
-	b, err := os.ReadFile(string(filename))
-	if err != nil {
 		return err
 	}
-	nb.Filename = filename
-	nb.SetCells(ParseMarkdown(string(b)))
-	nb.RunAll()
+	for _, pg := range order {
+		m, _ := pg.Meta()
+		if missing := missingIn(in, m.Requires); len(missing) > 0 {
+			pg.setSkipped(fmt.Sprintf("This file did not run, because it needs %s, which is not available here: its data are loaded from the saved data of the notebook.", strings.Join(missing, ", ")))
+			continue
+		}
+		pg.setSkipped("")
+		pg.runAll()
+	}
 	return nil
 }
 
-// Save saves the notebook to its file, as markdown.
-func (nb *Notebook) Save() error { //types:add
-	if nb.Filename == "" {
-		return errors.New("the notebook has no file name: use Save as")
+// Open opens the notebook of the given directory or markdown file, and
+// runs it (see [Notebook.RunAll]). The notebook of a directory has all of
+// its markdown files, as pages, and a markdown file is opened as the
+// notebook of its directory, with its page selected, if its directory is
+// that of a notebook, with a data directory, or a markdown file with After
+// or Requires in its front matter (see [Meta]).
+func (nb *Notebook) Open(filename core.Filename) error { //types:add
+	files, sel, isDir, err := notebookFiles(string(filename))
+	if err != nil {
+		return err
 	}
-	return nb.SaveAs(nb.Filename)
+	if len(files) == 0 {
+		return fmt.Errorf("%s has no markdown files", filename)
+	}
+	nb.isDir = isDir
+	nb.Dir = filepath.Dir(files[0])
+	nb.setPages(files, sel)
+	var errs []error
+	for _, pg := range nb.Pages {
+		errs = append(errs, pg.open(string(pg.Filename)))
+	}
+	if err := errors.Join(errs...); err != nil {
+		return err
+	}
+	if order, err := orderPages(nb.Pages); err == nil && !slices.Equal(order, nb.Pages) {
+		ofiles := make([]string, len(order))
+		for i, pg := range order {
+			ofiles[i] = string(pg.Filename)
+		}
+		nb.setPages(ofiles, sel) // the tabs in the order that the pages run
+		for _, pg := range nb.Pages {
+			errs = append(errs, pg.open(string(pg.Filename)))
+		}
+		if err := errors.Join(errs...); err != nil {
+			return err
+		}
+	}
+	return nb.RunAll()
 }
 
-// SaveAs saves the notebook to the given markdown file.
+// notebookFiles returns the markdown files of the notebook of the given
+// directory or markdown file (see [Notebook.Open]), the file to select, and
+// whether it is the notebook of the directory.
+func notebookFiles(path string) (files []string, sel string, isDir bool, err error) {
+	st, err := os.Stat(path)
+	if err != nil {
+		return nil, "", false, err
+	}
+	dir := path
+	if !st.IsDir() {
+		dir = filepath.Dir(path)
+		if !isNotebookDir(dir) {
+			return []string{path}, path, false, nil
+		}
+		sel = path
+	}
+	md, err := filepath.Glob(filepath.Join(dir, "*.md"))
+	if err != nil {
+		return nil, "", false, err
+	}
+	slices.Sort(md)
+	if sel != "" { // as found by the glob, for the selection
+		sel = filepath.Join(dir, filepath.Base(sel))
+	}
+	return md, sel, true, nil
+}
+
+// isNotebookDir returns whether the given directory is that of a notebook:
+// it has a data directory (see [SaveData]), or a markdown file with After
+// or Requires in its front matter (see [Meta]).
+func isNotebookDir(dir string) bool {
+	if st, err := os.Stat(filepath.Join(dir, DataDirName)); err == nil && st.IsDir() {
+		return true
+	}
+	md, _ := filepath.Glob(filepath.Join(dir, "*.md"))
+	for _, f := range md {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			continue
+		}
+		if m, err := ParseMeta(string(b)); err == nil && (len(m.After) > 0 || len(m.Requires) > 0) {
+			return true
+		}
+	}
+	return false
+}
+
+// Save saves all of the pages of the notebook to their files, as markdown.
+func (nb *Notebook) Save() error { //types:add
+	var errs []error
+	for _, pg := range nb.Pages {
+		errs = append(errs, pg.Save())
+	}
+	return errors.Join(errs...)
+}
+
+// SaveAs saves the page of the selected tab to the given markdown file,
+// which becomes its file.
 func (nb *Notebook) SaveAs(filename core.Filename) error { //types:add
+	pg := nb.CurrentPage()
+	if pg == nil {
+		return errors.New("the notebook has no pages")
+	}
 	fn := string(filename)
 	if filepath.Ext(fn) == "" {
 		fn += ".md"
 	}
-	if err := os.WriteFile(fn, []byte(nb.Markdown()), 0666); err != nil {
-		return err
+	pg.Filename = core.Filename(fn)
+	if len(nb.Pages) == 1 {
+		nb.Dir = filepath.Dir(fn)
 	}
-	nb.Filename = core.Filename(fn)
+	return pg.Save()
+}
+
+// AddFile adds a new markdown file with the given name to the notebook,
+// in its directory, as a new page after the others, which is saved with
+// the notebook (see [Notebook.Save]). The notebook is then that of its
+// directory.
+func (nb *Notebook) AddFile(name string) error { //types:add
+	if name == "" {
+		return errors.New("notebook.AddFile: no name")
+	}
+	if filepath.Ext(name) == "" {
+		name += ".md"
+	}
+	dir := nb.Dir
+	if dir == "" {
+		dir, _ = os.Getwd()
+	}
+	fn := filepath.Join(dir, filepath.Base(name))
+	files := make([]string, 0, len(nb.Pages)+1)
+	cells := make([][]*Cell, 0, len(nb.Pages)+1)
+	for _, pg := range nb.Pages {
+		pg.syncSources()
+		files = append(files, string(pg.Filename))
+		cells = append(cells, pg.Cells)
+	}
+	files = append(files, fn)
+	cells = append(cells, []*Cell{{Kind: Markdown, Source: "# " + pageName(fn)}, {Kind: Goal}})
+	nb.Dir = dir
+	nb.isDir = true
+	nb.setPages(files, fn)
+	for i, pg := range nb.Pages {
+		pg.SetCells(cells[i])
+	}
 	return nil
 }
 
-// name returns the name of the notebook, from its file name.
-func (nb *Notebook) name() string {
-	if nb.Filename == "" {
-		return "Notebook"
+// AddMarkdown adds a new markdown cell after the cell last edited, in the
+// page of the selected tab.
+func (nb *Notebook) AddMarkdown() { //types:add
+	if pg := nb.CurrentPage(); pg != nil {
+		pg.AddCell(Markdown)
 	}
-	base := filepath.Base(string(nb.Filename))
-	return strings.TrimSuffix(base, filepath.Ext(base))
+}
+
+// AddGoal adds a new Goal cell after the cell last edited, in the page of
+// the selected tab.
+func (nb *Notebook) AddGoal() { //types:add
+	if pg := nb.CurrentPage(); pg != nil {
+		pg.AddCell(Goal)
+	}
+}
+
+// Markdown returns the markdown of the whole notebook, as a content page:
+// those of its pages, in the order that they run, with the front matter of
+// the first one only.
+func (nb *Notebook) Markdown() string {
+	order, err := orderPages(nb.Pages)
+	if err != nil {
+		order = nb.Pages
+	}
+	var sb strings.Builder
+	for i, pg := range order {
+		md := pg.Markdown()
+		if i > 0 {
+			sb.WriteString("\n")
+			md = stripFrontMatter(md)
+		}
+		sb.WriteString(md)
+	}
+	return sb.String()
 }
 
 // MakeToolbar makes the toolbar of the notebook.
 func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.Open).SetIcon(icons.Open)
-		w.Args[0].SetValue(nb.Filename)
-		w.Args[0].SetTag(`extension:".md"`)
+		w.Args[0].SetValue(core.Filename(nb.Dir))
+		w.SetTooltip("Open the notebook of a directory or markdown file")
 	})
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.Save).SetIcon(icons.Save).SetShortcut("Command+S")
 	})
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.SaveAs).SetIcon(icons.SaveAs)
-		w.Args[0].SetValue(nb.Filename)
+		if pg := nb.CurrentPage(); pg != nil {
+			w.Args[0].SetValue(pg.Filename)
+		}
 		w.Args[0].SetTag(`extension:".md"`)
 	})
 	tree.Add(p, func(w *core.Separator) {})
@@ -388,6 +501,9 @@ func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 	})
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.AddGoal).SetText("Goal").SetIcon(icons.Add)
+	})
+	tree.Add(p, func(w *core.FuncButton) {
+		w.SetFunc(nb.AddFile).SetText("File").SetIcon(icons.NoteAdd)
 	})
 	tree.Add(p, func(w *core.Separator) {})
 	tree.Add(p, func(w *core.FuncButton) {
@@ -431,8 +547,8 @@ func (nb *Notebook) ShowOutput() *Output { //types:add
 	return op
 }
 
-// PDF saves the output of the notebook as a PDF, in the directory of its
-// file, and opens it.
+// PDF saves the output of the notebook as a PDF, in its directory, and
+// opens it.
 func (nb *Notebook) PDF() error { //types:add
 	return nb.ShowOutput().PDF()
 }

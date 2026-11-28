@@ -375,6 +375,16 @@ func (mp *mathParse) copyTo(end token.Pos) {
 	}
 }
 
+// exprPos returns the position of the given expression, including that of
+// an array literal ([1, 2]), which is an IndexListExpr without the indexed
+// expression, whose Pos method would panic.
+func exprPos(ex ast.Expr) token.Pos {
+	if il, ok := ex.(*ast.IndexListExpr); ok && il.X == nil {
+		return il.Lbrack
+	}
+	return ex.Pos()
+}
+
 // copyNode copies the source tokens of the given node (and of any before
 // it that are not yet used) to the output, as plain Go code.
 func (mp *mathParse) copyNode(n ast.Node) {
@@ -543,11 +553,12 @@ func (mp *mathParse) forStmt(x *ast.ForStmt) {
 
 // rangeStmt transpiles a range loop. A range over a Go int is plain Go.
 // Otherwise, it is over [tensor.Iter], which ranges over an int, or the
-// indexes and float64 values of a tensor or a slice of numbers, so that
-// its variables are Go values.
+// indexes and values of a tensor or a slice, as scalar tensors of their
+// type (string, int or float64), so that its index is a Go int and its
+// value is a tensor, whatever the type of the values, as in NumPy.
 func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 	mp.addToken(token.FOR)
-	mp.copyTo(x.X.Pos()) // key, value, := and range
+	mp.copyTo(exprPos(x.X)) // key, value, := and range
 	goRange := mp.isGoExpr(x.X)
 	if lit, ok := x.X.(*ast.BasicLit); ok && lit.Kind == token.INT {
 		goRange = true
@@ -561,15 +572,15 @@ func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 		mp.emit(token.RPAREN)
 	}
 	if x.Tok == token.DEFINE {
-		valueType := "float64" // of tensor.Iter
-		if goRange {
-			valueType = "" // of a Go slice etc
-		}
 		if id, ok := x.Key.(*ast.Ident); ok {
 			mp.state.math.declare(id.Name, mp.depth+1, mathGo, "int")
 		}
 		if id, ok := x.Value.(*ast.Ident); ok {
-			mp.state.math.declare(id.Name, mp.depth+1, mathGo, valueType)
+			if goRange { // of a Go slice etc
+				mp.state.math.declare(id.Name, mp.depth+1, mathGo, "")
+			} else { // a scalar tensor of tensor.Iter
+				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, "")
+			}
 		}
 	}
 	mp.block(x.Body)
@@ -601,7 +612,7 @@ func (mp *mathParse) declStmt(ds *ast.DeclStmt) {
 			mp.state.math.declare(nm.Name, mp.depth, kind, typ)
 		}
 		for _, v := range vs.Values {
-			mp.copyTo(v.Pos())
+			mp.copyTo(exprPos(v))
 			mp.goExprOut(v)
 		}
 	}
@@ -690,7 +701,7 @@ func (mp *mathParse) isGoStmt(s ast.Stmt) bool {
 func (mp *mathParse) goStmt(s ast.Stmt) {
 	if as, ok := s.(*ast.AssignStmt); ok {
 		for _, r := range as.Rhs {
-			mp.copyTo(r.Pos())
+			mp.copyTo(exprPos(r))
 			if fl, ok := r.(*ast.FuncLit); ok {
 				mp.funcLit(fl)
 			} else {
@@ -1071,7 +1082,7 @@ func (mp *mathParse) goExprOut(ex ast.Expr) {
 // call, with the source between them.
 func (mp *mathParse) goExprsOut(exs []ast.Expr) {
 	for _, ex := range exs {
-		mp.copyTo(ex.Pos())
+		mp.copyTo(exprPos(ex))
 		mp.goExprOut(ex)
 	}
 }
@@ -1836,6 +1847,9 @@ var numpyFuncs = map[string]funWrap{
 	"get":      {"tensorfs.Get", ""},
 	"set":      {"tensorfs.Set", ""},
 	"setcp":    {"tensorfs.SetCopy", ""},
+	"exists":   {"tensorfs.ExistsTensor", ""},
+	"pwd":      {"tensorfs.PwdTensor", ""},
+	"join":     {"tensorfs.JoinPath", ""},
 	"flatten":  {"tensor.Flatten", "nofun"},
 	"squeeze":  {"tensor.Squeeze", "nofun"},
 
@@ -1894,6 +1908,10 @@ var linalgFuncs = map[string]string{
 func (mp *mathParse) callExpr(ex *ast.CallExpr) {
 	if isConversion(ex) {
 		mp.conversion(ex)
+		return
+	}
+	if mp.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
+		mp.goExprOut(ex)
 		return
 	}
 	switch x := ex.Fun.(type) {

@@ -5,7 +5,6 @@
 package notebook
 
 import (
-	"path/filepath"
 	"testing/fstest"
 
 	"cogentcore.org/core/base/strcase"
@@ -71,13 +70,13 @@ func (op *Output) Refresh() { //types:add
 	op.content.Open(strcase.ToKebab(strcase.ToSentence(name)))
 }
 
-// PDF saves the output as a PDF, in the directory of the file of the
-// notebook, and opens it.
+// PDF saves the output as a PDF, in the directory of the notebook, and
+// opens it.
 func (op *Output) PDF() error { //types:add
 	op.Refresh()
 	dir := ""
-	if op.Notebook != nil && op.Notebook.Filename != "" {
-		dir = filepath.Dir(string(op.Notebook.Filename))
+	if op.Notebook != nil {
+		dir = op.Notebook.Dir
 	}
 	return op.content.PagePDF(dir)
 }
