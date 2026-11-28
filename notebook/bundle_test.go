@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"cogentcore.org/core/core"
+	"cogentcore.org/lab/lab"
 	"cogentcore.org/lab/tensorfs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -93,4 +95,36 @@ func TestNotebookDir(t *testing.T) {
 	_, err = Run(dir)
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "cycle")
+}
+
+// TestNotebookDirOutput tests that a page whose Requires are not available
+// does not run in a window, in the output of the notebook, or when the
+// window is closed, and that the code of the output runs as that of the
+// notebook, in its data directory, with its saved data.
+func TestNotebookDirOutput(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "outnb")
+	require.NoError(t, os.MkdirAll(filepath.Join(dir, DataDirName, "jobs"), 0750))
+	write := func(name, s string) {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(s), 0644))
+	}
+	write(filepath.Join(DataDirName, "jobs", "values.tsv"), "#x\n1\n2\n6\n")
+	ran := filepath.Join(dir, "ran.txt")
+	write("make.md", "+++\nRequires = [\"nosuchpkg\"]\n+++\n\n# Make\n\n```Goal\ngoalib.WriteFile(\""+ran+"\", \"ran\")\n```\n")
+	write("analysis.md", "+++\nAfter = [\"make\"]\n+++\n\n# Analysis\n\n```Goal\n# m := mean(get(\"jobs/x\"))\ngoalib.WriteFile(filepath.Join(notebook.Dir(), \"result.txt\"), fmt.Sprint(m.Float1D(0)))\n```\n")
+	defer tensorfs.CurRoot.Delete("outnb")
+
+	b, br := lab.NewBasicWindow(tensorfs.CurRoot, ".")
+	nb := OpenTab(br.Tabs, dir)
+	require.NotNil(t, nb)
+	result := filepath.Join(dir, "result.txt")
+	// (not compared with an image: it shows the temporary directory)
+	require.NotNil(t, core.RenderImage(b, func() {
+		require.NoError(t, os.Remove(result)) // made by the notebook
+		nb.ShowOutput()
+	}))
+	res, err := os.ReadFile(result)
+	require.NoError(t, err, "made by the output")
+	assert.Equal(t, "3", string(res))
+	b.Close()
+	assert.NoFileExists(t, ran, "make.md does not run")
 }

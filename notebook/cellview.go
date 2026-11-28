@@ -50,6 +50,10 @@ type cellView struct {
 	// setting is whether the text of the editor is being set by the
 	// cell view, which is not an edit that runs the cell.
 	setting bool
+
+	// hasText is whether the editor has been given the source of the cell,
+	// after which its text is the source (see syncSource).
+	hasText bool
 }
 
 func (cv *cellView) Init() {
@@ -74,6 +78,7 @@ func (cv *cellView) Init() {
 				if editorText(w) != cv.cell.Source {
 					cv.setText(cv.cell.Source)
 				}
+				cv.hasText = true
 				w.Lines.SetFileExt(cv.cell.Kind.ext())
 				w.Lines.Settings.LineNumbers = cv.cell.Kind == Goal
 			})
@@ -164,16 +169,21 @@ func separatorOf(w core.Widget) *separator {
 }
 
 // edited stores the source of the cell from its editor, after it was
-// edited, formatting Goal code, and runs Goal code if it changed since it
-// last ran, or always if force is true.
+// edited, formatting Goal code, and runs Goal code if its text was edited,
+// or always if force is true. A Change of the editor is also sent without
+// edits, as when it loses the focus, or its window is closed, which does
+// not run the cell (as a cell of a page that did not run, see
+// [Page.skipReason]).
 func (cv *cellView) edited(force bool) {
+	text := editorText(cv.editor)
+	changed := text != cv.cell.Source
 	if cv.cell.Kind != Goal {
-		cv.cell.Source = editorText(cv.editor)
+		cv.cell.Source = text
 		return
 	}
 	cv.formatGoal()
 	cv.cell.Source = editorText(cv.editor)
-	if force || cv.cell.Source != cv.ran {
+	if force || changed {
 		cv.run()
 	}
 }
@@ -254,6 +264,7 @@ func (cv *cellView) setText(text string) {
 	defer func() { cv.setting = false }()
 	cv.editor.Lines.SetString(text)
 	cv.editor.Lines.SetChanged(false)
+	cv.hasText = true
 }
 
 // formatGoal formats the Goal code of the editor, as code blocks of

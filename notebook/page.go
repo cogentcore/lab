@@ -240,9 +240,10 @@ func (pg *Page) syncSources() {
 	}
 }
 
-// syncSource sets the source of the given cell from its editor.
+// syncSource sets the source of the given cell from its editor, if the
+// editor has been given its source: before, its text is empty.
 func syncSource(c *Cell) {
-	if c.view != nil && c.view.editor != nil && c.view.editor.Lines != nil {
+	if c.view != nil && c.view.hasText && c.view.editor != nil && c.view.editor.Lines != nil {
 		c.Source = editorText(c.view.editor)
 	}
 }

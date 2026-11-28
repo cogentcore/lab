@@ -12,6 +12,7 @@ import (
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
+	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	_ "cogentcore.org/core/text/tex" // math in markdown
 	"cogentcore.org/core/tree"
@@ -20,7 +21,11 @@ import (
 // Output shows a [Notebook] as a content page, which runs its code as
 // content does (as in the Cogent Lab docs), in a new interpreter, and can
 // be saved as a PDF. It shows the current cells of the notebook when it
-// is shown, as when its tab is selected.
+// is shown, as when its tab is selected. Its code runs as that of the
+// notebook (see [Notebook.RunAll]): from the saved data of the notebook,
+// with each code block running as a cell of the notebook, in its data
+// directory, and the pages that do not run here are shown with why, and
+// their code, which does not run.
 type Output struct {
 	core.Frame
 
@@ -54,16 +59,41 @@ func (op *Output) Init() {
 	})
 }
 
-// Refresh shows the current cells of the notebook, if they changed.
+func init() {
+	mvmcore.BeforeEval = outputBeforeEval
+}
+
+// outputBeforeEval is [mvmcore.BeforeEval]: code in an [Output] runs as a
+// cell of its notebook (see [Notebook.beginRun]), in the data directory of
+// the notebook, so that the notebook functions, such as [Dir], work.
+func outputBeforeEval(parent *core.Frame) func() {
+	op := tree.ParentByType[*Output](parent)
+	if op == nil || op.Notebook == nil {
+		return nil
+	}
+	return op.Notebook.beginRun(parent)
+}
+
+// Refresh shows the current cells of the notebook, if they changed, and
+// runs their code, as [Notebook.RunAll] does: from the saved data of the
+// notebook, without the pages that do not run here, whose code is shown,
+// and each code block runs as a cell of the notebook.
 func (op *Output) Refresh() { //types:add
 	if op.Notebook == nil || op.content == nil {
 		return
 	}
-	md := op.Notebook.Markdown()
+	nb := op.Notebook
+	in, err := nb.interpreter()
+	if err != nil {
+		core.ErrorSnackbar(op, err)
+		return
+	}
+	md := nb.markdown(in)
 	if md == op.shown {
 		return
 	}
 	op.shown = md
+	nb.resetData()
 	name := op.Notebook.name()
 	file := name + ".md"
 	op.content.SetSource(fstest.MapFS{file: {Data: []byte(md)}})

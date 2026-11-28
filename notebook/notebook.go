@@ -271,23 +271,41 @@ func (nb *Notebook) RunAll() error { //types:add
 		return err
 	}
 	nb.ResetInterpreter()
-	errors.Log(nb.DataDir().DeleteAll())
-	nb.loadData()
+	nb.resetData()
 	in, err := nb.interpreter()
 	if err != nil {
 		core.ErrorSnackbar(nb, err)
 		return err
 	}
 	for _, pg := range order {
-		m, _ := pg.Meta()
-		if missing := missingIn(in, m.Requires); len(missing) > 0 {
-			pg.setSkipped(fmt.Sprintf("This file did not run, because it needs %s, which is not available here: its data are loaded from the saved data of the notebook.", strings.Join(missing, ", ")))
+		if why := pg.skipReason(in); why != "" {
+			pg.setSkipped(why)
 			continue
 		}
 		pg.setSkipped("")
 		pg.runAll()
 	}
 	return nil
+}
+
+// resetData deletes all of the data of the notebook (see
+// [Notebook.DataDir]), and loads its saved data (see [SaveData]), so
+// that it runs from them.
+func (nb *Notebook) resetData() {
+	errors.Log(nb.DataDir().DeleteAll())
+	nb.loadData()
+}
+
+// skipReason returns why the page does not run in the given interpreter,
+// because it does not have the packages of its Requires (see [Meta]),
+// or "" if it runs.
+func (pg *Page) skipReason(in mvmcore.Interpreter) string {
+	m, _ := pg.Meta()
+	missing := missingIn(in, m.Requires)
+	if len(missing) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("This file did not run, because it needs %s, which is not available here: its data are loaded from the saved data of the notebook.", strings.Join(missing, ", "))
 }
 
 // Open opens the notebook of the given directory or markdown file, and
@@ -458,6 +476,14 @@ func (nb *Notebook) AddGoal() { //types:add
 // those of its pages, in the order that they run, with the front matter of
 // the first one only.
 func (nb *Notebook) Markdown() string {
+	return nb.markdown(nil)
+}
+
+// markdown returns the markdown of the pages, as [Notebook.Markdown]. If
+// in is not nil, the pages that do not run in it (see [Page.skipReason])
+// have why at their top, and their Goal code is shown as Go code, which
+// does not run, as for the output of the notebook (see [Output]).
+func (nb *Notebook) markdown(in mvmcore.Interpreter) string {
 	order, err := orderPages(nb.Pages)
 	if err != nil {
 		order = nb.Pages
@@ -469,9 +495,28 @@ func (nb *Notebook) Markdown() string {
 			sb.WriteString("\n")
 			md = stripFrontMatter(md)
 		}
+		if in != nil {
+			if why := pg.skipReason(in); why != "" {
+				md = skippedMarkdown(md, why)
+			}
+		}
 		sb.WriteString(md)
 	}
 	return sb.String()
+}
+
+// skippedMarkdown returns the given markdown of a page that does not run,
+// for the given reason, with it at the top (after any front matter), and
+// its Goal code blocks shown as Go code, which does not run.
+func skippedMarkdown(md, why string) string {
+	fm := ""
+	if f := frontMatter(md); f != "" {
+		fm = "+++\n" + f + "\n+++\n\n"
+		md = stripFrontMatter(md)
+	}
+	md = strings.ReplaceAll(md, "```Goal", "```go")
+	md = strings.ReplaceAll(md, "```goal", "```go")
+	return fm + "> " + why + "\n\n" + md
 }
 
 // MakeToolbar makes the toolbar of the notebook.
