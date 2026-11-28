@@ -71,3 +71,37 @@ func TestPaletteLegend(t *testing.T) {
 	assert.Equal(t, plot.DefaultSize, img.Bounds().Size())
 	imagex.Assert(t, plt.RenderImage(), "palette-legend")
 }
+
+// TestLegendInPlot tests that a legend with an offset larger than the
+// plot is kept within it.
+func TestLegendInPlot(t *testing.T) {
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("a line")
+	plt.SetLegendLeft(true)
+	plt.Style.Legend.Position.YOffs.Dp(5000)
+	plt.SetSize(image.Point{300, 200})
+	imagex.Assert(t, plt.RenderImage(), "legend-in-plot")
+}
+
+// TestLegendPercent tests that legend offsets in percent units are of the
+// size of the plot (without its title), at different sizes.
+func TestLegendPercent(t *testing.T) {
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("a line")
+	plt.SetLegendLeft(true)
+	plt.Style.Legend.Position.YOffs.Ph(50)
+	plt.Style.Legend.Position.XOffs.Pw(10)
+	for _, sz := range []image.Point{{300, 200}, {900, 600}} {
+		plt.SetSize(sz)
+		plt.RenderImage()
+		// of the box of the legend, which is the plot without its title
+		ptb := plt.PaintBox
+		yo, xo := plt.Legend.Style.Position.YOffs.Dots, plt.Legend.Style.Position.XOffs.Dots
+		assert.Greater(t, yo, 0.35*float32(ptb.Dy()))
+		assert.LessOrEqual(t, yo, 0.5*float32(ptb.Dy()))
+		assert.Greater(t, xo, 0.07*float32(ptb.Dx()))
+		assert.LessOrEqual(t, xo, 0.1*float32(ptb.Dx()))
+	}
+}

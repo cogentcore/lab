@@ -48,7 +48,10 @@ type LegendPosition struct {
 	Top, Left bool
 
 	// XOffs and YOffs are added to the legend's final position,
-	// relative to the relevant anchor position
+	// relative to the relevant anchor position. In percent units (Pw, Ph),
+	// they are of the size of the plot, so that they work at any size of
+	// the plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and
+	// the legend is kept within the plot.
 	XOffs, YOffs units.Value
 }
 

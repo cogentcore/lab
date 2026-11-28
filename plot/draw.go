@@ -498,8 +498,13 @@ func (lg *Legend) draw(pt *Plot) {
 	ptb := pt.CurBounds()
 
 	lg.Style.ThumbnailWidth.ToDots(uc)
-	lg.Style.Position.XOffs.ToDots(uc)
-	lg.Style.Position.YOffs.ToDots(uc)
+	// the offsets in percent units (Pw, Ph, Ew, Eh) are of the size of the
+	// plot, so that they work at any size of the plot (as in a PDF)
+	puc := *uc
+	pw, ph := float32(ptb.Dx()), float32(ptb.Dy())
+	puc.SetSizes(0, 0, pw, ph, pw, ph)
+	lg.Style.Position.XOffs.ToDots(&puc)
+	lg.Style.Position.YOffs.ToDots(&puc)
 
 	var ltxt Text
 	ltxt.Defaults()
@@ -532,6 +537,10 @@ func (lg *Legend) draw(pt *Plot) {
 	} else {
 		pos.Y = ptb.Max.Y - sz.Y - int(lg.Style.Position.YOffs.Dots)
 	}
+	// the offsets are fixed sizes, which can put the legend out of a
+	// smaller plot (as in a PDF): it is kept within the plot
+	pos.X = max(ptb.Min.X, min(pos.X, ptb.Max.X-sz.X))
+	pos.Y = max(ptb.Min.Y, min(pos.Y, ptb.Max.Y-sz.Y))
 
 	if lg.Style.Fill != nil {
 		pc.FillBox(math32.FromPoint(pos), math32.FromPoint(sz), lg.Style.Fill)
