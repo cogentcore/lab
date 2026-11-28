@@ -97,7 +97,7 @@ func OpenDialog(ts lab.Tabber) {
 		if fn == "" {
 			return
 		}
-		OpenTab(ts, fn)
+		runInWindowOf(ts.AsLab(), d, func() { OpenTab(ts, fn) })
 	}
 	fp.OnDoubleClick(func(e events.Event) { // a file was chosen
 		open()
@@ -110,6 +110,28 @@ func OpenDialog(ts lab.Tabber) {
 		})
 	})
 	d.RunWindowDialog(ts.AsLab())
+}
+
+// runInWindowOf runs the given function, which updates the given widget,
+// from the event handling of the given other widget, as of a dialog. A
+// dialog can be in a new window (as from RunWindowDialog on desktop),
+// whose event loop does not have the lock of the window of the widget, and
+// updating it there would race with that window, which lays out its widgets
+// at the same time (as the toolbar of a new notebook, which got duplicated
+// and nil parts). The function then runs with the lock of the window of the
+// widget, in another goroutine, so that neither window waits on the other.
+func runInWindowOf(w, from core.Widget, f func()) {
+	wb, fb := w.AsWidget(), from.AsWidget()
+	if wb.Scene == nil || fb.Scene == nil || wb.Scene.RenderWindow() == fb.Scene.RenderWindow() {
+		f()
+		return
+	}
+	go func() {
+		if wb.AsyncLockIfShown() {
+			defer wb.AsyncUnlock()
+			f()
+		}
+	}()
 }
 
 // OpenTab opens the notebook of the given directory or markdown file (see
