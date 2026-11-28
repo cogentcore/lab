@@ -359,3 +359,9 @@ func (eb *XErrorBars) UpdateRange(plt *plot.Plot) {
 	plot.RangeLogic(plt.Style.OutOfRange, &yax.Range, &eb.Style.Range)
 	yax.DataRange = yax.Range
 }
+
+// PaletteUse returns that the YErrorBars takes the color of the element before it, which it goes with (see [plot.PaletteUser]).
+func (eb *YErrorBars) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteSame }
+
+// PaletteUse returns that the XErrorBars takes the color of the element before it, which it goes with (see [plot.PaletteUser]).
+func (eb *XErrorBars) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteSame }

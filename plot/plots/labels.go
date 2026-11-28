@@ -198,3 +198,6 @@ func (lb *Labels) UpdateRange(plt *plot.Plot) {
 	plot.RangeLogic(plt.Style.OutOfRange, &yax.Range, &lb.Style.Range)
 	yax.DataRange = yax.Range
 }
+
+// PaletteUse returns that the Labels takes the color of the element before it, which it goes with (see [plot.PaletteUser]).
+func (lb *Labels) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteSame }

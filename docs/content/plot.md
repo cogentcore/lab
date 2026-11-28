@@ -15,6 +15,38 @@ plots.NewLine(plt, #rand(10)#)
 plots.NewLine(plt, #-rand(10)#)
 ```
 
+Each line takes the next color of the palette of the plot, [[doc:plot.Palette]], which is the standard `tab10` palette of matplotlib and other plotting systems by default, whose colors also have names, such as `plot.Blue` and `plot.Gray`. The setters of the plot set its title and the labels of its axes, and `AddLegend` adds a line (or other element) to the legend:
+
+```Goal
+plt := lab.NewPlot(b).SetTitle("Random walks").SetXLabel("Step").SetYLabel("Position")
+plots.NewLine(plt, #cumsum(rand(20) - 0.5)#).AddLegend("a")
+plots.NewLine(plt, #cumsum(rand(20) - 0.5)#).AddLegend("b")
+```
+
+Error bars (and labels) take the color of the line before them, and an element whose color is set in its style, such as a gray reference line, does not take a color of the palette, so that the colors of the others are not changed by it. The elements with the same legend text are in one entry of the legend:
+
+```Goal
+plt := lab.NewPlot(b).SetLegendLeft(true)
+##
+x := linspace(0., 1., 6, true)
+m := x * x
+se := 0.05 + 0.1 * x
+##
+plots.NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("x").Styler(func(s *plot.Style) {
+	s.Line.Color = plot.Gray
+	s.Line.Dashes = plot.Dashed
+})
+plots.NewPointLine(plt, plot.Data{plot.X: x, plot.Y: m}).AddLegend("x²")
+plots.NewYErrorBars(plt, plot.Data{plot.X: x, plot.Y: m, plot.High: se})
+```
+
+A plot is saved as an image with `SaveImage`, whose file type is that of the extension of its file name, at its size, or a given width and height, or [[doc:plot.DefaultSize]] if it does not have a size yet, as when its widget has not been shown:
+
+```go
+errors.Log(plt.SaveImage("walks.png"))
+errors.Log(plt.SaveImage("walks_small.png", 600, 450))
+```
+
 ## Styles
 
 You can style a plot line:
@@ -104,14 +136,14 @@ plots.NewLine(plt, plot.Data{plot.X: xs, plot.Y: ys}).Styler(func(s *plot.Style)
 
 ### Reference lines and spans
 
-`HLine` and `VLine` draw horizontal and vertical reference lines across the whole plot, at the given `Y` or `X` values (e.g., at chance level or zero, or at the time of an event), and `HSpan` and `VSpan` fill spans across the whole plot between pairs of `Low` and `High` values (e.g., an epoch of time). The values are included in the range of their axis. Lines are drawn in the `Line` style, which has a neutral color by default, and spans are filled with the `Line.Fill`, or the `Line.Color` at 15% opacity, with their edges drawn if `Line.On` is `On`.
+`HLine` and `VLine` draw horizontal and vertical reference lines across the whole plot, at the given `Y` or `X` values (e.g., at chance level or zero, or at the time of an event), and `HSpan` and `VSpan` fill spans across the whole plot between pairs of `Low` and `High` values (e.g., an epoch of time). The values are included in the range of their axis. Lines are drawn in the `Line` style, which has a neutral color by default (`Dashes` makes them dashed, as with the patterns `plot.Dashed`, `plot.LongDashed`, `plot.Dotted` and `plot.DashDot`), and spans are filled with the `Line.Fill`, or the `Line.Color` at 15% opacity, with their edges drawn if `Line.On` is `On`.
 
 ```Goal
 plt := lab.NewPlot(b)
 plots.NewVSpan(plt, 6, 12)
 plots.NewLine(plt, plot.Data{plot.X: xs, plot.Y: ys})
 plots.NewHLine(plt, 0).Styler(func(s *plot.Style) {
-	s.Line.Dashes = []float32{4, 2}
+	s.Line.Dashes = plot.Dashed
 })
 plots.NewVLine(plt, 3, 15)
 ```

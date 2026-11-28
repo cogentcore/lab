@@ -54,14 +54,15 @@ func (ps *PointStyle) Defaults() {
 	ps.Size.Pt(3)
 }
 
-// SpacedColor sets the Color to a default spaced color based on index,
-// if it still has the initial OnSurface default.
+// SpacedColor sets the Color and Fill to the color of the [Palette] of
+// the given index (see [PaletteColor]), if they still have the initial
+// OnSurface default.
 func (ps *PointStyle) SpacedColor(idx int) {
 	if ps.Color == colors.Scheme.OnSurface {
-		ps.Color = colors.Uniform(colors.Spaced(idx))
+		ps.Color = PaletteColor(idx)
 	}
 	if ps.Fill == colors.Scheme.OnSurface {
-		ps.Fill = colors.Uniform(colors.Spaced(idx))
+		ps.Fill = PaletteColor(idx)
 	}
 }
 

@@ -28,7 +28,6 @@ import (
 	"strings"
 
 	"cogentcore.org/core/base/errors"
-	"cogentcore.org/core/colors"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/table"
 	"cogentcore.org/lab/tensor"
@@ -197,7 +196,7 @@ func colName(parts ...string) string {
 
 // seriesColor returns the color of the given series index.
 func seriesColor(i int) image.Image {
-	return colors.Uniform(colors.Spaced(i))
+	return plot.PaletteColor(i)
 }
 
 var nan = math.NaN()

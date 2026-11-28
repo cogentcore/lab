@@ -635,7 +635,7 @@ func TestEditorPlotStylePlotter(t *testing.T) {
 		bar, ok := pl.plot.Plotters[0].(*plots.Bar)
 		require.True(t, ok, "a bar plot")
 		bar.ApplyStyle(&pl.plot.Style, 0)
-		assert.Equal(t, colors.Uniform(colors.Spaced(1)), bar.Style.Line.Color)
+		assert.Equal(t, plot.PaletteColor(1), bar.Style.Line.Color)
 		assert.Equal(t, bar.Style.Line.Color, bar.Style.Line.Fill)
 	}))
 }

@@ -20,25 +20,40 @@ import (
 	"cogentcore.org/core/text/shaped"
 )
 
-// RenderImage renders the plot to an image and returns it.
+// RenderImage renders the plot to an image and returns it, at the size
+// of the plot, or the [DefaultSize] if it has none.
 func (pt *Plot) RenderImage() image.Image {
-	return paint.RenderToImage(pt.Draw(nil))
+	var img image.Image
+	pt.withSize(nil, func() { img = paint.RenderToImage(pt.Draw(nil)) })
+	return img
 }
 
-// RenderSVG renders the plot to an SVG document and returns it.
+// RenderSVG renders the plot to an SVG document and returns it, at the
+// size of the plot, or the [DefaultSize] if it has none.
 func (pt *Plot) RenderSVG() []byte {
-	return paint.RenderToSVG(pt.Draw(nil))
+	var b []byte
+	pt.withSize(nil, func() { b = paint.RenderToSVG(pt.Draw(nil)) })
+	return b
 }
 
 // SaveImage renders the plot to an image and saves it to given filename,
-// using the filename extension to determine the file type.
-func (pt *Plot) SaveImage(fname string) error {
-	return imagex.Save(pt.RenderImage(), fname)
+// using the filename extension to determine the file type. The optional
+// size is the width and height of the image, as in
+// plt.SaveImage("plot.png", 1200, 900); otherwise it is the size of the
+// plot, or the [DefaultSize] if it has none, as when its widget has not
+// been shown yet.
+func (pt *Plot) SaveImage(fname string, size ...int) error {
+	var err error
+	pt.withSize(size, func() { err = imagex.Save(paint.RenderToImage(pt.Draw(nil)), fname) })
+	return err
 }
 
-// SaveSVG renders the plot to an SVG document and saves it to given filename.
-func (pt *Plot) SaveSVG(fname string) error {
-	return os.WriteFile(fname, pt.RenderSVG(), 0666)
+// SaveSVG renders the plot to an SVG document and saves it to given
+// filename, with the optional size as in [Plot.SaveImage].
+func (pt *Plot) SaveSVG(fname string, size ...int) error {
+	var err error
+	pt.withSize(size, func() { err = os.WriteFile(fname, paint.RenderToSVG(pt.Draw(nil)), 0666) })
+	return err
 }
 
 // drawConfig configures everything for drawing, applying styles etc.

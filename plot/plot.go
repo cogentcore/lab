@@ -326,6 +326,63 @@ func (pt *Plot) SetSize(sz image.Point) {
 	pt.PaintBox.Max = sz
 }
 
+// DefaultSize is the size of a plot that is saved (see [Plot.SaveImage])
+// when it has no size, as when its widget has not been shown yet.
+var DefaultSize = image.Point{1200, 900}
+
+// SetTitle sets the title of the plot, in [PlotStyle.Title].
+func (pt *Plot) SetTitle(title string) *Plot {
+	pt.Style.Title = title
+	return pt
+}
+
+// SetXLabel sets the label of the X axis, in [XAxisStyle.Label].
+func (pt *Plot) SetXLabel(label string) *Plot {
+	pt.Style.XAxis.Label = label
+	return pt
+}
+
+// SetYLabel sets the label of the Y axis, in [PlotStyle.YAxisLabel].
+func (pt *Plot) SetYLabel(label string) *Plot {
+	pt.Style.YAxisLabel = label
+	return pt
+}
+
+// SetXRange sets the fixed range of the X axis, in [XAxisStyle.Range].
+func (pt *Plot) SetXRange(min, max float64) *Plot {
+	pt.Style.XAxis.Range.SetMin(min).SetMax(max)
+	return pt
+}
+
+// SetLegendLeft sets the legend to be at the left of the plot, instead of
+// the right, in [LegendPosition.Left].
+func (pt *Plot) SetLegendLeft(left bool) *Plot {
+	pt.Style.Legend.Position.Left = left
+	return pt
+}
+
+// SetLegendBottom sets the legend to be at the bottom of the plot, instead
+// of the top, in [LegendPosition.Top].
+func (pt *Plot) SetLegendBottom(bottom bool) *Plot {
+	pt.Style.Legend.Position.Top = !bottom
+	return pt
+}
+
+// withSize calls the given function with the plot at the given size
+// (width, height), if given, or the [DefaultSize] if it has no size,
+// restoring its size after.
+func (pt *Plot) withSize(size []int, f func()) {
+	box := pt.PaintBox
+	switch {
+	case len(size) >= 2:
+		pt.PaintBox = image.Rectangle{Max: image.Point{size[0], size[1]}}
+	case pt.PaintBox.Dx() <= 0 || pt.PaintBox.Dy() <= 0:
+		pt.PaintBox = image.Rectangle{Max: DefaultSize}
+	}
+	defer func() { pt.PaintBox = box }()
+	f()
+}
+
 // UnitContext returns the [units.Context] to use for styling.
 // This includes the scaling factor.
 func (pt *Plot) UnitContext() *units.Context {
@@ -346,13 +403,15 @@ func (pt *Plot) applyStyle() {
 	var st Style
 	st.Defaults()
 	st.Plot = pt.Style
-	for _, plt := range pt.Plotters {
+	pstyles := make([]*Style, len(pt.Plotters))
+	for i, plt := range pt.Plotters {
 		stlr := plt.Stylers()
 		stlr.Run(&st)
 
-		var pst Style
+		pst := &Style{}
 		pst.Defaults()
-		stlr.Run(&pst)
+		stlr.Run(pst)
+		pstyles[i] = pst
 		if pst.RightY {
 			hasYright = true
 		}
@@ -368,10 +427,12 @@ func (pt *Plot) applyStyle() {
 	if pt.Style.YAxisLabel != "" {
 		pt.Y.Label.Text = pt.Style.YAxisLabel
 	}
-	// then apply to elements
+	// then apply to elements, with their colors from the palette
+	pidxs := paletteIndexes(pt.Plotters, pstyles)
 	for i, plt := range pt.Plotters {
-		plt.ApplyStyle(&pt.Style, i)
+		plt.ApplyStyle(&pt.Style, pidxs[i])
 	}
+	pt.Legend.setStyleEntries(pt.Plotters, pstyles)
 	pt.Title.Style = pt.Style.TitleStyle
 	if pt.Style.Title != "" {
 		pt.Title.Text = pt.Style.Title

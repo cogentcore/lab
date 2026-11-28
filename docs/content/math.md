@@ -4,6 +4,8 @@ Categories = ["Goal"]
 
 **Math** mode in [[Goal]] provides a [NumPy](https://numpy.org/doc/stable/index.html)-like language for mathematical expressions involving [[tensor]] data elements (see [[#Reference tables]]), which are transpiled into Go code for compilation or interactive interpretation. It is activated by a `#` character on a line, which is otherwise not a recognized symbol in Go, and `##` starts and stops multi-line blocks of math mode.
 
+A `#` at the start of a line makes the line math mode (with an optional `#` at its end, as in `# m, se := mean(x), sem(x) #`), and `#` around an expression in a line of Go makes just that expression math mode, as in `x := # mean(y) #`, which can also be a list of expressions, as in `m, se := # mean(y), sem(y) #`.
+
 Variables defined with `:=` in math mode are tensors, and its operators work on tensors. Plain Go values, such as a `float64` defined outside of math mode, are converted to tensors where needed, and can also be converted explicitly using the `array` function. All of Go can be used in math mode as well; see [[#Go values and code]].
 
 ```Goal
@@ -158,7 +160,7 @@ fmt.Println("big:", bigOnes.Column("name"))
 
 ### Reductions, sorting, and stacking
 
-As in NumPy, `sum(a)`, `max(a)`, `mean(a)`, and so on reduce all of the values of a tensor to one value, and with an axis, as in `a.max(0)` or `sum(a, 1)`, the values along that axis. `sort` and `argsort` sort along the last axis by default, and `vstack`, `hstack`, `concatenate`, `stack`, and `tile` make new tensors from others (see [[#Reference tables]] for all of the functions):
+As in NumPy, `sum(a)`, `max(a)`, `mean(a)`, `sem(a)` (the standard error of the mean), and so on reduce all of the values of a tensor to one value, and with an axis, as in `a.max(0)` or `sum(a, 1)`, the values along that axis. `sort` and `argsort` sort along the last axis by default, and `vstack`, `hstack`, `concatenate`, `stack`, and `tile` make new tensors from others (see [[#Reference tables]] for all of the functions):
 
 ```Goal
 ##
@@ -170,8 +172,9 @@ sorted := sort(a)
 byFirst := a[argsort(-a[:, 0]), :]
 more := vstack(a, [0., 0., 0.])
 xs, ys := meshgrid([1., 2., 3.], [10., 20.])
+m, se := a.mean(1), a.sem(1)
 ##
-fmt.Println("total:", total, "colMax:", colMax, "rowSum:", rowSum)
+fmt.Println("total:", total, "colMax:", colMax, "rowSum:", rowSum, "m:", m, "se:", se)
 fmt.Println("sorted:", sorted)
 fmt.Println("byFirst:", byFirst)
 fmt.Println("more:", more)
@@ -452,7 +455,7 @@ In Goal and NumPy, the standard `+, -, *, /` operators perform _element-wise_ op
 
 | `tensor` Go  |   Goal      | NumPy  | Notes            |
 | ------------ | ----------- | ------ | ---------------- |
-| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `median` and `count` (the number of values that are not `NaN`) |
+| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `sem` (the standard error of the mean, as `scipy.stats.sem`), `median` and `count` (the number of values that are not `NaN`) |
 | `stats.Reduce(a,` `stats.StatMax, 0)` | `a.max(0)` |`a.max(0)` | maximum element of each column of tensor `a`; also `sum(a, 0)` etc, except for `max` and `min` (see below). The Go stats functions such as `stats.Max(a)` compute the statistic of each cell over the rows (the first axis), as for the columns of a table, as `a.max(0)` does |
 | `stats.Reduce(a,` `stats.StatMax, 1)` | `a.max(1)` |`a.max(1)` | maximum element of each row of tensor `a` |
 | `tensor.ArgMax(a)` | `argmax(a)` or `a.argmax()` |`np.nanargmax(a)` | the 1D index of the maximum element of `a`, skipping `NaN` (-1 if all are `NaN`); `a.shape().IndexFrom1D` in Go gives the index of each dimension; likewise `argmin` |

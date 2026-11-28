@@ -398,10 +398,10 @@ func TestLinePointStyles(t *testing.T) {
 	var ls LineStyle
 	ls.Defaults()
 	ls.SpacedColor(2)
-	assert.Equal(t, colors.Uniform(colors.Spaced(2)), ls.Color)
+	assert.Equal(t, PaletteColor(2), ls.Color)
 	assert.False(t, ls.HasFill())
 	ls.SpacedFill(3)
-	assert.Equal(t, colors.Uniform(colors.Spaced(3)), ls.Fill)
+	assert.Equal(t, PaletteColor(3), ls.Fill)
 	assert.True(t, ls.HasFill())
 	ls.Fill = colors.Uniform(colors.Transparent)
 	assert.False(t, ls.HasFill())
@@ -419,8 +419,8 @@ func TestLinePointStyles(t *testing.T) {
 	var ps PointStyle
 	ps.Defaults()
 	ps.SpacedColor(1)
-	assert.Equal(t, colors.Uniform(colors.Spaced(1)), ps.Color)
-	assert.Equal(t, colors.Uniform(colors.Spaced(1)), ps.Fill)
+	assert.Equal(t, PaletteColor(1), ps.Color)
+	assert.Equal(t, PaletteColor(1), ps.Fill)
 	assert.True(t, ps.IsOn(pt))
 	ps.On = Off
 	assert.False(t, ps.IsOn(pt))

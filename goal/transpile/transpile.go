@@ -159,7 +159,15 @@ func (st *State) TranspileLineTokens(code string) Tokens {
 				st.MathMode = true
 				return st.TranspileMath(toks[2:], code, true)
 			}
-			return st.TranspileMath(toks[1:], code, true)
+			mtoks := toks[1:]
+			// a closing # of a line in math mode, as in # a, b := x, y #
+			if m := len(mtoks); m > 0 && mtoks[m-1].Tok == token.ILLEGAL && mtoks[m-1].Str == "#" {
+				mtoks = mtoks[:m-1]
+			} else if m > 1 && mtoks[m-1].Tok == token.COMMENT && mtoks[m-2].Tok == token.ILLEGAL && mtoks[m-2].Str == "#" {
+				out := st.TranspileMath(mtoks[:m-2], code, true)
+				return append(out, mtoks[m-1])
+			}
+			return st.TranspileMath(mtoks, code, true)
 		}
 		return st.TranspileExec(ewords, exec.NoCapture)
 	case t0.Tok == token.LBRACE && (n == 1 || lastTok(toks) == token.COMMA):

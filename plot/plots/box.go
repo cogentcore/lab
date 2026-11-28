@@ -129,6 +129,12 @@ func (bx *Box) Styler(f func(s *plot.Style)) *Box {
 	return bx
 }
 
+// AddLegend adds the Box to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (bx *Box) AddLegend(text string) *Box {
+	return bx.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (bx *Box) Stylers() *plot.Stylers { return &bx.stylers }
 
 func (bx *Box) ApplyStyle(ps *plot.PlotStyle, idx int) {
@@ -349,4 +355,12 @@ func (bx *Box) Thumbnail(plt *plot.Plot) {
 		pc.LineTo(float32(ptb.Max.X), midY)
 		pc.Draw()
 	}
+}
+
+// PaletteUse returns that the Box takes the next color of the palette, unless its fill is set (see [plot.PaletteUser]).
+func (bx *Box) PaletteUse(st *plot.Style) plot.PaletteUses {
+	if st.Line.Fill != nil {
+		return plot.PaletteNone
+	}
+	return plot.PaletteNext
 }

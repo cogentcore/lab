@@ -173,6 +173,12 @@ func (bd *Band) Styler(f func(s *plot.Style)) *Band {
 	return bd
 }
 
+// AddLegend adds the Band to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (bd *Band) AddLegend(text string) *Band {
+	return bd.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (bd *Band) Stylers() *plot.Stylers { return &bd.stylers }
 
 func (bd *Band) ApplyStyle(ps *plot.PlotStyle, idx int) {
@@ -344,4 +350,12 @@ func (bd *Band) Thumbnail(plt *plot.Plot) {
 		pc.Draw()
 	}
 	pc.Fill.Color = nil
+}
+
+// PaletteUse returns that the Band takes the next color of the palette, unless its colors are set (see [plot.PaletteUser]).
+func (bd *Band) PaletteUse(st *plot.Style) plot.PaletteUses {
+	if st.HasLineColor() && st.Line.Fill != nil {
+		return plot.PaletteNone
+	}
+	return plot.PaletteNext
 }

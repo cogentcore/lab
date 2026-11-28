@@ -75,12 +75,25 @@ func (st *State) transpileMath(toks Tokens, code string, fullLine bool, depth in
 		}
 		mp.stmtList(stmts)
 	} else {
-		ex, err := mparser.ParseExpr(str, mods)
-		if err != nil {
-			st.addParseError(toks, err)
-			return toks
+		// a list of expressions, as in x, y := # a, b #
+		start := 0
+		for start < nt {
+			end := topLevelIndex(toks, start, token.COMMA)
+			if end < 0 {
+				end = nt
+			}
+			part := toks[start:end]
+			ex, err := mparser.ParseExpr(mathSource(part, code), mods)
+			if err != nil {
+				st.addParseError(part, err)
+				return toks
+			}
+			mp.expr(ex)
+			if end < nt {
+				mp.addToken(token.COMMA)
+			}
+			start = end + 1
 		}
-		mp.expr(ex)
 	}
 
 	if mp.idx != len(toks) && mp.idx != len(toks)-1 { // -1 is for comment at end
@@ -1315,6 +1328,10 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 		}
 		return
 	}
+	if mp.isTensorsDefineList(as) {
+		mp.defineList(as)
+		return
+	}
 	if mp.isGoDefine(as) {
 		mp.goStmt(as)
 		for i, l := range as.Lhs {
@@ -1357,6 +1374,55 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 		if ok {
 			mp.emit(token.SEMICOLON)
 			mp.emit(token.IDENT, "tensorfs.Record("+nvar.Name+",`"+nvar.Name+"`)")
+		}
+	}
+}
+
+// isTensorsDefineList returns whether the given := definition defines
+// several tensor variables, each with its own value, none of which is a Go
+// value (see [mathParse.isGoDefine]), as in m, se := get("Mean"), get("SEM").
+func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
+	if len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
+		return false
+	}
+	for i, l := range as.Lhs {
+		if _, ok := l.(*ast.Ident); !ok {
+			return false
+		}
+		if mp.isGoDefine(&ast.AssignStmt{Lhs: as.Lhs[i : i+1], Tok: as.Tok, Rhs: as.Rhs[i : i+1]}) {
+			return false
+		}
+	}
+	return true
+}
+
+// defineList transpiles a := definition of several tensor variables, each
+// with its own value (see [mathParse.isTensorsDefineList]), recording them
+// all in tensorfs if it is the first statement and math values are recorded.
+func (mp *mathParse) defineList(as *ast.AssignStmt) {
+	firstStmt := mp.idx == 0
+	mp.exprList(as.Lhs)
+	mp.addToken(as.Tok)
+	for i, r := range as.Rhs {
+		if i > 0 {
+			mp.addToken(token.COMMA)
+		}
+		if mp.needsToTensor(r) {
+			mp.toTensor(r)
+		} else {
+			mp.startFunc("tensor.Tensor")
+			mp.emit(token.LPAREN)
+			mp.expr(r)
+			mp.emit(token.RPAREN)
+			mp.endFunc()
+		}
+	}
+	for _, l := range as.Lhs {
+		id := l.(*ast.Ident)
+		mp.state.math.declare(id.Name, mp.depth, mathTensor, "")
+		if firstStmt && mp.state.MathRecord {
+			mp.emit(token.SEMICOLON)
+			mp.emit(token.IDENT, "tensorfs.Record("+id.Name+",`"+id.Name+"`)")
 		}
 	}
 }
@@ -1970,6 +2036,7 @@ var reductions = map[string]string{
 	"prod":   "StatProd",
 	"mean":   "StatMean",
 	"std":    "StatStd",
+	"sem":    "StatSem",
 	"median": "StatMedian",
 	"count":  "StatCount",
 }

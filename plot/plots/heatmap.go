@@ -159,6 +159,12 @@ func (hm *Heatmap) Styler(f func(s *plot.Style)) *Heatmap {
 	return hm
 }
 
+// AddLegend adds the Heatmap to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (hm *Heatmap) AddLegend(text string) *Heatmap {
+	return hm.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (hm *Heatmap) Stylers() *plot.Stylers { return &hm.stylers }
 
 func (hm *Heatmap) ApplyStyle(ps *plot.PlotStyle, idx int) {

@@ -49,6 +49,13 @@ type Style struct { //types:add -setters
 	// Label provides an alternative label to use for axis, if set.
 	Label string
 
+	// Legend is the text of the entry of this element in the legend of the
+	// plot, if it is not empty, with the elements that have the same text
+	// in one entry. See [plots.XY.AddLegend] etc. It is not used for
+	// [plot.NewTablePlot] [table.Table] driven plots, which make their
+	// legends from their columns.
+	Legend string
+
 	// NoLegend excludes this item from the legend when it otherwise would be included,
 	// for [plot.NewTablePlot] [table.Table] driven plots.
 	// Role = Y values are included in the Legend by default.

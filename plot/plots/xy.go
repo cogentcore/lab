@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"math"
 
+	"cogentcore.org/core/colors"
 	"cogentcore.org/core/math32"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/tensor"
@@ -132,6 +133,12 @@ func (ln *XY) Defaults() {
 func (ln *XY) Styler(f func(s *plot.Style)) *XY {
 	ln.stylers.Add(f)
 	return ln
+}
+
+// AddLegend adds the XY to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (ln *XY) AddLegend(text string) *XY {
+	return ln.Styler(func(s *plot.Style) { s.Legend = text })
 }
 
 func (ln *XY) Stylers() *plot.Stylers { return &ln.stylers }
@@ -444,4 +451,12 @@ func (ln *XY) Thumbnail(plt *plot.Plot) {
 		ln.Style.Point.DrawShape(pc, math32.Vec2(midX, midY))
 	}
 	pc.Fill.Color = nil
+}
+
+// PaletteUse returns that the XY takes the next color of the palette, unless its colors are set (see [plot.PaletteUser]).
+func (ln *XY) PaletteUse(st *plot.Style) plot.PaletteUses {
+	if st.HasLineColor() && (st.Point.On != plot.On || st.Point.Color != colors.Scheme.OnSurface) {
+		return plot.PaletteNone
+	}
+	return plot.PaletteNext
 }

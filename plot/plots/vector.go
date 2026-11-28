@@ -162,6 +162,12 @@ func (vc *Vector) Styler(f func(s *plot.Style)) *Vector {
 	return vc
 }
 
+// AddLegend adds the Vector to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (vc *Vector) AddLegend(text string) *Vector {
+	return vc.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (vc *Vector) Stylers() *plot.Stylers { return &vc.stylers }
 
 func (vc *Vector) ApplyStyle(ps *plot.PlotStyle, idx int) {

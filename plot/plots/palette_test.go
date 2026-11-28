@@ -1,0 +1,73 @@
+// Copyright (c) 2026, Cogent Core. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package plots
+
+import (
+	"image"
+	"path/filepath"
+	"testing"
+
+	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/lab/plot"
+	"cogentcore.org/lab/tensor"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// TestPaletteLegend tests that the error bars of a line take its color
+// from the palette, a reference line takes none, and the next line takes
+// the next color, and that the legend has an entry for each AddLegend,
+// with the elements of the same text in one entry, after those added with
+// Legend.Add, which are kept when the plot is styled again.
+func TestPaletteLegend(t *testing.T) {
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	y := tensor.NewFloat64FromValues(1, 3, 2)
+	a := NewPointLine(plt, plot.Data{plot.X: x, plot.Y: y}).AddLegend("a")
+	ea := NewYErrorBars(plt, plot.Data{plot.X: x, plot.Y: y, plot.High: y})
+	NewHLine(plt, 2)
+	b := NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("b")
+	b2 := NewScatter(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("b")
+	ref := NewLine(plt, plot.Data{plot.X: x, plot.Y: y}).Styler(func(s *plot.Style) {
+		s.Line.Color = plot.Gray
+		s.Line.Dashes = plot.Dashed
+	})
+	plt.Legend.Add("ref", ref)
+	c := NewLine(plt, plot.Data{plot.X: x, plot.Y: y}).AddLegend("c")
+	plt.SetTitle("Palette").SetXLabel("X").SetYLabel("Y")
+
+	for range 2 { // styled again, as when the plot is drawn again
+		img := plt.RenderImage()
+		assert.NotNil(t, img)
+		assert.Equal(t, plot.Blue, a.Style.Line.Color)
+		assert.Equal(t, plot.Blue, a.Style.Point.Fill)
+		assert.Equal(t, plot.Blue, ea.Style.Line.Color, "the error bars of the line")
+		assert.Equal(t, plot.Orange, b.Style.Line.Color, "not counting the reference line")
+		assert.Equal(t, plot.Green, b2.Style.Point.Color)
+		assert.Equal(t, plot.Red, c.Style.Line.Color, "not counting the gray line")
+		require.Len(t, plt.Legend.Entries, 4)
+		assert.Equal(t, "ref", plt.Legend.Entries[0].Text)
+		assert.Equal(t, "a", plt.Legend.Entries[1].Text)
+		assert.Equal(t, "b", plt.Legend.Entries[2].Text)
+		assert.Len(t, plt.Legend.Entries[2].Thumbs, 2, "both of the elements of b")
+	}
+	assert.Equal(t, "Palette", plt.Style.Title)
+	assert.Equal(t, "X", plt.Style.XAxis.Label)
+	assert.Equal(t, "Y", plt.Style.YAxisLabel)
+
+	// saved at a given size, or the default size when it has none
+	fn := filepath.Join(t.TempDir(), "plot.png")
+	plt.SetSize(image.Point{})
+	require.NoError(t, plt.SaveImage(fn, 300, 200))
+	img, _, err := imagex.Open(fn)
+	require.NoError(t, err)
+	assert.Equal(t, image.Point{300, 200}, img.Bounds().Size())
+	assert.Equal(t, image.Point{}, plt.PaintBox.Size(), "its size is restored")
+	require.NoError(t, plt.SaveImage(fn))
+	img, _, err = imagex.Open(fn)
+	require.NoError(t, err)
+	assert.Equal(t, plot.DefaultSize, img.Bounds().Size())
+	imagex.Assert(t, plt.RenderImage(), "palette-legend")
+}

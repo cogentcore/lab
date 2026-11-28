@@ -726,7 +726,7 @@ func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, 
 		}
 	} else if clr == colors.Scheme.OnSurface {
 		if cst.Role == plot.Y && !isString {
-			clr = colors.Uniform(colors.Spaced(*colorIdx))
+			clr = plot.PaletteColor(*colorIdx)
 			(*colorIdx)++
 			switch {
 			case *hasSplit:
