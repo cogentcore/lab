@@ -77,7 +77,6 @@ func NewBasicWindow(fsys fs.FS, dataDir string) (*core.Body, *Basic) {
 		ddr = errors.Log1(filepath.Abs(dataDir))
 	}
 	br.SetDataRoot(ddr)
-	br.SetScriptsDir(filepath.Join(ddr, "labscripts"))
 	br.Update() // makes the widgets, such as the Terminal to configure
 
 	LabBrowser = &br.Browser

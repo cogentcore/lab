@@ -138,6 +138,7 @@ var _ = register(func() {
 			"Tick":               reflect.ValueOf((*p_cogentcore_org_lab_plot.Tick)(nil)),
 			"Ticker":             reflect.ValueOf((*p_cogentcore_org_lab_plot.Ticker)(nil)),
 			"TimeTicks":          reflect.ValueOf((*p_cogentcore_org_lab_plot.TimeTicks)(nil)),
+			"Title":              reflect.ValueOf(p_cogentcore_org_lab_plot.Title),
 			"Triangle":           reflect.ValueOf(p_cogentcore_org_lab_plot.Triangle),
 			"U":                  reflect.ValueOf(p_cogentcore_org_lab_plot.U),
 			"UTCUnixTime":        reflect.ValueOf(&p_cogentcore_org_lab_plot.UTCUnixTime),

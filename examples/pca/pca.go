@@ -14,7 +14,6 @@ import (
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/goal/interpreter"
 	"cogentcore.org/lab/lab"
-	_ "cogentcore.org/lab/lab/labscripts"
 	"cogentcore.org/lab/matrix"
 	"cogentcore.org/lab/mvmlab"
 	"cogentcore.org/lab/stats/metric"
@@ -35,7 +34,6 @@ func Interactive(c *interpreter.Config, in *interpreter.Interpreter) error {
 	b, br := lab.NewBasicWindow(tensorfs.CurRoot, "Iris")
 	mvmlab.UseGUI(in)
 	in.Config()
-	br.Interpreter = in
 	mvmlab.InteractiveTerminal(c, in, br.Terminal)
 	b.AddTopBar(func(bar *core.Frame) {
 		tb := core.NewToolbar(bar)

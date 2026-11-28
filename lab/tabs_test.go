@@ -235,62 +235,10 @@ func findText(w core.Widget) *core.TextField {
 	return nil
 }
 
-// TestScriptHelpers tests the helpers for the labels and tooltips of
-// scripts, and the names of table files.
-func TestScriptHelpers(t *testing.T) {
-	assert.Equal(t, "Plot", TrimOrderPrefix("01-Plot"))
-	assert.Equal(t, "Plot", TrimOrderPrefix("Plot"))
-	assert.Equal(t, "my-Plot", TrimOrderPrefix("my-Plot"))
-	assert.Equal(t, "a b ", FirstComment("// a\n// b\ncode()\n// c"))
-	assert.Equal(t, "", FirstComment("code()"))
+// TestFileHelpers tests the helpers for the names of table files.
+func TestFileHelpers(t *testing.T) {
 	assert.True(t, IsTableFile("a.tsv"))
 	assert.True(t, IsTableFile("a.csv"))
 	assert.False(t, IsTableFile("a.txt"))
 	assert.Equal(t, "dir file", DirAndFileNoSlash(filepath.Join("root", "dir", "file")))
-}
-
-// TestBrowserScripts tests the scripts of the browser: the init scripts,
-// with lower case names, which are run once, and the buttons of the
-// others in the toolbar, ordered by name, with the first comments as
-// their tooltips, which run them.
-func TestBrowserScripts(t *testing.T) {
-	dir := t.TempDir()
-	write := func(name, code string) {
-		require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(code), 0o644))
-	}
-	write("init.goal", "x := 1\n")
-	write("2-Second.goal", "// Does the second thing.\nfmt.Println(2)\n")
-	write("1-First.goal", "fmt.Println(1)\n")
-
-	oldRun, oldCode := RunScript, RunScriptCode
-	defer func() { RunScript, RunScriptCode = oldRun, oldCode }()
-	var ran, codes []string
-	RunScript = func(br *Browser, name string) error { ran = append(ran, name); return nil }
-	RunScriptCode = func(br *Browser, code string) error { codes = append(codes, code); return nil }
-
-	b := core.NewBody()
-	br := &Browser{ScriptsDir: dir}
-	b.AddTopBar(func(bar *core.Frame) {
-		br.Toolbar = core.NewToolbar(bar)
-		br.Toolbar.Maker(br.MakeToolbar)
-	})
-	core.RenderImage(b, core.Locked(b, func() {
-		br.UpdateScripts()
-		assert.Equal(t, []string{"x := 1\n"}, codes, "the init script")
-		assert.Len(t, br.Scripts, 2)
-		br.UpdateScripts()
-		assert.Len(t, codes, 1, "only run the first time")
-
-		first := core.ButtonByText(br.Toolbar, "First")
-		second := core.ButtonByText(br.Toolbar, "Second")
-		require.NotNil(t, first)
-		require.NotNil(t, second)
-		assert.Less(t, first.IndexInParent(), second.IndexInParent())
-		assert.Equal(t, "Does the second thing. ", second.Tooltip)
-		assert.Contains(t, first.Tooltip, "Run Script")
-		second.Send(events.Click)
-		assert.Equal(t, []string{"2-Second"}, ran)
-
-		br.UpdateFiles() // no files tree
-	}))
 }

@@ -7,39 +7,20 @@ package lab
 //go:generate core generate
 
 import (
-	"cogentcore.org/core/base/dirsort"
-	"fmt"
 	"io/fs"
-	"log/slog"
-	"os"
-	"path/filepath"
-	"slices"
-	"strconv"
-	"strings"
-	"unicode"
 
-	"cogentcore.org/core/base/fsx"
+	"cogentcore.org/core/base/dirsort"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/text/terminal"
 	"cogentcore.org/core/tree"
-	"cogentcore.org/lab/goal/goalib"
-	"golang.org/x/exp/maps"
 )
 
 var (
 	// LabBrowser is the current Lab Browser, for interpreter / Go consistent access.
 	LabBrowser *Browser
-
-	// RunScript is set if labscripts is imported.
-	// Runs given script name on browser's interpreter.
-	RunScript func(br *Browser, scriptName string) error
-
-	// RunScriptCode is set if labscripts is imported.
-	// Runs given code on browser's interpreter.
-	RunScriptCode func(br *Browser, code string) error
 
 	// OpenNotebook is set if cogentcore.org/lab/notebook is imported.
 	// It opens a notebook of the given markdown file, or a new one if the
@@ -49,10 +30,8 @@ var (
 
 // Browser holds all the elements of a data browser, for browsing data
 // either on an OS filesystem or as a tensorfs virtual data filesystem.
-// It supports the automatic loading of [goal] scripts as toolbar actions to
-// perform pre-programmed tasks on the data, to create app-like functionality.
-// Scripts are ordered alphabetically and any leading #- prefix is automatically
-// removed from the label, so you can use numbers to specify a custom order.
+// Notebooks of markdown and Goal code (cogentcore.org/lab/notebook) can be
+// opened in its tabs, to process and plot the data.
 // It is not a [core.Widget] itself, and is intended to be incorporated into
 // a [core.Frame] widget, potentially along with other custom elements.
 // See [Basic] for a basic implementation.
@@ -65,19 +44,6 @@ type Browser struct { //types:add -setters
 
 	// StartDir is the starting directory, where the app was originally started.
 	StartDir string
-
-	// ScriptsDir is the directory containing scripts for toolbar actions.
-	// It defaults to DataRoot/dbscripts
-	ScriptsDir string
-
-	// Scripts are interpreted goal scripts (via mvm) to automate
-	// routine tasks.
-	Scripts map[string]string `set:"-"`
-
-	// Interpreter is the interpreter to use for running Browser scripts.
-	// is of type: *goal/interpreter.Interpreter but can't use that directly
-	// to avoid importing goal unless needed. Import [labscripts] if needed.
-	Interpreter any `set:"-"`
 
 	// Files is the [DataTree] tree browser of the tensorfs or files.
 	Files *DataTree
@@ -132,43 +98,11 @@ func (br *Browser) UpdateFiles() { //types:add
 	}
 }
 
-// UpdateScripts updates the Scripts and updates the toolbar.
-func (br *Browser) UpdateScripts() { //types:add
-	redo := (br.Scripts != nil)
-	scr := fsx.Filenames(br.ScriptsDir, ".goal")
-	br.Scripts = make(map[string]string)
-	for _, s := range scr {
-		snm := strings.TrimSuffix(s, ".goal")
-		sc, err := os.ReadFile(filepath.Join(br.ScriptsDir, s))
-		if err == nil {
-			if unicode.IsLower(rune(snm[0])) {
-				if !redo {
-					fmt.Println("run init script:", snm)
-					if RunScriptCode != nil {
-						RunScriptCode(br, string(sc))
-					}
-				}
-			} else {
-				ssc := string(sc)
-				br.Scripts[snm] = ssc
-			}
-		} else {
-			slog.Error(err.Error())
-		}
-	}
-	if br.Toolbar != nil {
-		br.Toolbar.Update()
-	}
-}
-
-// MakeToolbar makes a default toolbar for the browser, with update files
-// and update scripts buttons, followed by MakeScriptsToolbar for the scripts.
+// MakeToolbar makes a default toolbar for the browser, with an update files
+// button and, if cogentcore.org/lab/notebook is imported, a new notebook button.
 func (br *Browser) MakeToolbar(p *tree.Plan) {
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(br.UpdateFiles).SetText("").SetIcon(icons.Refresh).SetShortcut("Command+U")
-	})
-	tree.Add(p, func(w *core.FuncButton) {
-		w.SetFunc(br.UpdateScripts).SetText("").SetIcon(icons.Code)
 	})
 	if OpenNotebook != nil {
 		tree.Add(p, func(w *core.Button) {
@@ -179,61 +113,6 @@ func (br *Browser) MakeToolbar(p *tree.Plan) {
 				})
 		})
 	}
-	br.MakeScriptsToolbar(p)
-}
-
-// MakeScriptsToolbar is a maker for adding buttons for each uppercase script
-// to the toolbar.
-func (br *Browser) MakeScriptsToolbar(p *tree.Plan) {
-	scr := maps.Keys(br.Scripts)
-	slices.Sort(scr)
-	for _, s := range scr {
-		lbl := TrimOrderPrefix(s)
-		tree.AddAt(p, lbl, func(w *core.Button) {
-			w.SetText(lbl).SetIcon(icons.RunCircle).
-				OnClick(func(e events.Event) {
-					if RunScript != nil {
-						RunScript(br, s)
-					}
-				})
-			sc := br.Scripts[s]
-			tt := FirstComment(sc)
-			if tt == "" {
-				tt = "Run Script (add a comment to top of script to provide more useful info here)"
-			}
-			w.SetTooltip(tt)
-		})
-	}
-}
-
-//////// Helpers
-
-// FirstComment returns the first comment lines from given .goal file,
-// which is used to set the tooltip for scripts.
-func FirstComment(sc string) string {
-	sl := goalib.SplitLines(sc)
-	cmt := ""
-	for _, l := range sl {
-		if !strings.HasPrefix(l, "// ") {
-			return cmt
-		}
-		cmt += strings.TrimSpace(l[3:]) + " "
-	}
-	return cmt
-}
-
-// TrimOrderPrefix trims any optional #- prefix from given string,
-// used for ordering items by name.
-func TrimOrderPrefix(s string) string {
-	before, after, ok := strings.Cut(s, "-")
-	if !ok {
-		return s
-	}
-	ds := before
-	if _, err := strconv.Atoi(ds); err != nil {
-		return s
-	}
-	return after
 }
 
 // PromptOKCancel prompts the user for whether to do something,
