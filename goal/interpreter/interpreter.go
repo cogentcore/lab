@@ -169,10 +169,12 @@ func (in *Interpreter) Eval(code string) (v reflect.Value, hasPrint bool, err er
 // EvalCode evaluates (interprets) the given complete code, such as that of
 // a file or a code block, as [Interpreter.Eval]: unlike Eval, for which
 // a bracket that is not closed continues the code on the next line,
-// as in an interactive shell, that is an error.
+// as in an interactive shell, that is an error. Math mode, which a ## line
+// starts, ends at the end of the code, without a closing ## line.
 func (in *Interpreter) EvalCode(code string) (v reflect.Value, hasPrint bool, err error) {
 	v, hasPrint, err = in.Eval(code)
 	st := &in.Goal.TrState
+	st.MathMode = false
 	if err == nil && st.TotalDepth() != 0 {
 		err = st.UnclosedError()
 		if err == nil {

@@ -25,6 +25,7 @@ import (
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/lab"
 	_ "cogentcore.org/lab/mvmlab" // the Goal interpreter
+	"cogentcore.org/lab/tensorfs"
 )
 
 // Notebook is a notebook of markdown text and Goal code cells, each edited
@@ -117,14 +118,33 @@ func (nb *Notebook) interpreter() (mvmcore.Interpreter, error) {
 }
 
 // ResetInterpreter makes the next cell that runs use a new interpreter,
-// without the variables of the cells that ran before.
-func (nb *Notebook) ResetInterpreter() { //types:add
+// without the variables of the cells that ran before. [Notebook.RunAll]
+// does this.
+func (nb *Notebook) ResetInterpreter() {
 	nb.interp = nil
 }
 
-// RunAll runs all of the Goal cells, in order, in a new interpreter.
+// DataDir returns the directory of the data of the notebook in tensorfs,
+// in its root (tensorfs.CurRoot), named as the notebook (its file name,
+// or Notebook), which is the current directory of each cell when it
+// starts, so that the data that the cells make, as of the # x := ...
+// definitions of Goal math, goes there, as in its subdirectories that the
+// cells make (with mkdir and cd). [Notebook.RunAll] deletes all of it.
+func (nb *Notebook) DataDir() *tensorfs.Node {
+	return tensorfs.CurRoot.Dir(nb.name())
+}
+
+// startCell sets the current directory of tensorfs to the data directory
+// of the notebook, before a cell runs.
+func (nb *Notebook) startCell() {
+	tensorfs.CurDir = nb.DataDir()
+}
+
+// RunAll runs all of the Goal cells, in order, in a new interpreter, after
+// deleting all of the data of the notebook (see [Notebook.DataDir]).
 func (nb *Notebook) RunAll() { //types:add
 	nb.ResetInterpreter()
+	errors.Log(nb.DataDir().DeleteAll())
 	for i, c := range nb.Cells {
 		if c.Kind != Goal {
 			continue
@@ -147,6 +167,7 @@ func (nb *Notebook) runHidden(idx int, c *Cell) {
 		return
 	}
 	fr := core.NewFrame()
+	nb.startCell()
 	mvmcore.SetParent(fr)
 	defer func() { core.ExternalParent = nil }()
 	nb.out.Reset()
@@ -361,15 +382,12 @@ func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(nb.RunAll).SetIcon(icons.PlayArrow)
 	})
-	tree.Add(p, func(w *core.FuncButton) {
-		w.SetFunc(nb.ResetInterpreter).SetIcon(icons.Refresh)
-	})
 	tree.Add(p, func(w *core.Separator) {})
 	tree.Add(p, func(w *core.FuncButton) {
-		w.SetFunc(nb.AddMarkdown).SetIcon(icons.Notes)
+		w.SetFunc(nb.AddMarkdown).SetText("Markdown").SetIcon(icons.Add)
 	})
 	tree.Add(p, func(w *core.FuncButton) {
-		w.SetFunc(nb.AddGoal).SetText("Add Goal").SetIcon(icons.Code)
+		w.SetFunc(nb.AddGoal).SetText("Goal").SetIcon(icons.Add)
 	})
 	tree.Add(p, func(w *core.Separator) {})
 	tree.Add(p, func(w *core.FuncButton) {

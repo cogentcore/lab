@@ -248,3 +248,30 @@ func TestNotebookKeys(t *testing.T) {
 		b.AsyncUnlock()
 	})
 }
+
+// TestNotebookData tests the data directory of a notebook in tensorfs,
+// which each cell starts in, so that it can run again, and which RunAll
+// clears.
+func TestNotebookData(t *testing.T) {
+	b := core.NewBody()
+	nb := NewNotebook(b)
+	b.Update()
+	core.RenderImage(b, core.Locked(b, func() {
+		require.NoError(t, nb.Open("testdata/example.md"))
+		dir := nb.DataDir()
+		assert.Equal(t, "example", dir.Name())
+		sine := dir.Node("sine")
+		require.NotNil(t, sine, "the cell made sine")
+		assert.NotNil(t, sine.Node("x"))
+		assert.NotNil(t, sine.Node("y"))
+
+		nb.Cells[1].view.edited(true) // runs again, in the data directory
+		assert.Nil(t, sine.Node("sine"), "not in sine")
+		assert.Same(t, dir, tensorfs.CurDir.Parent)
+
+		dir.Float64("old", 1)
+		nb.RunAll()
+		assert.Nil(t, dir.Node("old"), "RunAll clears the data")
+		assert.NotNil(t, dir.Node("sine").Node("x"))
+	}))
+}

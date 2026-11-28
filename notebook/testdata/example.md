@@ -1,10 +1,13 @@
 # Sine waves
 
-A sine wave $y = \sin(2 \pi f x)$ of frequency $f$.
+A sine wave $y = \sin(2 \pi f x)$ of frequency $f$. Its data is in the `sine` directory of the data of the notebook, in tensorfs.
 
 ```Goal
-# x := linspace(0., 1., 100, true)
-# y := sin(2 * pi * 3 * x)
+##
+mkdir sine
+cd sine
+x := linspace(0., 1., 100, true)
+y := sin(2 * pi * 3 * x)
 fmt.Println("points:", x.Len())
 ```
 

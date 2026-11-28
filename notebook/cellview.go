@@ -214,6 +214,7 @@ func (cv *cellView) run() {
 		core.ErrorSnackbar(cv, err)
 		return
 	}
+	nb.startCell()
 	mvmcore.SetParent(out)
 	// a program that runs a window adds it to out, but only while it runs
 	defer func() { core.ExternalParent = nil }()

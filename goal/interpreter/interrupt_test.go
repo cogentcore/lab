@@ -34,3 +34,17 @@ func TestInterrupt(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Contains(t, out.String(), "after")
 }
+
+// TestEvalCodeMathMode checks that math mode, which a ## line starts in a
+// code block, ends at the end of the code without a closing ## line, so
+// that the next code block is Go code.
+func TestEvalCodeMathMode(t *testing.T) {
+	var out syncBuffer
+	in := NewInterpreter(Options{Stdout: &out, Stderr: &out})
+	_, _, err := in.EvalCode("##\nx := linspace(0., 1., 5, true)\ny := x * 2")
+	assert.NoError(t, err)
+	assert.False(t, in.Goal.TrState.MathMode)
+	_, _, err = in.EvalCode("n := y.Len()\nfmt.Println(\"len\", n)")
+	assert.NoError(t, err)
+	assert.Contains(t, out.String(), "len 5")
+}
