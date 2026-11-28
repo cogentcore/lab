@@ -12,6 +12,7 @@ import (
 	"cogentcore.org/core/cursors"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/events/key"
+	"cogentcore.org/core/math32"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/abilities"
 	"cogentcore.org/core/styles/states"
@@ -136,7 +137,9 @@ func (pt *Plot) renderPlot() {
 		pt.SetRangesFunc()
 	}
 	pt.Plot.TextShaper = pt.Scene.TextShaper()
-	pt.Plot.PaintBox = pt.Geom.ContentBBox
+	// the plot is laid out in its whole content box, and clipped to the
+	// visible part of it (ContentBBox), as when it is scrolled partly out of view
+	pt.Plot.PaintBox = math32.RectFromPosSizeMax(pt.Geom.Pos.Content, pt.Geom.Size.Actual.Content)
 	pt.Plot.Draw(&pt.Scene.Painter)
 }
 

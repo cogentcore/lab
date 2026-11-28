@@ -289,6 +289,12 @@ type Plot struct {
 
 	// unitContext is current unit context, only valid during rendering.
 	unitContext *units.Context
+
+	// bounds is the stack of the boxes pushed with [Plot.PushBounds],
+	// which are the boxes that the elements of the plot are laid out in.
+	// They are clipped to the bounds that they are drawn in, which can
+	// be smaller, as when the plot is partly scrolled out of view.
+	bounds []image.Rectangle
 }
 
 // New returns a new plot with some reasonable default settings.
@@ -410,14 +416,36 @@ func (pt *Plot) Add(ps ...Plotter) {
 	}
 }
 
-// CurBounds returns the current render bounds from Paint
+// CurBounds returns the current box that the elements of the plot are
+// laid out in, which is the last box pushed with [Plot.PushBounds], or
+// the [Plot.PaintBox]. Drawing is clipped to it, and to the bounds that
+// the plot is drawn in, so that it can be larger than what is drawn.
 func (pt *Plot) CurBounds() image.Rectangle {
-	return pt.Painter.Context().Bounds.Rect.ToRect()
+	if n := len(pt.bounds); n > 0 {
+		return pt.bounds[n-1]
+	}
+	return pt.PaintBox
 }
 
-// PushBounds returns the current render bounds from Paint
+// PushBounds pushes the given box as the current box that the elements
+// of the plot are laid out in ([Plot.CurBounds]), and clips drawing to it,
+// within the current clip, until [Plot.PopBounds].
 func (pt *Plot) PushBounds(tb image.Rectangle) {
-	pt.Painter.PushContext(nil, render.NewBoundsRect(tb, sides.Floats{}))
+	pt.pushBounds(nil, tb)
+}
+
+// pushBounds pushes the given box with the given paint style,
+// as in [Plot.PushBounds].
+func (pt *Plot) pushBounds(sty *styles.Paint, tb image.Rectangle) {
+	pt.bounds = append(pt.bounds, tb)
+	clip := tb.Intersect(pt.Painter.Context().Bounds.Rect.ToRect())
+	pt.Painter.PushContext(sty, render.NewBoundsRect(clip, sides.Floats{}))
+}
+
+// PopBounds pops the box pushed with [Plot.PushBounds].
+func (pt *Plot) PopBounds() {
+	pt.bounds = pt.bounds[:len(pt.bounds)-1]
+	pt.Painter.PopContext()
 }
 
 // DataBox returns a conservative (errs on side of smaller) estimate

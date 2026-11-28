@@ -16,9 +16,7 @@ import (
 	"cogentcore.org/core/base/iox/imagex"
 	"cogentcore.org/core/math32"
 	"cogentcore.org/core/paint"
-	"cogentcore.org/core/paint/render"
 	"cogentcore.org/core/styles"
-	"cogentcore.org/core/styles/sides"
 	"cogentcore.org/core/text/shaped"
 )
 
@@ -90,7 +88,8 @@ func (pt *Plot) Draw(pc *paint.Painter) *paint.Painter {
 
 	pt.drawConfig()
 
-	pc.PushContext(pc.Paint, render.NewBoundsRect(pt.PaintBox, sides.Floats{}))
+	pt.bounds = pt.bounds[:0]
+	pt.pushBounds(pc.Paint, pt.PaintBox)
 
 	if pt.Style.Background != nil {
 		pc.BlitBox(off, math32.FromPoint(sz), pt.Style.Background)
@@ -151,11 +150,11 @@ func (pt *Plot) Draw(pc *paint.Painter) *paint.Painter {
 	}
 
 	pt.Legend.draw(pt)
-	pc.PopContext()
+	pt.PopBounds()
 	if cb != nil {
 		pt.drawColorBar(cb, float32(ptb.Max.X))
 	}
-	pc.PopContext() // global
+	pt.PopBounds() // global
 
 	pt.Painter = nil
 	return pc
@@ -533,7 +532,7 @@ func (lg *Legend) draw(pt *Plot) {
 		for _, t := range e.Thumbs {
 			t.Thumbnail(pt)
 		}
-		pc.PopContext()
+		pt.PopBounds()
 		ltxt.Text = e.Text
 		ltxt.Config(pt)
 		ltxt.Draw(pt, math32.FromPoint(cp))
