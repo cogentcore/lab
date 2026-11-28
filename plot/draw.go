@@ -37,14 +37,17 @@ func (pt *Plot) RenderSVG() []byte {
 }
 
 // SaveImage renders the plot to an image and saves it to given filename,
-// using the filename extension to determine the file type. The optional
+// using the filename extension to determine the file type, scaled by
+// [SaveScale]. The optional
 // size is the width and height of the image, as in
 // plt.SaveImage("plot.png", 1200, 900); otherwise it is the size of the
 // plot, or the [DefaultSize] if it has none, as when its widget has not
 // been shown yet.
 func (pt *Plot) SaveImage(fname string, size ...int) error {
 	var err error
-	pt.withSize(size, func() { err = imagex.Save(paint.RenderToImage(pt.Draw(nil)), fname) })
+	pt.withSize(size, func() {
+		pt.withSaveScale(func() { err = imagex.Save(paint.RenderToImage(pt.Draw(nil)), fname) })
+	})
 	return err
 }
 
@@ -52,7 +55,9 @@ func (pt *Plot) SaveImage(fname string, size ...int) error {
 // filename, with the optional size as in [Plot.SaveImage].
 func (pt *Plot) SaveSVG(fname string, size ...int) error {
 	var err error
-	pt.withSize(size, func() { err = os.WriteFile(fname, paint.RenderToSVG(pt.Draw(nil)), 0666) })
+	pt.withSize(size, func() {
+		pt.withSaveScale(func() { err = os.WriteFile(fname, paint.RenderToSVG(pt.Draw(nil)), 0666) })
+	})
 	return err
 }
 

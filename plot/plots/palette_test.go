@@ -105,3 +105,22 @@ func TestLegendPercent(t *testing.T) {
 		assert.LessOrEqual(t, xo, 0.1*float32(ptb.Dx()))
 	}
 }
+
+// TestSaveScale tests that SaveScale scales a plot that is saved, and
+// not one that is rendered after.
+func TestSaveScale(t *testing.T) {
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("a line")
+	plt.SetSize(image.Point{600, 400})
+	thumb := func() float32 { return plt.Legend.Style.ThumbnailWidth.Dots }
+	plt.RenderImage()
+	base := thumb()
+	defer func() { plot.SaveScale = 1 }()
+	plot.SaveScale = 2
+	fn := filepath.Join(t.TempDir(), "plot.png")
+	require.NoError(t, plt.SaveImage(fn))
+	assert.InDelta(t, 2*base, thumb(), 0.5, "saved at scale 2")
+	plt.RenderImage()
+	assert.InDelta(t, base, thumb(), 0.5, "rendered at scale 1 after")
+}

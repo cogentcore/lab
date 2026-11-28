@@ -290,6 +290,9 @@ type Plot struct {
 	// unitContext is current unit context, only valid during rendering.
 	unitContext *units.Context
 
+	// saving is whether the plot is being saved, with [SaveScale].
+	saving bool
+
 	// bounds is the stack of the boxes pushed with [Plot.PushBounds],
 	// which are the boxes that the elements of the plot are laid out in.
 	// They are clipped to the bounds that they are drawn in, which can
@@ -324,6 +327,19 @@ func (pt *Plot) Defaults() {
 // of actual device pixels (dots).
 func (pt *Plot) SetSize(sz image.Point) {
 	pt.PaintBox.Max = sz
+}
+
+// SaveScale multiplies the [PlotStyle.Scale] of a plot that is saved
+// with [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
+// bigger relative to its size, for an image that is shrunk, as for a
+// publication (2 is good for that). The plot as shown, or in a PDF, is
+// not changed.
+var SaveScale float32 = 1
+
+// SetSaveScale sets the [SaveScale], as from interpreted code, which can
+// not assign package variables of basic types yet.
+func SetSaveScale(scale float32) {
+	SaveScale = scale
 }
 
 // DefaultSize is the size of a plot that is saved (see [Plot.SaveImage])
@@ -383,6 +399,18 @@ func (pt *Plot) withSize(size []int, f func()) {
 	f()
 }
 
+// withSaveScale calls the given function with the plot scaled by
+// [SaveScale], as for saving it.
+func (pt *Plot) withSaveScale(f func()) {
+	pt.saving = true
+	pt.unitContext = nil
+	defer func() {
+		pt.saving = false
+		pt.unitContext = nil
+	}()
+	f()
+}
+
 // UnitContext returns the [units.Context] to use for styling.
 // This includes the scaling factor.
 func (pt *Plot) UnitContext() *units.Context {
@@ -392,6 +420,9 @@ func (pt *Plot) UnitContext() *units.Context {
 	uc := &units.Context{}
 	*uc = pt.Painter.UnitContext
 	uc.DPI *= pt.Style.Scale
+	if pt.saving {
+		uc.DPI *= SaveScale
+	}
 	pt.unitContext = uc
 	return uc
 }
