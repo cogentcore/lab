@@ -11,7 +11,8 @@ type CellKinds int32 //enums:enum
 
 const (
 	// Markdown is a cell of text in markdown, which can have math
-	// ($...$), links, and the other elements of content pages.
+	// ($...$), links, and the other elements of content pages. Its source
+	// is edited in the notebook, and it is rendered in the [Output].
 	Markdown CellKinds = iota
 
 	// Goal is a cell of Goal code, which runs in the interpreter of the
@@ -22,38 +23,27 @@ const (
 )
 
 // Cell is a cell of a [Notebook]: a block of markdown text or Goal code.
-// Cells can have other cells as their children, to organize the notebook
-// into groups that can be closed, as in an outline.
 type Cell struct {
 
-	// Name is the name of the cell, shown in the outline of the notebook.
-	Name string
-
 	// Kind is the kind of the cell, which is markdown text or Goal code.
-	Kind CellKinds `display:"-"`
+	Kind CellKinds
 
 	// Source is the markdown text or Goal code of the cell.
-	Source string `display:"-"`
-
-	// Closed is whether the children of the cell are hidden.
-	Closed bool `treetable:"closed" display:"-"`
-
-	// Children are the cells in the group of this cell.
-	Children []*Cell `display:"-"`
+	Source string
 
 	// view is the view of the cell in its notebook, if it has been made.
 	view *cellView
 }
 
-// walkCells calls the given function for each of the given cells and their
-// descendants, depth first, with the depth of each cell. If visible is true,
-// the children of closed cells are skipped.
-func walkCells(cells []*Cell, depth int, visible bool, fun func(c *Cell, depth int)) {
-	for _, c := range cells {
-		fun(c, depth)
-		if visible && c.Closed {
-			continue
-		}
-		walkCells(c.Children, depth+1, visible, fun)
+// clone returns a copy of the cell, without its view.
+func (c *Cell) clone() *Cell {
+	return &Cell{Kind: c.Kind, Source: c.Source}
+}
+
+// ext returns the file extension of the language of the cells of the kind.
+func (k CellKinds) ext() string {
+	if k == Goal {
+		return ".goal"
 	}
+	return ".md"
 }

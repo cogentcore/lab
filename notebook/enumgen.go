@@ -13,7 +13,7 @@ const CellKindsN CellKinds = 2
 
 var _CellKindsValueMap = map[string]CellKinds{`Markdown`: 0, `Goal`: 1}
 
-var _CellKindsDescMap = map[CellKinds]string{0: `Markdown is a cell of text in markdown, which can have math ($...$), links, and the other elements of content pages.`, 1: `Goal is a cell of Goal code, which runs in the interpreter of the notebook, so that the variables and data that it makes can be used by the cells after it. What it makes, such as plots, is shown in the frame below its code, which the code knows as b.`}
+var _CellKindsDescMap = map[CellKinds]string{0: `Markdown is a cell of text in markdown, which can have math ($...$), links, and the other elements of content pages. Its source is edited in the notebook, and it is rendered in the [Output].`, 1: `Goal is a cell of Goal code, which runs in the interpreter of the notebook, so that the variables and data that it makes can be used by the cells after it. What it makes, such as plots, is shown in the frame below its code, which the code knows as b.`}
 
 var _CellKindsMap = map[CellKinds]string{0: `Markdown`, 1: `Goal`}
 

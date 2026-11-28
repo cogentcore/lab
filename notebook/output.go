@@ -14,6 +14,7 @@ import (
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/styles"
+	_ "cogentcore.org/core/text/tex" // math in markdown
 	"cogentcore.org/core/tree"
 )
 

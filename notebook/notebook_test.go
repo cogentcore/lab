@@ -9,9 +9,14 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
+	"cogentcore.org/core/base/iox/imagex"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
+	"cogentcore.org/core/events/key"
+	"cogentcore.org/core/styles"
+	"cogentcore.org/core/styles/units"
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/lab"
 	"cogentcore.org/lab/tensorfs"
@@ -88,5 +93,105 @@ func TestNotebookMenu(t *testing.T) {
 		require.NotNil(t, nb)
 		assert.NotNil(t, ts.TabByName("example"))
 		assert.Equal(t, "testdata/example.md", string(nb.Filename))
+	})
+}
+
+// TestNotebookCells tests the operations on cells: moving, duplicating,
+// deleting, and changing the kind, and the drops of dragged cells on the
+// cells, which go before them, and on the end, with the menu of a cell.
+func TestNotebookCells(t *testing.T) {
+	b := core.NewBody()
+	nb := NewNotebook(b)
+	a, g, m := &Cell{Kind: Markdown, Source: "a"}, &Cell{Kind: Goal, Source: "x := 1"}, &Cell{Kind: Markdown, Source: "m"}
+	nb.SetCells([]*Cell{a, g, m})
+	sources := func() []string {
+		var s []string
+		for _, c := range nb.Cells {
+			s = append(s, c.Source)
+		}
+		return s
+	}
+	drop := func(target core.Widget, c *Cell, mods key.Modifiers) {
+		me := events.NewMouse(events.MouseUp, events.Left, image.Point{}, mods)
+		de := events.NewDragDrop(events.Drop, me)
+		de.DropMod = events.DropModFor(mods, nb.DragMovesDefault())
+		de.Data = c
+		target.AsWidget().HandleEvent(de)
+	}
+	core.RenderImage(b, core.Locked(b, func() {
+		require.NotNil(t, g.view)
+		assert.NotNil(t, g.view.output, "a Goal cell has an output")
+		assert.Nil(t, a.view.output, "a markdown cell does not")
+
+		nb.MoveCell(m, 0)
+		assert.Equal(t, []string{"m", "a", "x := 1"}, sources())
+		nb.MoveCell(m, 3)
+		assert.Equal(t, []string{"a", "x := 1", "m"}, sources())
+
+		drop(a.view, m, 0) // moves before a
+		assert.Equal(t, []string{"m", "a", "x := 1"}, sources())
+		eb := nb.ChildByName("end").(*endBar)
+		drop(eb, m, 0) // moves to the end
+		assert.Equal(t, []string{"a", "x := 1", "m"}, sources())
+		var shift key.Modifiers
+		shift.SetFlag(true, key.Shift)
+		drop(a.view, g, shift) // copies before a
+		assert.Equal(t, []string{"x := 1", "a", "x := 1", "m"}, sources())
+		assert.NotSame(t, g, nb.Cells[0])
+
+		nb.DeleteCell(nb.Cells[0])
+		nb.DuplicateCell(a)
+		assert.Equal(t, []string{"a", "a", "x := 1", "m"}, sources())
+		nb.DeleteCell(nb.Cells[1])
+
+		m.view.editor.Lines.SetString("# M") // an edit that is not yet stored
+		nb.SetKind(m, Goal)
+		assert.Equal(t, Goal, m.Kind)
+		assert.Equal(t, "# M", m.Source)
+		nb.Update()
+		assert.NotNil(t, m.view.output)
+
+		sp := a.view.ChildByName("separator").(*separator)
+		menu := core.NewScene()
+		a.view.makeMenu(menu)
+		require.NotNil(t, core.ButtonByText(menu, "Insert Goal below"))
+		core.ButtonByText(menu, "Insert Goal below").Send(events.Click)
+		assert.Len(t, nb.Cells, 4)
+		assert.Equal(t, Goal, nb.Cells[1].Kind)
+		assert.Same(t, nb.Cells[1], nb.current)
+		assert.NotNil(t, sp.ChildByName("menu"), "the menu button of the separator")
+
+		assert.Equal(t, "a\n\n```Goal\n\n```\n\n```Goal\nx := 1\n```\n\n```Goal\n# M\n```\n", nb.Markdown())
+	}))
+}
+
+// TestNotebookDrag tests dragging the separator of a cell with the mouse,
+// which moves the cell before the cell that it is dropped on.
+func TestNotebookDrag(t *testing.T) {
+	b := core.NewBody()
+	b.Styler(func(s *styles.Style) { s.Min.Set(units.Dp(500), units.Dp(400)) })
+	nb := NewNotebook(b)
+	a, m, g := &Cell{Kind: Markdown, Source: "a"}, &Cell{Kind: Markdown, Source: "m"}, &Cell{Kind: Markdown, Source: "g"}
+	nb.SetCells([]*Cell{a, m, g})
+	imagex.UpdateTestImagesFor(t) // the image is not compared
+	core.AssertRender(t, b, "drag", func() {
+		src := b.Scene.RenderWindow().SystemWindow.Events()
+		b.AsyncLock()
+		fbb := g.view.ChildByName("separator").(core.Widget).AsWidget().Geom.TotalBBox
+		tbb := a.view.Geom.TotalBBox
+		b.AsyncUnlock()
+		fp := image.Pt(fbb.Min.X+40, (fbb.Min.Y+fbb.Max.Y)/2)
+		tp := image.Pt(tbb.Min.X+40, (tbb.Min.Y+tbb.Max.Y)/2)
+		src.MouseButton(events.MouseDown, events.Left, fp, 0)
+		for i := 1; i <= 10; i++ {
+			src.MouseMove(fp.Add(tp.Sub(fp).Mul(i).Div(10)))
+			time.Sleep(30 * time.Millisecond)
+		}
+		time.Sleep(200 * time.Millisecond)
+		src.MouseButton(events.MouseUp, events.Left, tp, 0)
+		time.Sleep(200 * time.Millisecond)
+		b.AsyncLock()
+		defer b.AsyncUnlock()
+		assert.Equal(t, []*Cell{g, a, m}, nb.Cells)
 	})
 }

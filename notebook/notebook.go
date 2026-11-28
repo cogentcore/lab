@@ -14,11 +14,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/core"
-	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
@@ -27,19 +27,21 @@ import (
 	_ "cogentcore.org/lab/mvmlab" // the Goal interpreter
 )
 
-// Notebook is a notebook of markdown text and Goal code cells, with an
-// outline of its cells, which can be organized into groups, on the left,
-// and the cells on the right, with their output below them. Goal code runs
-// when it is edited (Command+Enter), in an interpreter that the cells of the
-// notebook share, so that the variables and data made by a cell can be used
-// in the cells after it. Its [Output] shows the whole notebook rendered as
-// a content page, which can be saved as a PDF. In the tabs of a lab browser
-// (see [NewTab]), the data of the cells, in tensorfs, is in its data tree,
-// and the output is in another tab.
+// Notebook is a notebook of markdown text and Goal code cells, each edited
+// in its own editor, one after the other. Goal code runs when it is edited
+// (Command+Enter), in an interpreter that the cells of the notebook share,
+// so that the variables and data made by a cell can be used in the cells
+// after it, and what it makes, such as plots, is shown below it. Each cell
+// has a separator above it, which can be dragged to move the cell (or copy
+// it, with Shift), and has a menu to insert, duplicate, and delete cells.
+// Its [Output] shows the whole notebook rendered as a content page, with
+// the markdown rendered, which can be saved as a PDF. In the tabs of a lab
+// browser (see [NewTab]), the data of the cells, in tensorfs, is in its
+// data tree, and the output is in another tab.
 type Notebook struct {
 	core.Frame
 
-	// Cells are the top-level cells of the notebook.
+	// Cells are the cells of the notebook.
 	Cells []*Cell `set:"-"`
 
 	// Filename is the markdown file of the notebook, if it has one.
@@ -52,11 +54,9 @@ type Notebook struct {
 	// out is the output of the interpreter, which is shown below each cell.
 	out bytes.Buffer
 
-	// outline is the tree table of the cells.
-	outline *core.TreeTable
-
-	// cellsFrame has the views of the visible cells.
-	cellsFrame *core.Frame
+	// current is the cell that was last edited, after which new cells
+	// are added.
+	current *Cell
 
 	// tabber is the lab tabs that the notebook is in, if it is in lab
 	// tabs (see [NewTab]), in which its output is in another tab.
@@ -71,65 +71,32 @@ func (nb *Notebook) Init() {
 	nb.Styler(func(s *styles.Style) {
 		s.Grow.Set(1, 1)
 		s.Direction = styles.Column
+		s.Overflow.Y = styles.OverflowAuto
 	})
 	if len(nb.Cells) == 0 {
-		nb.Cells = []*Cell{{Name: "Goal", Kind: Goal}}
+		nb.Cells = []*Cell{{Kind: Goal}}
 	}
-	tree.AddChild(nb, func(w *core.Splits) {
-		w.SetSplits(0.25, 0.75)
-		tree.AddChild(w, func(w *core.TreeTable) {
-			nb.outline = w
-			w.SetItems(&nb.Cells)
-			w.OnChange(func(e events.Event) {
-				nb.cellsFrame.Update()
+	nb.Maker(func(p *tree.Plan) {
+		for _, c := range nb.Cells {
+			tree.AddAt(p, fmt.Sprintf("%p", c), func(w *cellView) {
+				w.notebook = nb
+				w.cell = c
+				c.view = w
 			})
-			w.OnSelect(func(e events.Event) {
-				nb.scrollToCell(nb.visibleCell(w.SelectedIndex))
-			})
-		})
-		tree.AddChild(w, func(w *core.Frame) {
-			nb.cellsFrame = w
-			w.Styler(func(s *styles.Style) {
-				s.Direction = styles.Column
-				s.Grow.Set(1, 1)
-				s.Overflow.Y = styles.OverflowAuto
-			})
-			w.Maker(nb.makeCells)
-		})
-	})
-}
-
-// makeCells makes the views of the visible cells.
-func (nb *Notebook) makeCells(p *tree.Plan) {
-	walkCells(nb.Cells, 0, true, func(c *Cell, depth int) {
-		tree.AddAt(p, fmt.Sprintf("%p", c), func(w *cellView) {
-			w.notebook = nb
-			w.cell = c
-			c.view = w
-		})
-	})
-}
-
-// visibleCell returns the cell at the given index of the visible cells, in
-// the order of the rows of the outline, or nil.
-func (nb *Notebook) visibleCell(idx int) *Cell {
-	var found *Cell
-	i := 0
-	walkCells(nb.Cells, 0, true, func(c *Cell, depth int) {
-		if i == idx {
-			found = c
 		}
-		i++
+		tree.AddAt(p, "end", func(w *endBar) {
+			w.notebook = nb
+		})
 	})
-	return found
 }
 
-// scrollToCell scrolls the cells to show the given cell.
-func (nb *Notebook) scrollToCell(c *Cell) {
-	if c == nil || c.view == nil {
-		return
-	}
-	c.view.ScrollThisToTop()
+// DragMovesDefault returns that a drag of a cell moves it, and copies it
+// with Shift (see [core.DragMover]).
+func (nb *Notebook) DragMovesDefault() bool { return true }
+
+// cellIndex returns the index of the given cell, or -1.
+func (nb *Notebook) cellIndex(c *Cell) int {
+	return slices.Index(nb.Cells, c)
 }
 
 // interpreter returns the Goal interpreter of the notebook, making it if
@@ -152,23 +119,25 @@ func (nb *Notebook) ResetInterpreter() { //types:add
 	nb.interp = nil
 }
 
-// RunAll runs all of the Goal cells, in order, in a new interpreter, and
-// renders all of the markdown cells.
+// RunAll runs all of the Goal cells, in order, in a new interpreter.
 func (nb *Notebook) RunAll() { //types:add
 	nb.ResetInterpreter()
-	walkCells(nb.Cells, 0, false, func(c *Cell, depth int) {
-		if c.view != nil {
-			c.view.run()
-		} else if c.Kind == Goal { // a hidden cell: no view to show its output
-			nb.runHidden(c)
+	for i, c := range nb.Cells {
+		if c.Kind != Goal {
+			continue
 		}
-	})
+		if c.view != nil && c.view.output != nil {
+			c.view.run()
+		} else { // no view yet to show its output
+			nb.runHidden(i, c)
+		}
+	}
 }
 
-// runHidden runs the code of the given Goal cell, which has no view, with
-// its output in a frame that is not shown, so that the cells after it have
-// its variables.
-func (nb *Notebook) runHidden(c *Cell) {
+// runHidden runs the code of the given Goal cell, at the given index,
+// which has no view, with its output in a frame that is not shown, so
+// that the cells after it have its variables.
+func (nb *Notebook) runHidden(idx int, c *Cell) {
 	in, err := nb.interpreter()
 	if err != nil {
 		core.ErrorSnackbar(nb, err)
@@ -179,65 +148,119 @@ func (nb *Notebook) runHidden(c *Cell) {
 	defer func() { core.ExternalParent = nil }()
 	nb.out.Reset()
 	if _, err := in.Eval(c.Source); err != nil {
-		core.ErrorSnackbar(nb, fmt.Errorf("cell %q: %w", c.Name, err))
+		core.ErrorSnackbar(nb, fmt.Errorf("cell %d: %w", idx+1, err))
 	}
 }
 
 // SetCells sets the cells of the notebook.
 func (nb *Notebook) SetCells(cells []*Cell) *Notebook {
 	nb.Cells = cells
+	nb.current = nil
 	nb.ResetInterpreter()
-	if nb.outline != nil {
-		nb.outline.SetItems(&nb.Cells)
-	}
 	nb.Update()
 	return nb
 }
 
-// AddCell adds a new cell of the given kind after the selected cell, or at
-// the end, and runs it.
-func (nb *Notebook) AddCell(kind CellKinds) *Cell {
-	c := &Cell{Kind: kind, Name: kind.String()}
-	sel := nb.visibleCell(nb.outline.SelectedIndex)
-	if !insertAfter(&nb.Cells, sel, c) {
-		nb.Cells = append(nb.Cells, c)
-	}
-	nb.outline.SetItems(&nb.Cells)
+// InsertCell inserts the given cell at the given index (clamped to the
+// cells), and focuses its editor.
+func (nb *Notebook) InsertCell(idx int, c *Cell) {
+	idx = max(0, min(idx, len(nb.Cells)))
+	nb.Cells = slices.Insert(nb.Cells, idx, c)
+	nb.current = c
 	nb.Update()
-	if c.view != nil {
+	if c.view != nil && c.view.editor != nil {
 		c.view.editor.SetFocus()
-		nb.scrollToCell(c)
+		c.view.ScrollThisToTop()
 	}
+}
+
+// AddCell adds a new cell of the given kind after the current cell (the
+// one last edited), or at the end, and returns it.
+func (nb *Notebook) AddCell(kind CellKinds) *Cell {
+	c := &Cell{Kind: kind}
+	idx := len(nb.Cells)
+	if i := nb.cellIndex(nb.current); i >= 0 {
+		idx = i + 1
+	}
+	nb.InsertCell(idx, c)
 	return c
 }
 
-// insertAfter inserts the new cell after the given cell, among its
-// siblings in the given cells or their descendants, and returns whether it
-// was found.
-func insertAfter(cells *[]*Cell, after, c *Cell) bool {
-	if after == nil {
-		return false
-	}
-	for i, s := range *cells {
-		if s == after {
-			*cells = append((*cells)[:i+1], append([]*Cell{c}, (*cells)[i+1:]...)...)
-			return true
-		}
-		if insertAfter(&s.Children, after, c) {
-			return true
-		}
-	}
-	return false
-}
-
-// AddMarkdown adds a new markdown cell after the selected cell.
+// AddMarkdown adds a new markdown cell after the cell last edited.
 func (nb *Notebook) AddMarkdown() { //types:add
 	nb.AddCell(Markdown)
 }
 
-// AddGoal adds a new Goal cell after the selected cell.
+// AddGoal adds a new Goal cell after the cell last edited.
 func (nb *Notebook) AddGoal() { //types:add
 	nb.AddCell(Goal)
+}
+
+// DuplicateCell inserts a copy of the given cell after it.
+func (nb *Notebook) DuplicateCell(c *Cell) {
+	syncSource(c)
+	nb.InsertCell(nb.cellIndex(c)+1, c.clone())
+}
+
+// DeleteCell deletes the given cell. The last cell is not deleted.
+func (nb *Notebook) DeleteCell(c *Cell) {
+	i := nb.cellIndex(c)
+	if i < 0 {
+		return
+	}
+	nb.Cells = slices.Delete(nb.Cells, i, i+1)
+	if len(nb.Cells) == 0 {
+		nb.Cells = []*Cell{{Kind: Markdown}}
+	}
+	if nb.current == c {
+		nb.current = nil
+	}
+	nb.Update()
+}
+
+// MoveCell moves the given cell to the given index in the cells before
+// it is moved: the cell goes before the cell at that index, or at the end
+// if it is the number of cells.
+func (nb *Notebook) MoveCell(c *Cell, to int) {
+	i := nb.cellIndex(c)
+	if i < 0 {
+		return
+	}
+	to = max(0, min(to, len(nb.Cells)))
+	if to == i || to == i+1 {
+		return
+	}
+	nb.Cells = slices.Delete(nb.Cells, i, i+1)
+	if to > i {
+		to--
+	}
+	nb.Cells = slices.Insert(nb.Cells, to, c)
+	nb.Update()
+}
+
+// SetKind changes the given cell to the given kind of cell.
+func (nb *Notebook) SetKind(c *Cell, kind CellKinds) {
+	syncSource(c)
+	c.Kind = kind
+	if c.view != nil {
+		c.view.output = nil
+		c.view.Update()
+	}
+}
+
+// dropCell drops the given cell, dragged from this notebook, before the
+// cell at the given index (or at the end, if it is the number of cells),
+// moving it, or copying it if copy is true.
+func (nb *Notebook) dropCell(c *Cell, idx int, copy bool) {
+	if nb.cellIndex(c) < 0 {
+		return
+	}
+	if copy {
+		syncSource(c)
+		nb.InsertCell(idx, c.clone())
+		return
+	}
+	nb.MoveCell(c, idx)
 }
 
 // Markdown returns the markdown of the notebook, as a content page.
@@ -248,11 +271,16 @@ func (nb *Notebook) Markdown() string {
 
 // syncSources sets the sources of the cells from their editors.
 func (nb *Notebook) syncSources() {
-	walkCells(nb.Cells, 0, false, func(c *Cell, depth int) {
-		if c.view != nil && c.view.editor != nil && c.view.editor.Lines != nil {
-			c.Source = c.view.editor.Lines.String()
-		}
-	})
+	for _, c := range nb.Cells {
+		syncSource(c)
+	}
+}
+
+// syncSource sets the source of the given cell from its editor.
+func syncSource(c *Cell) {
+	if c.view != nil && c.view.editor != nil && c.view.editor.Lines != nil {
+		c.Source = editorText(c.view.editor)
+	}
 }
 
 // Open opens the notebook of the given markdown file, and runs its cells.
@@ -324,7 +352,7 @@ func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 		w.SetFunc(nb.AddMarkdown).SetIcon(icons.Notes)
 	})
 	tree.Add(p, func(w *core.FuncButton) {
-		w.SetFunc(nb.AddGoal).SetIcon(icons.Code)
+		w.SetFunc(nb.AddGoal).SetText("Add Goal").SetIcon(icons.Code)
 	})
 	tree.Add(p, func(w *core.Separator) {})
 	tree.Add(p, func(w *core.FuncButton) {
