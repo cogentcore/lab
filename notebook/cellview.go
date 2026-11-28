@@ -15,6 +15,7 @@ import (
 	"cogentcore.org/core/cursors"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
+	"cogentcore.org/core/keymap"
 	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/abilities"
@@ -42,6 +43,9 @@ type cellView struct {
 	// output is the frame of the output of a Goal cell, which the Goal
 	// code knows as b.
 	output *core.Frame
+
+	// ran is the code that last ran, for a Goal cell.
+	ran string
 
 	// setting is whether the text of the editor is being set by the
 	// cell view, which is not an edit that runs the cell.
@@ -76,16 +80,25 @@ func (cv *cellView) Init() {
 			w.OnFocus(func(e events.Event) {
 				cv.notebook.current = cv.cell
 			})
+			// Change is sent when the editor loses the focus, even without
+			// edits: a Goal cell runs then only if its code changed
 			w.OnChange(func(e events.Event) {
-				if cv.setting {
-					return
+				if !cv.setting {
+					cv.edited(false)
 				}
-				if cv.cell.Kind == Goal {
-					cv.formatGoal()
-				}
-				cv.cell.Source = editorText(w)
-				if cv.cell.Kind == Goal {
-					cv.run()
+			})
+			w.OnFirst(events.KeyChord, func(e events.Event) {
+				switch keymap.Of(e.KeyChord()) {
+				case keymap.Accept: // Command+Enter: run, and go to the next cell
+					e.SetHandled()
+					cv.edited(true)
+					cv.notebook.focusCell(cv.notebook.cellIndex(cv.cell) + 1)
+				case keymap.Insert:
+					e.SetHandled()
+					cv.promptInsert(0)
+				case keymap.InsertAfter:
+					e.SetHandled()
+					cv.promptInsert(1)
 				}
 			})
 		})
@@ -150,6 +163,42 @@ func separatorOf(w core.Widget) *separator {
 	return nil
 }
 
+// edited stores the source of the cell from its editor, after it was
+// edited, formatting Goal code, and runs Goal code if it changed since it
+// last ran, or always if force is true.
+func (cv *cellView) edited(force bool) {
+	if cv.cell.Kind != Goal {
+		cv.cell.Source = editorText(cv.editor)
+		return
+	}
+	cv.formatGoal()
+	cv.cell.Source = editorText(cv.editor)
+	if force || cv.cell.Source != cv.ran {
+		cv.run()
+	}
+}
+
+// promptInsert prompts for the kind of a new cell, with a menu at the
+// cursor of the editor, and inserts it before the cell (offset 0) or
+// after it (offset 1).
+func (cv *cellView) promptInsert(offset int) {
+	nb := cv.notebook
+	c := cv.cell
+	where := "above"
+	if offset > 0 {
+		where = "below"
+	}
+	ed := cv.editor
+	pos := ed.CharStartPos(ed.CursorPos).ToPointFloor()
+	core.NewMenu(func(m *core.Scene, _ image.Point) {
+		for _, k := range []CellKinds{Markdown, Goal} {
+			core.NewButton(m).SetText(k.String() + " " + where).SetIcon(k.icon()).OnClick(func(e events.Event) {
+				nb.InsertCell(nb.cellIndex(c)+offset, &Cell{Kind: k})
+			})
+		}
+	}, ed, pos).Run()
+}
+
 // run runs the Goal code of the cell, in its output frame.
 func (cv *cellView) run() {
 	c := cv.cell
@@ -157,6 +206,7 @@ func (cv *cellView) run() {
 	if c.Kind != Goal || out == nil {
 		return
 	}
+	cv.ran = c.Source
 	out.DeleteChildren()
 	nb := cv.notebook
 	in, err := nb.interpreter()

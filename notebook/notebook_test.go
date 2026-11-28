@@ -15,7 +15,9 @@ import (
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/events/key"
+	"cogentcore.org/core/keymap"
 	"cogentcore.org/core/styles"
+	"cogentcore.org/core/styles/states"
 	"cogentcore.org/core/styles/units"
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/lab"
@@ -193,5 +195,56 @@ func TestNotebookDrag(t *testing.T) {
 		b.AsyncLock()
 		defer b.AsyncUnlock()
 		assert.Equal(t, []*Cell{g, a, m}, nb.Cells)
+	})
+}
+
+// TestNotebookKeys tests the keys of the editors of the cells:
+// Command+Enter runs a Goal cell and goes to the next cell, and the insert
+// keys (Control+I and Control+O) prompt for the kind of a new cell, which
+// goes above or below the cell.
+func TestNotebookKeys(t *testing.T) {
+	b := core.NewBody()
+	nb := NewNotebook(b)
+	g, m := &Cell{Kind: Goal, Source: "fmt.Println(1 + 2)"}, &Cell{Kind: Markdown, Source: "m"}
+	nb.SetCells([]*Cell{g, m})
+	sendKey := func(w core.Widget, kf keymap.Functions) {
+		r, code, mods, err := kf.Chord().Decode()
+		require.NoError(t, err)
+		w.AsWidget().HandleEvent(events.NewKey(events.KeyChord, r, code, mods))
+	}
+	core.AssertRender(t, b, "keys", func() {
+		b.AsyncLock()
+		g.view.editor.SetFocus()
+		sendKey(g.view.editor, keymap.Accept)
+		b.AsyncUnlock()
+		time.Sleep(100 * time.Millisecond)
+		b.AsyncLock()
+		assert.Equal(t, "fmt.Println(1 + 2)", g.view.ran, "ran")
+		assert.True(t, m.view.editor.StateIs(states.Focused), "the next cell is focused")
+		assert.Equal(t, 1, g.view.output.NumChildren(), "the printed output")
+
+		sendKey(m.view.editor, keymap.Insert)
+		b.AsyncUnlock()
+		var menu *core.Scene
+		for range 100 {
+			b.AsyncLock()
+			if ps := core.Popups(b); len(ps) > 0 {
+				menu = ps[len(ps)-1]
+			}
+			b.AsyncUnlock()
+			if menu != nil {
+				break
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+		require.NotNil(t, menu, "the prompt for the kind")
+		b.AsyncLock()
+		bt := core.ButtonByText(menu, "Goal above")
+		require.NotNil(t, bt)
+		require.NotNil(t, core.ButtonByText(menu, "Markdown above"))
+		bt.Send(events.Click)
+		assert.Len(t, nb.Cells, 3)
+		assert.Equal(t, Goal, nb.Cells[1].Kind, "inserted above the markdown cell")
+		b.AsyncUnlock()
 	})
 }

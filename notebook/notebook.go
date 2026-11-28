@@ -28,12 +28,15 @@ import (
 )
 
 // Notebook is a notebook of markdown text and Goal code cells, each edited
-// in its own editor, one after the other. Goal code runs when it is edited
-// (Command+Enter), in an interpreter that the cells of the notebook share,
+// in its own editor, one after the other. Command+Enter goes to the next
+// cell, running Goal code, which also runs when its editor loses the focus,
+// if it changed, in an interpreter that the cells of the notebook share,
 // so that the variables and data made by a cell can be used in the cells
 // after it, and what it makes, such as plots, is shown below it. Each cell
 // has a separator above it, which can be dragged to move the cell (or copy
 // it, with Shift), and has a menu to insert, duplicate, and delete cells.
+// The insert keys (Control+I and Control+O) insert a cell before or after
+// the cell being edited, prompting for its kind.
 // Its [Output] shows the whole notebook rendered as a content page, with
 // the markdown rendered, which can be saved as a PDF. In the tabs of a lab
 // browser (see [NewTab]), the data of the cells, in tensorfs, is in its
@@ -172,6 +175,20 @@ func (nb *Notebook) InsertCell(idx int, c *Cell) {
 		c.view.editor.SetFocus()
 		c.view.ScrollThisToTop()
 	}
+}
+
+// focusCell focuses the editor of the cell at the given index, if any,
+// and scrolls to it.
+func (nb *Notebook) focusCell(idx int) {
+	if idx < 0 || idx >= len(nb.Cells) {
+		return
+	}
+	cv := nb.Cells[idx].view
+	if cv == nil || cv.editor == nil {
+		return
+	}
+	cv.editor.SetFocus()
+	cv.editor.ScrollThisToTop()
 }
 
 // AddCell adds a new cell of the given kind after the current cell (the

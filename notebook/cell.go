@@ -6,6 +6,8 @@ package notebook
 
 //go:generate core generate
 
+import "cogentcore.org/core/icons"
+
 // CellKinds are the kinds of cells of a [Notebook].
 type CellKinds int32 //enums:enum
 
@@ -38,6 +40,14 @@ type Cell struct {
 // clone returns a copy of the cell, without its view.
 func (c *Cell) clone() *Cell {
 	return &Cell{Kind: c.Kind, Source: c.Source}
+}
+
+// icon returns the icon of the cells of the kind.
+func (k CellKinds) icon() icons.Icon {
+	if k == Goal {
+		return icons.Code
+	}
+	return icons.Notes
 }
 
 // ext returns the file extension of the language of the cells of the kind.
