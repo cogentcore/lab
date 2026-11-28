@@ -19,6 +19,7 @@ import (
 )
 
 func init() {
+	lab.NotebookMenu = Menu
 	lab.OpenNotebook = func(ts lab.Tabber, label, filename string) {
 		if filename != "" {
 			OpenTab(ts, filename)

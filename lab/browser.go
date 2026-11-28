@@ -7,6 +7,7 @@ package lab
 //go:generate core generate
 
 import (
+	"image"
 	"io/fs"
 
 	"cogentcore.org/core/base/dirsort"
@@ -27,6 +28,11 @@ var (
 	// It opens a notebook of the given markdown file, or a new one if the
 	// file name is empty, in a tab with the given label.
 	OpenNotebook func(ts Tabber, label, filename string)
+
+	// NotebookMenu is set if cogentcore.org/lab/notebook is imported.
+	// It returns the menu of the Notebook button of the toolbar of the
+	// browser, with New and Open, which open notebooks in the given tabs.
+	NotebookMenu func(ts Tabber) func(m *core.Scene)
 )
 
 // Browser holds all the elements of a data browser, for browsing data
@@ -115,13 +121,12 @@ func (br *Browser) MakeToolbar(p *tree.Plan) {
 	tree.Add(p, func(w *core.FuncButton) {
 		w.SetFunc(br.UpdateFiles).SetText("").SetIcon(icons.Refresh).SetShortcut("Command+U")
 	})
-	if OpenNotebook != nil {
+	if NotebookMenu != nil {
 		tree.Add(p, func(w *core.Button) {
+			menu := NotebookMenu(br.Tabs)
+			w.SetMenu(func(m *core.Scene, pos image.Point) { menu(m) })
 			w.SetText("Notebook").SetIcon(icons.Notes).
-				SetTooltip("Open a new notebook of markdown and Goal code").
-				OnClick(func(e events.Event) {
-					OpenNotebook(br.Tabs, "Notebook", "")
-				})
+				SetTooltip("Notebooks of markdown and Goal code, in tabs")
 		})
 	}
 }

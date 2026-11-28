@@ -71,6 +71,7 @@ func TabAt[T any](tb Tabber, label string) T {
 			"NewPlotFrom":        reflect.ValueOf(p_cogentcore_org_lab_lab.NewPlotFrom),
 			"NewPlotWidget":      reflect.ValueOf(p_cogentcore_org_lab_lab.NewPlotWidget),
 			"NewTabs":            reflect.ValueOf(p_cogentcore_org_lab_lab.NewTabs),
+			"NotebookMenu":       reflect.ValueOf(&p_cogentcore_org_lab_lab.NotebookMenu),
 			"OpenNotebook":       reflect.ValueOf(&p_cogentcore_org_lab_lab.OpenNotebook),
 			"PromptOKCancel":     reflect.ValueOf(p_cogentcore_org_lab_lab.PromptOKCancel),
 			"PromptString":       reflect.ValueOf(p_cogentcore_org_lab_lab.PromptString),
