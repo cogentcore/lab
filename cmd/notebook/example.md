@@ -13,7 +13,8 @@ fmt.Println("points:", x.Len())
 
 ```Goal
 plt := lab.NewPlot(b)
-plots.NewLine(plt, plot.Data{plot.X: x, plot.Y: y})
+ln := plots.NewLine(plt, plot.Data{plot.X: x, plot.Y: y})
+plt.Legend.Add("sine", ln)
 ```
 
 The plot uses the `x` and `y` of the cell before it.
