@@ -5,6 +5,7 @@
 package statsplot
 
 import (
+	"image"
 	"math"
 	"math/rand"
 	"testing"
@@ -181,25 +182,48 @@ func TestViolin(t *testing.T) {
 }
 
 // TestPalette tests that the series take the colors of the palette of the
-// source table, which the result table also has.
+// plot, which is that of the source table, with their errors in the same
+// colors, and the outliers of boxes in the colors of their boxes.
 func TestPalette(t *testing.T) {
 	dt := resultsTable()
 	dir, _ := tensorfs.NewDir("Root")
 	me := &MeanError{X: "Epoch", Values: []Column{"Err"}, Split: "Cond"}
 	me.Defaults()
+	colorsOf := func(rt *table.Table) []image.Image {
+		plt, err := plot.NewTablePlot(rt)
+		require.NoError(t, err)
+		plt.SetSize(image.Point{200, 100})
+		plt.RenderImage()
+		var clrs []image.Image
+		for _, p := range plt.Plotters {
+			switch p := p.(type) {
+			case *plots.XY:
+				clrs = append(clrs, p.Style.Line.Color)
+			case *plots.Band:
+				clrs = append(clrs, p.Style.Line.Color)
+			case *plots.Box:
+				clrs = append(clrs, p.Style.Line.Fill)
+			}
+		}
+		return clrs
+	}
 	rt, err := me.Table(dir, dt)
 	require.NoError(t, err)
-	errB := func() *plot.Style {
-		st := plot.NewStyle()
-		stl := plot.GetStylers(rt.Column("Err B").Tensor)
-		stl.Run(st)
-		return st
-	}
-	assert.Equal(t, plot.Tab10Color(1, 0), errB().Line.Color, "the default palette")
+	c0, c1 := plot.Tab10Color(0, 0), plot.Tab10Color(1, 0)
+	assert.Equal(t, []image.Image{c0, c0, c1, c1}, colorsOf(rt), "lines and bands, in the default palette")
 
 	plot.Styler(dt.Columns.Values[0], func(s *plot.Style) { s.Plot.Palette = plot.Spaced })
 	rt, err = me.Table(dir, dt)
 	require.NoError(t, err)
-	assert.Equal(t, plot.SpacedColor(1, 0), errB().Line.Color)
 	assert.Equal(t, plot.Spaced, plot.TablePlotStyle(rt).Palette)
+	s0, s1 := plot.SpacedColor(0, 0), plot.SpacedColor(1, 0)
+	assert.Equal(t, []image.Image{s0, s0, s1, s1}, colorsOf(rt), "in the palette of the source table")
+
+	bx := &Box{Category: "Cat", Value: "RT", Split: "Cond"}
+	bx.Defaults()
+	rt, err = bx.Table(dir, dt)
+	require.NoError(t, err)
+	clrs := colorsOf(rt)
+	require.Len(t, clrs, 4, "boxes and outliers")
+	assert.Equal(t, []image.Image{s0, s0, s1, s1}, clrs, "outliers in the colors of their boxes")
 }

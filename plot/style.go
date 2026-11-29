@@ -61,6 +61,11 @@ type Style struct { //types:add -setters
 	// Role = Y values are included in the Legend by default.
 	NoLegend bool
 
+	// SameColor is whether this element takes the same color of the palette
+	// as the element before it, instead of the next one, as the outliers of
+	// a box do (see [PaletteUser]).
+	SameColor bool
+
 	// RightY specifies that this should use the right-side alternate Y axis.
 	RightY bool
 

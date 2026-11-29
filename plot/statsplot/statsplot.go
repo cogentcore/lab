@@ -21,7 +21,6 @@ package statsplot
 
 import (
 	"fmt"
-	"image"
 	"math"
 	"slices"
 	"strconv"
@@ -192,12 +191,6 @@ func colName(parts ...string) string {
 		}
 	}
 	return strings.Join(nm, " ")
-}
-
-// color returns the color of the given series index, of n series, in
-// the palette of the source table.
-func (b *builder) color(i, n int) image.Image {
-	return b.palette.Color(i, n)
 }
 
 var nan = math.NaN()

@@ -326,11 +326,19 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 
 	var barCols []int             // column indexes of bar plots
 	var barPlots []int            // plotter indexes of bar plots
-	plotIndex := map[*pitem]int{} // the plotter index of each main item
-	nmain := 0                    // the number of main items, of palette colors
+	// the index in the palette of the color of each main item that takes
+	// one (as the plot gives them, see [PaletteUser]), and their number
+	paletteIndex := map[*pitem]int{}
+	npalette := 0
 	for _, pt := range ptrs {
-		if pt.main == nil {
-			nmain++
+		st := csty[pt.ci]
+		switch {
+		case pt.main != nil || pt.clr != nil:
+		case st.SameColor:
+			paletteIndex[pt] = max(npalette-1, 0)
+		case st.Line.Color == colors.Scheme.OnSurface:
+			paletteIndex[pt] = npalette
+			npalette++
 		}
 	}
 	for _, pt := range ptrs {
@@ -357,7 +365,7 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 			// a secondary plotter has the color of the main one of its group
 			clr := csty[pt.main.ci].Line.Color
 			if clr == colors.Scheme.OnSurface {
-				clr = psty.Palette.Color(plotIndex[pt.main], nmain)
+				clr = psty.Palette.Color(paletteIndex[pt.main], npalette)
 			}
 			pl.Stylers().Add(func(s *Style) {
 				s.Line.Color = clr
@@ -365,9 +373,6 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 			})
 		}
 		plt.Add(pl)
-		if pt.main == nil {
-			plotIndex[pt] = len(plt.Plotters) - 1
-		}
 		st := csty[pt.ci]
 		if !st.NoLegend && nLegends > 1 && pt.main == nil {
 			if tn, ok := pl.(Thumbnailer); ok {

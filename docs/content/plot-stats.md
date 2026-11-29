@@ -2,7 +2,7 @@
 Categories = ["Plot"]
 +++
 
-The `statsplot` package computes the data of common statistical [[plot]]s from the columns of a [[table]], and returns a table of the results with the plot styles set, which can be plotted directly, or in a [[plot editor]] (whose **Stats** menu makes these plots of its data). The results are also stored in a [[tensorfs]] directory. The values of an optional `Split` column (e.g., the condition of a simulation) are plotted as separate series, in their own columns and colors.
+The `statsplot` package computes the data of common statistical [[plot]]s from the columns of a [[table]], and returns a table of the results with the plot styles set, which can be plotted directly, or in a [[plot editor]] (whose **Stats** menu makes these plots of its data). The results are also stored in a [[tensorfs]] directory. The values of an optional `Split` column (e.g., the condition of a simulation) are plotted as separate series, in their own columns, which take the colors of the palette of the plot (that of the source table, as set by a plot editor), as other plots do.
 
 The examples use this table of simulated results: 8 runs of 20 epochs in two conditions (`Cond`), with an error (`Err`) that decreases faster in condition B, and a reaction time (`RT`) in three categories (`Cat`):
 

@@ -174,6 +174,9 @@ func paletteIndexes(plts []Plotter, styles []*Style) ([]int, int) {
 		if pu, ok := p.(PaletteUser); ok {
 			use = pu.PaletteUse(styles[i])
 		}
+		if styles[i].SameColor && use == PaletteNext {
+			use = PaletteSame
+		}
 		switch use {
 		case PaletteNext:
 			ci++

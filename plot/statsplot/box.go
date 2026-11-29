@@ -6,7 +6,6 @@ package statsplot
 
 import (
 	"fmt"
-	"image"
 	"slices"
 
 	"cogentcore.org/core/colors"
@@ -124,7 +123,7 @@ func numOutliers(bss []*boxStat) int {
 
 // boxColumns adds the columns of the given box plots of the given split
 // to the given builder, with the given column name prefix and box style.
-func (bd *boxData) boxColumns(b *builder, si int, bss []*boxStat, prefix string, sty func(s *plot.Style)) {
+func (bd *boxData) boxColumns(b *builder, si int, bss []*boxStat, prefix string, sty ...func(s *plot.Style)) {
 	roles := []plot.Roles{plot.Low, plot.U, plot.Y, plot.V, plot.High}
 	names := []string{"Low", "Q1", "Median", "Q3", "High"}
 	cols := make([]*tensor.Float64, 5)
@@ -138,7 +137,9 @@ func (bd *boxData) boxColumns(b *builder, si int, bss []*boxStat, prefix string,
 			s.On = true
 			s.Plotter = plots.BoxType
 			s.Label = colName(bd.splits[si].name)
-			sty(s)
+			for _, f := range sty {
+				f(s)
+			}
 		})
 	}
 	for ci, bs := range bss {
@@ -152,8 +153,8 @@ func (bd *boxData) boxColumns(b *builder, si int, bss []*boxStat, prefix string,
 }
 
 // outlierColumns adds the columns of the outliers of the given boxes of
-// the given split, at the positions of the boxes, with the given color.
-func (bd *boxData) outlierColumns(b *builder, si int, bss []*boxStat, prefix string, clr image.Image) {
+// the given split, at the positions of the boxes, in their color.
+func (bd *boxData) outlierColumns(b *builder, si int, bss []*boxStat, prefix string) {
 	gp := colName(prefix, "Outliers")
 	xc := b.floats(colName(gp, "X"), func(s *plot.Style) {
 		s.Role = plot.X
@@ -167,8 +168,7 @@ func (bd *boxData) outlierColumns(b *builder, si int, bss []*boxStat, prefix str
 		s.NoLegend = true
 		s.Line.On = plot.Off
 		s.Point.On = plot.On
-		s.Point.Color = clr
-		s.Point.Fill = clr
+		s.SameColor = true // that of the boxes before
 	})
 	r := 0
 	for ci, bs := range bss {
@@ -211,13 +211,10 @@ func (bx *Box) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, error) 
 	}
 	b := newBuilder(dir, "Box", nrows, dt)
 	for si, sp := range bd.splits {
-		clr := b.color(si, len(bd.splits))
 		prefix := colName(string(bx.Value), sp.name)
-		bd.boxColumns(b, si, bss[si], prefix, func(s *plot.Style) {
-			s.Line.Fill = clr
-		})
+		bd.boxColumns(b, si, bss[si], prefix)
 		if bx.Outliers && bx.Whisker > 0 {
-			bd.outlierColumns(b, si, bss[si], prefix, clr)
+			bd.outlierColumns(b, si, bss[si], prefix)
 		}
 	}
 	// the category labels are the last X column, used by the boxes
@@ -290,7 +287,6 @@ func (vl *Violin) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, erro
 	b := newBuilder(dir, "Violin", ncat*(np+1), dt) // NaN rows between violins
 	halfWidth := 0.45 * plot.BarSeriesWidth(nsp)
 	for si, sp := range bd.splits {
-		clr := b.color(si, len(bd.splits))
 		prefix := colName(string(vl.Value), sp.name)
 		gp := colName(prefix, "Violin")
 		vx := b.floats(colName(gp, "X"), func(s *plot.Style) {
@@ -307,7 +303,6 @@ func (vl *Violin) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, erro
 			s.Group = gp
 			s.Plotter = plots.XBandType
 			s.Label = colName(sp.name)
-			s.Line.Color = clr
 		})
 		for ci, rows := range bd.srows[si] {
 			vals := values(bd.vcol, rows)

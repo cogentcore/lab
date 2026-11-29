@@ -164,26 +164,19 @@ func (me *MeanError) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 		}
 	}
 	errName := me.Error.String()
-	series := 0
 	for _, vn := range valNames {
 		vcol, err := column(dt, vn)
 		if err != nil {
 			return nil, err
 		}
 		for si, sp := range splits {
-			clr := b.color(series, len(valNames)*len(splits))
-			series++
 			name := colName(string(vn), sp.name)
 			mc := b.floats(name, func(s *plot.Style) {
 				s.On = true
 				s.Role = plot.Y
 				s.Group = name
-				s.Line.Color = clr
-				s.Point.Color = clr
-				s.Point.Fill = clr
 				if isBar {
 					s.Plotter = plots.BarType
-					s.Line.Fill = clr
 				} else {
 					s.Plotter = plots.XYType
 				}
@@ -194,7 +187,6 @@ func (me *MeanError) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 					s.Role = plot.High
 					s.Group = name
 					s.NoLegend = true
-					s.Line.Color = clr
 					if isBar { // the error bars of the Bar
 						return
 					}

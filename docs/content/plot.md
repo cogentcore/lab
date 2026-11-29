@@ -23,7 +23,7 @@ plots.NewLine(plt, #cumsum(rand(20) - 0.5)#).AddLegend("a")
 plots.NewLine(plt, #cumsum(rand(20) - 0.5)#).AddLegend("b")
 ```
 
-Error bars (and labels) take the color of the line before them, and an element whose color is set in its style, such as a gray reference line, does not take a color of the palette, so that the colors of the others are not changed by it. The elements with the same legend text are in one entry of the legend:
+Error bars (and labels) take the color of the line before them (as does any element with `SameColor` set in its style, such as the outliers of a box plot), and an element whose color is set in its style, such as a gray reference line, does not take a color of the palette, so that the colors of the others are not changed by it. The elements with the same legend text are in one entry of the legend:
 
 ```Goal
 plt := lab.NewPlot(b).SetLegendLeft(true)
