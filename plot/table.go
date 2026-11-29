@@ -21,6 +21,20 @@ import (
 	"golang.org/x/exp/maps"
 )
 
+// TablePlotStyle returns the [PlotStyle] that the plot stylers of the
+// columns of the given table set (see [GetStylers]), as for its plot by
+// [NewTablePlot].
+func TablePlotStyle(dt *table.Table) PlotStyle {
+	var st Style
+	st.Defaults()
+	for _, cl := range dt.Columns.Values {
+		if stl := GetStylers(cl); stl != nil {
+			stl.Run(&st)
+		}
+	}
+	return st.Plot
+}
+
 // NewTablePlot returns a new Plot with all configuration based on given
 // [table.Table] set of columns and associated metadata, which must have
 // [Stylers] functions set (e.g., [SetStylersTo]) that at least set basic
@@ -291,7 +305,7 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 				if pt.main != nil {
 					npt.clr = mainClr[mainGroup{pt.main, gp}]
 				} else {
-					npt.clr = PaletteColor(idx)
+					npt.clr = psty.Palette.Color(idx)
 					mainClr[mainGroup{pt, gp}] = npt.clr
 					idx++
 				}
@@ -330,7 +344,7 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 			// a secondary plotter has the color of the main one of its group
 			clr := csty[pt.main.ci].Line.Color
 			if clr == colors.Scheme.OnSurface {
-				clr = PaletteColor(plotIndex[pt.main])
+				clr = psty.Palette.Color(plotIndex[pt.main])
 			}
 			pl.Stylers().Add(func(s *Style) {
 				s.Line.Color = clr

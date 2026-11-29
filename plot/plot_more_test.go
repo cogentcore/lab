@@ -69,8 +69,8 @@ func (tp *testPlotter) Stylers() *Stylers { return &tp.stylers }
 
 func (tp *testPlotter) ApplyStyle(ps *PlotStyle, idx int) {
 	tp.Style.Defaults()
-	tp.Style.Point.SpacedColor(idx)
-	tp.Style.Line.SpacedColor(idx)
+	tp.Style.Point.SetPaletteColor(ps, idx)
+	tp.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&tp.Style)
 	tp.stylers.Run(&tp.Style)
 }
@@ -392,16 +392,19 @@ func TestStylers(t *testing.T) {
 	assert.Equal(t, Y, s.Role)
 }
 
-// TestLinePointStyles tests the spaced colors, fill and on-state logic
+// TestLinePointStyles tests the palette colors, fill and on-state logic
 // of line and point styles.
 func TestLinePointStyles(t *testing.T) {
+	var pst PlotStyle
+	pst.Defaults()
 	var ls LineStyle
 	ls.Defaults()
-	ls.SpacedColor(2)
-	assert.Equal(t, PaletteColor(2), ls.Color)
+	ls.SetPaletteColor(&pst, 2)
+	assert.Equal(t, Tab10Color(2), ls.Color, "the default palette")
 	assert.False(t, ls.HasFill())
-	ls.SpacedFill(3)
-	assert.Equal(t, PaletteColor(3), ls.Fill)
+	pst.Palette = Spaced
+	ls.SetPaletteFill(&pst, 3)
+	assert.Equal(t, SpacedColor(3), ls.Fill)
 	assert.True(t, ls.HasFill())
 	ls.Fill = colors.Uniform(colors.Transparent)
 	assert.False(t, ls.HasFill())
@@ -418,9 +421,9 @@ func TestLinePointStyles(t *testing.T) {
 
 	var ps PointStyle
 	ps.Defaults()
-	ps.SpacedColor(1)
-	assert.Equal(t, PaletteColor(1), ps.Color)
-	assert.Equal(t, PaletteColor(1), ps.Fill)
+	ps.SetPaletteColor(&pst, 1)
+	assert.Equal(t, SpacedColor(1), ps.Color)
+	assert.Equal(t, SpacedColor(1), ps.Fill)
 	assert.True(t, ps.IsOn(pt))
 	ps.On = Off
 	assert.False(t, ps.IsOn(pt))

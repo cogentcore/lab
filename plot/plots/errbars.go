@@ -96,7 +96,7 @@ func (eb *YErrorBars) Styler(f func(s *plot.Style)) *YErrorBars {
 }
 
 func (eb *YErrorBars) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	eb.Style.Line.SpacedColor(idx)
+	eb.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&eb.Style)
 	yst := &plot.Style{}
 	eb.ystylers.Run(yst)
@@ -262,7 +262,7 @@ func (eb *XErrorBars) Styler(f func(s *plot.Style)) *XErrorBars {
 }
 
 func (eb *XErrorBars) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	eb.Style.Line.SpacedColor(idx)
+	eb.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&eb.Style)
 	yst := &plot.Style{}
 	eb.ystylers.Run(yst)

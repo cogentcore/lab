@@ -91,7 +91,7 @@ func (lb *Labels) Styler(f func(s *plot.Style)) *Labels {
 }
 
 func (lb *Labels) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	lb.Style.Line.SpacedColor(idx)
+	lb.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&lb.Style)
 	yst := &plot.Style{}
 	lb.ystylers.Run(yst)

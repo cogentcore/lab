@@ -179,3 +179,27 @@ func TestViolin(t *testing.T) {
 	require.NoError(t, err)
 	plotTable(t, rt, "violin-nobox")
 }
+
+// TestPalette tests that the series take the colors of the palette of the
+// source table, which the result table also has.
+func TestPalette(t *testing.T) {
+	dt := resultsTable()
+	dir, _ := tensorfs.NewDir("Root")
+	me := &MeanError{X: "Epoch", Values: []Column{"Err"}, Split: "Cond"}
+	me.Defaults()
+	rt, err := me.Table(dir, dt)
+	require.NoError(t, err)
+	errB := func() *plot.Style {
+		st := plot.NewStyle()
+		stl := plot.GetStylers(rt.Column("Err B").Tensor)
+		stl.Run(st)
+		return st
+	}
+	assert.Equal(t, plot.Tab10Color(1), errB().Line.Color, "the default palette")
+
+	plot.Styler(dt.Columns.Values[0], func(s *plot.Style) { s.Plot.Palette = plot.Spaced })
+	rt, err = me.Table(dir, dt)
+	require.NoError(t, err)
+	assert.Equal(t, plot.SpacedColor(1), errB().Line.Color)
+	assert.Equal(t, plot.Spaced, plot.TablePlotStyle(rt).Palette)
+}

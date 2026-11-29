@@ -150,3 +150,26 @@ func TestSaveScale(t *testing.T) {
 	require.NoError(t, plt.SaveImage(fn))
 	assert.InDelta(t, 3*base, thumb(), 0.5, "saved at its own scale 3")
 }
+
+// TestPalettes tests the palettes by name, the default palette, and a
+// plot with its own palette.
+func TestPalettes(t *testing.T) {
+	assert.Equal(t, []string{"spaced", "tab10"}, plot.PaletteNames())
+	assert.Equal(t, plot.Tab10Color(11), plot.Palette("").Color(11), "the default palette")
+	assert.Equal(t, plot.Tab10Color(1), plot.Palette("nonesuch").Color(1))
+	assert.Equal(t, plot.SpacedColor(12), plot.Spaced.Color(12))
+
+	plot.Palettes["gray"] = func(idx int) image.Image { return plot.Gray }
+	defer delete(plot.Palettes, "gray")
+	assert.Equal(t, plot.Gray, plot.Palette("gray").Color(3), "an added palette")
+
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	a := NewLine(plt, plot.Data{plot.X: x, plot.Y: x})
+	b := NewLine(plt, plot.Data{plot.X: x, plot.Y: x})
+	b.Styler(func(s *plot.Style) { s.Plot.Palette = plot.Spaced })
+	plt.SetSize(image.Point{200, 100})
+	plt.RenderImage()
+	assert.Equal(t, plot.SpacedColor(0), a.Style.Line.Color)
+	assert.Equal(t, plot.SpacedColor(1), b.Style.Line.Color)
+}

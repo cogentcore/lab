@@ -182,7 +182,7 @@ func (bd *Band) AddLegend(text string) *Band {
 func (bd *Band) Stylers() *plot.Stylers { return &bd.stylers }
 
 func (bd *Band) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	bd.Style.Line.SpacedColor(idx)
+	bd.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&bd.Style)
 	bd.stylers.Run(&bd.Style)
 }

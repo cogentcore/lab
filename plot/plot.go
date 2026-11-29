@@ -109,6 +109,11 @@ type PlotStyle struct { //types:add -setters
 	// is not changed. 0 (the default) uses the global [SaveScale].
 	SaveScale float32
 
+	// Palette is the palette of the colors that the elements of the plot
+	// take in turn, when their colors are not set, as one of the [Palettes]:
+	// the [DefaultPalette] if empty.
+	Palette Palette
+
 	// Legend has the styling properties for the Legend.
 	Legend LegendStyle `display:"add-fields"`
 

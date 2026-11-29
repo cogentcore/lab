@@ -14,6 +14,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"time"
@@ -70,6 +71,10 @@ type Editor struct { //types:add
 	plotWidget        *Plot
 	plotStyleModified map[string]bool
 
+	// palette is the palette of the colors of the columns, from which
+	// they are updated when the palette of the plot style changes.
+	palette plot.Palette
+
 	// columns has the style of each column, by name.
 	columns map[string]*editorColumn
 
@@ -95,6 +100,13 @@ type editorColumn struct {
 
 	// isString is whether the column holds strings.
 	isString bool
+
+	// color is the color of the column, shown by its switch.
+	color image.Image
+
+	// paletteIndex is the index of the color of the column in the palette
+	// of the plot style, or -1 if its color is not from the palette.
+	paletteIndex int
 }
 
 func (pl *Editor) CopyFieldsFrom(frm tree.Node) {
@@ -367,6 +379,7 @@ func (pl *Editor) genPlot() {
 		pl.inPlot = false
 		return
 	}
+	pl.updatePaletteColors()
 	if len(pl.table.Indexes) == 0 {
 		pl.table.Sequential()
 	} else {
@@ -458,8 +471,10 @@ func (pl *Editor) makeColumns(p *tree.Plan) {
 			if !reflectx.KindIsFloat(cl.DataType()) {
 				cidx = &intColorIdx
 			}
-			cst, mods, clr := pl.defaultColumnStyle(cl, cnm == xcol, cidx, &hasSplit, psty)
-			pl.columns[cnm] = &editorColumn{style: cst, mods: mods, isString: cl.IsString()}
+			cst, mods, clr, pidx := pl.defaultColumnStyle(cl, cnm == xcol, cidx, &hasSplit, psty)
+			ec := &editorColumn{style: cst, mods: mods, isString: cl.IsString(), color: clr, paletteIndex: pidx}
+			pl.columns[cnm] = ec
+			pl.palette = pl.PlotStyle.Palette
 			isSplit := cst.Role == plot.Split
 			stys := psty
 			stys.Add(func(s *plot.Style) {
@@ -479,13 +494,13 @@ func (pl *Editor) makeColumns(p *tree.Plan) {
 			tree.AddChild(w, func(w *core.Switch) {
 				w.SetType(core.SwitchCheckbox).SetTooltip("Turn this column on or off")
 				w.Styler(func(s *styles.Style) {
-					s.Color = clr
+					s.Color = ec.color
 				})
 				tree.AddChildInit(w, "stack", func(w *core.Frame) {
 					f := func(name string) {
 						tree.AddChildInit(w, name, func(w *core.Icon) {
 							w.Styler(func(s *styles.Style) {
-								s.Color = clr
+								s.Color = ec.color
 							})
 						})
 					}
@@ -686,7 +701,9 @@ func (pl *Editor) defaultXColumn() (string, int) {
 // plus additional general defaults, returning the initially modified field names.
 // isX is whether the column is the X axis of the plot: only that column has
 // the X role, and other columns of numbers have the Y role.
-func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, hasSplit *bool, psty plot.Stylers) (*plot.Style, map[string]bool, image.Image) {
+// It returns the style, its modified fields, the color of the column, and
+// the index of its color in the palette, or -1 if it is not from the palette.
+func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, hasSplit *bool, psty plot.Stylers) (*plot.Style, map[string]bool, image.Image, int) {
 	cst := &plot.Style{}
 	cst.Defaults()
 	if psty != nil {
@@ -718,6 +735,7 @@ func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, 
 		}
 	}
 	clr := cst.Line.Color
+	pidx := -1
 	ptyp := cst.PlotterOrDefault(isString, &pl.PlotStyle)
 	isBox := ptyp == plots.BoxType || ptyp == plots.XBoxType
 	if isBox && cst.Line.Fill != nil {
@@ -726,7 +744,8 @@ func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, 
 		}
 	} else if clr == colors.Scheme.OnSurface {
 		if cst.Role == plot.Y && !isString {
-			clr = plot.PaletteColor(*colorIdx)
+			pidx = *colorIdx
+			clr = pl.PlotStyle.Palette.Color(pidx)
 			(*colorIdx)++
 			switch {
 			case *hasSplit:
@@ -743,7 +762,35 @@ func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, 
 			}
 		}
 	}
-	return cst, mods, clr
+	return cst, mods, clr, pidx
+}
+
+// paletteFields are the fields of the style of a column that can have
+// the color of the column from the palette.
+var paletteFields = []string{"Line.Color", "Line.Fill", "Point.Color", "Point.Fill"}
+
+// updatePaletteColors updates the colors of the columns from the palette,
+// if the palette of the plot style has changed: the fields of their styles
+// that still have their colors from the palette, and not others set since.
+func (pl *Editor) updatePaletteColors() {
+	if pl.PlotStyle.Palette == pl.palette {
+		return
+	}
+	pl.palette = pl.PlotStyle.Palette
+	for _, ec := range pl.columns {
+		if ec.paletteIndex < 0 {
+			continue
+		}
+		clr := pl.palette.Color(ec.paletteIndex)
+		for _, f := range paletteFields {
+			v := errors.Log1(reflectx.FieldByPath(reflect.ValueOf(ec.style), f))
+			if v.IsValid() && v.Interface() == ec.color {
+				v.Set(reflect.ValueOf(clr))
+			}
+		}
+		ec.color = clr
+	}
+	pl.Restyle()
 }
 
 func (pl *Editor) plotStyleFromTable() {
@@ -774,6 +821,10 @@ func (pl *Editor) plotStyleFromTable() {
 	if pst.PointsOn == plot.Default {
 		pst.PointsOn = plot.Off
 		mods["PointsOn"] = true
+	}
+	if pst.Palette == "" { // many columns: colors without end
+		pst.Palette = plot.Spaced
+		mods["Palette"] = true
 	}
 	if pst.Title == "" && !titleRole {
 		pst.Title = metadata.Name(pl.table)

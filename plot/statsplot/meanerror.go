@@ -148,7 +148,7 @@ func (me *MeanError) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 		xcol, _ = column(dt, me.X)
 		isBar = isBar || xcol.IsString()
 	}
-	b := newBuilder(dir, "MeanError", len(xs))
+	b := newBuilder(dir, "MeanError", len(xs), dt)
 	xname := me.X
 	if xname == "" {
 		xname = "All"
@@ -171,7 +171,7 @@ func (me *MeanError) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 			return nil, err
 		}
 		for si, sp := range splits {
-			clr := seriesColor(series)
+			clr := b.color(series)
 			series++
 			name := colName(string(vn), sp.name)
 			mc := b.floats(name, func(s *plot.Style) {

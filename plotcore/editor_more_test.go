@@ -389,6 +389,24 @@ func TestPlotterChooser(t *testing.T) {
 	}))
 }
 
+// TestPaletteChooser tests the chooser of the palette of a plot style,
+// which has the default and the names of all of the palettes.
+func TestPaletteChooser(t *testing.T) {
+	b := core.NewBody()
+	pal := plot.Spaced
+	w := core.NewValue(&pal, "", b)
+	pc, ok := w.(*PaletteChooser)
+	require.True(t, ok)
+	core.RenderImage(b, core.Locked(b, func() {
+		require.Len(t, pc.Items, len(plot.Palettes)+1, "the default and all of the palettes")
+		assert.Equal(t, plot.Palette(""), pc.Items[0].Value)
+		assert.Equal(t, plot.Spaced, pc.CurrentItem.Value)
+		pc.SetCurrentIndex(len(pc.Items) - 1)
+		pc.SendChange()
+		assert.Equal(t, plot.Tab10, pal)
+	}))
+}
+
 // TestColorMapName tests that the color map of the color axis style
 // is edited with a color map button.
 func TestColorMapName(t *testing.T) {
@@ -635,7 +653,7 @@ func TestEditorPlotStylePlotter(t *testing.T) {
 		bar, ok := pl.plot.Plotters[0].(*plots.Bar)
 		require.True(t, ok, "a bar plot")
 		bar.ApplyStyle(&pl.plot.Style, 0)
-		assert.Equal(t, plot.PaletteColor(1), bar.Style.Line.Color)
+		assert.Equal(t, plot.SpacedColor(1), bar.Style.Line.Color)
 		assert.Equal(t, bar.Style.Line.Color, bar.Style.Line.Fill)
 	}))
 }
@@ -738,5 +756,32 @@ func TestEditorTitleRole(t *testing.T) {
 	pl.SetTable(dt)
 	core.RenderImage(b, core.Locked(b, func() {
 		assert.Equal(t, "Squares", pl.PlotStyle.Title)
+	}))
+}
+
+// TestEditorPalette tests that the editor colors the columns with the
+// Spaced palette by default, unless the table sets the palette, and
+// with the palette set in its plot style.
+func TestEditorPalette(t *testing.T) {
+	b := core.NewBody()
+	pl := NewEditor(b)
+	pl.SetTable(newPlotTable("Palette"))
+	core.RenderImage(b, core.Locked(b, func() {
+		assert.Equal(t, plot.Spaced, pl.PlotStyle.Palette)
+		assert.Equal(t, plot.SpacedColor(1), columnStyle(pl, "Y2").Line.Color)
+		pl.PlotStyle.Palette = plot.Tab10
+		pl.plotStyleModified["Palette"] = true
+		pl.UpdatePlot()
+		assert.Equal(t, plot.Tab10Color(1), columnStyle(pl, "Y2").Line.Color)
+		assert.Equal(t, plot.Tab10, plot.TablePlotStyle(pl.table).Palette, "in the stylers of the table")
+	}))
+
+	b = core.NewBody()
+	pl = NewEditor(b)
+	dt := newPlotTable("Table palette")
+	plot.SetFirstStyler(dt.Columns.Values[0], func(s *plot.Style) { s.Plot.Palette = plot.Tab10 })
+	pl.SetTable(dt)
+	core.RenderImage(b, core.Locked(b, func() {
+		assert.Equal(t, plot.Tab10, pl.PlotStyle.Palette)
 	}))
 }

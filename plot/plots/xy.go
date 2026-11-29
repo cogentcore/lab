@@ -144,8 +144,8 @@ func (ln *XY) AddLegend(text string) *XY {
 func (ln *XY) Stylers() *plot.Stylers { return &ln.stylers }
 
 func (ln *XY) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	ln.Style.Line.SpacedColor(idx)
-	ln.Style.Point.SpacedColor(idx)
+	ln.Style.Line.SetPaletteColor(ps, idx)
+	ln.Style.Point.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&ln.Style)
 	ln.stylers.Run(&ln.Style)
 }

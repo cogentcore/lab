@@ -59,19 +59,19 @@ func (ls *LineStyle) NegativeXOn(ps *PlotStyle) bool {
 	return ls.NegativeX == On
 }
 
-// SpacedColor sets the Color to the color of the [Palette] of the given
-// index (see [PaletteColor]), if it still has the initial OnSurface default.
-func (ls *LineStyle) SpacedColor(idx int) {
+// SetPaletteColor sets the Color to the color of the given index in the
+// [PlotStyle.Palette], if it still has the initial OnSurface default.
+func (ls *LineStyle) SetPaletteColor(ps *PlotStyle, idx int) {
 	if ls.Color == colors.Scheme.OnSurface {
-		ls.Color = PaletteColor(idx)
+		ls.Color = ps.Palette.Color(idx)
 	}
 }
 
-// SpacedFill sets the Fill to the color of the [Palette] of the given
-// index (see [PaletteColor]), if it still has the initial nil default.
-func (ls *LineStyle) SpacedFill(idx int) {
+// SetPaletteFill sets the Fill to the color of the given index in the
+// [PlotStyle.Palette], if it still has the initial nil default.
+func (ls *LineStyle) SetPaletteFill(ps *PlotStyle, idx int) {
 	if ls.Fill == nil {
-		ls.Fill = PaletteColor(idx)
+		ls.Fill = ps.Palette.Color(idx)
 	}
 }
 

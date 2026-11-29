@@ -138,7 +138,7 @@ func (bx *Box) AddLegend(text string) *Box {
 func (bx *Box) Stylers() *plot.Stylers { return &bx.stylers }
 
 func (bx *Box) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	bx.Style.Line.SpacedFill(idx)
+	bx.Style.Line.SetPaletteFill(ps, idx)
 	ps.SetElementStyle(&bx.Style)
 	bx.stylers.Run(&bx.Style)
 }
