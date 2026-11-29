@@ -72,6 +72,27 @@ func TestPaletteLegend(t *testing.T) {
 	imagex.Assert(t, plt.RenderImage(), "palette-legend")
 }
 
+// TestPaletteBand tests that an error band (with Center values) takes the
+// color of the line before it, and a band of edges takes the next color.
+func TestPaletteBand(t *testing.T) {
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	y := tensor.NewFloat64FromValues(1, 3, 2)
+	se := tensor.NewFloat64FromValues(0.2, 0.3, 0.2)
+	a := NewLine(plt, plot.Data{plot.X: x, plot.Y: y}).AddLegend("a")
+	ba := NewBand(plt, plot.Data{plot.X: x, plot.Y: y, plot.High: se})
+	b := NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).AddLegend("b")
+	bb := NewBand(plt, plot.Data{plot.X: x, plot.Y: x, plot.High: se})
+	area := NewBand(plt, plot.Data{plot.X: x, plot.High: y})
+	plt.RenderImage()
+	assert.Equal(t, plot.Blue, a.Style.Line.Color)
+	assert.Equal(t, plot.Blue, ba.Style.Line.Color, "the error band of a")
+	assert.Equal(t, plot.Orange, b.Style.Line.Color)
+	assert.Equal(t, plot.Orange, bb.Style.Line.Color, "the error band of b")
+	assert.Equal(t, plot.Green, area.Style.Line.Color, "a band of edges")
+	assert.Len(t, plt.Legend.Entries, 2)
+}
+
 // TestLegendInPlot tests that a legend with an offset larger than the
 // plot is kept within it.
 func TestLegendInPlot(t *testing.T) {

@@ -352,10 +352,17 @@ func (bd *Band) Thumbnail(plt *plot.Plot) {
 	pc.Fill.Color = nil
 }
 
-// PaletteUse returns that the Band takes the next color of the palette, unless its colors are set (see [plot.PaletteUser]).
+// PaletteUse returns that the Band takes the next color of the palette,
+// unless its colors are set, or the color of the element before it if it
+// is a vertical band with Center values, as an error band of a line goes
+// with the line, as the error bars of a line do; a violin body (Horizontal)
+// takes the next color (see [plot.PaletteUser]).
 func (bd *Band) PaletteUse(st *plot.Style) plot.PaletteUses {
-	if st.HasLineColor() && st.Line.Fill != nil {
+	switch {
+	case st.HasLineColor() && st.Line.Fill != nil:
 		return plot.PaletteNone
+	case bd.Center != nil && !bd.Horizontal:
+		return plot.PaletteSame
 	}
 	return plot.PaletteNext
 }
