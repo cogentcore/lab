@@ -171,7 +171,7 @@ func (me *MeanError) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 			return nil, err
 		}
 		for si, sp := range splits {
-			clr := b.color(series)
+			clr := b.color(series, len(valNames)*len(splits))
 			series++
 			name := colName(string(vn), sp.name)
 			mc := b.floats(name, func(s *plot.Style) {

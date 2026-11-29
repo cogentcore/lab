@@ -400,11 +400,11 @@ func TestLinePointStyles(t *testing.T) {
 	var ls LineStyle
 	ls.Defaults()
 	ls.SetPaletteColor(&pst, 2)
-	assert.Equal(t, Tab10Color(2), ls.Color, "the default palette")
+	assert.Equal(t, Tab10Color(2, 0), ls.Color, "the default palette")
 	assert.False(t, ls.HasFill())
 	pst.Palette = Spaced
 	ls.SetPaletteFill(&pst, 3)
-	assert.Equal(t, SpacedColor(3), ls.Fill)
+	assert.Equal(t, SpacedColor(3, 0), ls.Fill)
 	assert.True(t, ls.HasFill())
 	ls.Fill = colors.Uniform(colors.Transparent)
 	assert.False(t, ls.HasFill())
@@ -422,8 +422,8 @@ func TestLinePointStyles(t *testing.T) {
 	var ps PointStyle
 	ps.Defaults()
 	ps.SetPaletteColor(&pst, 1)
-	assert.Equal(t, SpacedColor(1), ps.Color)
-	assert.Equal(t, SpacedColor(1), ps.Fill)
+	assert.Equal(t, SpacedColor(1, 0), ps.Color)
+	assert.Equal(t, SpacedColor(1, 0), ps.Fill)
 	assert.True(t, ps.IsOn(pt))
 	ps.On = Off
 	assert.False(t, ps.IsOn(pt))

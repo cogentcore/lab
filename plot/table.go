@@ -293,6 +293,13 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 			gp   tensor.Tensor
 		}
 		mainClr := map[mainGroup]image.Image{}
+		nmain := 0
+		for _, pt := range ptrs {
+			if pt.main == nil {
+				nmain++
+			}
+		}
+		ncolor := len(gps) * nmain // the number of palette colors
 		for _, pt := range ptrs {
 			for _, gp := range gps {
 				nd := Data{}
@@ -305,7 +312,7 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 				if pt.main != nil {
 					npt.clr = mainClr[mainGroup{pt.main, gp}]
 				} else {
-					npt.clr = psty.Palette.Color(idx)
+					npt.clr = psty.Palette.Color(idx, ncolor)
 					mainClr[mainGroup{pt, gp}] = npt.clr
 					idx++
 				}
@@ -320,6 +327,12 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 	var barCols []int             // column indexes of bar plots
 	var barPlots []int            // plotter indexes of bar plots
 	plotIndex := map[*pitem]int{} // the plotter index of each main item
+	nmain := 0                    // the number of main items, of palette colors
+	for _, pt := range ptrs {
+		if pt.main == nil {
+			nmain++
+		}
+	}
 	for _, pt := range ptrs {
 		pl := pt.pt.New(plt, pt.data)
 		if reflectx.IsNil(reflect.ValueOf(pl)) {
@@ -344,7 +357,7 @@ func NewTablePlot(dt *table.Table) (*Plot, error) {
 			// a secondary plotter has the color of the main one of its group
 			clr := csty[pt.main.ci].Line.Color
 			if clr == colors.Scheme.OnSurface {
-				clr = psty.Palette.Color(plotIndex[pt.main])
+				clr = psty.Palette.Color(plotIndex[pt.main], nmain)
 			}
 			pl.Stylers().Add(func(s *Style) {
 				s.Line.Color = clr

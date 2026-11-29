@@ -15,7 +15,7 @@ plots.NewLine(plt, #rand(10)#)
 plots.NewLine(plt, #-rand(10)#)
 ```
 
-Each line takes the next color of the palette of the plot, which is the standard `tab10` palette of matplotlib and other plotting systems by default ([[doc:plot.DefaultPalette]]), whose colors also have names, such as `plot.Blue` and `plot.Gray`. The palette is set by name in `PlotStyle.Palette` (as in `s.Plot.Palette = plot.Spaced`), from the registered [[doc:plot.Palettes]], which are `tab10` and `spaced` (colors spaced around the color wheel, without end, as in the [[plot editor]]), and to which others can be added. The setters of the plot set its title and the labels of its axes, and `AddLegend` adds a line (or other element) to the legend:
+Each line takes the next color of the palette of the plot, which is the standard `tab10` palette of matplotlib and other plotting systems by default ([[doc:plot.DefaultPalette]]), whose colors also have names, such as `plot.Blue` and `plot.Gray`. The palette is set by name in `PlotStyle.Palette` (as in `s.Plot.Palette = plot.Spaced`), from the registered [[doc:plot.Palettes]], which are `tab10`, `spaced` (colors spaced around the color wheel, without end, as in the [[plot editor]]), and the color maps (such as `Viridis`), whose colors are spread evenly over the map for the number of lines (or other elements), and to which others can be added. The setters of the plot set its title and the labels of its axes, and `AddLegend` adds a line (or other element) to the legend:
 
 ```Goal
 plt := lab.NewPlot(b).SetTitle("Random walks").SetXLabel("Step").SetYLabel("Position")

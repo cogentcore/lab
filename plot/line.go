@@ -63,7 +63,7 @@ func (ls *LineStyle) NegativeXOn(ps *PlotStyle) bool {
 // [PlotStyle.Palette], if it still has the initial OnSurface default.
 func (ls *LineStyle) SetPaletteColor(ps *PlotStyle, idx int) {
 	if ls.Color == colors.Scheme.OnSurface {
-		ls.Color = ps.Palette.Color(idx)
+		ls.Color = ps.PaletteColor(idx)
 	}
 }
 
@@ -71,7 +71,7 @@ func (ls *LineStyle) SetPaletteColor(ps *PlotStyle, idx int) {
 // [PlotStyle.Palette], if it still has the initial nil default.
 func (ls *LineStyle) SetPaletteFill(ps *PlotStyle, idx int) {
 	if ls.Fill == nil {
-		ls.Fill = ps.Palette.Color(idx)
+		ls.Fill = ps.PaletteColor(idx)
 	}
 }
 

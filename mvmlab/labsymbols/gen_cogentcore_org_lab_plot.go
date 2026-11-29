@@ -83,6 +83,7 @@ var _ = register(func() {
 			"LogTicks":           reflect.ValueOf((*p_cogentcore_org_lab_plot.LogTicks)(nil)),
 			"LongDashed":         reflect.ValueOf(&p_cogentcore_org_lab_plot.LongDashed),
 			"Low":                reflect.ValueOf(p_cogentcore_org_lab_plot.Low),
+			"MapPalette":         reflect.ValueOf(p_cogentcore_org_lab_plot.MapPalette),
 			"Mark":               reflect.ValueOf(p_cogentcore_org_lab_plot.Mark),
 			"MidStep":            reflect.ValueOf(p_cogentcore_org_lab_plot.MidStep),
 			"MustCopyRole":       reflect.ValueOf(p_cogentcore_org_lab_plot.MustCopyRole),

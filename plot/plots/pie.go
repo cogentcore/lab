@@ -182,7 +182,7 @@ func (pe *Pie) wedgeColor(plt *plot.Plot, i int) image.Image {
 	if pe.Color != nil {
 		return plt.ColorAxis.Uniform(pe.Color[i])
 	}
-	return plt.Style.Palette.Color(i)
+	return plt.Style.Palette.Color(i, len(pe.Values))
 }
 
 // point returns the point on the circle of the given radius at the given
@@ -326,7 +326,7 @@ func (pe *Pie) Thumbnail(plt *plot.Plot) {
 		pc.LineTo(s.X, s.Y)
 		pc.ArcTo(r, r, 0, large, ppath.Clockwise, e.X, e.Y)
 		pc.Close()
-		pc.Fill.Color = plt.Style.Palette.Color(i)
+		pc.Fill.Color = plt.Style.Palette.Color(i, 3)
 		pc.Stroke.Color = nil
 		pc.Draw()
 		a += span

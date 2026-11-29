@@ -11,12 +11,16 @@ import (
 	"slices"
 
 	"cogentcore.org/core/colors"
+	"cogentcore.org/core/colors/colormap"
 )
 
 // Palette is the name of a palette of colors in [Palettes], which the
 // elements of a plot take in turn, when their colors are not set: each
 // line, bar, etc. takes the next one (see [PaletteUser]). It is set in
-// [PlotStyle.Palette], where empty is the [DefaultPalette].
+// [PlotStyle.Palette], where empty is the [DefaultPalette]. The color
+// maps of [colormap.AvailableMaps] (other than those that go to white,
+// which would not show on the background) are also palettes, by their
+// names (e.g., "Viridis"), whose colors are spread evenly over the map.
 type Palette string
 
 const (
@@ -35,11 +39,37 @@ const (
 var DefaultPalette = Tab10
 
 // Palettes are the palettes that can be used for plots, by name, as
-// functions that return the color of a given index, starting at 0, for
-// any index. Other palettes can be added.
-var Palettes = map[string]func(idx int) image.Image{
+// functions that return the color of a given index, starting at 0, of
+// the given number of elements that take colors from the palette, which
+// a palette can use to spread its colors over them (as [MapPalette] does)
+// or ignore (as [Tab10] and [Spaced] do). The index can be n or more,
+// when n is not known. Other palettes can be added.
+var Palettes = map[string]func(idx, n int) image.Image{
 	string(Tab10):  Tab10Color,
 	string(Spaced): SpacedColor,
+}
+
+// lightMaps are the color maps that go to white, which are not palettes.
+var lightMaps = []string{"BlueWhiteRed", "DarkLight", "DarkLightDark", "LightDarkLight"}
+
+func init() {
+	for nm, cm := range colormap.AvailableMaps {
+		if !slices.Contains(lightMaps, nm) {
+			Palettes[nm] = MapPalette(cm)
+		}
+	}
+}
+
+// MapPalette returns a palette of the colors of the given color map,
+// spread evenly over it: the color of index i of n is that of the map at
+// i/(n-1), so that the first is at the start and the last at the end.
+func MapPalette(cm *colormap.Map) func(idx, n int) image.Image {
+	return func(idx, n int) image.Image {
+		if n <= 1 {
+			return colors.Uniform(cm.Map(0))
+		}
+		return colors.Uniform(cm.Map(float32(idx) / float32(n-1)))
+	}
 }
 
 // PaletteNames returns the names of the [Palettes], sorted.
@@ -47,17 +77,18 @@ func PaletteNames() []string {
 	return slices.Sorted(maps.Keys(Palettes))
 }
 
-// Color returns the color of the given index in the palette, which is
-// the [DefaultPalette] if it is empty, and [Tab10] if it is not one of the
-// [Palettes].
-func (p Palette) Color(idx int) image.Image {
+// Color returns the color of the given index in the palette, of the
+// given number of elements that take colors from it (see [Palettes]). The
+// palette is the [DefaultPalette] if it is empty, and [Tab10] if it is
+// not one of the [Palettes].
+func (p Palette) Color(idx, n int) image.Image {
 	if p == "" {
 		p = DefaultPalette
 	}
 	if f, ok := Palettes[string(p)]; ok {
-		return f(idx)
+		return f(idx, n)
 	}
-	return Tab10Color(idx)
+	return Tab10Color(idx, n)
 }
 
 // Tab10Colors are the colors of the [Tab10] palette.
@@ -90,14 +121,14 @@ var (
 )
 
 // Tab10Color returns the color of the given index in the [Tab10] palette,
-// wrapping around at its end.
-func Tab10Color(idx int) image.Image {
+// wrapping around at its end, for any number of elements n.
+func Tab10Color(idx, n int) image.Image {
 	return colors.Uniform(Tab10Colors[idx%len(Tab10Colors)])
 }
 
 // SpacedColor returns the color of the given index in the [Spaced]
-// palette ([colors.Spaced]).
-func SpacedColor(idx int) image.Image {
+// palette ([colors.Spaced]), for any number of elements n.
+func SpacedColor(idx, n int) image.Image {
 	return colors.Uniform(colors.Spaced(idx))
 }
 
@@ -133,8 +164,9 @@ type PaletteUser interface {
 }
 
 // paletteIndexes returns the indexes in the palette of the colors of the
-// given plotters, with the given styles (see [PaletteUser]).
-func paletteIndexes(plts []Plotter, styles []*Style) []int {
+// given plotters, with the given styles (see [PaletteUser]), and the number
+// of colors that they take.
+func paletteIndexes(plts []Plotter, styles []*Style) ([]int, int) {
 	idxs := make([]int, len(plts))
 	ci := -1
 	for i, p := range plts {
@@ -150,7 +182,14 @@ func paletteIndexes(plts []Plotter, styles []*Style) []int {
 			idxs[i] = max(ci, 0)
 		}
 	}
-	return idxs
+	return idxs, ci + 1
+}
+
+// PaletteColor returns the color of the given index in the [PlotStyle.Palette],
+// of the number of colors that the elements of the plot take, as set when
+// the plot is styled, or of the index + 1 if that is more.
+func (ps *PlotStyle) PaletteColor(idx int) image.Image {
+	return ps.Palette.Color(idx, max(ps.paletteN, idx+1))
 }
 
 // HasLineColor returns whether the color of the lines is set in the style,

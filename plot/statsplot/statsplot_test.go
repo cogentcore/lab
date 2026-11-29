@@ -195,11 +195,11 @@ func TestPalette(t *testing.T) {
 		stl.Run(st)
 		return st
 	}
-	assert.Equal(t, plot.Tab10Color(1), errB().Line.Color, "the default palette")
+	assert.Equal(t, plot.Tab10Color(1, 0), errB().Line.Color, "the default palette")
 
 	plot.Styler(dt.Columns.Values[0], func(s *plot.Style) { s.Plot.Palette = plot.Spaced })
 	rt, err = me.Table(dir, dt)
 	require.NoError(t, err)
-	assert.Equal(t, plot.SpacedColor(1), errB().Line.Color)
+	assert.Equal(t, plot.SpacedColor(1, 0), errB().Line.Color)
 	assert.Equal(t, plot.Spaced, plot.TablePlotStyle(rt).Palette)
 }

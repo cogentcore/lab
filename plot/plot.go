@@ -114,6 +114,10 @@ type PlotStyle struct { //types:add -setters
 	// the [DefaultPalette] if empty.
 	Palette Palette
 
+	// paletteN is the number of colors of the palette that the elements
+	// of the plot take, set when the plot is styled (see [PlotStyle.PaletteColor]).
+	paletteN int
+
 	// Legend has the styling properties for the Legend.
 	Legend LegendStyle `display:"add-fields"`
 
@@ -480,7 +484,8 @@ func (pt *Plot) applyStyle() {
 		pt.Y.Label.Text = pt.Style.YAxisLabel
 	}
 	// then apply to elements, with their colors from the palette
-	pidxs := paletteIndexes(pt.Plotters, pstyles)
+	pidxs, pn := paletteIndexes(pt.Plotters, pstyles)
+	pt.Style.paletteN = pn
 	for i, plt := range pt.Plotters {
 		plt.ApplyStyle(&pt.Style, pidxs[i])
 	}

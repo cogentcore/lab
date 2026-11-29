@@ -6,6 +6,7 @@ package plotcore
 
 import (
 	"cogentcore.org/core/colors"
+	"cogentcore.org/core/colors/colormap"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/tree"
 	"fmt"
@@ -653,7 +654,7 @@ func TestEditorPlotStylePlotter(t *testing.T) {
 		bar, ok := pl.plot.Plotters[0].(*plots.Bar)
 		require.True(t, ok, "a bar plot")
 		bar.ApplyStyle(&pl.plot.Style, 0)
-		assert.Equal(t, plot.SpacedColor(1), bar.Style.Line.Color)
+		assert.Equal(t, plot.SpacedColor(1, 0), bar.Style.Line.Color)
 		assert.Equal(t, bar.Style.Line.Color, bar.Style.Line.Fill)
 	}))
 }
@@ -768,12 +769,19 @@ func TestEditorPalette(t *testing.T) {
 	pl.SetTable(newPlotTable("Palette"))
 	core.RenderImage(b, core.Locked(b, func() {
 		assert.Equal(t, plot.Spaced, pl.PlotStyle.Palette)
-		assert.Equal(t, plot.SpacedColor(1), columnStyle(pl, "Y2").Line.Color)
+		assert.Equal(t, plot.SpacedColor(1, 0), columnStyle(pl, "Y2").Line.Color)
 		pl.PlotStyle.Palette = plot.Tab10
 		pl.plotStyleModified["Palette"] = true
 		pl.UpdatePlot()
-		assert.Equal(t, plot.Tab10Color(1), columnStyle(pl, "Y2").Line.Color)
+		assert.Equal(t, plot.Tab10Color(1, 0), columnStyle(pl, "Y2").Line.Color)
 		assert.Equal(t, plot.Tab10, plot.TablePlotStyle(pl.table).Palette, "in the stylers of the table")
+
+		// a color map palette spreads its colors over the 2 columns of numbers
+		pl.PlotStyle.Palette = "Viridis"
+		pl.UpdatePlot()
+		vir := colormap.AvailableMaps["Viridis"]
+		assert.Equal(t, colors.Uniform(vir.Map(0)), columnStyle(pl, "Y1").Line.Color)
+		assert.Equal(t, colors.Uniform(vir.Map(1)), columnStyle(pl, "Y2").Line.Color)
 	}))
 
 	b = core.NewBody()

@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/colors"
+	"cogentcore.org/core/colors/colormap"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/tensor"
 	"github.com/stretchr/testify/assert"
@@ -154,14 +156,17 @@ func TestSaveScale(t *testing.T) {
 // TestPalettes tests the palettes by name, the default palette, and a
 // plot with its own palette.
 func TestPalettes(t *testing.T) {
-	assert.Equal(t, []string{"spaced", "tab10"}, plot.PaletteNames())
-	assert.Equal(t, plot.Tab10Color(11), plot.Palette("").Color(11), "the default palette")
-	assert.Equal(t, plot.Tab10Color(1), plot.Palette("nonesuch").Color(1))
-	assert.Equal(t, plot.SpacedColor(12), plot.Spaced.Color(12))
+	names := plot.PaletteNames()
+	assert.Contains(t, names, "Viridis", "a color map")
+	assert.NotContains(t, names, "DarkLight", "no map that goes to white")
+	assert.Equal(t, []string{"spaced", "tab10"}, names[len(names)-2:])
+	assert.Equal(t, plot.Tab10Color(11, 0), plot.Palette("").Color(11, 0), "the default palette")
+	assert.Equal(t, plot.Tab10Color(1, 0), plot.Palette("nonesuch").Color(1, 0))
+	assert.Equal(t, plot.SpacedColor(12, 0), plot.Spaced.Color(12, 0))
 
-	plot.Palettes["gray"] = func(idx int) image.Image { return plot.Gray }
+	plot.Palettes["gray"] = func(idx, n int) image.Image { return plot.Gray }
 	defer delete(plot.Palettes, "gray")
-	assert.Equal(t, plot.Gray, plot.Palette("gray").Color(3), "an added palette")
+	assert.Equal(t, plot.Gray, plot.Palette("gray").Color(3, 0), "an added palette")
 
 	plt := plot.New()
 	x := tensor.NewFloat64FromValues(1, 2, 3)
@@ -170,6 +175,31 @@ func TestPalettes(t *testing.T) {
 	b.Styler(func(s *plot.Style) { s.Plot.Palette = plot.Spaced })
 	plt.SetSize(image.Point{200, 100})
 	plt.RenderImage()
-	assert.Equal(t, plot.SpacedColor(0), a.Style.Line.Color)
-	assert.Equal(t, plot.SpacedColor(1), b.Style.Line.Color)
+	assert.Equal(t, plot.SpacedColor(0, 0), a.Style.Line.Color)
+	assert.Equal(t, plot.SpacedColor(1, 0), b.Style.Line.Color)
+}
+
+// TestMapPalette tests that the colors of a color map palette are spread
+// evenly over the map, for the number of elements that take them.
+func TestMapPalette(t *testing.T) {
+	vir := colormap.AvailableMaps["Viridis"]
+	pal := plot.Palette("Viridis")
+	assert.Equal(t, colors.Uniform(vir.Map(0)), pal.Color(0, 1), "one element")
+	assert.Equal(t, colors.Uniform(vir.Map(1)), pal.Color(4, 5), "the last at the end")
+	assert.Equal(t, colors.Uniform(vir.Map(0.25)), pal.Color(1, 5))
+
+	plt := plot.New()
+	x := tensor.NewFloat64FromValues(1, 2, 3)
+	var lines []*XY
+	for range 3 {
+		lines = append(lines, NewLine(plt, plot.Data{plot.X: x, plot.Y: x}))
+	}
+	// a reference line takes no color, so there are 3 colors
+	NewLine(plt, plot.Data{plot.X: x, plot.Y: x}).Styler(func(s *plot.Style) { s.Line.Color = plot.Gray })
+	lines[0].Styler(func(s *plot.Style) { s.Plot.Palette = "Viridis" })
+	plt.SetSize(image.Point{200, 100})
+	plt.RenderImage()
+	for i, v := range []float32{0, 0.5, 1} {
+		assert.Equal(t, colors.Uniform(vir.Map(v)), lines[i].Style.Line.Color)
+	}
 }

@@ -59,10 +59,10 @@ func (ps *PointStyle) Defaults() {
 // default.
 func (pts *PointStyle) SetPaletteColor(ps *PlotStyle, idx int) {
 	if pts.Color == colors.Scheme.OnSurface {
-		pts.Color = ps.Palette.Color(idx)
+		pts.Color = ps.PaletteColor(idx)
 	}
 	if pts.Fill == colors.Scheme.OnSurface {
-		pts.Fill = ps.Palette.Color(idx)
+		pts.Fill = ps.PaletteColor(idx)
 	}
 }
 

@@ -75,6 +75,10 @@ type Editor struct { //types:add
 	// they are updated when the palette of the plot style changes.
 	palette plot.Palette
 
+	// paletteN is the number of colors of the palette that the columns
+	// take (see [plot.Palettes]).
+	paletteN int
+
 	// columns has the style of each column, by name.
 	columns map[string]*editorColumn
 
@@ -463,6 +467,12 @@ func (pl *Editor) makeColumns(p *tree.Plan) {
 	})
 	xcol, nfloat := pl.defaultXColumn()
 	intColorIdx := nfloat // the colors of floats are the same as without ints
+	pl.paletteN = 0       // the number of palette colors: numbers other than x
+	for ci, cl := range pl.table.Columns.Values {
+		if !cl.IsString() && pl.table.Columns.Keys[ci] != xcol {
+			pl.paletteN++
+		}
+	}
 	for ci, cl := range pl.table.Columns.Values {
 		cnm := pl.table.Columns.Keys[ci]
 		tree.AddAt(p, cnm, func(w *core.Frame) {
@@ -745,7 +755,7 @@ func (pl *Editor) defaultColumnStyle(cl tensor.Values, isX bool, colorIdx *int, 
 	} else if clr == colors.Scheme.OnSurface {
 		if cst.Role == plot.Y && !isString {
 			pidx = *colorIdx
-			clr = pl.PlotStyle.Palette.Color(pidx)
+			clr = pl.PlotStyle.Palette.Color(pidx, pl.paletteN)
 			(*colorIdx)++
 			switch {
 			case *hasSplit:
@@ -781,7 +791,7 @@ func (pl *Editor) updatePaletteColors() {
 		if ec.paletteIndex < 0 {
 			continue
 		}
-		clr := pl.palette.Color(ec.paletteIndex)
+		clr := pl.palette.Color(ec.paletteIndex, pl.paletteN)
 		for _, f := range paletteFields {
 			v := errors.Log1(reflectx.FieldByPath(reflect.ValueOf(ec.style), f))
 			if v.IsValid() && v.Interface() == ec.color {

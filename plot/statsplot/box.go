@@ -211,7 +211,7 @@ func (bx *Box) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, error) 
 	}
 	b := newBuilder(dir, "Box", nrows, dt)
 	for si, sp := range bd.splits {
-		clr := b.color(si)
+		clr := b.color(si, len(bd.splits))
 		prefix := colName(string(bx.Value), sp.name)
 		bd.boxColumns(b, si, bss[si], prefix, func(s *plot.Style) {
 			s.Line.Fill = clr
@@ -290,7 +290,7 @@ func (vl *Violin) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, erro
 	b := newBuilder(dir, "Violin", ncat*(np+1), dt) // NaN rows between violins
 	halfWidth := 0.45 * plot.BarSeriesWidth(nsp)
 	for si, sp := range bd.splits {
-		clr := b.color(si)
+		clr := b.color(si, len(bd.splits))
 		prefix := colName(string(vl.Value), sp.name)
 		gp := colName(prefix, "Violin")
 		vx := b.floats(colName(gp, "X"), func(s *plot.Style) {
