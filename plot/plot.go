@@ -102,6 +102,13 @@ type PlotStyle struct { //types:add -setters
 	// documents or other cases where the overall plot size will be small.
 	Scale float32 `default:"1,2"`
 
+	// SaveScale multiplies the Scale of the plot when it is saved with
+	// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
+	// bigger relative to its size, for an image that is shrunk, as for a
+	// publication (2 is good for that). The plot as shown, or in a PDF,
+	// is not changed. 0 (the default) uses the global [SaveScale].
+	SaveScale float32
+
 	// Legend has the styling properties for the Legend.
 	Legend LegendStyle `display:"add-fields"`
 
@@ -290,7 +297,7 @@ type Plot struct {
 	// unitContext is current unit context, only valid during rendering.
 	unitContext *units.Context
 
-	// saving is whether the plot is being saved, with [SaveScale].
+	// saving is whether the plot is being saved, with [PlotStyle.SaveScale].
 	saving bool
 
 	// bounds is the stack of the boxes pushed with [Plot.PushBounds],
@@ -329,15 +336,15 @@ func (pt *Plot) SetSize(sz image.Point) {
 	pt.PaintBox.Max = sz
 }
 
-// SaveScale multiplies the [PlotStyle.Scale] of a plot that is saved
-// with [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
+// SaveScale is the default [PlotStyle.SaveScale] for all plots, which
+// multiplies the [PlotStyle.Scale] of a plot that is saved with
+// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
 // bigger relative to its size, for an image that is shrunk, as for a
 // publication (2 is good for that). The plot as shown, or in a PDF, is
 // not changed.
 var SaveScale float32 = 1
 
-// SetSaveScale sets the [SaveScale], as from interpreted code, which can
-// not assign package variables of basic types yet.
+// SetSaveScale sets the global [SaveScale].
 func SetSaveScale(scale float32) {
 	SaveScale = scale
 }
@@ -400,7 +407,7 @@ func (pt *Plot) withSize(size []int, f func()) {
 }
 
 // withSaveScale calls the given function with the plot scaled by
-// [SaveScale], as for saving it.
+// its [PlotStyle.SaveScale], as for saving it.
 func (pt *Plot) withSaveScale(f func()) {
 	pt.saving = true
 	pt.unitContext = nil
@@ -421,10 +428,19 @@ func (pt *Plot) UnitContext() *units.Context {
 	*uc = pt.Painter.UnitContext
 	uc.DPI *= pt.Style.Scale
 	if pt.saving {
-		uc.DPI *= SaveScale
+		uc.DPI *= pt.Style.saveScale()
 	}
 	pt.unitContext = uc
 	return uc
+}
+
+// saveScale returns the [PlotStyle.SaveScale], or the global [SaveScale]
+// if it is 0.
+func (ps *PlotStyle) saveScale() float32 {
+	if ps.SaveScale > 0 {
+		return ps.SaveScale
+	}
+	return SaveScale
 }
 
 // applyStyle applies all the style parameters

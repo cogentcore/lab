@@ -38,7 +38,7 @@ func (pt *Plot) RenderSVG() []byte {
 
 // SaveImage renders the plot to an image and saves it to given filename,
 // using the filename extension to determine the file type, scaled by
-// [SaveScale]. The optional
+// [PlotStyle.SaveScale]. The optional
 // size is the width and height of the image, as in
 // plt.SaveImage("plot.png", 1200, 900); otherwise it is the size of the
 // plot, or the [DefaultSize] if it has none, as when its widget has not

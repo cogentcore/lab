@@ -144,4 +144,9 @@ func TestSaveScale(t *testing.T) {
 	assert.InDelta(t, 2*base, thumb(), 0.5, "saved at scale 2")
 	plt.RenderImage()
 	assert.InDelta(t, base, thumb(), 0.5, "rendered at scale 1 after")
+
+	// a plot's own SaveScale overrides the global one
+	plt.Plotters[0].Stylers().Add(func(s *plot.Style) { s.Plot.SaveScale = 3 })
+	require.NoError(t, plt.SaveImage(fn))
+	assert.InDelta(t, 3*base, thumb(), 0.5, "saved at its own scale 3")
 }
