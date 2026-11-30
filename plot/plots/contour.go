@@ -155,6 +155,12 @@ func (ct *Contour) Styler(f func(s *plot.Style)) *Contour {
 	return ct
 }
 
+// AddLegend adds the Contour to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (ct *Contour) AddLegend(text string) *Contour {
+	return ct.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (ct *Contour) Stylers() *plot.Stylers { return &ct.stylers }
 
 func (ct *Contour) ApplyStyle(ps *plot.PlotStyle, idx int) {

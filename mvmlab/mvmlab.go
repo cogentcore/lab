@@ -26,6 +26,7 @@ import (
 	"cogentcore.org/lab/goal/interpreter"
 	"cogentcore.org/lab/mvmlab/labsymbols"
 	"cogentcore.org/lab/tensorfs"
+	"github.com/cogentcore/mvm/goparser"
 )
 
 func init() {
@@ -91,7 +92,32 @@ func UseGUI(in *interpreter.Interpreter, values ...map[string]map[string]reflect
 	core.TheApp.AddQuitCleanFunc(in.Close)
 	mvmcore.Load()
 	labsymbols.Load()
-	in.Use(append([]map[string]map[string]reflect.Value{coresymbols.Values, labsymbols.Values}, values...)...)
+	all := append([]map[string]map[string]reflect.Value{coresymbols.Values, labsymbols.Values}, extraValues...)
+	in.Use(append(all, values...)...)
+}
+
+// extraValues are the symbols added by [AddValues].
+var extraValues []map[string]map[string]reflect.Value
+
+// AddValues adds the given symbols, by import path and name, to those that
+// [UseGUI] imports into the Goal interpreters of apps with a GUI, such as
+// those of packages that cannot be in [labsymbols] because they import this
+// package, as cogentcore.org/lab/notebook does, typically in an init
+// function of the package.
+func AddValues(values map[string]map[string]reflect.Value) {
+	extraValues = append(extraValues, values)
+}
+
+// HasPackage returns whether the interpreter has the symbols of the package
+// with the given import path or name, as the code can use it, such as
+// "simmer" for the functions of an app that are only in its interpreters.
+func (in *Interpreter) HasPackage(pkg string) bool {
+	for path := range in.Interp.Packages {
+		if path == pkg || goparser.PackageName(path) == pkg {
+			return true
+		}
+	}
+	return false
 }
 
 // Eval runs the given Goal code.

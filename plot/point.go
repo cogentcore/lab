@@ -54,14 +54,15 @@ func (ps *PointStyle) Defaults() {
 	ps.Size.Pt(3)
 }
 
-// SpacedColor sets the Color to a default spaced color based on index,
-// if it still has the initial OnSurface default.
-func (ps *PointStyle) SpacedColor(idx int) {
-	if ps.Color == colors.Scheme.OnSurface {
-		ps.Color = colors.Uniform(colors.Spaced(idx))
+// SetPaletteColor sets the Color and Fill to the color of the given index
+// in the [PlotStyle.Palette], if they still have the initial OnSurface
+// default.
+func (pts *PointStyle) SetPaletteColor(ps *PlotStyle, idx int) {
+	if pts.Color == colors.Scheme.OnSurface {
+		pts.Color = ps.PaletteColor(idx)
 	}
-	if ps.Fill == colors.Scheme.OnSurface {
-		ps.Fill = colors.Uniform(colors.Spaced(idx))
+	if pts.Fill == colors.Scheme.OnSurface {
+		pts.Fill = ps.PaletteColor(idx)
 	}
 }
 

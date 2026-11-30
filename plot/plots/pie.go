@@ -9,7 +9,6 @@ import (
 	"image"
 	"math"
 
-	"cogentcore.org/core/colors"
 	"cogentcore.org/core/math32"
 	"cogentcore.org/core/math32/minmax"
 	"cogentcore.org/core/paint/ppath"
@@ -129,6 +128,12 @@ func (pe *Pie) Styler(f func(s *plot.Style)) *Pie {
 	return pe
 }
 
+// AddLegend adds the Pie to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (pe *Pie) AddLegend(text string) *Pie {
+	return pe.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (pe *Pie) Stylers() *plot.Stylers { return &pe.stylers }
 
 func (pe *Pie) ApplyStyle(ps *plot.PlotStyle, idx int) {
@@ -177,7 +182,7 @@ func (pe *Pie) wedgeColor(plt *plot.Plot, i int) image.Image {
 	if pe.Color != nil {
 		return plt.ColorAxis.Uniform(pe.Color[i])
 	}
-	return colors.Uniform(colors.Spaced(i))
+	return plt.Style.Palette.Color(i, len(pe.Values))
 }
 
 // point returns the point on the circle of the given radius at the given
@@ -321,7 +326,7 @@ func (pe *Pie) Thumbnail(plt *plot.Plot) {
 		pc.LineTo(s.X, s.Y)
 		pc.ArcTo(r, r, 0, large, ppath.Clockwise, e.X, e.Y)
 		pc.Close()
-		pc.Fill.Color = colors.Uniform(colors.Spaced(i))
+		pc.Fill.Color = plt.Style.Palette.Color(i, 3)
 		pc.Stroke.Color = nil
 		pc.Draw()
 		a += span

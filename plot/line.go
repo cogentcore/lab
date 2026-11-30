@@ -59,21 +59,37 @@ func (ls *LineStyle) NegativeXOn(ps *PlotStyle) bool {
 	return ls.NegativeX == On
 }
 
-// SpacedColor sets the Color to a default spaced color based on index,
-// if it still has the initial OnSurface default.
-func (ls *LineStyle) SpacedColor(idx int) {
+// SetPaletteColor sets the Color to the color of the given index in the
+// [PlotStyle.Palette], if it still has the initial OnSurface default.
+func (ls *LineStyle) SetPaletteColor(ps *PlotStyle, idx int) {
 	if ls.Color == colors.Scheme.OnSurface {
-		ls.Color = colors.Uniform(colors.Spaced(idx))
+		ls.Color = ps.PaletteColor(idx)
 	}
 }
 
-// SpacedFill sets the Fill to a default spaced color based on index,
-// if it still has the initial nil default.
-func (ls *LineStyle) SpacedFill(idx int) {
+// SetPaletteFill sets the Fill to the color of the given index in the
+// [PlotStyle.Palette], if it still has the initial nil default.
+func (ls *LineStyle) SetPaletteFill(ps *PlotStyle, idx int) {
 	if ls.Fill == nil {
-		ls.Fill = colors.Uniform(colors.Spaced(idx))
+		ls.Fill = ps.PaletteColor(idx)
 	}
 }
+
+// Dash patterns for [LineStyle.Dashes], as in s.Line.Dashes = plot.Dashed:
+// each pair of values is the length of a dash and the gap after it, in Pt.
+var (
+	// Dashed is a line of dashes.
+	Dashed = []float32{6, 3}
+
+	// LongDashed is a line of long dashes.
+	LongDashed = []float32{12, 4}
+
+	// Dotted is a line of dots.
+	Dotted = []float32{1.5, 2.5}
+
+	// DashDot is a line of dashes and dots.
+	DashDot = []float32{6, 3, 1.5, 3}
+)
 
 // SetStroke sets the stroke style in plot paint to current line style.
 // returns false if either the Width = 0 or Color is nil

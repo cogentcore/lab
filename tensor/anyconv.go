@@ -129,33 +129,35 @@ func ToInts(v any) []int {
 }
 
 // Iter returns an iterator over the given value, for the range loops of
-// Goal math mode: over 0..n-1, with values of float64(i), for an int n,
-// and over the indexes and values of a [Tensor] or a slice of numbers, with
-// the values as float64.
-func Iter(v any) iter.Seq2[int, float64] {
-	switch x := v.(type) {
-	case int:
-		return func(yield func(int, float64) bool) {
-			for i := range x {
-				if !yield(i, float64(i)) {
-					return
-				}
-			}
-		}
-	case []float64:
-		return func(yield func(int, float64) bool) {
-			for i, f := range x {
-				if !yield(i, f) {
+// Goal math mode: over 0..n-1 for an int n, and over the indexes and
+// values of a [Tensor] or a slice (see [ToTensor]), as of strings or
+// numbers. Each value is a scalar tensor of the type of the values: a
+// string, an int, or a float64 (for other numbers), so that the loop works
+// on any values, as in NumPy, without knowing their types.
+func Iter(v any) iter.Seq2[int, Tensor] {
+	if n, ok := v.(int); ok {
+		return func(yield func(int, Tensor) bool) {
+			for i := range n {
+				if !yield(i, NewIntScalar(i)) {
 					return
 				}
 			}
 		}
 	}
 	tsr := ToTensor(v)
-	return func(yield func(int, float64) bool) {
+	return func(yield func(int, Tensor) bool) {
 		n := tsr.Len()
 		for i := range n {
-			if !yield(i, tsr.Float1D(i)) {
+			var val Tensor
+			switch {
+			case tsr.IsString():
+				val = NewStringScalar(tsr.String1D(i))
+			case reflectx.KindIsInt(tsr.DataType()):
+				val = NewIntScalar(tsr.Int1D(i))
+			default:
+				val = NewFloat64Scalar(tsr.Float1D(i))
+			}
+			if !yield(i, val) {
 				return
 			}
 		}

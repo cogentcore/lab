@@ -139,8 +139,14 @@ func (bc *Bar) Styler(f func(s *plot.Style)) *Bar {
 	return bc
 }
 
+// AddLegend adds the Bar to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (bc *Bar) AddLegend(text string) *Bar {
+	return bc.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (bc *Bar) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	bc.Style.Line.SpacedFill(idx)
+	bc.Style.Line.SetPaletteFill(ps, idx)
 	ps.SetElementStyle(&bc.Style)
 	bc.stylers.Run(&bc.Style)
 }
@@ -423,4 +429,12 @@ func (bc *Bar) Thumbnail(plt *plot.Plot) {
 	pc.Rectangle(float32(ptb.Min.X), float32(ptb.Min.Y), float32(ptb.Size().X), float32(ptb.Size().Y))
 	pc.Draw()
 	pc.Fill.Color = nil
+}
+
+// PaletteUse returns that the Bar takes the next color of the palette, unless its fill is set (see [plot.PaletteUser]).
+func (bc *Bar) PaletteUse(st *plot.Style) plot.PaletteUses {
+	if st.Line.Fill != nil {
+		return plot.PaletteNone
+	}
+	return plot.PaletteNext
 }

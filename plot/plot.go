@@ -102,6 +102,22 @@ type PlotStyle struct { //types:add -setters
 	// documents or other cases where the overall plot size will be small.
 	Scale float32 `default:"1,2"`
 
+	// SaveScale multiplies the Scale of the plot when it is saved with
+	// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
+	// bigger relative to its size, for an image that is shrunk, as for a
+	// publication (2 is good for that). The plot as shown, or in a PDF,
+	// is not changed. 0 (the default) uses the global [SaveScale].
+	SaveScale float32
+
+	// Palette is the palette of the colors that the elements of the plot
+	// take in turn, when their colors are not set, as one of the [Palettes]:
+	// the [DefaultPalette] if empty.
+	Palette Palette
+
+	// paletteN is the number of colors of the palette that the elements
+	// of the plot take, set when the plot is styled (see [PlotStyle.PaletteColor]).
+	paletteN int
+
 	// Legend has the styling properties for the Legend.
 	Legend LegendStyle `display:"add-fields"`
 
@@ -289,6 +305,15 @@ type Plot struct {
 
 	// unitContext is current unit context, only valid during rendering.
 	unitContext *units.Context
+
+	// saving is whether the plot is being saved, with [PlotStyle.SaveScale].
+	saving bool
+
+	// bounds is the stack of the boxes pushed with [Plot.PushBounds],
+	// which are the boxes that the elements of the plot are laid out in.
+	// They are clipped to the bounds that they are drawn in, which can
+	// be smaller, as when the plot is partly scrolled out of view.
+	bounds []image.Rectangle
 }
 
 // New returns a new plot with some reasonable default settings.
@@ -320,6 +345,88 @@ func (pt *Plot) SetSize(sz image.Point) {
 	pt.PaintBox.Max = sz
 }
 
+// SaveScale is the default [PlotStyle.SaveScale] for all plots, which
+// multiplies the [PlotStyle.Scale] of a plot that is saved with
+// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
+// bigger relative to its size, for an image that is shrunk, as for a
+// publication (2 is good for that). The plot as shown, or in a PDF, is
+// not changed.
+var SaveScale float32 = 1
+
+// SetSaveScale sets the global [SaveScale].
+func SetSaveScale(scale float32) {
+	SaveScale = scale
+}
+
+// DefaultSize is the size of a plot that is saved (see [Plot.SaveImage])
+// when it has no size, as when its widget has not been shown yet.
+var DefaultSize = image.Point{1200, 900}
+
+// SetTitle sets the title of the plot, in [PlotStyle.Title].
+func (pt *Plot) SetTitle(title string) *Plot {
+	pt.Style.Title = title
+	return pt
+}
+
+// SetXLabel sets the label of the X axis, in [XAxisStyle.Label].
+func (pt *Plot) SetXLabel(label string) *Plot {
+	pt.Style.XAxis.Label = label
+	return pt
+}
+
+// SetYLabel sets the label of the Y axis, in [PlotStyle.YAxisLabel].
+func (pt *Plot) SetYLabel(label string) *Plot {
+	pt.Style.YAxisLabel = label
+	return pt
+}
+
+// SetXRange sets the fixed range of the X axis, in [XAxisStyle.Range].
+func (pt *Plot) SetXRange(min, max float64) *Plot {
+	pt.Style.XAxis.Range.SetMin(min).SetMax(max)
+	return pt
+}
+
+// SetLegendLeft sets the legend to be at the left of the plot, instead of
+// the right, in [LegendPosition.Left].
+func (pt *Plot) SetLegendLeft(left bool) *Plot {
+	pt.Style.Legend.Position.Left = left
+	return pt
+}
+
+// SetLegendBottom sets the legend to be at the bottom of the plot, instead
+// of the top, in [LegendPosition.Top].
+func (pt *Plot) SetLegendBottom(bottom bool) *Plot {
+	pt.Style.Legend.Position.Top = !bottom
+	return pt
+}
+
+// withSize calls the given function with the plot at the given size
+// (width, height), if given, or the [DefaultSize] if it has no size,
+// restoring its size after.
+func (pt *Plot) withSize(size []int, f func()) {
+	box := pt.PaintBox
+	switch {
+	case len(size) >= 2:
+		pt.PaintBox = image.Rectangle{Max: image.Point{size[0], size[1]}}
+	case pt.PaintBox.Dx() <= 0 || pt.PaintBox.Dy() <= 0:
+		pt.PaintBox = image.Rectangle{Max: DefaultSize}
+	}
+	defer func() { pt.PaintBox = box }()
+	f()
+}
+
+// withSaveScale calls the given function with the plot scaled by
+// its [PlotStyle.SaveScale], as for saving it.
+func (pt *Plot) withSaveScale(f func()) {
+	pt.saving = true
+	pt.unitContext = nil
+	defer func() {
+		pt.saving = false
+		pt.unitContext = nil
+	}()
+	f()
+}
+
 // UnitContext returns the [units.Context] to use for styling.
 // This includes the scaling factor.
 func (pt *Plot) UnitContext() *units.Context {
@@ -329,8 +436,20 @@ func (pt *Plot) UnitContext() *units.Context {
 	uc := &units.Context{}
 	*uc = pt.Painter.UnitContext
 	uc.DPI *= pt.Style.Scale
+	if pt.saving {
+		uc.DPI *= pt.Style.saveScale()
+	}
 	pt.unitContext = uc
 	return uc
+}
+
+// saveScale returns the [PlotStyle.SaveScale], or the global [SaveScale]
+// if it is 0.
+func (ps *PlotStyle) saveScale() float32 {
+	if ps.SaveScale > 0 {
+		return ps.SaveScale
+	}
+	return SaveScale
 }
 
 // applyStyle applies all the style parameters
@@ -340,13 +459,15 @@ func (pt *Plot) applyStyle() {
 	var st Style
 	st.Defaults()
 	st.Plot = pt.Style
-	for _, plt := range pt.Plotters {
+	pstyles := make([]*Style, len(pt.Plotters))
+	for i, plt := range pt.Plotters {
 		stlr := plt.Stylers()
 		stlr.Run(&st)
 
-		var pst Style
+		pst := &Style{}
 		pst.Defaults()
-		stlr.Run(&pst)
+		stlr.Run(pst)
+		pstyles[i] = pst
 		if pst.RightY {
 			hasYright = true
 		}
@@ -362,10 +483,13 @@ func (pt *Plot) applyStyle() {
 	if pt.Style.YAxisLabel != "" {
 		pt.Y.Label.Text = pt.Style.YAxisLabel
 	}
-	// then apply to elements
+	// then apply to elements, with their colors from the palette
+	pidxs, pn := paletteIndexes(pt.Plotters, pstyles)
+	pt.Style.paletteN = pn
 	for i, plt := range pt.Plotters {
-		plt.ApplyStyle(&pt.Style, i)
+		plt.ApplyStyle(&pt.Style, pidxs[i])
 	}
+	pt.Legend.setStyleEntries(pt.Plotters, pstyles)
 	pt.Title.Style = pt.Style.TitleStyle
 	if pt.Style.Title != "" {
 		pt.Title.Text = pt.Style.Title
@@ -410,14 +534,36 @@ func (pt *Plot) Add(ps ...Plotter) {
 	}
 }
 
-// CurBounds returns the current render bounds from Paint
+// CurBounds returns the current box that the elements of the plot are
+// laid out in, which is the last box pushed with [Plot.PushBounds], or
+// the [Plot.PaintBox]. Drawing is clipped to it, and to the bounds that
+// the plot is drawn in, so that it can be larger than what is drawn.
 func (pt *Plot) CurBounds() image.Rectangle {
-	return pt.Painter.Context().Bounds.Rect.ToRect()
+	if n := len(pt.bounds); n > 0 {
+		return pt.bounds[n-1]
+	}
+	return pt.PaintBox
 }
 
-// PushBounds returns the current render bounds from Paint
+// PushBounds pushes the given box as the current box that the elements
+// of the plot are laid out in ([Plot.CurBounds]), and clips drawing to it,
+// within the current clip, until [Plot.PopBounds].
 func (pt *Plot) PushBounds(tb image.Rectangle) {
-	pt.Painter.PushContext(nil, render.NewBoundsRect(tb, sides.Floats{}))
+	pt.pushBounds(nil, tb)
+}
+
+// pushBounds pushes the given box with the given paint style,
+// as in [Plot.PushBounds].
+func (pt *Plot) pushBounds(sty *styles.Paint, tb image.Rectangle) {
+	pt.bounds = append(pt.bounds, tb)
+	clip := tb.Intersect(pt.Painter.Context().Bounds.Rect.ToRect())
+	pt.Painter.PushContext(sty, render.NewBoundsRect(clip, sides.Floats{}))
+}
+
+// PopBounds pops the box pushed with [Plot.PushBounds].
+func (pt *Plot) PopBounds() {
+	pt.bounds = pt.bounds[:len(pt.bounds)-1]
+	pt.Painter.PopContext()
 }
 
 // DataBox returns a conservative (errs on side of smaller) estimate

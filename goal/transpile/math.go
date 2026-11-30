@@ -75,12 +75,25 @@ func (st *State) transpileMath(toks Tokens, code string, fullLine bool, depth in
 		}
 		mp.stmtList(stmts)
 	} else {
-		ex, err := mparser.ParseExpr(str, mods)
-		if err != nil {
-			st.addParseError(toks, err)
-			return toks
+		// a list of expressions, as in x, y := # a, b #
+		start := 0
+		for start < nt {
+			end := topLevelIndex(toks, start, token.COMMA)
+			if end < 0 {
+				end = nt
+			}
+			part := toks[start:end]
+			ex, err := mparser.ParseExpr(mathSource(part, code), mods)
+			if err != nil {
+				st.addParseError(part, err)
+				return toks
+			}
+			mp.expr(ex)
+			if end < nt {
+				mp.addToken(token.COMMA)
+			}
+			start = end + 1
 		}
-		mp.expr(ex)
 	}
 
 	if mp.idx != len(toks) && mp.idx != len(toks)-1 { // -1 is for comment at end
@@ -375,6 +388,16 @@ func (mp *mathParse) copyTo(end token.Pos) {
 	}
 }
 
+// exprPos returns the position of the given expression, including that of
+// an array literal ([1, 2]), which is an IndexListExpr without the indexed
+// expression, whose Pos method would panic.
+func exprPos(ex ast.Expr) token.Pos {
+	if il, ok := ex.(*ast.IndexListExpr); ok && il.X == nil {
+		return il.Lbrack
+	}
+	return ex.Pos()
+}
+
 // copyNode copies the source tokens of the given node (and of any before
 // it that are not yet used) to the output, as plain Go code.
 func (mp *mathParse) copyNode(n ast.Node) {
@@ -543,11 +566,12 @@ func (mp *mathParse) forStmt(x *ast.ForStmt) {
 
 // rangeStmt transpiles a range loop. A range over a Go int is plain Go.
 // Otherwise, it is over [tensor.Iter], which ranges over an int, or the
-// indexes and float64 values of a tensor or a slice of numbers, so that
-// its variables are Go values.
+// indexes and values of a tensor or a slice, as scalar tensors of their
+// type (string, int or float64), so that its index is a Go int and its
+// value is a tensor, whatever the type of the values, as in NumPy.
 func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 	mp.addToken(token.FOR)
-	mp.copyTo(x.X.Pos()) // key, value, := and range
+	mp.copyTo(exprPos(x.X)) // key, value, := and range
 	goRange := mp.isGoExpr(x.X)
 	if lit, ok := x.X.(*ast.BasicLit); ok && lit.Kind == token.INT {
 		goRange = true
@@ -561,15 +585,15 @@ func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 		mp.emit(token.RPAREN)
 	}
 	if x.Tok == token.DEFINE {
-		valueType := "float64" // of tensor.Iter
-		if goRange {
-			valueType = "" // of a Go slice etc
-		}
 		if id, ok := x.Key.(*ast.Ident); ok {
 			mp.state.math.declare(id.Name, mp.depth+1, mathGo, "int")
 		}
 		if id, ok := x.Value.(*ast.Ident); ok {
-			mp.state.math.declare(id.Name, mp.depth+1, mathGo, valueType)
+			if goRange { // of a Go slice etc
+				mp.state.math.declare(id.Name, mp.depth+1, mathGo, "")
+			} else { // a scalar tensor of tensor.Iter
+				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, "")
+			}
 		}
 	}
 	mp.block(x.Body)
@@ -601,7 +625,7 @@ func (mp *mathParse) declStmt(ds *ast.DeclStmt) {
 			mp.state.math.declare(nm.Name, mp.depth, kind, typ)
 		}
 		for _, v := range vs.Values {
-			mp.copyTo(v.Pos())
+			mp.copyTo(exprPos(v))
 			mp.goExprOut(v)
 		}
 	}
@@ -690,7 +714,7 @@ func (mp *mathParse) isGoStmt(s ast.Stmt) bool {
 func (mp *mathParse) goStmt(s ast.Stmt) {
 	if as, ok := s.(*ast.AssignStmt); ok {
 		for _, r := range as.Rhs {
-			mp.copyTo(r.Pos())
+			mp.copyTo(exprPos(r))
 			if fl, ok := r.(*ast.FuncLit); ok {
 				mp.funcLit(fl)
 			} else {
@@ -1071,7 +1095,7 @@ func (mp *mathParse) goExprOut(ex ast.Expr) {
 // call, with the source between them.
 func (mp *mathParse) goExprsOut(exs []ast.Expr) {
 	for _, ex := range exs {
-		mp.copyTo(ex.Pos())
+		mp.copyTo(exprPos(ex))
 		mp.goExprOut(ex)
 	}
 }
@@ -1304,6 +1328,10 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 		}
 		return
 	}
+	if mp.isTensorsDefineList(as) {
+		mp.defineList(as)
+		return
+	}
 	if mp.isGoDefine(as) {
 		mp.goStmt(as)
 		for i, l := range as.Lhs {
@@ -1346,6 +1374,55 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 		if ok {
 			mp.emit(token.SEMICOLON)
 			mp.emit(token.IDENT, "tensorfs.Record("+nvar.Name+",`"+nvar.Name+"`)")
+		}
+	}
+}
+
+// isTensorsDefineList returns whether the given := definition defines
+// several tensor variables, each with its own value, none of which is a Go
+// value (see [mathParse.isGoDefine]), as in m, se := get("Mean"), get("SEM").
+func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
+	if len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
+		return false
+	}
+	for i, l := range as.Lhs {
+		if _, ok := l.(*ast.Ident); !ok {
+			return false
+		}
+		if mp.isGoDefine(&ast.AssignStmt{Lhs: as.Lhs[i : i+1], Tok: as.Tok, Rhs: as.Rhs[i : i+1]}) {
+			return false
+		}
+	}
+	return true
+}
+
+// defineList transpiles a := definition of several tensor variables, each
+// with its own value (see [mathParse.isTensorsDefineList]), recording them
+// all in tensorfs if it is the first statement and math values are recorded.
+func (mp *mathParse) defineList(as *ast.AssignStmt) {
+	firstStmt := mp.idx == 0
+	mp.exprList(as.Lhs)
+	mp.addToken(as.Tok)
+	for i, r := range as.Rhs {
+		if i > 0 {
+			mp.addToken(token.COMMA)
+		}
+		if mp.needsToTensor(r) {
+			mp.toTensor(r)
+		} else {
+			mp.startFunc("tensor.Tensor")
+			mp.emit(token.LPAREN)
+			mp.expr(r)
+			mp.emit(token.RPAREN)
+			mp.endFunc()
+		}
+	}
+	for _, l := range as.Lhs {
+		id := l.(*ast.Ident)
+		mp.state.math.declare(id.Name, mp.depth, mathTensor, "")
+		if firstStmt && mp.state.MathRecord {
+			mp.emit(token.SEMICOLON)
+			mp.emit(token.IDENT, "tensorfs.Record("+id.Name+",`"+id.Name+"`)")
 		}
 	}
 }
@@ -1836,6 +1913,9 @@ var numpyFuncs = map[string]funWrap{
 	"get":      {"tensorfs.Get", ""},
 	"set":      {"tensorfs.Set", ""},
 	"setcp":    {"tensorfs.SetCopy", ""},
+	"exists":   {"tensorfs.ExistsTensor", ""},
+	"pwd":      {"tensorfs.PwdTensor", ""},
+	"join":     {"tensorfs.JoinPath", ""},
 	"flatten":  {"tensor.Flatten", "nofun"},
 	"squeeze":  {"tensor.Squeeze", "nofun"},
 
@@ -1896,6 +1976,10 @@ func (mp *mathParse) callExpr(ex *ast.CallExpr) {
 		mp.conversion(ex)
 		return
 	}
+	if mp.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
+		mp.goExprOut(ex)
+		return
+	}
 	switch x := ex.Fun.(type) {
 	case *ast.Ident:
 		if fw, ok := numpyProps[x.Name]; ok && fw.wrap != "nofun" {
@@ -1952,6 +2036,7 @@ var reductions = map[string]string{
 	"prod":   "StatProd",
 	"mean":   "StatMean",
 	"std":    "StatStd",
+	"sem":    "StatSem",
 	"median": "StatMedian",
 	"count":  "StatCount",
 }

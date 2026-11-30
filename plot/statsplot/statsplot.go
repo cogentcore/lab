@@ -21,14 +21,12 @@ package statsplot
 
 import (
 	"fmt"
-	"image"
 	"math"
 	"slices"
 	"strconv"
 	"strings"
 
 	"cogentcore.org/core/base/errors"
-	"cogentcore.org/core/colors"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/table"
 	"cogentcore.org/lab/tensor"
@@ -195,11 +193,6 @@ func colName(parts ...string) string {
 	return strings.Join(nm, " ")
 }
 
-// seriesColor returns the color of the given series index.
-func seriesColor(i int) image.Image {
-	return colors.Uniform(colors.Spaced(i))
-}
-
 var nan = math.NaN()
 
 // builder makes the columns of a result table in a tensorfs directory.
@@ -207,15 +200,28 @@ type builder struct {
 	dir  *tensorfs.Node
 	dt   *table.Table
 	rows int
+
+	// palette is the [plot.PlotStyle.Palette] of the source table,
+	// which the result table also has.
+	palette plot.Palette
 }
 
 // newBuilder returns a builder of a table with the given number of rows,
-// with its columns in a new subdirectory of the given name in dir.
-func newBuilder(dir *tensorfs.Node, name string, rows int) *builder {
+// with its columns in a new subdirectory of the given name in dir,
+// colored with the palette of the given source table.
+func newBuilder(dir *tensorfs.Node, name string, rows int, src *table.Table) *builder {
 	sd := dir.Dir(name)
 	dt := table.New(name)
 	dt.SetNumRows(rows)
-	return &builder{dir: sd, dt: dt, rows: rows}
+	return &builder{dir: sd, dt: dt, rows: rows, palette: plot.TablePlotStyle(src).Palette}
+}
+
+// stylers returns the given stylers, with the palette of the builder.
+func (b *builder) stylers(st []func(s *plot.Style)) []func(s *plot.Style) {
+	if b.palette == "" {
+		return st
+	}
+	return append(st, func(s *plot.Style) { s.Plot.Palette = b.palette })
 }
 
 // floats adds a column of numbers, all NaN, with the given stylers.
@@ -224,7 +230,7 @@ func (b *builder) floats(name string, st ...func(s *plot.Style)) *tensor.Float64
 	for i := range b.rows {
 		tsr.SetFloat1D(nan, i)
 	}
-	plot.SetStyler(tsr, st...)
+	plot.SetStyler(tsr, b.stylers(st)...)
 	b.dt.AddColumn(name, tsr)
 	return tsr
 }
@@ -235,7 +241,7 @@ func (b *builder) strings(name string, st ...func(s *plot.Style)) *tensor.String
 	for i := range b.rows {
 		tsr.SetString1D("", i)
 	}
-	plot.SetStyler(tsr, st...)
+	plot.SetStyler(tsr, b.stylers(st)...)
 	b.dt.AddColumn(name, tsr)
 	return tsr
 }

@@ -6,6 +6,7 @@ package plot
 
 import (
 	"image"
+	"slices"
 
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/colors/gradient"
@@ -47,7 +48,10 @@ type LegendPosition struct {
 	Top, Left bool
 
 	// XOffs and YOffs are added to the legend's final position,
-	// relative to the relevant anchor position
+	// relative to the relevant anchor position. In percent units (Pw, Ph),
+	// they are of the size of the plot, so that they work at any size of
+	// the plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and
+	// the legend is kept within the plot.
 	XOffs, YOffs units.Value
 }
 
@@ -110,4 +114,32 @@ type LegendEntry struct {
 
 	// thumbs is a slice of all of the thumbnails styles
 	Thumbs []Thumbnailer
+
+	// fromStyle is whether the entry was made from the [Style.Legend]
+	// of elements, which are remade each time the plot is styled.
+	fromStyle bool
+}
+
+// setStyleEntries sets the entries of the legend from the [Style.Legend]
+// of the given plotters, with the given styles, replacing those from
+// before, and keeping those added with [Legend.Add]. The plotters with
+// the same legend text are in one entry, if they have thumbnails.
+func (lg *Legend) setStyleEntries(plts []Plotter, styles []*Style) {
+	lg.Entries = slices.DeleteFunc(lg.Entries, func(e LegendEntry) bool { return e.fromStyle })
+	for i, p := range plts {
+		txt := styles[i].Legend
+		if txt == "" {
+			continue
+		}
+		tn, ok := p.(Thumbnailer)
+		if !ok {
+			continue
+		}
+		j := slices.IndexFunc(lg.Entries, func(e LegendEntry) bool { return e.fromStyle && e.Text == txt })
+		if j >= 0 {
+			lg.Entries[j].Thumbs = append(lg.Entries[j].Thumbs, tn)
+			continue
+		}
+		lg.Entries = append(lg.Entries, LegendEntry{Text: txt, Thumbs: []Thumbnailer{tn}, fromStyle: true})
+	}
 }

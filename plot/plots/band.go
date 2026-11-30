@@ -173,10 +173,16 @@ func (bd *Band) Styler(f func(s *plot.Style)) *Band {
 	return bd
 }
 
+// AddLegend adds the Band to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (bd *Band) AddLegend(text string) *Band {
+	return bd.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (bd *Band) Stylers() *plot.Stylers { return &bd.stylers }
 
 func (bd *Band) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	bd.Style.Line.SpacedColor(idx)
+	bd.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&bd.Style)
 	bd.stylers.Run(&bd.Style)
 }
@@ -344,4 +350,19 @@ func (bd *Band) Thumbnail(plt *plot.Plot) {
 		pc.Draw()
 	}
 	pc.Fill.Color = nil
+}
+
+// PaletteUse returns that the Band takes the next color of the palette,
+// unless its colors are set, or the color of the element before it if it
+// is a vertical band with Center values, as an error band of a line goes
+// with the line, as the error bars of a line do; a violin body (Horizontal)
+// takes the next color (see [plot.PaletteUser]).
+func (bd *Band) PaletteUse(st *plot.Style) plot.PaletteUses {
+	switch {
+	case st.HasLineColor() && st.Line.Fill != nil:
+		return plot.PaletteNone
+	case bd.Center != nil && !bd.Horizontal:
+		return plot.PaletteSame
+	}
+	return plot.PaletteNext
 }

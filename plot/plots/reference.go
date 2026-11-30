@@ -191,6 +191,12 @@ func (rf *Reference) Styler(f func(s *plot.Style)) *Reference {
 	return rf
 }
 
+// AddLegend adds the Reference to the legend of the plot with the given text,
+// in its [plot.Style.Legend], with the other elements that have that text.
+func (rf *Reference) AddLegend(text string) *Reference {
+	return rf.Styler(func(s *plot.Style) { s.Legend = text })
+}
+
 func (rf *Reference) Stylers() *plot.Stylers { return &rf.stylers }
 
 func (rf *Reference) ApplyStyle(ps *plot.PlotStyle, idx int) {
@@ -343,3 +349,6 @@ func (rf *Reference) Thumbnail(plt *plot.Plot) {
 		pc.Draw()
 	}
 }
+
+// PaletteUse returns that the Reference does not use the colors of the palette (see [plot.PaletteUser]).
+func (rf *Reference) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteNone }

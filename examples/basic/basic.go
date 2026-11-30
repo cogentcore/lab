@@ -14,7 +14,6 @@ import (
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/goal/interpreter"
 	"cogentcore.org/lab/lab"
-	_ "cogentcore.org/lab/lab/labscripts"
 	"cogentcore.org/lab/mvmlab"
 	"cogentcore.org/lab/tensorfs"
 )
@@ -29,7 +28,6 @@ func main() {
 
 func Interactive(c *interpreter.Config, in *interpreter.Interpreter) error {
 	b, br := lab.NewBasicWindow(tensorfs.CurRoot, "Data")
-	br.Interpreter = in
 	mvmlab.UseGUI(in)
 	in.Config()
 	mvmlab.InteractiveTerminal(c, in, br.Terminal)

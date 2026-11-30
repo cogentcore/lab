@@ -279,6 +279,8 @@ func (fn *FileNode) OpenFile() error {
 				ts.AsLab().TensorTable(df, dt)
 			}
 		}
+	case fn.Info.Known == fileinfo.Markdown && OpenNotebook != nil:
+		OpenNotebook(ts, df, string(fn.Filepath))
 	case fn.IsExec(): // todo: use exec?
 		fn.OpenFilesDefault()
 	case fn.Info.Cat == fileinfo.Video: // todo: use our video viewer

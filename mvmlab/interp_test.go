@@ -81,3 +81,56 @@ func TestFormatGoalErrors(t *testing.T) {
 	assert.Error(t, err)
 	assert.Equal(t, src, res)
 }
+
+// TestTensorfsCommandsInterp tests the tensorfs commands of math mode in
+// the interpreter, in a function that works in a directory of its own
+// (pushd {name} ... popd), with paths up the tree and from the root,
+// exists, pwd and join, paths computed as string tensors, and a range over
+// strings, whose values are string tensors.
+func TestTensorfsCommandsInterp(t *testing.T) {
+	var out bytes.Buffer
+	in, err := NewInterpreter(&out)
+	require.NoError(t, err)
+	root, _ := tensorfs.NewDir("data")
+	oldRoot, oldDir := tensorfs.CurRoot, tensorfs.CurDir
+	tensorfs.CurRoot, tensorfs.CurDir = root, root
+	defer func() { tensorfs.CurRoot, tensorfs.CurDir = oldRoot, oldDir }()
+
+	_, err = in.Eval(`func meanOf(x tensor.Tensor, name string) {
+	##
+	pushd {name + "/stats"}
+	set("x", x)
+	Mean := x.mean(1)
+	popd
+	##
+}
+func sumOf(names []string, dir string) tensor.Tensor {
+	##
+	pushd {dir}
+	total := 0.
+	for _, nm := range names {
+		total += get(nm + "/stats/Mean").sum()
+	}
+	popd
+	return total
+	##
+}
+##
+mkdir fig
+cd fig
+x := [[1., 3.], [5., 7.]]
+##
+meanOf(x, "a")
+meanOf(# x * 2 #, "b")
+##
+figDir := join(pwd(), "..", "fig")
+m := get("a/stats/Mean")
+cd ..
+total := sumOf([]string{"a", "b"}, figDir)
+##
+fmt.Println(m.Float1D(1), # bool(exists("/fig/a/stats/x")) #, # bool(exists("fig/nope")) #, # string(figDir) #, total.Float1D(0))`)
+	require.NoError(t, err)
+	assert.Equal(t, "6 true false /fig 24\n", out.String())
+	assert.Same(t, root, tensorfs.CurDir)
+	assert.NotNil(t, root.Dir("fig").Dir("b").Dir("stats").Value("Mean"))
+}

@@ -46,6 +46,9 @@ type Node struct {
 	// DirTable is a summary [table.Table] with columns comprised of Value
 	// nodes in the directory, which can be used for plotting or other operations.
 	DirTable *table.Table
+
+	// meta is the metadata of a directory node (see [Node.Metadata]).
+	meta metadata.Data
 }
 
 // newNode returns a new Node in given directory Node, which can be nil.

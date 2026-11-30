@@ -16,6 +16,7 @@ import (
 func init() {
 	core.AddValueType[plot.PlotterName, PlotterChooser]()
 	core.AddValueType[plot.ColorMapName, core.ColorMapButton]()
+	core.AddValueType[plot.Palette, PaletteChooser]()
 }
 
 // PlotterChooser represents a [Plottername] value with a [core.Chooser]
@@ -38,4 +39,22 @@ func (fc *PlotterChooser) Init() {
 		items[i+1].Tooltip = plot.Plotters[nm].Doc
 	}
 	fc.SetItems(items...)
+}
+
+// PaletteChooser represents a [plot.Palette] value with a [core.Chooser]
+// of the [plot.Palettes].
+type PaletteChooser struct {
+	core.Chooser
+}
+
+func (pc *PaletteChooser) Init() {
+	pc.Chooser.Init()
+	pnms := plot.PaletteNames()
+	items := make([]core.ChooserItem, len(pnms)+1)
+	items[0] = core.ChooserItem{Value: plot.Palette(""), Text: "Default",
+		Tooltip: "the default: plot.DefaultPalette (" + string(plot.DefaultPalette) + " unless set there)"}
+	for i, nm := range pnms {
+		items[i+1].Value = plot.Palette(nm)
+	}
+	pc.SetItems(items...)
 }

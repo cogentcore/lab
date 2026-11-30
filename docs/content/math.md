@@ -4,6 +4,8 @@ Categories = ["Goal"]
 
 **Math** mode in [[Goal]] provides a [NumPy](https://numpy.org/doc/stable/index.html)-like language for mathematical expressions involving [[tensor]] data elements (see [[#Reference tables]]), which are transpiled into Go code for compilation or interactive interpretation. It is activated by a `#` character on a line, which is otherwise not a recognized symbol in Go, and `##` starts and stops multi-line blocks of math mode.
 
+A `#` at the start of a line makes the line math mode (with an optional `#` at its end, as in `# m, se := mean(x), sem(x) #`), and `#` around an expression in a line of Go makes just that expression math mode, as in `x := # mean(y) #`, which can also be a list of expressions, as in `m, se := # mean(y), sem(y) #`.
+
 Variables defined with `:=` in math mode are tensors, and its operators work on tensors. Plain Go values, such as a `float64` defined outside of math mode, are converted to tensors where needed, and can also be converted explicitly using the `array` function. All of Go can be used in math mode as well; see [[#Go values and code]].
 
 ```Goal
@@ -31,10 +33,10 @@ Math mode transpiles each line into Go on its own, based only on its syntax, so 
 
 All of Go can be used in math mode, including `for` loops, `if` and `switch` statements, `var` declarations, and composite and function literals:
 
-* The variables of `for` loops are Go values. In `for i := range n` and `for i, v := range x`, `i` is an `int`, and `v` is a `float64` if `x` is a tensor, while `n` and `x` can be either tensors or Go values. The init and post statements of a `for i := 0; i < n; i++` loop are Go.
+* In `for i := range n` and `for i, v := range x`, the index `i` is a Go `int`, while `n` and `x` can be either tensors or Go values. As in NumPy, `v` is each value of `x` (a tensor or a slice, of numbers or strings), as a scalar tensor of its type: a string, an int, or a float64 for other numbers, so that the same loop works on any values. The init and post statements of a `for i := 0; i < n; i++` loop are Go.
 * A `switch` with a tag compares Go values, so a tensor tag must be converted, as in `switch int(x)`.
 
-Operators on Go values that math mode knows about are Go operators, which are much faster than tensor operations. These are the variables of `for` loops, variables declared with `var`, variables defined with `:=` as a conversion such as `int(x)` or as an expression of other such Go values, and function parameters of basic types, as well as variables defined as a number outside of math mode, as in `n := 10`. As in Go, the types must match: an `int` times a `float64` is done with tensors (and `float64(i) * x` with Go).
+Operators on Go values that math mode knows about are Go operators, which are much faster than tensor operations. These are the index variables of `for` loops, variables declared with `var`, variables defined with `:=` as a conversion such as `int(x)` or as an expression of other such Go values, and function parameters of basic types, as well as variables defined as a number outside of math mode, as in `n := 10`. As in Go, the types must match: an `int` times a `float64` is done with tensors (and `float64(i) * x` with Go).
 
 ```Goal
 tau := 0.5 // a float64
@@ -158,7 +160,7 @@ fmt.Println("big:", bigOnes.Column("name"))
 
 ### Reductions, sorting, and stacking
 
-As in NumPy, `sum(a)`, `max(a)`, `mean(a)`, and so on reduce all of the values of a tensor to one value, and with an axis, as in `a.max(0)` or `sum(a, 1)`, the values along that axis. `sort` and `argsort` sort along the last axis by default, and `vstack`, `hstack`, `concatenate`, `stack`, and `tile` make new tensors from others (see [[#Reference tables]] for all of the functions):
+As in NumPy, `sum(a)`, `max(a)`, `mean(a)`, `sem(a)` (the standard error of the mean), and so on reduce all of the values of a tensor to one value, and with an axis, as in `a.max(0)` or `sum(a, 1)`, the values along that axis. `sort` and `argsort` sort along the last axis by default, and `vstack`, `hstack`, `concatenate`, `stack`, and `tile` make new tensors from others (see [[#Reference tables]] for all of the functions):
 
 ```Goal
 ##
@@ -170,8 +172,9 @@ sorted := sort(a)
 byFirst := a[argsort(-a[:, 0]), :]
 more := vstack(a, [0., 0., 0.])
 xs, ys := meshgrid([1., 2., 3.], [10., 20.])
+m, se := a.mean(1), a.sem(1)
 ##
-fmt.Println("total:", total, "colMax:", colMax, "rowSum:", rowSum)
+fmt.Println("total:", total, "colMax:", colMax, "rowSum:", rowSum, "m:", m, "se:", se)
 fmt.Println("sorted:", sorted)
 fmt.Println("byFirst:", byFirst)
 fmt.Println("more:", more)
@@ -452,7 +455,7 @@ In Goal and NumPy, the standard `+, -, *, /` operators perform _element-wise_ op
 
 | `tensor` Go  |   Goal      | NumPy  | Notes            |
 | ------------ | ----------- | ------ | ---------------- |
-| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `median` and `count` (the number of values that are not `NaN`) |
+| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `sem` (the standard error of the mean, as `scipy.stats.sem`), `median` and `count` (the number of values that are not `NaN`) |
 | `stats.Reduce(a,` `stats.StatMax, 0)` | `a.max(0)` |`a.max(0)` | maximum element of each column of tensor `a`; also `sum(a, 0)` etc, except for `max` and `min` (see below). The Go stats functions such as `stats.Max(a)` compute the statistic of each cell over the rows (the first axis), as for the columns of a table, as `a.max(0)` does |
 | `stats.Reduce(a,` `stats.StatMax, 1)` | `a.max(1)` |`a.max(1)` | maximum element of each row of tensor `a` |
 | `tensor.ArgMax(a)` | `argmax(a)` or `a.argmax()` |`np.nanargmax(a)` | the 1D index of the maximum element of `a`, skipping `NaN` (-1 if all are `NaN`); `a.shape().IndexFrom1D` in Go gives the index of each dimension; likewise `argmin` |
@@ -483,11 +486,43 @@ Use `get` and `set` (aliases for `tensorfs.Get` and `tensorfs.Set`) to retrieve 
 
 * `set("path/to/item", x)` saves tensor data to given path, overwriting any existing value for that item if it already exists, and creating a new one if not. `x` can be any data expression.
 
+* `exists("path/to/item")` returns whether there is a value or directory at the given path.
+
+* `pwd()` returns the path of the current directory from the root (e.g., `/stats/rows`), which a function can `cd` or `pushd` to from any other directory.
+
+* `join("a", "b")` joins path elements into a path (`a/b`), for tensorfs or files, as `filepath.Join` does.
+
+A path can be a Go string or a string tensor: `pwd()` and `join` return string tensors, and `+` concatenates strings, as in `get(dir + "/Mean")`.
+
 You can use the standard shell commands to navigate around the data filesystem:
 
-* `cd <dir>` to change the current working directory. By default, new variables created in the shell are also recorded into the current working directory for later access.
+* `cd <dir>` to change the current working directory. By default, new variables created in the shell are also recorded into the current working directory for later access. `cd` without a directory goes to the root.
 
 * `ls [-l,r] [dir]` list the contents of a directory; without arguments, it shows the current directory. The `-l` option shows each element on a separate line with its shape. `-r` does a recursive list through subdirectories.
 
-* `mkdir <dir>` makes a new subdirectory.
+* `mkdir <dir>` makes a new subdirectory, including any missing directories in its path (`mkdir a/b/c`).
+
+* `persist [path]` marks the value or directory at the path (or the current directory) as persistent, so that it is saved in permanent storage (see [[tensorfs#Saving data]]).
+
+* `pushd <dir>` changes to the directory, making it if needed, after saving the current directory, and `popd` returns to it. These let code work in a directory of its own, for example a function that records its results in a directory named by an argument, without changing the directory of the code that calls it.
+
+The paths of the commands and functions are relative to the current directory, and can go up with `..` (`cd ..`, `get("../x")`), or start from the root with `/`. The argument of a command can be a Go expression in braces, as in shell mode, such as a variable with the name of a directory:
+
+```Goal
+func meanOf(x tensor.Tensor, name string) {
+	##
+	pushd {name}
+	Mean := x.mean(1) // recorded in the name directory
+	popd
+	##
+}
+
+##
+mkdir stats
+cd stats
+x := [[1., 3.], [5., 7.]]
+##
+meanOf(x, "rows")
+fmt.Println(# get("rows/Mean") #)
+```
 

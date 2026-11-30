@@ -79,7 +79,7 @@ func (hs *Histogram) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 		}
 	}
 	width := (mx - mn) / float64(nb)
-	b := newBuilder(dir, "Histogram", nb)
+	b := newBuilder(dir, "Histogram", nb, dt)
 	bc := b.floats(string(hs.Value), func(s *plot.Style) {
 		s.Role = plot.X
 	})
@@ -91,16 +91,14 @@ func (hs *Histogram) Table(dir *tensorfs.Node, dt *table.Table) (*table.Table, e
 		ylabel = "Density"
 	}
 	var hist []float64
-	for si, sp := range splits {
-		clr := seriesColor(si)
-		fill := colors.Uniform(colors.ApplyOpacity(colors.ToUniform(clr), plots.BandOpacity))
+	for _, sp := range splits {
 		hc := b.floats(colName(sp.name, ylabel), func(s *plot.Style) {
 			s.On = true
 			s.Role = plot.Y
 			s.Plotter = plots.XYType
-			s.Line.Color = clr
-			s.Line.Fill = fill
 			s.Line.Step = plot.MidStep
+			// filled with the color of the line, from the palette
+			s.Line.Fill = colors.Uniform(colors.ApplyOpacity(colors.ToUniform(s.Line.Color), plots.BandOpacity))
 			s.Point.On = plot.Off
 			s.Range.SetMin(0)
 			s.Plot.YAxisLabel = ylabel

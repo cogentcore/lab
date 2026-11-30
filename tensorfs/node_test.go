@@ -93,6 +93,49 @@ func TestCommands(t *testing.T) {
 	assert.Equal(t, "sub/\na [2]\n\n", buf.String())
 }
 
+// TestCommandPaths tests the paths of the commands, with .. and from the
+// root (/), nested Mkdir, Pushd and Popd, and Exists.
+func TestCommandPaths(t *testing.T) {
+	root := useRoot(t)
+	deep := Mkdir("a/b/c") // makes the missing directories
+	require.NotNil(t, deep)
+	assert.Same(t, deep, root.Dir("a").Dir("b").Dir("c"))
+
+	require.NoError(t, Chdir("a/b/c"))
+	require.NoError(t, Chdir(".."))
+	assert.Same(t, root.Dir("a").Dir("b"), CurDir)
+	require.NoError(t, Chdir("../.."))
+	assert.Same(t, root, CurDir)
+	assert.Error(t, Chdir(".."), "no parent of the root")
+	require.NoError(t, Chdir("/a/b"))
+	assert.Same(t, root.Dir("a").Dir("b"), CurDir)
+
+	x := tensor.NewFloat64FromValues(1, 2)
+	require.NoError(t, Set("../x", x))
+	assert.Same(t, x, root.Dir("a").Value("x"))
+	assert.Same(t, x, Get("/a/x"))
+	assert.True(t, Exists("../x"))
+	assert.True(t, Exists("c"))
+	assert.True(t, Exists("/a"))
+	assert.False(t, Exists("nope"))
+	assert.False(t, Exists(""))
+	assert.Same(t, root.Dir("q"), Mkdir("/q"))
+	assert.Equal(t, "/a/b", Pwd())
+	require.NoError(t, Chdir(""))
+	assert.Equal(t, "/", Pwd())
+	require.NoError(t, Chdir("/a/b"))
+
+	// pushd makes the directory, and popd returns
+	require.NoError(t, Pushd("p/q"))
+	assert.Same(t, root.Dir("a").Dir("b").Dir("p").Dir("q"), CurDir)
+	require.NoError(t, Pushd("/q"))
+	assert.Same(t, root.Dir("q"), CurDir)
+	require.NoError(t, Popd())
+	require.NoError(t, Popd())
+	assert.Same(t, root.Dir("a").Dir("b"), CurDir)
+	assert.Error(t, Popd(), "empty stack")
+}
+
 // TestCopy tests Node.Copy of values and directories to new names, into
 // directories, and onto existing values, and its errors.
 func TestCopy(t *testing.T) {

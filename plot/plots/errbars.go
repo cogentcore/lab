@@ -96,7 +96,7 @@ func (eb *YErrorBars) Styler(f func(s *plot.Style)) *YErrorBars {
 }
 
 func (eb *YErrorBars) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	eb.Style.Line.SpacedColor(idx)
+	eb.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&eb.Style)
 	yst := &plot.Style{}
 	eb.ystylers.Run(yst)
@@ -262,7 +262,7 @@ func (eb *XErrorBars) Styler(f func(s *plot.Style)) *XErrorBars {
 }
 
 func (eb *XErrorBars) ApplyStyle(ps *plot.PlotStyle, idx int) {
-	eb.Style.Line.SpacedColor(idx)
+	eb.Style.Line.SetPaletteColor(ps, idx)
 	ps.SetElementStyle(&eb.Style)
 	yst := &plot.Style{}
 	eb.ystylers.Run(yst)
@@ -359,3 +359,9 @@ func (eb *XErrorBars) UpdateRange(plt *plot.Plot) {
 	plot.RangeLogic(plt.Style.OutOfRange, &yax.Range, &eb.Style.Range)
 	yax.DataRange = yax.Range
 }
+
+// PaletteUse returns that the YErrorBars takes the color of the element before it, which it goes with (see [plot.PaletteUser]).
+func (eb *YErrorBars) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteSame }
+
+// PaletteUse returns that the XErrorBars takes the color of the element before it, which it goes with (see [plot.PaletteUser]).
+func (eb *XErrorBars) PaletteUse(st *plot.Style) plot.PaletteUses { return plot.PaletteSame }

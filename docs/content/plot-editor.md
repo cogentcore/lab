@@ -18,4 +18,6 @@ errors.Log(dt.AddColumn("More values", moreValues.AsValues()))
 plotcore.NewEditorWithBar(b, plotcore.InlineBar).SetTable(dt)
 ```
 
+The columns of the plot editor take the colors of the `spaced` palette, which has distinct colors for any number of columns, unless the plot styles of the table set a palette; the palette can be chosen in the **Style** dialog.
+
 The **Stats** menu of the plot editor makes statistical plots of its data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot (see [[plot stats]]).

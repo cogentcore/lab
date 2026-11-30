@@ -16,31 +16,49 @@ import (
 	"cogentcore.org/core/base/iox/imagex"
 	"cogentcore.org/core/math32"
 	"cogentcore.org/core/paint"
-	"cogentcore.org/core/paint/render"
 	"cogentcore.org/core/styles"
-	"cogentcore.org/core/styles/sides"
 	"cogentcore.org/core/text/shaped"
 )
 
-// RenderImage renders the plot to an image and returns it.
+// RenderImage renders the plot to an image and returns it, at the size
+// of the plot, or the [DefaultSize] if it has none.
 func (pt *Plot) RenderImage() image.Image {
-	return paint.RenderToImage(pt.Draw(nil))
+	var img image.Image
+	pt.withSize(nil, func() { img = paint.RenderToImage(pt.Draw(nil)) })
+	return img
 }
 
-// RenderSVG renders the plot to an SVG document and returns it.
+// RenderSVG renders the plot to an SVG document and returns it, at the
+// size of the plot, or the [DefaultSize] if it has none.
 func (pt *Plot) RenderSVG() []byte {
-	return paint.RenderToSVG(pt.Draw(nil))
+	var b []byte
+	pt.withSize(nil, func() { b = paint.RenderToSVG(pt.Draw(nil)) })
+	return b
 }
 
 // SaveImage renders the plot to an image and saves it to given filename,
-// using the filename extension to determine the file type.
-func (pt *Plot) SaveImage(fname string) error {
-	return imagex.Save(pt.RenderImage(), fname)
+// using the filename extension to determine the file type, scaled by
+// [PlotStyle.SaveScale]. The optional
+// size is the width and height of the image, as in
+// plt.SaveImage("plot.png", 1200, 900); otherwise it is the size of the
+// plot, or the [DefaultSize] if it has none, as when its widget has not
+// been shown yet.
+func (pt *Plot) SaveImage(fname string, size ...int) error {
+	var err error
+	pt.withSize(size, func() {
+		pt.withSaveScale(func() { err = imagex.Save(paint.RenderToImage(pt.Draw(nil)), fname) })
+	})
+	return err
 }
 
-// SaveSVG renders the plot to an SVG document and saves it to given filename.
-func (pt *Plot) SaveSVG(fname string) error {
-	return os.WriteFile(fname, pt.RenderSVG(), 0666)
+// SaveSVG renders the plot to an SVG document and saves it to given
+// filename, with the optional size as in [Plot.SaveImage].
+func (pt *Plot) SaveSVG(fname string, size ...int) error {
+	var err error
+	pt.withSize(size, func() {
+		pt.withSaveScale(func() { err = os.WriteFile(fname, paint.RenderToSVG(pt.Draw(nil)), 0666) })
+	})
+	return err
 }
 
 // drawConfig configures everything for drawing, applying styles etc.
@@ -90,7 +108,8 @@ func (pt *Plot) Draw(pc *paint.Painter) *paint.Painter {
 
 	pt.drawConfig()
 
-	pc.PushContext(pc.Paint, render.NewBoundsRect(pt.PaintBox, sides.Floats{}))
+	pt.bounds = pt.bounds[:0]
+	pt.pushBounds(pc.Paint, pt.PaintBox)
 
 	if pt.Style.Background != nil {
 		pc.BlitBox(off, math32.FromPoint(sz), pt.Style.Background)
@@ -151,11 +170,11 @@ func (pt *Plot) Draw(pc *paint.Painter) *paint.Painter {
 	}
 
 	pt.Legend.draw(pt)
-	pc.PopContext()
+	pt.PopBounds()
 	if cb != nil {
 		pt.drawColorBar(cb, float32(ptb.Max.X))
 	}
-	pc.PopContext() // global
+	pt.PopBounds() // global
 
 	pt.Painter = nil
 	return pc
@@ -484,8 +503,13 @@ func (lg *Legend) draw(pt *Plot) {
 	ptb := pt.CurBounds()
 
 	lg.Style.ThumbnailWidth.ToDots(uc)
-	lg.Style.Position.XOffs.ToDots(uc)
-	lg.Style.Position.YOffs.ToDots(uc)
+	// the offsets in percent units (Pw, Ph, Ew, Eh) are of the size of the
+	// plot, so that they work at any size of the plot (as in a PDF)
+	puc := *uc
+	pw, ph := float32(ptb.Dx()), float32(ptb.Dy())
+	puc.SetSizes(0, 0, pw, ph, pw, ph)
+	lg.Style.Position.XOffs.ToDots(&puc)
+	lg.Style.Position.YOffs.ToDots(&puc)
 
 	var ltxt Text
 	ltxt.Defaults()
@@ -518,6 +542,10 @@ func (lg *Legend) draw(pt *Plot) {
 	} else {
 		pos.Y = ptb.Max.Y - sz.Y - int(lg.Style.Position.YOffs.Dots)
 	}
+	// the offsets are fixed sizes, which can put the legend out of a
+	// smaller plot (as in a PDF): it is kept within the plot
+	pos.X = max(ptb.Min.X, min(pos.X, ptb.Max.X-sz.X))
+	pos.Y = max(ptb.Min.Y, min(pos.Y, ptb.Max.Y-sz.Y))
 
 	if lg.Style.Fill != nil {
 		pc.FillBox(math32.FromPoint(pos), math32.FromPoint(sz), lg.Style.Fill)
@@ -533,7 +561,7 @@ func (lg *Legend) draw(pt *Plot) {
 		for _, t := range e.Thumbs {
 			t.Thumbnail(pt)
 		}
-		pc.PopContext()
+		pt.PopBounds()
 		ltxt.Text = e.Text
 		ltxt.Config(pt)
 		ltxt.Draw(pt, math32.FromPoint(cp))

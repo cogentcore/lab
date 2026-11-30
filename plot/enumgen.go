@@ -129,6 +129,49 @@ func (i StepKind) MarshalText() ([]byte, error) { return []byte(i.String()), nil
 // UnmarshalText implements the [encoding.TextUnmarshaler] interface.
 func (i *StepKind) UnmarshalText(text []byte) error { return enums.UnmarshalText(i, text, "StepKind") }
 
+var _PaletteUsesValues = []PaletteUses{0, 1, 2}
+
+// PaletteUsesN is the highest valid value for type PaletteUses, plus one.
+const PaletteUsesN PaletteUses = 3
+
+var _PaletteUsesValueMap = map[string]PaletteUses{`PaletteNext`: 0, `PaletteSame`: 1, `PaletteNone`: 2}
+
+var _PaletteUsesDescMap = map[PaletteUses]string{0: `PaletteNext is for an element that takes the next color of the palette, such as a line or bars, which is the default.`, 1: `PaletteSame is for an element that takes the same color as the element before it, which it goes with, such as the error bars or the labels of a line.`, 2: `PaletteNone is for an element that does not use the palette, such as a reference line, so that the elements after it take the colors that they would without it.`}
+
+var _PaletteUsesMap = map[PaletteUses]string{0: `PaletteNext`, 1: `PaletteSame`, 2: `PaletteNone`}
+
+// String returns the string representation of this PaletteUses value.
+func (i PaletteUses) String() string { return enums.String(i, _PaletteUsesMap) }
+
+// SetString sets the PaletteUses value from its string representation,
+// and returns an error if the string is invalid.
+func (i *PaletteUses) SetString(s string) error {
+	return enums.SetString(i, s, _PaletteUsesValueMap, "PaletteUses")
+}
+
+// Int64 returns the PaletteUses value as an int64.
+func (i PaletteUses) Int64() int64 { return int64(i) }
+
+// SetInt64 sets the PaletteUses value from an int64.
+func (i *PaletteUses) SetInt64(in int64) { *i = PaletteUses(in) }
+
+// Desc returns the description of the PaletteUses value.
+func (i PaletteUses) Desc() string { return enums.Desc(i, _PaletteUsesDescMap) }
+
+// PaletteUsesValues returns all possible values for the type PaletteUses.
+func PaletteUsesValues() []PaletteUses { return _PaletteUsesValues }
+
+// Values returns all possible values for the type PaletteUses.
+func (i PaletteUses) Values() []enums.Enum { return enums.Values(_PaletteUsesValues) }
+
+// MarshalText implements the [encoding.TextMarshaler] interface.
+func (i PaletteUses) MarshalText() ([]byte, error) { return []byte(i.String()), nil }
+
+// UnmarshalText implements the [encoding.TextUnmarshaler] interface.
+func (i *PaletteUses) UnmarshalText(text []byte) error {
+	return enums.UnmarshalText(i, text, "PaletteUses")
+}
+
 var _ShapesValues = []Shapes{0, 1, 2, 3, 4, 5, 6, 7}
 
 // ShapesN is the highest valid value for type Shapes, plus one.
