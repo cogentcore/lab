@@ -8,7 +8,7 @@ import (
 	"math"
 	"testing"
 
-	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/base/imagex"
 	"cogentcore.org/core/math32"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/table"

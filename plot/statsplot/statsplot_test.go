@@ -10,7 +10,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/base/imagex"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/plot/plots"
 	"cogentcore.org/lab/table"

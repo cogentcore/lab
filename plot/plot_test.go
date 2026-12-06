@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/base/imagex"
 )
 
 func TestMain(m *testing.M) {
