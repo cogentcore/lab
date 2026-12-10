@@ -11,7 +11,7 @@ import (
 	"image"
 	"math/rand/v2"
 
-	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/base/imagex"
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/colors/colormap"
 	"cogentcore.org/core/core"

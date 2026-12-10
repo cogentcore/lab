@@ -7,7 +7,7 @@ package cluster
 import (
 	"testing"
 
-	"cogentcore.org/core/base/iox/imagex"
+	"cogentcore.org/core/base/imagex"
 	"cogentcore.org/core/base/tolassert"
 	"cogentcore.org/lab/plot"
 	_ "cogentcore.org/lab/plot/plots"
