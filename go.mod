@@ -3,7 +3,7 @@ module cogentcore.org/lab
 go 1.27.0
 
 require (
-	cogentcore.org/core v0.5.61
+	cogentcore.org/core v0.5.67
 	github.com/cogentcore/mvm v0.0.0-20261128220831-b69c3e55c816
 	github.com/cogentcore/readline v0.1.4-0.20261119092756-95afccb36c85
 	github.com/hack-pad/hackpadfs v0.2.4
@@ -25,7 +25,7 @@ require (
 	github.com/Bios-Marcel/wastebasket/v2 v2.0.3 // indirect
 	github.com/BurntSushi/toml v1.6.0 // indirect
 	github.com/adrg/strutil v0.3.1 // indirect
-	github.com/alecthomas/chroma/v3 v3.1.0 // indirect
+	github.com/alecthomas/chroma/v3 v3.1.1 // indirect
 	github.com/andybalholm/cascadia v1.3.3 // indirect
 	github.com/anthonynsimon/bild v0.14.0 // indirect
 	github.com/asticode/go-astiav v0.43.0 // indirect
@@ -42,7 +42,7 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cogentcore/glfw4/v3.4/glfw v0.1.0-pre.2.0.20261121165724-248ae4b326b2 // indirect
 	github.com/cogentcore/star-tex v0.7.2-0.20260625151004-a16970c7d698 // indirect
-	github.com/cogentcore/typesetting v0.0.0-20261022123550-2cd93a91580e // indirect
+	github.com/cogentcore/typesetting v0.0.0-20261213152058-956635325caa // indirect
 	github.com/creack/pty v1.1.24 // indirect
 	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
 	github.com/faiface/beep v1.1.0 // indirect
