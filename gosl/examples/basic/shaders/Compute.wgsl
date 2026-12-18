@@ -7,22 +7,10 @@ var<storage, read> TensorStrides: array<u32>;
 @group(0) @binding(1)
 var<storage, read> Params: array<ParamStruct>;
 // // Data is the data on which the computation operates. // 2D: outer index is data, inner index is: Raw, Integ, Exp vars. 
-@group(1) @binding(0)
-var<storage, read_write> Data0: array<f32>;
-@group(1) @binding(1)
-var<storage, read_write> Data1: array<f32>;
-@group(1) @binding(2)
-var<storage, read_write> Data2: array<f32>;
-@group(1) @binding(3)
-var<storage, read_write> Data3: array<f32>;
-@group(1) @binding(4)
-var<storage, read_write> Data4: array<f32>;
-@group(1) @binding(5)
-var<storage, read_write> Data5: array<f32>;
-@group(1) @binding(6)
-var<storage, read_write> Data6: array<f32>;
-@group(1) @binding(7)
-var<storage, read_write> Data7: array<f32>;
+//gpu:nbuffs Data 0
+@group(1) @binding({{binding}})
+var<storage, read_write> Data{{bi}}: array<f32>;
+//gpu:end
 
 alias GPUVars = i32;
 
@@ -33,182 +21,62 @@ fn main(@builtin(workgroup_id) wgid: vec3<u32>, @builtin(num_workgroups) nwg: ve
 }
 
 fn DataGet(ix: u32) -> f32 {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		return Data0[ix];
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		return Data{{bi}}[ix - {{offset}}];
 	}
-	case u32(1): {
-		return Data1[ix - 536870904];
-	}
-	case u32(2): {
-		return Data2[ix - 1073741808];
-	}
-	case u32(3): {
-		return Data3[ix - 1610612712];
-	}
-	case u32(4): {
-		return Data4[ix - 2147483616];
-	}
-	case u32(5): {
-		return Data5[ix - 2684354520];
-	}
-	case u32(6): {
-		return Data6[ix - 3221225424];
-	}
-	default: {
-		return Data7[ix - 3758096328];
-	}
+	//gpu:end
 	}
 }
 
 fn DataSet(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Data0[ix] = vl;
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		Data{{bi}}[ix - {{offset}}] = vl;
 	}
-	case u32(1): {
-		Data1[ix - 536870904] = vl;
-	}
-	case u32(2): {
-		Data2[ix - 1073741808] = vl;
-	}
-	case u32(3): {
-		Data3[ix - 1610612712] = vl;
-	}
-	case u32(4): {
-		Data4[ix - 2147483616] = vl;
-	}
-	case u32(5): {
-		Data5[ix - 2684354520] = vl;
-	}
-	case u32(6): {
-		Data6[ix - 3221225424] = vl;
-	}
-	default: {
-		Data7[ix - 3758096328] = vl;
-	}
+	//gpu:end
 	}
 }
 
 fn DataSetAdd(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Data0[ix] += vl;
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		Data{{bi}}[ix - {{offset}}] += vl;
 	}
-	case u32(1): {
-		Data1[ix - 536870904] += vl;
-	}
-	case u32(2): {
-		Data2[ix - 1073741808] += vl;
-	}
-	case u32(3): {
-		Data3[ix - 1610612712] += vl;
-	}
-	case u32(4): {
-		Data4[ix - 2147483616] += vl;
-	}
-	case u32(5): {
-		Data5[ix - 2684354520] += vl;
-	}
-	case u32(6): {
-		Data6[ix - 3221225424] += vl;
-	}
-	default: {
-		Data7[ix - 3758096328] += vl;
-	}
+	//gpu:end
 	}
 }
 
 fn DataSetSub(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Data0[ix] -= vl;
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		Data{{bi}}[ix - {{offset}}] -= vl;
 	}
-	case u32(1): {
-		Data1[ix - 536870904] -= vl;
-	}
-	case u32(2): {
-		Data2[ix - 1073741808] -= vl;
-	}
-	case u32(3): {
-		Data3[ix - 1610612712] -= vl;
-	}
-	case u32(4): {
-		Data4[ix - 2147483616] -= vl;
-	}
-	case u32(5): {
-		Data5[ix - 2684354520] -= vl;
-	}
-	case u32(6): {
-		Data6[ix - 3221225424] -= vl;
-	}
-	default: {
-		Data7[ix - 3758096328] -= vl;
-	}
+	//gpu:end
 	}
 }
 
 fn DataSetMul(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Data0[ix] *= vl;
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		Data{{bi}}[ix - {{offset}}] *= vl;
 	}
-	case u32(1): {
-		Data1[ix - 536870904] *= vl;
-	}
-	case u32(2): {
-		Data2[ix - 1073741808] *= vl;
-	}
-	case u32(3): {
-		Data3[ix - 1610612712] *= vl;
-	}
-	case u32(4): {
-		Data4[ix - 2147483616] *= vl;
-	}
-	case u32(5): {
-		Data5[ix - 2684354520] *= vl;
-	}
-	case u32(6): {
-		Data6[ix - 3221225424] *= vl;
-	}
-	default: {
-		Data7[ix - 3758096328] *= vl;
-	}
+	//gpu:end
 	}
 }
 
 fn DataSetDiv(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Data0[ix] /= vl;
+	switch ix / {{Data.size}} {
+	//gpu:nbuffs Data 0
+	{{case}}: {
+		Data{{bi}}[ix - {{offset}}] /= vl;
 	}
-	case u32(1): {
-		Data1[ix - 536870904] /= vl;
-	}
-	case u32(2): {
-		Data2[ix - 1073741808] /= vl;
-	}
-	case u32(3): {
-		Data3[ix - 1610612712] /= vl;
-	}
-	case u32(4): {
-		Data4[ix - 2147483616] /= vl;
-	}
-	case u32(5): {
-		Data5[ix - 2684354520] /= vl;
-	}
-	case u32(6): {
-		Data6[ix - 3221225424] /= vl;
-	}
-	default: {
-		Data7[ix - 3758096328] /= vl;
-	}
+	//gpu:end
 	}
 }
 

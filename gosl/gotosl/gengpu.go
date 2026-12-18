@@ -86,6 +86,10 @@ var shaders embed.FS`, st.Config.Output)
 		sy := st.Systems[synm]
 		fmt.Fprintf(&b, "// %s is a GPU compute System with kernels operating on the\n// same set of data variables.\n", st.genSysVar(sy))
 		fmt.Fprintf(&b, "var %s *gpu.ComputeSystem\n", st.genSysVar(sy))
+		for _, vr := range nbuffsVars(sy) {
+			fmt.Fprintf(&b, "\n// %[1]sNBuffs is the number of buffers of the multi-buffer variable\n// %[1]s, as many as the GPU device allows, from %[2]d to %[3]d, set by GPUInit.\nvar %[1]sNBuffs = %[2]d\n", vr.Name, vr.NBuffs, nbuffsReserve)
+			fmt.Fprintf(&b, "\n// %[1]sBufferSize is the number of values in each buffer of the\n// multi-buffer variable %[1]s, as many as the GPU device allows, set by GPUInit.\nvar %[1]sBufferSize = %[2]d\n", vr.Name, (1<<31)/4)
+		}
 	}
 
 	venum := `
@@ -188,6 +192,9 @@ func GPURelease() {
 	for _, synm := range sys {
 		sy := st.Systems[synm]
 		b.WriteString(st.GenGPUSystemOps(sy))
+		if fn, _ := st.genNBuffsExpand(sy); fn != "" {
+			b.WriteString(fn)
+		}
 	}
 
 	gs := b.String()
@@ -207,6 +214,10 @@ func (st *State) GenGPUSystemInit(sy *System) string {
 	b.WriteString("\t{\n")
 	fmt.Fprintf(&b, "\t\tsy := gpu.NewComputeSystem(gp, %q)\n", sy.Name)
 	fmt.Fprintf(&b, "\t\t%s = sy\n", syvar)
+	for _, vr := range nbuffsVars(sy) {
+		fmt.Fprintf(&b, "\t\tif nb := sy.Device().NBuffs(4, %d, %d, %d, %d); true {\n", vr.NBuffs, nbuffsReserve, st.nbuffsOthers(sy, vr), st.Config.MaxBufferSize)
+		fmt.Fprintf(&b, "\t\t\t%[1]sNBuffs, %[1]sBufferSize = nb.N, nb.Size\n\t\t}\n", vr.Name)
+	}
 
 	kns := maps.Keys(sy.Kernels)
 	slices.Sort(kns)
@@ -227,9 +238,14 @@ func (st *State) GenGPUSystemInit(sy *System) string {
 			if vr.Tensor {
 				typ := strings.TrimPrefix(vr.Type, "tensor.")
 				if vr.NBuffs > 1 {
-					for bi := range vr.NBuffs {
-						fmt.Fprintf(&b, "\t\t\tvr = sgp.Add(\"%s%d\", gpu.%s, 1, gpu.ComputeShader)\n", vr.Name, bi, typ)
+					fmt.Fprintf(&b, "\t\t\tfor bi := range %sNBuffs {\n", vr.Name)
+					fmt.Fprintf(&b, "\t\t\t\tvr = sgp.Add(fmt.Sprintf(\"%s%%d\", bi), gpu.%s, 1, gpu.ComputeShader)\n", vr.Name, typ)
+					if vr.ReadOnly && !vr.ReadOrWrite {
+						b.WriteString("\t\t\t\tvr.ReadOnly = true\n")
 					}
+					b.WriteString("\t\t\t}\n")
+					fmt.Fprintf(&b, "\t\t\tvr.BindingSkip = %d - %sNBuffs // reserved in the shaders\n", nbuffsReserve, vr.Name)
+					continue
 				} else {
 					fmt.Fprintf(&b, "\t\t\tvr = sgp.Add(%q, gpu.%s, 1, gpu.ComputeShader)\n", vr.Name, typ)
 				}
@@ -244,9 +260,14 @@ func (st *State) GenGPUSystemInit(sy *System) string {
 		b.WriteString("\t\t}\n")
 	}
 	b.WriteString("\t\tvar pl *gpu.ComputePipeline\n")
+	_, expand := st.genNBuffsExpand(sy)
 	for _, knm := range kns {
 		kn := sy.Kernels[knm]
-		fmt.Fprintf(&b, "\t\tpl = gpu.NewComputePipelineShaderFS(shaders, %q, sy)\n", kn.Filename)
+		if expand != "" {
+			fmt.Fprintf(&b, "\t\tpl = gpu.NewComputePipelineShaderFSEdit(shaders, %q, sy, %s)\n", kn.Filename, expand)
+		} else {
+			fmt.Fprintf(&b, "\t\tpl = gpu.NewComputePipelineShaderFS(shaders, %q, sy)\n", kn.Filename)
+		}
 		if sy.NTensors > 0 {
 			fmt.Fprintf(&b, "\t\tpl.AddVarUsed(%d, %q)\n", 0, "TensorStrides")
 		}
@@ -255,9 +276,9 @@ func (st *State) GenGPUSystemInit(sy *System) string {
 		for _, vnm := range vnms {
 			vr := kn.VarsUsed[vnm]
 			if vr.NBuffs > 1 {
-				for bi := range vr.NBuffs {
-					fmt.Fprintf(&b, "\t\tpl.AddVarUsed(%d, \"%s%d\")\n", vr.Group, vr.Name, bi)
-				}
+				fmt.Fprintf(&b, "\t\tfor bi := range %sNBuffs {\n", vr.Name)
+				fmt.Fprintf(&b, "\t\t\tpl.AddVarUsed(%d, fmt.Sprintf(\"%s%%d\", bi))\n", vr.Group, vr.Name)
+				b.WriteString("\t\t}\n")
 			} else {
 				fmt.Fprintf(&b, "\t\tpl.AddVarUsed(%d, %q)\n", vr.Group, vr.Name)
 			}
@@ -363,10 +384,10 @@ func %[1]sToGPU(vars ...GPUVars) {
 			}
 			fmt.Fprintf(&b, "\t\tcase %sVar:\n", vr.Name)
 			if vr.NBuffs > 1 {
-				bsz := st.Config.MaxBufferSize / 4
-				fmt.Fprintf(&b, "\t\t\tbsz := %d\n", bsz)
+				fmt.Fprintf(&b, "\t\t\tbsz := %sBufferSize\n", vr.Name)
 				fmt.Fprintf(&b, "\t\t\tn := %s.Len()\n", vr.Name)
 				b.WriteString("\t\t\tnb := int(math.Ceil(float64(n) / float64(bsz)))\n")
+				b.WriteString(genNBuffsCheck(vr, "\t\t\t"))
 				b.WriteString("\t\t\tfor bi := range nb {\n")
 				fmt.Fprintf(&b, "\t\t\t\tv, _ := syVars.ValueByIndex(%d, fmt.Sprintf(\"%s%%d\", bi), 0)\n", gi, vr.Name)
 				b.WriteString("\t\t\t\tst := bsz * bi\n")
@@ -440,10 +461,10 @@ func %[1]sReadFromGPU(vars ...GPUVars) {
 		for _, vr := range gp.Vars {
 			fmt.Fprintf(&b, "\t\tcase %sVar:\n", vr.Name)
 			if vr.NBuffs > 1 {
-				bsz := st.Config.MaxBufferSize / 4
-				fmt.Fprintf(&b, "\t\t\tbsz := %d\n", bsz)
+				fmt.Fprintf(&b, "\t\t\tbsz := %sBufferSize\n", vr.Name)
 				fmt.Fprintf(&b, "\t\t\tn := %s.Len()\n", vr.Name)
 				b.WriteString("\t\t\tnb := int(math.Ceil(float64(n) / float64(bsz)))\n")
+				b.WriteString(genNBuffsCheck(vr, "\t\t\t"))
 				b.WriteString("\t\t\tfor bi := range nb {\n")
 				fmt.Fprintf(&b, "\t\t\t\tv, _ := syVars.ValueByIndex(%d, fmt.Sprintf(\"%s%%d\", bi), 0)\n", gi, vr.Name)
 				b.WriteString("\t\t\t\tv.GPUToRead(sy.CommandEncoder)\n")
@@ -475,10 +496,10 @@ func %[1]sSyncFromGPU(vars ...GPUVars) {
 			}
 			fmt.Fprintf(&b, "\t\tcase %sVar:\n", vr.Name)
 			if vr.NBuffs > 1 {
-				bsz := st.Config.MaxBufferSize / 4
-				fmt.Fprintf(&b, "\t\t\tbsz := %d\n", bsz)
+				fmt.Fprintf(&b, "\t\t\tbsz := %sBufferSize\n", vr.Name)
 				fmt.Fprintf(&b, "\t\t\tn := %s.Len()\n", vr.Name)
 				b.WriteString("\t\t\tnb := int(math.Ceil(float64(n) / float64(bsz)))\n")
+				b.WriteString(genNBuffsCheck(vr, "\t\t\t"))
 				b.WriteString("\t\t\tfor bi := range nb {\n")
 				fmt.Fprintf(&b, "\t\t\t\tv, _ := syVars.ValueByIndex(%d, fmt.Sprintf(\"%s%%d\", bi), 0)\n", gi, vr.Name)
 				b.WriteString("\t\t\t\tv.ReadSync()\n")

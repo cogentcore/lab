@@ -11,7 +11,7 @@ import (
 	"math/rand"
 	"runtime"
 
-	"cogentcore.org/core/base/timer"
+	"cogentcore.org/core/base/profile"
 	"cogentcore.org/core/gpu"
 	"cogentcore.org/lab/tensor"
 )
@@ -57,7 +57,7 @@ func main() {
 		sd.Set1D(Data.Value1D(i), i)
 	}
 
-	cpuTmr := timer.Time{}
+	cpuTmr := profile.Time{}
 	cpuTmr.Start()
 
 	RunOneAtomic(n)
@@ -70,14 +70,14 @@ func main() {
 	Data = sd
 	IntData = sid
 
-	gpuFullTmr := timer.Time{}
+	gpuFullTmr := profile.Time{}
 	gpuFullTmr.Start()
 
 	UseGPU = true
 	ToGPUTensorStrides()
 	ToGPU(ParamsVar, DataVar, IntDataVar)
 
-	gpuTmr := timer.Time{}
+	gpuTmr := profile.Time{}
 	gpuTmr.Start()
 
 	RunAtomic(n)

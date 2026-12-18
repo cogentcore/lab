@@ -34,13 +34,11 @@ type Config struct {
 	// Debug enables debugging messages while running.
 	Debug bool
 
-	// MaxBufferSize is the maximum size for any buffer.
-	// This is often platform-dependent, but is needed for
-	// accessing variables that have multiple buffers.
-	// It is compiled into the kernel code as a constant,
-	// and must fit in a uint32 number.
-	// The default is 32 byte aligned down version of 2147483647 max for nvidia
-	MaxBufferSize uint32 `default:"2147483616"`
+	// MaxBufferSize is the maximum size in bytes of each buffer of a
+	// multi-buffer variable (gosl:nbuffs), whose size is otherwise as large
+	// as the GPU device allows, which is decided when the GPU is initialized
+	// (see gpu.Device.NBuffs). The default of 0 is no maximum.
+	MaxBufferSize uint32
 
 	// MaxStorageBuffersPerShaderStage is used to flag shaders that use more
 	// than this maximum number, which is the default max for web-based apps

@@ -35,6 +35,14 @@ var (
 // same set of data variables.
 var GPUSystem *gpu.ComputeSystem
 
+// DataNBuffs is the number of buffers of the multi-buffer variable
+// Data, as many as the GPU device allows, from 8 to 16, set by GPUInit.
+var DataNBuffs = 8
+
+// DataBufferSize is the number of values in each buffer of the
+// multi-buffer variable Data, as many as the GPU device allows, set by GPUInit.
+var DataBufferSize = 536870912
+
 // GPUVars is an enum for GPU variables, for specifying what to sync.
 type GPUVars int32 //enums:enum
 
@@ -66,6 +74,9 @@ func GPUInit() {
 	{
 		sy := gpu.NewComputeSystem(gp, "Default")
 		GPUSystem = sy
+		if nb := sy.Device().NBuffs(4, 8, 16, 2, 0); true {
+			DataNBuffs, DataBufferSize = nb.N, nb.Size
+		}
 		vars := sy.Vars()
 		{
 			sgp := vars.AddGroup(gpu.Storage, "Params")
@@ -81,38 +92,30 @@ func GPUInit() {
 			sgp := vars.AddGroup(gpu.Storage, "Data")
 			var vr *gpu.Var
 			_ = vr
-			vr = sgp.Add("Data0", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data1", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data2", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data3", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data4", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data5", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data6", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Data7", gpu.Float32, 1, gpu.ComputeShader)
+			for bi := range DataNBuffs {
+				vr = sgp.Add(fmt.Sprintf("Data%d", bi), gpu.Float32, 1, gpu.ComputeShader)
+			}
+			vr.BindingSkip = 16 - DataNBuffs // reserved in the shaders
 			vr = sgp.Add("IntData", gpu.Int32, 1, gpu.ComputeShader)
 			sgp.SetNValues(1)
 		}
 		var pl *gpu.ComputePipeline
-		pl = gpu.NewComputePipelineShaderFS(shaders, "shaders/Atomic.wgsl", sy)
+		pl = gpu.NewComputePipelineShaderFSEdit(shaders, "shaders/Atomic.wgsl", sy, expandNBuffs)
 		pl.AddVarUsed(0, "TensorStrides")
 		pl.AddVarUsed(1, "IntData")
-		pl = gpu.NewComputePipelineShaderFS(shaders, "shaders/Compute.wgsl", sy)
+		pl = gpu.NewComputePipelineShaderFSEdit(shaders, "shaders/Compute.wgsl", sy, expandNBuffs)
 		pl.AddVarUsed(0, "TensorStrides")
-		pl.AddVarUsed(1, "Data0")
-		pl.AddVarUsed(1, "Data1")
-		pl.AddVarUsed(1, "Data2")
-		pl.AddVarUsed(1, "Data3")
-		pl.AddVarUsed(1, "Data4")
-		pl.AddVarUsed(1, "Data5")
-		pl.AddVarUsed(1, "Data6")
-		pl.AddVarUsed(1, "Data7")
+		for bi := range DataNBuffs {
+			pl.AddVarUsed(1, fmt.Sprintf("Data%d", bi))
+		}
 		pl.AddVarUsed(0, "Params")
 		sy.Config()
 	}
 }
 
 // GPURelease releases the GPU compute system resources.
-// Call this at program exit.
+// Call this at program exit, or when done with the GPU:
+// it turns off UseGPU, and GPUInit then initializes it again.
 func GPURelease() {
 	if GPUSystem != nil {
 		GPUSystem.Release()
@@ -121,9 +124,11 @@ func GPURelease() {
 
 	if !BorrowedGPU && ComputeGPU != nil {
 		ComputeGPU.Release()
-	
 	}
 	ComputeGPU = nil
+	BorrowedGPU = false
+	GPUInitialized = false
+	UseGPU = false
 }
 
 // RunAtomic runs the Atomic kernel with given number of elements,
@@ -239,9 +244,12 @@ func ToGPU(vars ...GPUVars) {
 			v, _ := syVars.ValueByIndex(0, "Params", 0)
 			gpu.SetValueFrom(v, Params)
 		case DataVar:
-			bsz := 536870904
+			bsz := DataBufferSize
 			n := Data.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > DataNBuffs {
+				panic(fmt.Sprintf("gosl: Data needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see DataNBuffs, DataBufferSize): use fewer values", nb, n, bsz, DataNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Data%d", bi), 0)
 				st := bsz * bi
@@ -291,9 +299,12 @@ func ReadFromGPU(vars ...GPUVars) {
 			v, _ := syVars.ValueByIndex(0, "Params", 0)
 			v.GPUToRead(sy.CommandEncoder)
 		case DataVar:
-			bsz := 536870904
+			bsz := DataBufferSize
 			n := Data.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > DataNBuffs {
+				panic(fmt.Sprintf("gosl: Data needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see DataNBuffs, DataBufferSize): use fewer values", nb, n, bsz, DataNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Data%d", bi), 0)
 				v.GPUToRead(sy.CommandEncoder)
@@ -316,9 +327,12 @@ func SyncFromGPU(vars ...GPUVars) {
 			v.ReadSync()
 			gpu.ReadToBytes(v, Params)
 		case DataVar:
-			bsz := 536870904
+			bsz := DataBufferSize
 			n := Data.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > DataNBuffs {
+				panic(fmt.Sprintf("gosl: Data needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see DataNBuffs, DataBufferSize): use fewer values", nb, n, bsz, DataNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Data%d", bi), 0)
 				v.ReadSync()
@@ -339,4 +353,10 @@ func SyncFromGPU(vars ...GPUVars) {
 // so this function call is an equivalent for the CPU.
 func GetParams(idx uint32) *ParamStruct {
 	return &Params[idx]
+}
+
+// expandNBuffs expands the template code of the multi-buffer variables
+// in the shaders of GPUSystem, for their numbers of buffers.
+func expandNBuffs(code string) string {
+	return gpu.ExpandNBuffs(code, map[string]gpu.NBuffs{"Data": {N: DataNBuffs, Size: DataBufferSize}})
 }

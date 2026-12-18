@@ -11,15 +11,13 @@ var<storage, read_write> Ctx: array<Context>;
 // // Data is the data on which the computation operates. // 2D: outer index is data, inner index is: Raw, Integ, Exp vars. 
 @group(1) @binding(0)
 var<storage, read_write> Data: array<f32>;
-@group(1) @binding(1)
-var<storage, read_write> Big0: array<f32>;
-@group(1) @binding(2)
-var<storage, read_write> Big1: array<f32>;
-@group(1) @binding(3)
-var<storage, read_write> Big2: array<f32>;
-@group(1) @binding(4)
+//gpu:nbuffs Big 1
+@group(1) @binding({{binding}})
+var<storage, read_write> Big{{bi}}: array<f32>;
+//gpu:end
+@group(1) @binding(17)
 var<storage, read_write> IntData: array<atomic<i32>>;
-@group(1) @binding(5)
+@group(1) @binding(18)
 var<storage, read_write> Data6: array<f32>;
 
 alias GPUVars = i32;
@@ -35,92 +33,62 @@ fn Index2D(s0: u32, s1: u32, i0: u32, i1: u32) -> u32 {
 }
 
 fn BigGet(ix: u32) -> f32 {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		return Big0[ix];
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		return Big{{bi}}[ix - {{offset}}];
 	}
-	case u32(1): {
-		return Big1[ix - 536870904];
-	}
-	default: {
-		return Big2[ix - 1073741808];
-	}
+	//gpu:end
 	}
 }
 
 fn BigSet(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Big0[ix] = vl;
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		Big{{bi}}[ix - {{offset}}] = vl;
 	}
-	case u32(1): {
-		Big1[ix - 536870904] = vl;
-	}
-	default: {
-		Big2[ix - 1073741808] = vl;
-	}
+	//gpu:end
 	}
 }
 
 fn BigSetAdd(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Big0[ix] += vl;
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		Big{{bi}}[ix - {{offset}}] += vl;
 	}
-	case u32(1): {
-		Big1[ix - 536870904] += vl;
-	}
-	default: {
-		Big2[ix - 1073741808] += vl;
-	}
+	//gpu:end
 	}
 }
 
 fn BigSetSub(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Big0[ix] -= vl;
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		Big{{bi}}[ix - {{offset}}] -= vl;
 	}
-	case u32(1): {
-		Big1[ix - 536870904] -= vl;
-	}
-	default: {
-		Big2[ix - 1073741808] -= vl;
-	}
+	//gpu:end
 	}
 }
 
 fn BigSetMul(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Big0[ix] *= vl;
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		Big{{bi}}[ix - {{offset}}] *= vl;
 	}
-	case u32(1): {
-		Big1[ix - 536870904] *= vl;
-	}
-	default: {
-		Big2[ix - 1073741808] *= vl;
-	}
+	//gpu:end
 	}
 }
 
 fn BigSetDiv(vl: f32, ix: u32) {
-	let ii = ix / 536870904;
-	switch ii {
-	case u32(0): {
-		Big0[ix] /= vl;
+	switch ix / {{Big.size}} {
+	//gpu:nbuffs Big 0
+	{{case}}: {
+		Big{{bi}}[ix - {{offset}}] /= vl;
 	}
-	case u32(1): {
-		Big1[ix - 536870904] /= vl;
-	}
-	default: {
-		Big2[ix - 1073741808] /= vl;
-	}
+	//gpu:end
 	}
 }
 

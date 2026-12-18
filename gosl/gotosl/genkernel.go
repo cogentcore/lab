@@ -58,13 +58,12 @@ func (st *State) GenKernelHeader(sy *System, kn *Kernel) string {
 				}
 				continue
 			}
-			vn := vr.Binding
-			for bi := range vr.NBuffs {
-				fmt.Fprintf(&b, "@group(%d) @binding(%d)\n", gi, vn)
-				fmt.Fprintf(&b, "var<%s%s> %s%d: ", str, access, vr.Name, bi)
-				fmt.Fprintf(&b, "array<%s>;\n", vr.SLType())
-				vn++
-			}
+			// template code for each buffer: see nbuffs.go
+			fmt.Fprintf(&b, "//gpu:nbuffs %s %d\n", vr.Name, vr.Binding)
+			fmt.Fprintf(&b, "@group(%d) @binding({{binding}})\n", gi)
+			fmt.Fprintf(&b, "var<%s%s> %s{{bi}}: ", str, access, vr.Name)
+			fmt.Fprintf(&b, "array<%s>;\n", vr.SLType())
+			b.WriteString("//gpu:end\n")
 		}
 	}
 
@@ -127,50 +126,25 @@ func (st *State) GenTensorFuncs(sy *System, kn *Kernel) string {
 }
 
 // GenNBuffFuncs returns the generated WGSL code
-// for accessing data in multi-buffer variables.
+// for accessing data in multi-buffer variables, with template code
+// for each buffer (see nbuffs.go).
 func (st *State) GenNBuffFuncs(sy *System, vr *Var) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "\nfn %sGet(ix: u32) -> %s {\n", vr.Name, vr.SLType())
-	bsz := st.Config.MaxBufferSize / 4 // assume 4 bytes per
-	fmt.Fprintf(&b, "\tlet ii = ix / %d;\n", bsz)
-	b.WriteString("\tswitch ii {\n")
-	for bi := range vr.NBuffs {
-		if bi == vr.NBuffs-1 {
-			b.WriteString("\tdefault: {\n")
-		} else {
-			fmt.Fprintf(&b, "\tcase u32(%d): {\n", bi)
-		}
-		if bi > 0 {
-			fmt.Fprintf(&b, "\t\treturn %s%d[ix - %d];\n", vr.Name, bi, bsz*uint32(bi))
-		} else {
-			fmt.Fprintf(&b, "\t\treturn %s%d[ix];\n", vr.Name, bi)
-		}
-		b.WriteString("\t}\n")
+	cases := func(stmt string) {
+		fmt.Fprintf(&b, "\tswitch ix / {{%s.size}} {\n", vr.Name)
+		fmt.Fprintf(&b, "\t//gpu:nbuffs %s 0\n", vr.Name)
+		b.WriteString("\t{{case}}: {\n")
+		fmt.Fprintf(&b, "\t\t%s\n", stmt)
+		b.WriteString("\t}\n\t//gpu:end\n\t}\n}\n")
 	}
-	b.WriteString("\t}\n}\n")
+	fmt.Fprintf(&b, "\nfn %sGet(ix: u32) -> %s {\n", vr.Name, vr.SLType())
+	cases(fmt.Sprintf("return %s{{bi}}[ix - {{offset}}];", vr.Name))
 
 	methNames := []string{"Set", "SetAdd", "SetSub", "SetMul", "SetDiv"}
 	methOps := []string{"=", "+=", "-=", "*=", "/="}
 	for mi, mn := range methNames {
-		mop := methOps[mi]
 		fmt.Fprintf(&b, "\nfn %s%s(vl: %s, ix: u32) {\n", vr.Name, mn, vr.SLType())
-		fmt.Fprintf(&b, "\tlet ii = ix / %d;\n", bsz)
-		b.WriteString("\tswitch ii {\n")
-		for bi := range vr.NBuffs {
-			if bi == vr.NBuffs-1 {
-				b.WriteString("\tdefault: {\n")
-			} else {
-				fmt.Fprintf(&b, "\tcase u32(%d): {\n", bi)
-			}
-			if bi > 0 {
-				fmt.Fprintf(&b, "\t\t%s%d[ix - %d] %s vl;\n", vr.Name, bi, bsz*uint32(bi), mop)
-			} else {
-				fmt.Fprintf(&b, "\t\t%s%d[ix] %s vl;\n", vr.Name, bi, mop)
-			}
-			b.WriteString("\t}\n")
-		}
-		b.WriteString("\t}\n}\n")
+		cases(fmt.Sprintf("%s{{bi}}[ix - {{offset}}] %s vl;", vr.Name, methOps[mi]))
 	}
-
 	return b.String()
 }

@@ -13,6 +13,9 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strings"
+
+	"cogentcore.org/core/gpu/nbuffs"
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/lab/gosl/alignsl"
@@ -263,6 +266,13 @@ var (
 
 func (st *State) CompileFile(fn string) error {
 	dir, _ := filepath.Abs(st.Config.Output)
+	if efn, err := st.expandedFile(dir, fn); err != nil {
+		return err
+	} else if efn != "" { // compile the expanded code of multi-buffer variables
+		defer os.RemoveAll(filepath.Dir(efn))
+		fmt.Printf("\n(validating %s with its multi-buffer variables expanded for their minimum numbers of buffers)\n", fn)
+		fn = efn
+	}
 	var errs []error
 	if _, err := exec.LookPath("naga"); err == nil {
 		// cmd := exec.Command("naga", "--compact", fn, fn) // produces some pretty weird code actually
@@ -297,4 +307,31 @@ func (st *State) CompileFile(fn string) error {
 	}
 
 	return errors.Join(errs...)
+}
+
+// expandedFile returns the name of a temporary file that has the code of
+// the given shader file in the given directory, with the template code of
+// its multi-buffer variables expanded for their minimum numbers of buffers
+// (see nbuffs.go), for the WGSL compilers to validate it, or "" if it has
+// no template code.
+func (st *State) expandedFile(dir, fn string) (string, error) {
+	b, err := os.ReadFile(filepath.Join(dir, fn))
+	if err != nil {
+		return "", err
+	}
+	if !strings.Contains(string(b), "//gpu:nbuffs ") {
+		return "", nil
+	}
+	nb := map[string]nbuffs.NBuffs{}
+	for _, sy := range st.Systems {
+		for _, vr := range nbuffsVars(sy) {
+			nb[vr.Name] = nbuffs.NBuffs{N: vr.NBuffs, Size: (1 << 31) / 4}
+		}
+	}
+	tdir, err := os.MkdirTemp("", "gosl")
+	if err != nil {
+		return "", err
+	}
+	efn := filepath.Join(tdir, filepath.Base(fn))
+	return efn, os.WriteFile(efn, []byte(nbuffs.Expand(string(b), nb)), 0666)
 }

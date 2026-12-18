@@ -5,7 +5,7 @@
 @group(0) @binding(0)
 var<storage, read> TensorStrides: array<u32>;
 // // Data is the data on which the computation operates. // 2D: outer index is data, inner index is: Raw, Integ, Exp vars. 
-@group(1) @binding(8)
+@group(1) @binding(16)
 var<storage, read_write> IntData: array<atomic<i32>>;
 
 alias GPUVars = i32;

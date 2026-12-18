@@ -10,7 +10,7 @@ import (
 
 	"log/slog"
 
-	"cogentcore.org/core/base/timer"
+	"cogentcore.org/core/base/profile"
 	"cogentcore.org/lab/tensor"
 )
 
@@ -41,7 +41,7 @@ func main() {
 	Uints = dataCU
 	Floats = dataCF
 
-	cpuTmr := timer.Time{}
+	cpuTmr := profile.Time{}
 	cpuTmr.Start()
 	RunOneCompute(n)
 	cpuTmr.Stop()
@@ -50,13 +50,13 @@ func main() {
 	Uints = dataGU
 	Floats = dataGF
 
-	gpuFullTmr := timer.Time{}
+	gpuFullTmr := profile.Time{}
 	gpuFullTmr.Start()
 
 	ToGPUTensorStrides()
 	ToGPU(SeedVar, FloatsVar, UintsVar)
 
-	gpuTmr := timer.Time{}
+	gpuTmr := profile.Time{}
 	gpuTmr.Start()
 
 	RunCompute(n)
