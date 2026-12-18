@@ -98,13 +98,13 @@ type Var struct {
 	// index of tensor in list of tensor variables, for indexing.
 	TensorIndex int
 
-	// NBuffs is the number of buffers to allocate to this variable; default is 1,
-	// which provides direct access. Otherwise, a wrapper function is generated
-	// that allows > max buffer size total storage.
-	// The index still has to fit in a uint32 variable, so 4g max value.
-	// Assuming 4 bytes per element, that means a total of 16g max total storage.
-	// The Config.MaxBufferSize (set at compile time, defaults to 2g) determines
-	// how many buffers: if 2g, then 16 / 2 = 8 max buffers.
+	// NBuffs is the minimum number of buffers of this variable, from its
+	// gosl:nbuffs; default is 1, which provides direct access. Otherwise, a
+	// wrapper function is generated that allows more than the maximum buffer
+	// size of total storage, in a number of buffers that is decided when the
+	// GPU is initialized: as many as the device allows, from this minimum,
+	// which is that for the WebGPU limits of browsers (see nbuffs.go).
+	// The index still has to fit in a uint32 variable, so 4g max values.
 	NBuffs int
 }
 
@@ -386,8 +386,8 @@ func (st *State) VarsAdded() {
 				if vr.Tensor {
 					vr.TensorIndex = tensorIdx
 					tensorIdx++
-					if vr.NBuffs > 1 {
-						vn += vr.NBuffs
+					if vr.NBuffs > 1 { // reserved for its buffers: see nbuffs.go
+						vn += nbuffsReserve
 					} else {
 						vn++
 					}

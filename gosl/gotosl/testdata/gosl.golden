@@ -35,6 +35,14 @@ var (
 // same set of data variables.
 var GPUSystem *gpu.ComputeSystem
 
+// BigNBuffs is the number of buffers of the multi-buffer variable
+// Big, as many as the GPU device allows, from 3 to 16, set by GPUInit.
+var BigNBuffs = 3
+
+// BigBufferSize is the number of values in each buffer of the
+// multi-buffer variable Big, as many as the GPU device allows, set by GPUInit.
+var BigBufferSize = 536870912
+
 // GPUVars is an enum for GPU variables, for specifying what to sync.
 type GPUVars int32 //enums:enum
 
@@ -69,6 +77,9 @@ func GPUInit() {
 	{
 		sy := gpu.NewComputeSystem(gp, "Default")
 		GPUSystem = sy
+		if nb := sy.Device().NBuffs(4, 3, 16, 6, 0); true {
+			BigNBuffs, BigBufferSize = nb.N, nb.Size
+		}
 		vars := sy.Vars()
 		{
 			sgp := vars.AddGroup(gpu.Storage, "Group_0")
@@ -86,25 +97,26 @@ func GPUInit() {
 			var vr *gpu.Var
 			_ = vr
 			vr = sgp.Add("Data", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Big0", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Big1", gpu.Float32, 1, gpu.ComputeShader)
-			vr = sgp.Add("Big2", gpu.Float32, 1, gpu.ComputeShader)
+			for bi := range BigNBuffs {
+				vr = sgp.Add(fmt.Sprintf("Big%d", bi), gpu.Float32, 1, gpu.ComputeShader)
+			}
+			vr.BindingSkip = 16 - BigNBuffs // reserved in the shaders
 			vr = sgp.Add("IntData", gpu.Int32, 1, gpu.ComputeShader)
 			vr = sgp.Add("Data6", gpu.Float32, 1, gpu.ComputeShader)
 			sgp.SetNValues(1)
 		}
 		var pl *gpu.ComputePipeline
-		pl = gpu.NewComputePipelineShaderFS(shaders, "shaders/Compute.wgsl", sy)
+		pl = gpu.NewComputePipelineShaderFSEdit(shaders, "shaders/Compute.wgsl", sy, expandNBuffs)
 		pl.AddVarUsed(0, "TensorStrides")
-		pl.AddVarUsed(1, "Big0")
-		pl.AddVarUsed(1, "Big1")
-		pl.AddVarUsed(1, "Big2")
+		for bi := range BigNBuffs {
+			pl.AddVarUsed(1, fmt.Sprintf("Big%d", bi))
+		}
 		pl.AddVarUsed(0, "Ctx")
 		pl.AddVarUsed(1, "Data")
 		pl.AddVarUsed(1, "Data6")
 		pl.AddVarUsed(1, "IntData")
 		pl.AddVarUsed(0, "Params")
-		pl = gpu.NewComputePipelineShaderFS(shaders, "shaders/CycleUpdt.wgsl", sy)
+		pl = gpu.NewComputePipelineShaderFSEdit(shaders, "shaders/CycleUpdt.wgsl", sy, expandNBuffs)
 		pl.AddVarUsed(0, "TensorStrides")
 		pl.AddVarUsed(0, "Ctx")
 		sy.Config()
@@ -248,9 +260,12 @@ func ToGPU(vars ...GPUVars) {
 			v, _ := syVars.ValueByIndex(1, "Data", 0)
 			gpu.SetValueFrom(v, Data.Values)
 		case BigVar:
-			bsz := 536870904
+			bsz := BigBufferSize
 			n := Big.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > BigNBuffs {
+				panic(fmt.Sprintf("gosl: Big needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see BigNBuffs, BigBufferSize): use fewer values", nb, n, bsz, BigNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Big%d", bi), 0)
 				st := bsz * bi
@@ -317,9 +332,12 @@ func ReadFromGPU(vars ...GPUVars) {
 			v, _ := syVars.ValueByIndex(1, "Data", 0)
 			v.GPUToRead(sy.CommandEncoder)
 		case BigVar:
-			bsz := 536870904
+			bsz := BigBufferSize
 			n := Big.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > BigNBuffs {
+				panic(fmt.Sprintf("gosl: Big needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see BigNBuffs, BigBufferSize): use fewer values", nb, n, bsz, BigNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Big%d", bi), 0)
 				v.GPUToRead(sy.CommandEncoder)
@@ -353,9 +371,12 @@ func SyncFromGPU(vars ...GPUVars) {
 			v.ReadSync()
 			gpu.ReadToBytes(v, Data.Values)
 		case BigVar:
-			bsz := 536870904
+			bsz := BigBufferSize
 			n := Big.Len()
 			nb := int(math.Ceil(float64(n) / float64(bsz)))
+			if nb > BigNBuffs {
+				panic(fmt.Sprintf("gosl: Big needs %d buffers for its %d values (%d per buffer), but this GPU device allows only %d of them per shader (see BigNBuffs, BigBufferSize): use fewer values", nb, n, bsz, BigNBuffs))
+			}
 			for bi := range nb {
 				v, _ := syVars.ValueByIndex(1, fmt.Sprintf("Big%d", bi), 0)
 				v.ReadSync()
@@ -387,4 +408,10 @@ func GetParams(idx uint32) *ParamStruct {
 // so this function call is an equivalent for the CPU.
 func GetCtx(idx uint32) *Context {
 	return &Ctx[idx]
+}
+
+// expandNBuffs expands the template code of the multi-buffer variables
+// in the shaders of GPUSystem, for their numbers of buffers.
+func expandNBuffs(code string) string {
+	return gpu.ExpandNBuffs(code, map[string]gpu.NBuffs{"Big": {N: BigNBuffs, Size: BigBufferSize}})
 }
