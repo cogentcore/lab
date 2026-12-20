@@ -13,7 +13,7 @@ const TimesN Times = 3
 
 var _TimesValueMap = map[string]Times{`Trial`: 0, `Epoch`: 1, `Run`: 2}
 
-var _TimesDescMap = map[Times]string{0: ``, 1: ``, 2: ``}
+var _TimesDocMap = map[Times]string{0: ``, 1: ``, 2: ``}
 
 var _TimesMap = map[Times]string{0: `Trial`, 1: `Epoch`, 2: `Run`}
 
@@ -30,8 +30,8 @@ func (i Times) Int64() int64 { return int64(i) }
 // SetInt64 sets the Times value from an int64.
 func (i *Times) SetInt64(in int64) { *i = Times(in) }
 
-// Desc returns the description of the Times value.
-func (i Times) Desc() string { return enums.Desc(i, _TimesDescMap) }
+// Doc returns the description of the Times value.
+func (i Times) Doc() string { return enums.Doc(i, _TimesDocMap) }
 
 // TimesValues returns all possible values for the type Times.
 func TimesValues() []Times { return _TimesValues }
@@ -52,7 +52,7 @@ const LoopPhaseN LoopPhase = 2
 
 var _LoopPhaseValueMap = map[string]LoopPhase{`Start`: 0, `Step`: 1}
 
-var _LoopPhaseDescMap = map[LoopPhase]string{0: `Start is the start of the loop: resets accumulated stats, initializes.`, 1: `Step is each iteration of the loop.`}
+var _LoopPhaseDocMap = map[LoopPhase]string{0: `Start is the start of the loop: resets accumulated stats, initializes.`, 1: `Step is each iteration of the loop.`}
 
 var _LoopPhaseMap = map[LoopPhase]string{0: `Start`, 1: `Step`}
 
@@ -71,8 +71,8 @@ func (i LoopPhase) Int64() int64 { return int64(i) }
 // SetInt64 sets the LoopPhase value from an int64.
 func (i *LoopPhase) SetInt64(in int64) { *i = LoopPhase(in) }
 
-// Desc returns the description of the LoopPhase value.
-func (i LoopPhase) Desc() string { return enums.Desc(i, _LoopPhaseDescMap) }
+// Doc returns the description of the LoopPhase value.
+func (i LoopPhase) Doc() string { return enums.Doc(i, _LoopPhaseDocMap) }
 
 // LoopPhaseValues returns all possible values for the type LoopPhase.
 func LoopPhaseValues() []LoopPhase { return _LoopPhaseValues }

@@ -13,7 +13,7 @@ const DelimsN Delims = 4
 
 var _DelimsValueMap = map[string]Delims{`Tab`: 0, `Comma`: 1, `Space`: 2, `Detect`: 3}
 
-var _DelimsDescMap = map[Delims]string{0: `Tab is the tab rune delimiter, for TSV tab separated values`, 1: `Comma is the comma rune delimiter, for CSV comma separated values`, 2: `Space is the space rune delimiter, for SSV space separated value`, 3: `Detect is used during reading a file -- reads the first line and detects tabs or commas`}
+var _DelimsDocMap = map[Delims]string{0: `Tab is the tab rune delimiter, for TSV tab separated values`, 1: `Comma is the comma rune delimiter, for CSV comma separated values`, 2: `Space is the space rune delimiter, for SSV space separated value`, 3: `Detect is used during reading a file -- reads the first line and detects tabs or commas`}
 
 var _DelimsMap = map[Delims]string{0: `Tab`, 1: `Comma`, 2: `Space`, 3: `Detect`}
 
@@ -30,8 +30,8 @@ func (i Delims) Int64() int64 { return int64(i) }
 // SetInt64 sets the Delims value from an int64.
 func (i *Delims) SetInt64(in int64) { *i = Delims(in) }
 
-// Desc returns the description of the Delims value.
-func (i Delims) Desc() string { return enums.Desc(i, _DelimsDescMap) }
+// Doc returns the description of the Delims value.
+func (i Delims) Doc() string { return enums.Doc(i, _DelimsDocMap) }
 
 // DelimsValues returns all possible values for the type Delims.
 func DelimsValues() []Delims { return _DelimsValues }
@@ -52,7 +52,7 @@ const SlicesMagicN SlicesMagic = 3
 
 var _SlicesMagicValueMap = map[string]SlicesMagic{`FullAxis`: 0, `NewAxis`: 1, `Ellipsis`: 2}
 
-var _SlicesMagicDescMap = map[SlicesMagic]string{0: `FullAxis indicates that the full existing axis length should be used. This is equivalent to Slice{}, but is more semantic. In NumPy it is equivalent to a single : colon.`, 1: `NewAxis creates a new singleton (length=1) axis, used to to reshape without changing the size. Can also be used in [Reshaped].`, 2: `Ellipsis (...) is used in [NewSliced] expressions to produce a flexibly-sized stretch of FullAxis dimensions, which automatically aligns the remaining slice elements based on the source dimensionality.`}
+var _SlicesMagicDocMap = map[SlicesMagic]string{0: `FullAxis indicates that the full existing axis length should be used. This is equivalent to Slice{}, but is more semantic. In NumPy it is equivalent to a single : colon.`, 1: `NewAxis creates a new singleton (length=1) axis, used to to reshape without changing the size. Can also be used in [Reshaped].`, 2: `Ellipsis (...) is used in [NewSliced] expressions to produce a flexibly-sized stretch of FullAxis dimensions, which automatically aligns the remaining slice elements based on the source dimensionality.`}
 
 var _SlicesMagicMap = map[SlicesMagic]string{0: `FullAxis`, 1: `NewAxis`, 2: `Ellipsis`}
 
@@ -71,8 +71,8 @@ func (i SlicesMagic) Int64() int64 { return int64(i) }
 // SetInt64 sets the SlicesMagic value from an int64.
 func (i *SlicesMagic) SetInt64(in int64) { *i = SlicesMagic(in) }
 
-// Desc returns the description of the SlicesMagic value.
-func (i SlicesMagic) Desc() string { return enums.Desc(i, _SlicesMagicDescMap) }
+// Doc returns the description of the SlicesMagic value.
+func (i SlicesMagic) Doc() string { return enums.Doc(i, _SlicesMagicDocMap) }
 
 // SlicesMagicValues returns all possible values for the type SlicesMagic.
 func SlicesMagicValues() []SlicesMagic { return _SlicesMagicValues }

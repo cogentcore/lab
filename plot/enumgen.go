@@ -13,7 +13,7 @@ const AxisScalesN AxisScales = 4
 
 var _AxisScalesValueMap = map[string]AxisScales{`Linear`: 0, `Log`: 1, `InverseLinear`: 2, `InverseLog`: 3}
 
-var _AxisScalesDescMap = map[AxisScales]string{0: `Linear is a linear axis scale.`, 1: `Log is a Logarithmic axis scale.`, 2: `InverseLinear is an inverted linear axis scale.`, 3: `InverseLog is an inverted log axis scale.`}
+var _AxisScalesDocMap = map[AxisScales]string{0: `Linear is a linear axis scale.`, 1: `Log is a Logarithmic axis scale.`, 2: `InverseLinear is an inverted linear axis scale.`, 3: `InverseLog is an inverted log axis scale.`}
 
 var _AxisScalesMap = map[AxisScales]string{0: `Linear`, 1: `Log`, 2: `InverseLinear`, 3: `InverseLog`}
 
@@ -32,8 +32,8 @@ func (i AxisScales) Int64() int64 { return int64(i) }
 // SetInt64 sets the AxisScales value from an int64.
 func (i *AxisScales) SetInt64(in int64) { *i = AxisScales(in) }
 
-// Desc returns the description of the AxisScales value.
-func (i AxisScales) Desc() string { return enums.Desc(i, _AxisScalesDescMap) }
+// Doc returns the description of the AxisScales value.
+func (i AxisScales) Doc() string { return enums.Doc(i, _AxisScalesDocMap) }
 
 // AxisScalesValues returns all possible values for the type AxisScales.
 func AxisScalesValues() []AxisScales { return _AxisScalesValues }
@@ -56,7 +56,7 @@ const RolesN Roles = 14
 
 var _RolesValueMap = map[string]Roles{`NoRole`: 0, `X`: 1, `Y`: 2, `Z`: 3, `U`: 4, `V`: 5, `W`: 6, `Low`: 7, `High`: 8, `Size`: 9, `Label`: 10, `Split`: 11, `Color`: 12, `Title`: 13}
 
-var _RolesDescMap = map[Roles]string{0: `NoRole is the default no-role specified case.`, 1: `X axis`, 2: `Y axis`, 3: `Z axis`, 4: `U is the X component of a vector or first quartile in Box plot, etc.`, 5: `V is the Y component of a vector or third quartile in a Box plot, etc.`, 6: `W is the Z component of a vector`, 7: `Low is a lower error bar or region.`, 8: `High is an upper error bar or region.`, 9: `Size controls the size of points etc.`, 10: `Label renders a label, typically from string data, but can also be used for values.`, 11: `Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.`, 12: `Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.`, 13: `Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.`}
+var _RolesDocMap = map[Roles]string{0: `NoRole is the default no-role specified case.`, 1: `X axis`, 2: `Y axis`, 3: `Z axis`, 4: `U is the X component of a vector or first quartile in Box plot, etc.`, 5: `V is the Y component of a vector or third quartile in a Box plot, etc.`, 6: `W is the Z component of a vector`, 7: `Low is a lower error bar or region.`, 8: `High is an upper error bar or region.`, 9: `Size controls the size of points etc.`, 10: `Label renders a label, typically from string data, but can also be used for values.`, 11: `Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.`, 12: `Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.`, 13: `Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.`}
 
 var _RolesMap = map[Roles]string{0: `NoRole`, 1: `X`, 2: `Y`, 3: `Z`, 4: `U`, 5: `V`, 6: `W`, 7: `Low`, 8: `High`, 9: `Size`, 10: `Label`, 11: `Split`, 12: `Color`, 13: `Title`}
 
@@ -73,8 +73,8 @@ func (i Roles) Int64() int64 { return int64(i) }
 // SetInt64 sets the Roles value from an int64.
 func (i *Roles) SetInt64(in int64) { *i = Roles(in) }
 
-// Desc returns the description of the Roles value.
-func (i Roles) Desc() string { return enums.Desc(i, _RolesDescMap) }
+// Doc returns the description of the Roles value.
+func (i Roles) Doc() string { return enums.Doc(i, _RolesDocMap) }
 
 // RolesValues returns all possible values for the type Roles.
 func RolesValues() []Roles { return _RolesValues }
@@ -95,7 +95,7 @@ const StepKindN StepKind = 4
 
 var _StepKindValueMap = map[string]StepKind{`NoStep`: 0, `PreStep`: 1, `MidStep`: 2, `PostStep`: 3}
 
-var _StepKindDescMap = map[StepKind]string{0: `NoStep connects two points by simple line.`, 1: `PreStep connects two points by following lines: vertical, horizontal.`, 2: `MidStep connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.`, 3: `PostStep connects two points by following lines: horizontal, vertical.`}
+var _StepKindDocMap = map[StepKind]string{0: `NoStep connects two points by simple line.`, 1: `PreStep connects two points by following lines: vertical, horizontal.`, 2: `MidStep connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.`, 3: `PostStep connects two points by following lines: horizontal, vertical.`}
 
 var _StepKindMap = map[StepKind]string{0: `NoStep`, 1: `PreStep`, 2: `MidStep`, 3: `PostStep`}
 
@@ -114,8 +114,8 @@ func (i StepKind) Int64() int64 { return int64(i) }
 // SetInt64 sets the StepKind value from an int64.
 func (i *StepKind) SetInt64(in int64) { *i = StepKind(in) }
 
-// Desc returns the description of the StepKind value.
-func (i StepKind) Desc() string { return enums.Desc(i, _StepKindDescMap) }
+// Doc returns the description of the StepKind value.
+func (i StepKind) Doc() string { return enums.Doc(i, _StepKindDocMap) }
 
 // StepKindValues returns all possible values for the type StepKind.
 func StepKindValues() []StepKind { return _StepKindValues }
@@ -136,7 +136,7 @@ const PaletteUsesN PaletteUses = 3
 
 var _PaletteUsesValueMap = map[string]PaletteUses{`PaletteNext`: 0, `PaletteSame`: 1, `PaletteNone`: 2}
 
-var _PaletteUsesDescMap = map[PaletteUses]string{0: `PaletteNext is for an element that takes the next color of the palette, such as a line or bars, which is the default.`, 1: `PaletteSame is for an element that takes the same color as the element before it, which it goes with, such as the error bars or the labels of a line.`, 2: `PaletteNone is for an element that does not use the palette, such as a reference line, so that the elements after it take the colors that they would without it.`}
+var _PaletteUsesDocMap = map[PaletteUses]string{0: `PaletteNext is for an element that takes the next color of the palette, such as a line or bars, which is the default.`, 1: `PaletteSame is for an element that takes the same color as the element before it, which it goes with, such as the error bars or the labels of a line.`, 2: `PaletteNone is for an element that does not use the palette, such as a reference line, so that the elements after it take the colors that they would without it.`}
 
 var _PaletteUsesMap = map[PaletteUses]string{0: `PaletteNext`, 1: `PaletteSame`, 2: `PaletteNone`}
 
@@ -155,8 +155,8 @@ func (i PaletteUses) Int64() int64 { return int64(i) }
 // SetInt64 sets the PaletteUses value from an int64.
 func (i *PaletteUses) SetInt64(in int64) { *i = PaletteUses(in) }
 
-// Desc returns the description of the PaletteUses value.
-func (i PaletteUses) Desc() string { return enums.Desc(i, _PaletteUsesDescMap) }
+// Doc returns the description of the PaletteUses value.
+func (i PaletteUses) Doc() string { return enums.Doc(i, _PaletteUsesDocMap) }
 
 // PaletteUsesValues returns all possible values for the type PaletteUses.
 func PaletteUsesValues() []PaletteUses { return _PaletteUsesValues }
@@ -179,7 +179,7 @@ const ShapesN Shapes = 8
 
 var _ShapesValueMap = map[string]Shapes{`Circle`: 0, `Box`: 1, `Pyramid`: 2, `Plus`: 3, `Cross`: 4, `Ring`: 5, `Square`: 6, `Triangle`: 7}
 
-var _ShapesDescMap = map[Shapes]string{0: `Circle is a solid circle`, 1: `Box is a filled square`, 2: `Pyramid is a filled triangle`, 3: `Plus is a plus sign`, 4: `Cross is a big X`, 5: `Ring is the outline of a circle`, 6: `Square is the outline of a square`, 7: `Triangle is the outline of a triangle`}
+var _ShapesDocMap = map[Shapes]string{0: `Circle is a solid circle`, 1: `Box is a filled square`, 2: `Pyramid is a filled triangle`, 3: `Plus is a plus sign`, 4: `Cross is a big X`, 5: `Ring is the outline of a circle`, 6: `Square is the outline of a square`, 7: `Triangle is the outline of a triangle`}
 
 var _ShapesMap = map[Shapes]string{0: `Circle`, 1: `Box`, 2: `Pyramid`, 3: `Plus`, 4: `Cross`, 5: `Ring`, 6: `Square`, 7: `Triangle`}
 
@@ -196,8 +196,8 @@ func (i Shapes) Int64() int64 { return int64(i) }
 // SetInt64 sets the Shapes value from an int64.
 func (i *Shapes) SetInt64(in int64) { *i = Shapes(in) }
 
-// Desc returns the description of the Shapes value.
-func (i Shapes) Desc() string { return enums.Desc(i, _ShapesDescMap) }
+// Doc returns the description of the Shapes value.
+func (i Shapes) Doc() string { return enums.Doc(i, _ShapesDocMap) }
 
 // ShapesValues returns all possible values for the type Shapes.
 func ShapesValues() []Shapes { return _ShapesValues }
@@ -218,7 +218,7 @@ const DefaultOffOnN DefaultOffOn = 3
 
 var _DefaultOffOnValueMap = map[string]DefaultOffOn{`Default`: 0, `Off`: 1, `On`: 2}
 
-var _DefaultOffOnDescMap = map[DefaultOffOn]string{0: `Default means use the default value.`, 1: `Off means to override the default and turn Off.`, 2: `On means to override the default and turn On.`}
+var _DefaultOffOnDocMap = map[DefaultOffOn]string{0: `Default means use the default value.`, 1: `Off means to override the default and turn Off.`, 2: `On means to override the default and turn On.`}
 
 var _DefaultOffOnMap = map[DefaultOffOn]string{0: `Default`, 1: `Off`, 2: `On`}
 
@@ -237,8 +237,8 @@ func (i DefaultOffOn) Int64() int64 { return int64(i) }
 // SetInt64 sets the DefaultOffOn value from an int64.
 func (i *DefaultOffOn) SetInt64(in int64) { *i = DefaultOffOn(in) }
 
-// Desc returns the description of the DefaultOffOn value.
-func (i DefaultOffOn) Desc() string { return enums.Desc(i, _DefaultOffOnDescMap) }
+// Doc returns the description of the DefaultOffOn value.
+func (i DefaultOffOn) Doc() string { return enums.Doc(i, _DefaultOffOnDocMap) }
 
 // DefaultOffOnValues returns all possible values for the type DefaultOffOn.
 func DefaultOffOnValues() []DefaultOffOn { return _DefaultOffOnValues }
@@ -261,7 +261,7 @@ const OutOfRangeN OutOfRange = 4
 
 var _OutOfRangeValueMap = map[string]OutOfRange{`Stretch`: 0, `Mark`: 1, `Break`: 2, `BreakMark`: 3}
 
-var _OutOfRangeDescMap = map[OutOfRange]string{0: `Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely.`, 1: `Mark renders a marker for out-of-range values, but does not break continuous line elements.`, 2: `Break breaks any continuous line elements, but does not render a marker, for out-of-range values.`, 3: `BreakMark breaks any continuous line elements and renders a marker for out-of-range values`}
+var _OutOfRangeDocMap = map[OutOfRange]string{0: `Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely.`, 1: `Mark renders a marker for out-of-range values, but does not break continuous line elements.`, 2: `Break breaks any continuous line elements, but does not render a marker, for out-of-range values.`, 3: `BreakMark breaks any continuous line elements and renders a marker for out-of-range values`}
 
 var _OutOfRangeMap = map[OutOfRange]string{0: `Stretch`, 1: `Mark`, 2: `Break`, 3: `BreakMark`}
 
@@ -280,8 +280,8 @@ func (i OutOfRange) Int64() int64 { return int64(i) }
 // SetInt64 sets the OutOfRange value from an int64.
 func (i *OutOfRange) SetInt64(in int64) { *i = OutOfRange(in) }
 
-// Desc returns the description of the OutOfRange value.
-func (i OutOfRange) Desc() string { return enums.Desc(i, _OutOfRangeDescMap) }
+// Doc returns the description of the OutOfRange value.
+func (i OutOfRange) Doc() string { return enums.Doc(i, _OutOfRangeDocMap) }
 
 // OutOfRangeValues returns all possible values for the type OutOfRange.
 func OutOfRangeValues() []OutOfRange { return _OutOfRangeValues }

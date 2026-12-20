@@ -13,7 +13,7 @@ const MetricsN Metrics = 4
 
 var _MetricsValueMap = map[string]Metrics{`Min`: 0, `Max`: 1, `Avg`: 2, `Contrast`: 3}
 
-var _MetricsDescMap = map[Metrics]string{0: `Min is the minimum-distance or single-linkage weighting function.`, 1: `Max is the maximum-distance or complete-linkage weighting function.`, 2: `Avg is the average-distance or average-linkage weighting function.`, 3: `Contrast computes maxd + (average within distance - average between distance).`}
+var _MetricsDocMap = map[Metrics]string{0: `Min is the minimum-distance or single-linkage weighting function.`, 1: `Max is the maximum-distance or complete-linkage weighting function.`, 2: `Avg is the average-distance or average-linkage weighting function.`, 3: `Contrast computes maxd + (average within distance - average between distance).`}
 
 var _MetricsMap = map[Metrics]string{0: `Min`, 1: `Max`, 2: `Avg`, 3: `Contrast`}
 
@@ -32,8 +32,8 @@ func (i Metrics) Int64() int64 { return int64(i) }
 // SetInt64 sets the Metrics value from an int64.
 func (i *Metrics) SetInt64(in int64) { *i = Metrics(in) }
 
-// Desc returns the description of the Metrics value.
-func (i Metrics) Desc() string { return enums.Desc(i, _MetricsDescMap) }
+// Doc returns the description of the Metrics value.
+func (i Metrics) Doc() string { return enums.Doc(i, _MetricsDocMap) }
 
 // MetricsValues returns all possible values for the type Metrics.
 func MetricsValues() []Metrics { return _MetricsValues }

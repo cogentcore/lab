@@ -13,7 +13,7 @@ const ErrorsN Errors = 4
 
 var _ErrorsValueMap = map[string]Errors{`Sem`: 0, `Std`: 1, `CI95`: 2, `NoError`: 3}
 
-var _ErrorsDescMap = map[Errors]string{0: `Sem is the standard error of the mean: Std / sqrt(n).`, 1: `Std is the standard deviation of the values.`, 2: `CI95 is the 95% confidence interval of the mean, under a normal approximation: 1.96 * Sem.`, 3: `NoError does not compute or plot an error.`}
+var _ErrorsDocMap = map[Errors]string{0: `Sem is the standard error of the mean: Std / sqrt(n).`, 1: `Std is the standard deviation of the values.`, 2: `CI95 is the 95% confidence interval of the mean, under a normal approximation: 1.96 * Sem.`, 3: `NoError does not compute or plot an error.`}
 
 var _ErrorsMap = map[Errors]string{0: `Sem`, 1: `Std`, 2: `CI95`, 3: `NoError`}
 
@@ -30,8 +30,8 @@ func (i Errors) Int64() int64 { return int64(i) }
 // SetInt64 sets the Errors value from an int64.
 func (i *Errors) SetInt64(in int64) { *i = Errors(in) }
 
-// Desc returns the description of the Errors value.
-func (i Errors) Desc() string { return enums.Desc(i, _ErrorsDescMap) }
+// Doc returns the description of the Errors value.
+func (i Errors) Doc() string { return enums.Doc(i, _ErrorsDocMap) }
 
 // ErrorsValues returns all possible values for the type Errors.
 func ErrorsValues() []Errors { return _ErrorsValues }
@@ -52,7 +52,7 @@ const ErrorPlotsN ErrorPlots = 2
 
 var _ErrorPlotsValueMap = map[string]ErrorPlots{`Band`: 0, `Bars`: 1}
 
-var _ErrorPlotsDescMap = map[ErrorPlots]string{0: `Band plots the error as a band around the line of the mean.`, 1: `Bars plots the error as error bars.`}
+var _ErrorPlotsDocMap = map[ErrorPlots]string{0: `Band plots the error as a band around the line of the mean.`, 1: `Bars plots the error as error bars.`}
 
 var _ErrorPlotsMap = map[ErrorPlots]string{0: `Band`, 1: `Bars`}
 
@@ -71,8 +71,8 @@ func (i ErrorPlots) Int64() int64 { return int64(i) }
 // SetInt64 sets the ErrorPlots value from an int64.
 func (i *ErrorPlots) SetInt64(in int64) { *i = ErrorPlots(in) }
 
-// Desc returns the description of the ErrorPlots value.
-func (i ErrorPlots) Desc() string { return enums.Desc(i, _ErrorPlotsDescMap) }
+// Doc returns the description of the ErrorPlots value.
+func (i ErrorPlots) Doc() string { return enums.Doc(i, _ErrorPlotsDocMap) }
 
 // ErrorPlotsValues returns all possible values for the type ErrorPlots.
 func ErrorPlotsValues() []ErrorPlots { return _ErrorPlotsValues }

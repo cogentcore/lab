@@ -13,7 +13,7 @@ const ContainmentsN Containments = 3
 
 var _ContainmentsValueMap = map[string]Containments{`Free`: 0, `ContainData`: 1, `WithinData`: 2}
 
-var _ContainmentsDescMap = map[Containments]string{0: `Free indicates no restriction on label containment.`, 1: `ContainData specifies that all the data range lies within the interval [label_min, label_max].`, 2: `WithinData specifies that all labels lie within the interval [dMin, dMax].`}
+var _ContainmentsDocMap = map[Containments]string{0: `Free indicates no restriction on label containment.`, 1: `ContainData specifies that all the data range lies within the interval [label_min, label_max].`, 2: `WithinData specifies that all labels lie within the interval [dMin, dMax].`}
 
 var _ContainmentsMap = map[Containments]string{0: `Free`, 1: `ContainData`, 2: `WithinData`}
 
@@ -32,8 +32,8 @@ func (i Containments) Int64() int64 { return int64(i) }
 // SetInt64 sets the Containments value from an int64.
 func (i *Containments) SetInt64(in int64) { *i = Containments(in) }
 
-// Desc returns the description of the Containments value.
-func (i Containments) Desc() string { return enums.Desc(i, _ContainmentsDescMap) }
+// Doc returns the description of the Containments value.
+func (i Containments) Doc() string { return enums.Doc(i, _ContainmentsDocMap) }
 
 // ContainmentsValues returns all possible values for the type Containments.
 func ContainmentsValues() []Containments { return _ContainmentsValues }
