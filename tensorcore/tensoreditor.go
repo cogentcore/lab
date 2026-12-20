@@ -310,7 +310,7 @@ func (tb *TensorEditor) MakeRow(p *tree.Plan, i int) {
 					}
 				}
 				wb.SetReadOnly(tb.IsReadOnly())
-				wb.SetState(invis, states.Invisible)
+				wb.SetState(!invis, states.Displayable)
 				if svi.HasStyler() {
 					w.Style()
 				}

@@ -376,7 +376,7 @@ func (tb *Table) MakeRow(p *tree.Plan, i int) {
 						}
 					}
 					wb.SetReadOnly(tb.IsReadOnly())
-					wb.SetState(invis, states.Invisible)
+					wb.SetState(!invis, states.Displayable)
 					if svi.HasStyler() {
 						w.Style()
 					}
@@ -403,7 +403,7 @@ func (tb *Table) MakeRow(p *tree.Plan, i int) {
 						cell = col.RowTensor(vi)
 					}
 					wb.ValueTitle = tb.ValueTitle + "[" + strconv.Itoa(si) + "]"
-					w.SetState(invis, states.Invisible)
+					w.SetState(!invis, states.Displayable)
 					w.SetTensor(cell)
 					w.GridStyle = *tb.GetColumnGridStyle(fli)
 				})

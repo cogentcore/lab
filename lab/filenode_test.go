@@ -14,7 +14,6 @@ import (
 	"cogentcore.org/core/base/fileinfo"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
-	"cogentcore.org/core/styles/states"
 	"cogentcore.org/core/text/textcore"
 	"cogentcore.org/lab/plotcore"
 	"cogentcore.org/lab/tensorcore"
@@ -175,7 +174,7 @@ func TestFileNodeSelected(t *testing.T) {
 		bt := core.ButtonByText(m, text)
 		require.NotNil(t, bt, text)
 		bt.Style()
-		return bt.StateIs(states.Disabled)
+		return bt.IsDisabled()
 	}
 	locked(b, func() {
 		m := menu(a)
