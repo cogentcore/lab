@@ -104,10 +104,10 @@ func (gl *Goal) Exec(errOk exec.ErrorMode, start exec.StartMode, output exec.Out
 			case start == exec.Background:
 				// fmt.Fprintf(gl.debugTrace, "start exe %s in: %#v  out: %#v  %v\n  ", scmd, cmdIO.In, cmdIO.Out, cmdIO.OutIsPipe())
 				err = gl.Config.StartIO(cmdIO, scmd, sargs...)
-				job := &Job{CmdIO: cmdIO, Desc: cmdIO.String()}
+				job := &Job{CmdIO: cmdIO, Doc: cmdIO.String()}
 				jn := gl.addJob(job)
 				if pipeOut == nil {
-					gl.Config.StdIO.Printf("[%d]  %s\n", jn, job.Desc)
+					gl.Config.StdIO.Printf("[%d]  %s\n", jn, job.Doc)
 				}
 				go func() {
 					if cmdIO.Cmd != nil {
@@ -220,7 +220,7 @@ func (gl *Goal) RunBuiltinOrCommand(cmdIO *exec.CmdIO, errOk exec.ErrorMode, sta
 	case start == exec.Background:
 		wg := sync.WaitGroup{}
 		wg.Add(1)
-		job := &Job{CmdIO: cmdIO, Desc: cmd}
+		job := &Job{CmdIO: cmdIO, Doc: cmd}
 		gl.Config.StdIO.Printf("[%d]  %s\n", gl.addJob(job), cmd)
 		go func() {
 			if hasCmd {

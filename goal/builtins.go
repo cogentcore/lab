@@ -117,7 +117,7 @@ func (gl *Goal) JobsCmd(cmdIO *exec.CmdIO, args ...string) error {
 	gl.jobsMu.Lock()
 	defer gl.jobsMu.Unlock()
 	for i, jb := range gl.Jobs {
-		cmdIO.Printf("[%d]  %s\n", i+1, jb.Desc)
+		cmdIO.Printf("[%d]  %s\n", i+1, jb.Doc)
 	}
 	return nil
 }

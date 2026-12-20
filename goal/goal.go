@@ -436,7 +436,7 @@ type Job struct {
 	*exec.CmdIO
 	IsExec bool
 
-	// Desc is the description of the job, as jobs lists it, made when
+	// Doc is the description of the job, as jobs lists it, made when
 	// it starts, as its process state changes while it runs.
-	Desc string
+	Doc string
 }
