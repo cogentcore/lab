@@ -220,6 +220,8 @@ func TestTranspile(t *testing.T) {
 		{"Data[Idxs[idx, 25], Integ] = integ", `Data.Set2D(integ, int(Idxs.Value2D(int(idx), int(25))), int(Integ))`},
 		{"Layers[NeuronIxs[NrnLayIndex, ni]].GatherSpikes(&Ctx[0], ni, di)", `Layers[NeuronIxs.Value2D(int(NrnLayIndex), int(ni))].GatherSpikes( & Ctx[0], ni, di)`},
 		{"vm := Neurons[ni, di, Vm]", `vm := Neurons.Value3D(int(ni), int(di), int(Vm))`},
+		{"if spkmax > Neurons[ni, di, CaPMax] {", `if spkmax > Neurons.Value3D(int(ni), int(di), int(CaPMax)) {`},
+		{"if ach > GlobalScalars[GvACh, di] { // instant up", `if ach > GlobalScalars.Value2D(int(GvACh), int(di)) {  // instant up`},
 		{"atomic.AddInt32(&PoolsInt[pi, di, FBsRawInt], v)", `atomic.AddInt32(PoolsInt.ValuePtr3D(int(pi), int(di), int(FBsRawInt)), v)`},
 		{"f(&ss.Net.Pools[pi, di])", `f(ss.Net.Pools.ValuePtr2D(int(pi), int(di)))`},
 		{"x = ss.Net.Neurons[ni, di]", `x = ss.Net.Neurons.Value2D(int(ni), int(di))`},

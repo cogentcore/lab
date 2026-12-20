@@ -617,9 +617,14 @@ func goScanErrors(code string) []string {
 // of a generic function or type, not the indexes of a tensor: when it is
 // called or has a composite literal ( or { after it, or any of its args
 // is a type, as a predeclared type (int) or a pointer, slice, map, func,
-// chan, struct or interface type.
+// chan, struct or interface type. A { after it in the header of an if, for
+// or switch statement, outside of any brackets, is the brace of the block
+// (if x > a[i, j] {), since Go does not allow a composite literal there.
 func isGenericInstance(toks Tokens, lb, rb int, commas []int) bool {
-	if rb+1 < len(toks) && (toks[rb+1].Tok == token.LPAREN || toks[rb+1].Tok == token.LBRACE) {
+	if rb+1 < len(toks) && toks[rb+1].Tok == token.LPAREN {
+		return true
+	}
+	if rb+1 < len(toks) && toks[rb+1].Tok == token.LBRACE && !inStmtHeader(toks, lb) {
 		return true
 	}
 	starts := append([]int{lb}, commas...)
@@ -635,6 +640,19 @@ func isGenericInstance(toks Tokens, lb, rb int, commas []int) bool {
 			if predeclaredTypes[t.Str] && (c+2 >= rb || toks[c+2].Tok == token.COMMA || toks[c+2].Tok == token.RBRACK) {
 				return true
 			}
+		}
+	}
+	return false
+}
+
+// inStmtHeader returns whether the token at i is in the header of an if,
+// for or switch statement, outside of any brackets.
+func inStmtHeader(toks Tokens, i int) bool {
+	for k := i - 1; k >= 0; k-- {
+		switch toks[k].Tok {
+		case token.IF, token.FOR, token.SWITCH:
+			paren, brace, brack := toks[k+1 : i].BracketDepths()
+			return paren == 0 && brace == 0 && brack == 0
 		}
 	}
 	return false
