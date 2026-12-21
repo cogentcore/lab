@@ -75,19 +75,11 @@ func (t *GridStyle) SetFontSize(v float32) *GridStyle { t.FontSize = v; return t
 // ColumnRotation is the rotation angle in degrees for column labels
 func (t *GridStyle) SetColumnRotation(v float32) *GridStyle { t.ColumnRotation = v; return t }
 
-var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/tensorcore.Table", IDName: "table", Doc: "Table provides a GUI widget for representing [table.Table] values.", Embeds: []types.Field{{Name: "ListBase"}}, Fields: []types.Field{{Name: "Table", Doc: "Table is the table that we're a view of."}, {Name: "GridStyle", Doc: "GridStyle has global grid display styles. GridStylers on the Table\nare applied to this on top of defaults."}, {Name: "ColumnGridStyle", Doc: "ColumnGridStyle has per column grid display styles."}, {Name: "SortIndex", Doc: "current sort index."}, {Name: "SortDescending", Doc: "whether current sort order is descending."}, {Name: "ColumnWidths", Doc: "ColumnWidths are the widths of the columns, in Dp, by column name,\nfor those whose widths are set, as the user does by dragging the\nhandles between the column headers, which sends a change event.\nThe other columns have automatic widths."}, {Name: "nCols", Doc: "number of columns in table (as of last update)."}, {Name: "headerWidths", Doc: "headerWidths has number of characters in each header, per visfields."}, {Name: "colMaxWidths", Doc: "colMaxWidths records maximum width in chars of string type fields."}, {Name: "blankString", Doc: "blank values for out-of-range rows."}, {Name: "blankFloat"}, {Name: "blankCells", Doc: "blankCells has per column blank tensor cells."}}})
+var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/tensorcore.Table", IDName: "table", Doc: "Table provides a GUI widget for representing [table.Table] values.", Embeds: []types.Field{{Name: "ListBase"}}, Fields: []types.Field{{Name: "Table", Doc: "Table is the table that we're a view of."}, {Name: "GridStyle", Doc: "GridStyle has global grid display styles. GridStylers on the Table\nare applied to this on top of defaults."}, {Name: "ColumnGridStyle", Doc: "ColumnGridStyle has per column grid display styles."}, {Name: "sorts", Doc: "sorts are the columns that the table is sorted by, the first first:\nthe rows with equal values in a column are sorted by the next one."}, {Name: "ColumnWidths", Doc: "ColumnWidths are the widths of the columns, in Dp, by column name,\nfor those whose widths are set, as the user does by dragging the\nhandles between the column headers, which sends a change event.\nThe other columns have automatic widths."}, {Name: "nCols", Doc: "number of columns in table (as of last update)."}, {Name: "headerWidths", Doc: "headerWidths has number of characters in each header, per visfields."}, {Name: "colMaxWidths", Doc: "colMaxWidths records maximum width in chars of string type fields."}, {Name: "blankString", Doc: "blank values for out-of-range rows."}, {Name: "blankFloat"}, {Name: "blankCells", Doc: "blankCells has per column blank tensor cells."}}})
 
 // NewTable returns a new [Table] with the given optional parent:
 // Table provides a GUI widget for representing [table.Table] values.
 func NewTable(parent ...tree.Node) *Table { return tree.New[Table](parent...) }
-
-// SetSortIndex sets the [Table.SortIndex]:
-// current sort index.
-func (t *Table) SetSortIndex(v int) *Table { t.SortIndex = v; return t }
-
-// SetSortDescending sets the [Table.SortDescending]:
-// whether current sort order is descending.
-func (t *Table) SetSortDescending(v bool) *Table { t.SortDescending = v; return t }
 
 // SetColumnWidths sets the [Table.ColumnWidths]:
 // ColumnWidths are the widths of the columns, in Dp, by column name,

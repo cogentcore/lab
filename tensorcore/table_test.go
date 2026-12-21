@@ -68,42 +68,65 @@ func windowScene(t *testing.T, title string) *core.Scene {
 }
 
 // TestTableSort tests sorting the table by clicking the headers of the
-// columns, which toggles the order, and setting the sort by name.
+// columns, which goes through up, down and not sorted, by more than one
+// column, as by shift clicking, and setting the sort by name.
 func TestTableSort(t *testing.T) {
 	b := core.NewBody()
 	dt := newTestTable(5)
+	vals := dt.Column("Value")
+	for i, v := range []float64{1, 0, 1, 0, 1} { // names e, d, c, b, a
+		vals.SetFloat1D(v, i)
+	}
 	tw := NewTable(b)
 	tw.SetTable(dt)
+	names := func() string {
+		var s string
+		for i := range tw.Table.NumRows() { // the sorted view
+			s += tw.Table.Column("Name").String1D(i)
+		}
+		return s
+	}
 	core.RenderImage(b, core.Locked(b, func() {
 		assert.Equal(t, "", tw.SortFieldName())
 		headerButton(&tw.ListBase, tw.SliceHeader(), 0).Send(events.Click)
-		assert.Equal(t, 0, tw.SortIndex)
 		assert.Equal(t, "Name:up", tw.SortFieldName())
-		assert.Equal(t, "a", tw.Table.Column("Name").String1D(0))
-		assert.Equal(t, 4.0, tw.Table.Column("Value").Float1D(0))
+		assert.Equal(t, "abcde", names())
 
 		headerButton(&tw.ListBase, tw.SliceHeader(), 0).Send(events.Click)
 		assert.Equal(t, "Name:down", tw.SortFieldName())
-		assert.Equal(t, "e", tw.Table.Column("Name").String1D(0))
+		assert.Equal(t, "edcba", names())
 		assert.Equal(t, icons.KeyboardArrowDown, headerButton(&tw.ListBase, tw.SliceHeader(), 0).Indicator)
+
+		headerButton(&tw.ListBase, tw.SliceHeader(), 0).Send(events.Click)
+		assert.Equal(t, "", tw.SortFieldName(), "not sorted")
+		assert.Equal(t, "edcba", names(), "in the original order")
+		assert.Equal(t, icons.Blank, headerButton(&tw.ListBase, tw.SliceHeader(), 0).Indicator)
 
 		headerButton(&tw.ListBase, tw.SliceHeader(), 1).Send(events.Click)
 		assert.Equal(t, "Value:up", tw.SortFieldName())
-		assert.Equal(t, 0.0, tw.Table.Column("Value").Float1D(0))
+		assert.Equal(t, "dbeca", names(), "equal values in the original order")
 		assert.Equal(t, icons.KeyboardArrowUp, headerButton(&tw.ListBase, tw.SliceHeader(), 1).Indicator)
-		assert.Equal(t, icons.Blank, headerButton(&tw.ListBase, tw.SliceHeader(), 0).Indicator)
+
+		tw.AddSortColumn(0) // as by shift clicking on its header
+		assert.Equal(t, "Value:up,Name:up", tw.SortFieldName())
+		assert.Equal(t, "bdace", names())
+		assert.Equal(t, "Name²", headerButton(&tw.ListBase, tw.SliceHeader(), 0).Text)
+		tw.AddSortColumn(0)
+		assert.Equal(t, "Value:up,Name:down", tw.SortFieldName())
+		assert.Equal(t, "dbeca", names())
+		tw.AddSortColumn(0)
+		assert.Equal(t, "Value:up", tw.SortFieldName())
+		assert.Equal(t, "Name", headerButton(&tw.ListBase, tw.SliceHeader(), 0).Text)
 
 		tw.SortColumn(-1)
 		assert.Equal(t, "", tw.SortFieldName())
+		assert.Equal(t, "edcba", names())
 
-		tw.SetSortFieldName("Value:down")
-		assert.Equal(t, 1, tw.SortIndex)
-		assert.True(t, tw.SortDescending)
-		tw.SetSortFieldName("Name:up")
-		assert.Equal(t, 0, tw.SortIndex)
-		assert.False(t, tw.SortDescending)
+		tw.SetSortFieldName("Value:down, Name")
+		assert.Equal(t, "Value:down,Name:up", tw.SortFieldName())
+		assert.Equal(t, "acebd", names())
 		tw.SetSortFieldName("")
-		assert.Equal(t, 0, tw.SortIndex)
+		assert.Equal(t, "", tw.SortFieldName())
 	}))
 }
 
