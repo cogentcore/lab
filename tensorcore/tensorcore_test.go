@@ -94,19 +94,19 @@ func TestTableKeepScroll(t *testing.T) {
 
 	tw.ScrollToIndex(80)
 	tw.SelectIndex(80)
-	start := tw.StartIndex
+	start := tw.StartSliceRow
 	assert.Greater(t, start, 0)
 
 	dt.SetNumRows(101) // a new row
 	tw.SetTable(dt)
-	assert.Equal(t, start, tw.StartIndex)
-	assert.Contains(t, tw.SelectedIndexes, 80)
+	assert.Equal(t, start, tw.StartSliceRow)
+	assert.Contains(t, tw.SelectedIndexes(), 80)
 
 	other := table.New()
 	other.AddIntColumn("N")
 	other.SetNumRows(100)
 	tw.SetTable(other)
-	assert.Equal(t, 0, tw.StartIndex)
+	assert.Equal(t, 0, tw.StartSliceRow)
 }
 
 // TestTableColumnWidths tests setting the widths of columns, including

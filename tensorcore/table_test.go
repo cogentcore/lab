@@ -186,16 +186,16 @@ func TestTableRowsBlank(t *testing.T) {
 		cell := valueWidget(&tw.ListBase, 1, 2).(*TensorGrid)
 		assert.Equal(t, 0.5, cell.Tensor.Float1D(0))
 
-		w, ok := tw.RowFirstVisWidget(0)
+		w, ok := tw.GridRowFirstVisWidget(0)
 		assert.True(t, ok)
 		assert.NotNil(t, w)
-		_, ok = tw.RowFirstVisWidget(-1)
+		_, ok = tw.GridRowFirstVisWidget(-1)
 		assert.False(t, ok)
 
-		fw := tw.RowGrabFocus(1)
+		fw := tw.GridRowGrabFocus(1)
 		require.NotNil(t, fw)
-		assert.Same(t, fw, tw.RowGrabFocus(1), "already has the focus")
-		assert.Nil(t, tw.RowGrabFocus(100))
+		assert.Same(t, fw, tw.GridRowGrabFocus(1), "already has the focus")
+		assert.Nil(t, tw.GridRowGrabFocus(100))
 	}))
 }
 
@@ -210,7 +210,7 @@ func TestTableNewDeleteRows(t *testing.T) {
 		assert.Equal(t, 4, dt.NumRows())
 		assert.Equal(t, 4, tw.SliceSize)
 		assert.Equal(t, "", tw.Table.Column("Name").String1D(1))
-		assert.Equal(t, 1, tw.SelectedIndex)
+		assert.Equal(t, 1, tw.SelectedIndex())
 
 		tw.DeleteAt(0) // from the view only
 		assert.Equal(t, 3, tw.Table.NumRows())
@@ -254,7 +254,7 @@ func TestTableCopyPaste(t *testing.T) {
 
 		tw.PasteAtIndex(md, 1)
 		assert.Equal(t, 6, dt.NumRows())
-		assert.Equal(t, 0, tw.SelectedIndex-1)
+		assert.Equal(t, 0, tw.SelectedIndex()-1)
 
 		tw.PasteAssign(nil, 0)
 		tw.PasteAtIndex(nil, 0)
@@ -306,12 +306,12 @@ func TestTableSearchScroll(t *testing.T) {
 	core.RenderImage(b, core.Locked(b, func() {
 		ms, _ := tw.Search("150", core.IgnoreCase)
 		require.Len(t, ms, 1)
-		assert.Equal(t, 0, tw.StartIndex)
+		assert.Equal(t, 0, tw.StartSliceRow)
 		tw.SelectMatch(ms, 0, core.SelectNoScroll, core.SelectSet) // not scrolled
-		assert.Equal(t, 0, tw.StartIndex)
+		assert.Equal(t, 0, tw.StartSliceRow)
 		tw.SelectMatch(ms, 0, core.SelectScroll, core.SelectSet)
-		assert.LessOrEqual(t, tw.StartIndex, 150)
-		assert.Greater(t, tw.StartIndex+tw.VisibleRows, 150)
+		assert.LessOrEqual(t, tw.StartSliceRow, 150)
+		assert.Greater(t, tw.StartSliceRow+tw.VisibleRows, 150)
 	}))
 }
 
@@ -358,7 +358,7 @@ func TestTableAsyncUpdate(t *testing.T) {
 		b.AsyncLock()
 		defer b.AsyncUnlock()
 		assert.Equal(t, 200, tw.SliceSize)
-		assert.Greater(t, tw.StartIndex, 0)
+		assert.Greater(t, tw.StartSliceRow, 0)
 	})
 }
 

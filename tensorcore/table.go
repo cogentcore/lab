@@ -21,7 +21,6 @@ import (
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/fileinfo"
 	"cogentcore.org/core/base/fileinfo/mimedata"
-	"cogentcore.org/core/base/reflectx"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
@@ -102,19 +101,20 @@ func (tb *Table) Init() {
 
 		scrollTo := -1
 		if tb.InitSelectedIndex >= 0 {
-			tb.SelectedIndex = tb.InitSelectedIndex
+			_, rows := tb.SliceRowSelection()
+			tb.SetSliceRowSelection(tb.SliceRow(tb.InitSelectedIndex), rows)
+			scrollTo = tb.InitSelectedIndex
 			tb.InitSelectedIndex = -1
-			scrollTo = tb.SelectedIndex
 		}
 		if scrollTo >= 0 {
 			tb.ScrollToIndex(scrollTo)
 		}
 
-		tb.UpdateStartIndex()
+		tb.UpdateStartSliceRow()
 		tb.UpdateMaxWidths()
 
 		tb.Updater(func() {
-			tb.UpdateStartIndex()
+			tb.UpdateStartSliceRow()
 		})
 
 		tb.MakeHeader(p)
@@ -126,8 +126,11 @@ func (tb *Table) Init() {
 	}
 }
 
-func (tb *Table) SliceIndex(i int) (si, vi int, invis bool) {
-	si = tb.StartIndex + i
+// GridSliceRow returns the row of the table shown in the given grid row,
+// the index of the row in the table data (see [table.Table.RowIndex]),
+// and whether the grid row is past the end, and so invisible.
+func (tb *Table) GridSliceRow(i int) (si, vi int, invis bool) {
+	si = tb.StartSliceRow + i
 	vi = -1
 	if si < tb.Table.NumRows() {
 		vi = tb.Table.RowIndex(si)
@@ -162,7 +165,9 @@ func (tb *Table) StyleValue(w core.Widget, s *styles.Style, row, col int) {
 // selection are kept.
 func (tb *Table) SetTable(dt *table.Table) *Table {
 	same := dt != nil && tb.Table != nil && tb.Table.Columns == dt.Columns
-	start, selected, selection := tb.StartIndex, tb.SelectedIndex, maps.Clone(tb.SelectedIndexes)
+	start := tb.StartSliceRow
+	selected, selection := tb.SliceRowSelection()
+	selection = maps.Clone(selection)
 	if dt == nil {
 		tb.Table = nil
 	} else {
@@ -172,7 +177,8 @@ func (tb *Table) SetTable(dt *table.Table) *Table {
 	tb.This.(core.Lister).UpdateSliceSize()
 	tb.SetSliceBase()
 	if same {
-		tb.StartIndex, tb.SelectedIndex, tb.SelectedIndexes = start, selected, selection
+		tb.StartSliceRow = start
+		tb.SetSliceRowSelection(selected, selection)
 	}
 	tb.Update()
 	return tb
@@ -330,7 +336,7 @@ func (tb *Table) RowWidgetNs() (nWidgPerRow, idxOff int) {
 
 func (tb *Table) MakeRow(p *tree.Plan, i int) {
 	svi := tb.This.(core.Lister)
-	si, _, invis := svi.SliceIndex(i)
+	si, _, invis := svi.GridSliceRow(i)
 	itxt := strconv.Itoa(i)
 
 	if tb.ShowIndexes {
@@ -357,7 +363,7 @@ func (tb *Table) MakeRow(p *tree.Plan, i int) {
 				w.AsTree().SetProperty(core.ListColProperty, fli)
 				if !tb.IsReadOnly() {
 					wb.OnChange(func(e events.Event) {
-						_, vi, invis := svi.SliceIndex(i)
+						_, vi, invis := svi.GridSliceRow(i)
 						if !invis {
 							if isstr {
 								col.SetString1D(str, vi)
@@ -371,7 +377,7 @@ func (tb *Table) MakeRow(p *tree.Plan, i int) {
 				}
 				wb.Updater(func() {
 					col := tb.Table.Columns.Values[fli]
-					_, vi, invis := svi.SliceIndex(i)
+					_, vi, invis := svi.GridSliceRow(i)
 					if !invis {
 						if isstr {
 							str = col.String1D(vi)
@@ -410,7 +416,7 @@ func (tb *Table) MakeRow(p *tree.Plan, i int) {
 					s.Grow.Set(0, 0)
 				})
 				wb.Updater(func() {
-					si, vi, invis := svi.SliceIndex(i)
+					si, vi, invis := svi.GridSliceRow(i)
 					var cell tensor.Tensor
 					if invis {
 						cell = tb.blankCell(fli, col)
@@ -658,10 +664,10 @@ func (tb *Table) SetSortFieldName(nm string) {
 	tb.sortTable()
 }
 
-// RowFirstVisWidget returns the first visible widget for given row (could be
+// GridRowFirstVisWidget returns the first visible widget for given row (could be
 // index or not) -- false if out of range
-func (tb *Table) RowFirstVisWidget(row int) (*core.WidgetBase, bool) {
-	if !tb.IsRowInBounds(row) {
+func (tb *Table) GridRowFirstVisWidget(row int) (*core.WidgetBase, bool) {
+	if !tb.IsGridRowInBounds(row) {
 		return nil, false
 	}
 	nWidgPerRow, idxOff := tb.RowWidgetNs()
@@ -680,11 +686,11 @@ func (tb *Table) RowFirstVisWidget(row int) (*core.WidgetBase, bool) {
 	return nil, false
 }
 
-// RowGrabFocus grabs the focus for the first focusable widget in given row --
+// GridRowGrabFocus grabs the focus for the first focusable widget in given row --
 // returns that element or nil if not successful -- note: grid must have
 // already rendered for focus to be grabbed!
-func (tb *Table) RowGrabFocus(row int) *core.WidgetBase {
-	if !tb.IsRowInBounds(row) || tb.InFocusGrab { // range check
+func (tb *Table) GridRowGrabFocus(row int) *core.WidgetBase {
+	if !tb.IsGridRowInBounds(row) || tb.InFocusGrab { // range check
 		return nil
 	}
 	nWidgPerRow, idxOff := tb.RowWidgetNs()
@@ -729,7 +735,7 @@ func (tb *Table) SizeFinal() {
 // SelectedColumnStrings returns the string values of given column name.
 func (tb *Table) SelectedColumnStrings(colName string) []string {
 	dt := tb.Table
-	jis := tb.SelectedIndexesList(reflectx.Ascending)
+	jis := tb.SelectedIndexes()
 	if len(jis) == 0 || dt == nil {
 		return nil
 	}
@@ -780,12 +786,12 @@ func (tb *Table) MimeDataType() string {
 
 // CopySelectToMime copies selected rows to mime data
 func (tb *Table) CopySelectToMime() mimedata.Mimes {
-	nitms := len(tb.SelectedIndexes)
+	nitms := len(tb.SelectedIndexes())
 	if nitms == 0 {
 		return nil
 	}
 	ix := table.NewView(tb.Table)
-	idx := tb.SelectedIndexesList(reflectx.Ascending)
+	idx := tb.SelectedIndexes()
 	iidx := make([]int, len(idx))
 	for i, di := range idx {
 		iidx[i] = tb.Table.RowIndex(di)
@@ -903,10 +909,10 @@ func (tb *Table) HighlightMatches(matches []textpos.Match) bool {
 	for _, m := range matches {
 		ln := m.Region.Start.Line
 		rw := ln / tb.nCols
-		if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows {
+		if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows {
 			continue
 		}
-		ridx := nWidgPerRow * (rw - tb.StartIndex)
+		ridx := nWidgPerRow * (rw - tb.StartSliceRow)
 		fli := ln % tb.nCols
 		w := lg.Child(ridx + idxOff + fli).(core.Widget)
 		w.HighlightMatches([]textpos.Match{m})
@@ -923,17 +929,17 @@ func (tb *Table) SelectMatch(matches []textpos.Match, index int, scroll core.Sel
 	lg := tb.ListGrid
 	ln := match.Region.Start.Line
 	rw := ln / tb.nCols
-	if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows {
+	if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows {
 		if reset == core.SelectReset || scroll == core.SelectNoScroll {
 			return
 		}
 		tb.ScrollToIndex(rw)
 		tb.HighlightMatches(matches)
 	}
-	if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows { // shouldn't happen
+	if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows { // shouldn't happen
 		return
 	}
-	ridx := nWidgPerRow * (rw - tb.StartIndex)
+	ridx := nWidgPerRow * (rw - tb.StartSliceRow)
 	fli := ln % tb.nCols
 	w := lg.Child(ridx + idxOff + fli).(core.Widget)
 	w.SelectMatch(matches, index, core.SelectNoScroll, reset)
