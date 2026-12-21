@@ -274,7 +274,7 @@ func (tb *Table) MakeHeader(p *tree.Plan) {
 					}
 					w.Updater(func() {
 						field := tb.Table.Columns.Keys[fli]
-						w.SetText(field).SetTooltip(field + " (click to sort by; shift click to sort by it too)")
+						w.SetText(field).SetTooltip(field + " (click to sort by; shift / ctrl to add to sort)")
 						tb.headerWidths[fli] = len(field)
 						rank, down := tb.sortOf(fli)
 						if rank >= 0 && len(tb.sorts) > 1 { // the order of the sort
