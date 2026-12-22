@@ -21,7 +21,7 @@ import (
 )
 
 // Plot is a widget that renders a [plot.Plot] object to the [core.Scene]
-// of this widget. If it is not [states.ReadOnly], the user can pan and zoom
+// of this widget. If it is editable (see [abilities.Editable]), the user can pan and zoom
 // the graph. See [Editor] for an interactive interface for selecting columns to view.
 type Plot struct {
 	core.WidgetBase

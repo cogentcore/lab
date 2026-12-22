@@ -17,7 +17,6 @@ import (
 	"cogentcore.org/core/filetree"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/styles"
-	"cogentcore.org/core/styles/states"
 	"cogentcore.org/core/text/diffbrowser"
 	"cogentcore.org/core/tree"
 	"cogentcore.org/core/types"
@@ -433,18 +432,18 @@ func IsTableFile(fname string) bool {
 func (fn *FileNode) ContextMenu(m *core.Scene, pos image.Point) {
 	core.NewFuncButton(m).SetFunc(fn.EditFiles).SetText("Edit").SetIcon(icons.Edit).
 		Styler(func(s *styles.Style) {
-			s.SetState(!fn.HasSelection(), states.Disabled)
+			s.SetEnabled(fn.HasSelection())
 		})
 	core.NewFuncButton(m).SetFunc(fn.PlotFiles).SetText("Plot").SetIcon(icons.Edit).
 		Styler(func(s *styles.Style) {
-			s.SetState(!fn.HasSelection() || fn.Info.Cat != fileinfo.Data, states.Disabled)
+			s.SetEnabled(!(!fn.HasSelection() || fn.Info.Cat != fileinfo.Data))
 		})
 	core.NewFuncButton(m).SetFunc(fn.GridFiles).SetText("Grid").SetIcon(icons.Edit).
 		Styler(func(s *styles.Style) {
-			s.SetState(!fn.HasSelection() || fn.Info.Cat != fileinfo.Data, states.Disabled)
+			s.SetEnabled(!(!fn.HasSelection() || fn.Info.Cat != fileinfo.Data))
 		})
 	core.NewFuncButton(m).SetFunc(fn.DiffDirs).SetText("Diff Dirs").SetIcon(icons.Edit).
 		Styler(func(s *styles.Style) {
-			s.SetState(!fn.HasSelection() || !fn.IsDir(), states.Disabled)
+			s.SetEnabled(!(!fn.HasSelection() || !fn.IsDir()))
 		})
 }

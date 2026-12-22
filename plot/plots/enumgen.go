@@ -13,7 +13,7 @@ const PivotsN Pivots = 3
 
 var _PivotsValueMap = map[string]Pivots{`PivotTail`: 0, `PivotMiddle`: 1, `PivotTip`: 2}
 
-var _PivotsDescMap = map[Pivots]string{0: `PivotTail puts the tail of the arrow at the position.`, 1: `PivotMiddle puts the middle of the arrow at the position.`, 2: `PivotTip puts the tip of the arrow at the position.`}
+var _PivotsDocMap = map[Pivots]string{0: `PivotTail puts the tail of the arrow at the position.`, 1: `PivotMiddle puts the middle of the arrow at the position.`, 2: `PivotTip puts the tip of the arrow at the position.`}
 
 var _PivotsMap = map[Pivots]string{0: `PivotTail`, 1: `PivotMiddle`, 2: `PivotTip`}
 
@@ -30,8 +30,8 @@ func (i Pivots) Int64() int64 { return int64(i) }
 // SetInt64 sets the Pivots value from an int64.
 func (i *Pivots) SetInt64(in int64) { *i = Pivots(in) }
 
-// Desc returns the description of the Pivots value.
-func (i Pivots) Desc() string { return enums.Desc(i, _PivotsDescMap) }
+// Doc returns the description of the Pivots value.
+func (i Pivots) Doc() string { return enums.Doc(i, _PivotsDocMap) }
 
 // PivotsValues returns all possible values for the type Pivots.
 func PivotsValues() []Pivots { return _PivotsValues }

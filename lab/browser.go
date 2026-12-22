@@ -87,6 +87,7 @@ func (br *Browser) AddTabsTerminal(parent tree.Node) {
 			s.Direction = styles.Column
 		})
 		w.SetSplits(.7, .3)
+		w.SaveName = "lab-tabs-terminal" // saved for each screen, in the app's data
 		tree.AddChildAt(w, "tabs", func(w *Tabs) {
 			br.Tabs = w
 			Lab = br.Tabs.AsLab()

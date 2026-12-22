@@ -70,22 +70,23 @@ func (tb *TensorEditor) Init() {
 
 		scrollTo := -1
 		if tb.InitSelectedIndex >= 0 {
-			tb.SelectedIndex = tb.InitSelectedIndex
+			_, rows := tb.SliceRowSelection()
+			tb.SetSliceRowSelection(tb.SliceRow(tb.InitSelectedIndex), rows)
+			scrollTo = tb.InitSelectedIndex
 			tb.InitSelectedIndex = -1
-			scrollTo = tb.SelectedIndex
 		}
 		if scrollTo >= 0 {
 			tb.ScrollToIndex(scrollTo)
 		}
 
-		tb.UpdateStartIndex()
+		tb.UpdateStartSliceRow()
 		tb.UpdateMaxWidths()
 
 		tb.Updater(func() {
 			if tb.Tensor.NumDims() == 1 {
 				tb.Layout.TopZero = true
 			}
-			tb.UpdateStartIndex()
+			tb.UpdateStartSliceRow()
 		})
 
 		tb.MakeHeader(p)
@@ -97,8 +98,8 @@ func (tb *TensorEditor) Init() {
 	}
 }
 
-func (tb *TensorEditor) SliceIndex(i int) (si, vi int, invis bool) {
-	si = tb.StartIndex + i
+func (tb *TensorEditor) GridSliceRow(i int) (si, vi int, invis bool) {
+	si = tb.StartSliceRow + i
 	vi = si
 	invis = si >= tb.SliceSize
 	if !tb.Layout.TopZero {
@@ -255,7 +256,7 @@ func (tb *TensorEditor) RowWidgetNs() (nWidgPerRow, idxOff int) {
 
 func (tb *TensorEditor) MakeRow(p *tree.Plan, i int) {
 	svi := tb.This.(core.Lister)
-	si, _, invis := svi.SliceIndex(i)
+	si, _, invis := svi.GridSliceRow(i)
 	itxt := strconv.Itoa(i)
 
 	if tb.ShowIndexes {
@@ -280,7 +281,7 @@ func (tb *TensorEditor) MakeRow(p *tree.Plan, i int) {
 			w.AsTree().SetProperty(core.ListColProperty, fli)
 			if !tb.IsReadOnly() {
 				wb.OnChange(func(e events.Event) {
-					_, vi, invis := svi.SliceIndex(i)
+					_, vi, invis := svi.GridSliceRow(i)
 					if !invis {
 						if isstr {
 							tensor.Projection2DSetString(tb.Tensor, tensor.OnedRows(tb.Layout.OddRow), vi, fli, str)
@@ -293,7 +294,7 @@ func (tb *TensorEditor) MakeRow(p *tree.Plan, i int) {
 				})
 			}
 			wb.Updater(func() {
-				_, vi, invis := svi.SliceIndex(i)
+				_, vi, invis := svi.GridSliceRow(i)
 				if !invis {
 					if isstr {
 						str = tensor.Projection2DString(tb.Tensor, tensor.OnedRows(tb.Layout.OddRow), vi, fli)
@@ -310,7 +311,7 @@ func (tb *TensorEditor) MakeRow(p *tree.Plan, i int) {
 					}
 				}
 				wb.SetReadOnly(tb.IsReadOnly())
-				wb.SetState(invis, states.Invisible)
+				wb.SetState(!invis, states.Displayable)
 				if svi.HasStyler() {
 					w.Style()
 				}
@@ -326,10 +327,10 @@ func (tb *TensorEditor) HasStyler() bool { return false }
 
 func (tb *TensorEditor) StyleRow(w core.Widget, idx, fidx int) {}
 
-// RowFirstVisWidget returns the first visible widget for given row (could be
+// GridRowFirstVisWidget returns the first visible widget for given row (could be
 // index or not) -- false if out of range
-func (tb *TensorEditor) RowFirstVisWidget(row int) (*core.WidgetBase, bool) {
-	if !tb.IsRowInBounds(row) {
+func (tb *TensorEditor) GridRowFirstVisWidget(row int) (*core.WidgetBase, bool) {
+	if !tb.IsGridRowInBounds(row) {
 		return nil, false
 	}
 	nWidgPerRow, idxOff := tb.RowWidgetNs()
@@ -348,11 +349,11 @@ func (tb *TensorEditor) RowFirstVisWidget(row int) (*core.WidgetBase, bool) {
 	return nil, false
 }
 
-// RowGrabFocus grabs the focus for the first focusable widget in given row --
+// GridRowGrabFocus grabs the focus for the first focusable widget in given row --
 // returns that element or nil if not successful -- note: grid must have
 // already rendered for focus to be grabbed!
-func (tb *TensorEditor) RowGrabFocus(row int) *core.WidgetBase {
-	if !tb.IsRowInBounds(row) || tb.InFocusGrab { // range check
+func (tb *TensorEditor) GridRowGrabFocus(row int) *core.WidgetBase {
+	if !tb.IsGridRowInBounds(row) || tb.InFocusGrab { // range check
 		return nil
 	}
 	nWidgPerRow, idxOff := tb.RowWidgetNs()
@@ -431,7 +432,7 @@ func (tb *TensorEditor) MimeDataType() string {
 
 // CopySelectToMime copies selected rows to mime data
 func (tb *TensorEditor) CopySelectToMime() mimedata.Mimes {
-	nitms := len(tb.SelectedIndexes)
+	nitms := len(tb.SelectedIndexes())
 	if nitms == 0 {
 		return nil
 	}
@@ -559,10 +560,10 @@ func (tb *TensorEditor) HighlightMatches(matches []textpos.Match) bool {
 	for _, m := range matches {
 		ln := m.Region.Start.Line
 		rw := ln / tb.NCols
-		if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows {
+		if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows {
 			continue
 		}
-		ridx := nWidgPerRow * (rw - tb.StartIndex)
+		ridx := nWidgPerRow * (rw - tb.StartSliceRow)
 		fli := ln % tb.NCols
 		w := lg.Child(ridx + idxOff + fli).(core.Widget)
 		w.HighlightMatches([]textpos.Match{m})
@@ -579,17 +580,17 @@ func (tb *TensorEditor) SelectMatch(matches []textpos.Match, index int, scroll c
 	lg := tb.ListGrid
 	ln := match.Region.Start.Line
 	rw := ln / tb.NCols
-	if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows {
+	if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows {
 		if reset == core.SelectReset || scroll == core.SelectNoScroll {
 			return
 		}
 		tb.ScrollToIndex(rw)
 		tb.HighlightMatches(matches)
 	}
-	if rw < tb.StartIndex || rw >= tb.StartIndex+tb.VisibleRows { // shouldn't happen
+	if rw < tb.StartSliceRow || rw >= tb.StartSliceRow+tb.VisibleRows { // shouldn't happen
 		return
 	}
-	ridx := nWidgPerRow * (rw - tb.StartIndex)
+	ridx := nWidgPerRow * (rw - tb.StartSliceRow)
 	fli := ln % tb.NCols
 	w := lg.Child(ridx + idxOff + fli).(core.Widget)
 	w.SelectMatch(matches, index, core.SelectNoScroll, reset)

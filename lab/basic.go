@@ -38,6 +38,7 @@ func (br *Basic) Init() {
 	tree.AddChildAt(br, "splits", func(w *core.Splits) {
 		br.Splits = w
 		w.SetSplits(.15, .85)
+		w.SaveName = "lab-browser" // saved for each screen, in the app's data
 		tree.AddChildAt(w, "fileframe", func(w *core.Frame) {
 			w.Styler(func(s *styles.Style) {
 				s.Direction = styles.Column

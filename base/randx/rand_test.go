@@ -304,7 +304,7 @@ func TestRandDistsEnum(t *testing.T) {
 	assert.Equal(t, int64(Beta), d.Int64())
 	d.SetInt64(int64(Poisson))
 	assert.Equal(t, Poisson, d)
-	assert.NotEmpty(t, Gamma.Desc())
+	assert.NotEmpty(t, Gamma.Doc())
 	assert.Len(t, d.Values(), len(RandDistsValues()))
 	b, err := Uniform.MarshalText()
 	require.NoError(t, err)

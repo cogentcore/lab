@@ -13,7 +13,7 @@ const CellKindsN CellKinds = 2
 
 var _CellKindsValueMap = map[string]CellKinds{`Markdown`: 0, `Goal`: 1}
 
-var _CellKindsDescMap = map[CellKinds]string{0: `Markdown is a cell of text in markdown, which can have math ($...$), links, and the other elements of content pages. Its source is edited in the notebook, and it is rendered in the [Output].`, 1: `Goal is a cell of Goal code, which runs in the interpreter of the notebook, so that the variables and data that it makes can be used by the cells after it. What it makes, such as plots, is shown in the frame below its code, which the code knows as b.`}
+var _CellKindsDocMap = map[CellKinds]string{0: `Markdown is a cell of text in markdown, which can have math ($...$), links, and the other elements of content pages. Its source is edited in the notebook, and it is rendered in the [Output].`, 1: `Goal is a cell of Goal code, which runs in the interpreter of the notebook, so that the variables and data that it makes can be used by the cells after it. What it makes, such as plots, is shown in the frame below its code, which the code knows as b.`}
 
 var _CellKindsMap = map[CellKinds]string{0: `Markdown`, 1: `Goal`}
 
@@ -32,8 +32,8 @@ func (i CellKinds) Int64() int64 { return int64(i) }
 // SetInt64 sets the CellKinds value from an int64.
 func (i *CellKinds) SetInt64(in int64) { *i = CellKinds(in) }
 
-// Desc returns the description of the CellKinds value.
-func (i CellKinds) Desc() string { return enums.Desc(i, _CellKindsDescMap) }
+// Doc returns the description of the CellKinds value.
+func (i CellKinds) Doc() string { return enums.Doc(i, _CellKindsDocMap) }
 
 // CellKindsValues returns all possible values for the type CellKinds.
 func CellKindsValues() []CellKinds { return _CellKindsValues }

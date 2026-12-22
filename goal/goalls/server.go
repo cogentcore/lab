@@ -24,6 +24,7 @@ import (
 	"strings"
 	"sync"
 
+	cexec "cogentcore.org/core/base/exec"
 	"cogentcore.org/lab/goal/goalfmt"
 	"cogentcore.org/lab/goal/transpile"
 	"github.com/pmezard/go-difflib/difflib"
@@ -80,6 +81,7 @@ func (s *Server) Run(in io.Reader, out io.Writer) error {
 		args = []string{"gopls"}
 	}
 	cmd := exec.Command(args[0], args[1:]...)
+	cexec.HideConsole(cmd) // (goalls has no console window when run by an editor on Windows)
 	cmd.Stderr = s.Stderr
 	if cmd.Stderr == nil {
 		cmd.Stderr = os.Stderr

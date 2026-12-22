@@ -650,7 +650,7 @@ func enumRoundTrip[E interface {
 		assert.Equal(t, v, e)
 		P(&e).SetInt64(v.Int64())
 		assert.Equal(t, v, e)
-		assert.NotEmpty(t, v.Desc())
+		assert.NotEmpty(t, v.Doc())
 	}
 	var e E
 	assert.Error(t, P(&e).SetString("not a valid value"))

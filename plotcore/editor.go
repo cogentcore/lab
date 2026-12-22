@@ -525,7 +525,8 @@ func (pl *Editor) makeColumns(p *tree.Plan) {
 				})
 				w.Updater(func() {
 					xaxis := cst.Role == plot.X //  || cp.Column == pl.Options.Legend
-					w.SetState(xaxis, states.Disabled, states.Indeterminate)
+					w.SetEnabled(!xaxis)
+					w.SetState(xaxis, states.Indeterminate)
 					if xaxis {
 						cst.On = false
 					} else {

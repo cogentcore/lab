@@ -465,7 +465,7 @@ func (gl *Goal) CompleteMatch(data any, text string, posLine, posChar int) (md c
 		md.Matches = append(md.Matches, complete.Completion{
 			Text: md.Seed + strings.TrimSuffix(c.add, " "),
 			Icon: c.icon,
-			Desc: c.name,
+			Doc:  c.name,
 		})
 	}
 	return md

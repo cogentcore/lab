@@ -23,7 +23,6 @@ import (
 	"cogentcore.org/core/events/key"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/math32"
-	"cogentcore.org/core/styles/states"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/plot/plots"
 	"cogentcore.org/lab/stats/cluster"
@@ -113,7 +112,7 @@ func TestEditorColumns(t *testing.T) {
 		lb := columnStyle(pl, "Label")
 		assert.Equal(t, plot.Label, lb.Role)
 		assert.Equal(t, plot.PlotterName(plots.LabelsType), lb.Plotter)
-		assert.True(t, columnSwitch(pl, "X").StateIs(states.Disabled), "the x axis")
+		assert.True(t, columnSwitch(pl, "X").IsDisabled(), "the x axis")
 
 		for _, name := range []string{"Y1", "Y2"} {
 			sw := columnSwitch(pl, name)
@@ -571,8 +570,8 @@ func TestEditorTypeXAxis(t *testing.T) {
 		assert.Equal(t, plot.X, y2.Role)
 		assert.Equal(t, "Y2", y2.Plot.XAxis.Column)
 		assert.Equal(t, plot.Y, columnStyle(pl, "X").Role, "the former x axis")
-		assert.True(t, columnSwitch(pl, "Y2").StateIs(states.Disabled))
-		assert.False(t, columnSwitch(pl, "X").StateIs(states.Disabled))
+		assert.True(t, columnSwitch(pl, "Y2").IsDisabled())
+		assert.False(t, columnSwitch(pl, "X").IsDisabled())
 		assert.Equal(t, 1, uniquePlotters(pl.plot))
 
 		menuSetX := func(name string) *core.Button { return menuSetX(pl, name) }
@@ -622,8 +621,8 @@ func TestEditorSetXIntColumns(t *testing.T) {
 		assert.Equal(t, "Run", pl.xAxisColumn())
 		assert.Equal(t, plot.X, columnStyle(pl, "Run").Role)
 		assert.Equal(t, plot.Y, columnStyle(pl, "X").Role, "only the x axis has the X role")
-		assert.False(t, columnSwitch(pl, "X").StateIs(states.Disabled))
-		assert.True(t, columnSwitch(pl, "Run").StateIs(states.Disabled))
+		assert.False(t, columnSwitch(pl, "X").IsDisabled())
+		assert.True(t, columnSwitch(pl, "Run").IsDisabled())
 		assert.True(t, menuSetX(pl, "Run").IsDisabled(), "the x axis")
 		mx := menuSetX(pl, "X")
 		require.False(t, mx.IsDisabled(), "another int column")

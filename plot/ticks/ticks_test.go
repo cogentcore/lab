@@ -164,7 +164,7 @@ func TestContainmentsEnum(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, c.UnmarshalText(txt))
 	assert.Equal(t, ContainData, c)
-	assert.NotEmpty(t, ContainData.Desc())
+	assert.NotEmpty(t, ContainData.Doc())
 	assert.Equal(t, int64(2), WithinData.Int64())
 	c.SetInt64(0)
 	assert.Equal(t, Free, c)
