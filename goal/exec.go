@@ -248,7 +248,9 @@ func (gl *Goal) RunBuiltinOrCommand(cmdIO *exec.CmdIO, errOk exec.ErrorMode, sta
 		obuf := &bytes.Buffer{}
 		// os.Stdout = obuf // needs a file
 		gl.Config.StdIO.Out = obuf
-		gl.StdIOWrappers.SetWrappedOut(obuf)
+		if gl.StdIOWrappers.Out != nil { // only set with the interpreter
+			gl.StdIOWrappers.SetWrappedOut(obuf)
+		}
 		cmdIO.PushOut(obuf)
 		if hasCmd {
 			cmdFun(args...)

@@ -26,6 +26,7 @@ import (
 func (gl *Goal) InstallBuiltins() {
 	gl.Builtins = make(map[string]func(cmdIO *exec.CmdIO, args ...string) error)
 	gl.Builtins["cd"] = gl.Cd
+	gl.Builtins["pwd"] = gl.Pwd
 	gl.Builtins["exit"] = gl.Exit
 	gl.Builtins["jobs"] = gl.JobsCmd
 	gl.Builtins["kill"] = gl.Kill
@@ -72,6 +73,40 @@ func (gl *Goal) Cd(cmdIO *exec.CmdIO, args ...string) error {
 		return err
 	}
 	gl.Config.Dir = dir
+	return nil
+}
+
+// Pwd prints the current directory, as set by [Goal.Cd], with any symbolic
+// links in it resolved if the -P option is given. It is a builtin because
+// Windows does not have a pwd program.
+func (gl *Goal) Pwd(cmdIO *exec.CmdIO, args ...string) error {
+	physical := false
+	for _, a := range args {
+		switch a {
+		case "-P":
+			physical = true
+		case "-L":
+			physical = false
+		default:
+			return fmt.Errorf("pwd: invalid argument: %s", a)
+		}
+	}
+	dir := gl.Config.Dir
+	if dir == "" {
+		wd, err := os.Getwd()
+		if err != nil {
+			return fmt.Errorf("pwd: %w", err)
+		}
+		dir = wd
+	}
+	if physical {
+		pd, err := filepath.EvalSymlinks(dir)
+		if err != nil {
+			return fmt.Errorf("pwd: %w", err)
+		}
+		dir = pd
+	}
+	cmdIO.Println(dir)
 	return nil
 }
 

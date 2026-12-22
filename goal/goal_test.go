@@ -99,6 +99,35 @@ func TestCd(t *testing.T) {
 	assert.Equal(t, dir, gl.Config.Dir, "home without an argument")
 }
 
+// TestPwd tests the pwd builtin, which prints the directory set by cd,
+// run, captured, and with the options for symbolic links.
+func TestPwd(t *testing.T) {
+	t.Chdir(t.TempDir())
+	gl, buf := newTestGoal(t)
+	wd, err := os.Getwd()
+	require.NoError(t, err)
+	assert.Equal(t, wd, gl.Output("pwd"), "before any cd")
+
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	sub := filepath.Join(dir, "a sub")
+	require.NoError(t, os.Mkdir(sub, 0o755))
+	gl.Run("cd", sub)
+	assert.Equal(t, sub, gl.Output("pwd"))
+	gl.Run("pwd")
+	assert.Equal(t, sub+"\n", buf.String())
+	assert.ErrorContains(t, gl.Pwd(testCmdIO(gl, buf), "-x"), "pwd: invalid argument: -x")
+
+	link := filepath.Join(dir, "link")
+	if err := os.Symlink(sub, link); err != nil {
+		t.Skip("symbolic links can not be made here:", err)
+	}
+	gl.Run("cd", link)
+	assert.Equal(t, link, gl.Output("pwd"))
+	assert.Equal(t, link, gl.Output("pwd", "-L"))
+	assert.Equal(t, sub, gl.Output("pwd", "-P"))
+}
+
 // TestSetUnset tests the set and unset builtins of environment variables
 // (not on macOS, where they also set the environment of launchd).
 func TestSetUnset(t *testing.T) {
