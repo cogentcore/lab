@@ -12,6 +12,7 @@ import (
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
+	"cogentcore.org/core/styles"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/plot/plots"
 	"cogentcore.org/lab/plot/statsplot"
@@ -176,6 +177,10 @@ func TestNewEditorWithBar(t *testing.T) {
 
 	b = core.NewBody()
 	fr := core.NewFrame(b)
+	fr.Styler(func(s *styles.Style) {
+		s.Direction = styles.Column // the toolbar is above the editor
+		s.Grow.Set(1, 1)
+	})
 	pl = NewEditorWithBar(fr, InlineBar)
 	pl.SetTable(newResultsTable())
 	core.RenderImage(b, core.Locked(b, func() {
