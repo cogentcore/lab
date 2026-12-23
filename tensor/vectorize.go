@@ -91,6 +91,13 @@ func VectorizeOnThreads(threads int, nfun func(tsr ...Tensor) int, fun func(idx 
 		return
 	}
 	nper := int(math.Ceil(float64(n) / float64(threads)))
+	for _, t := range tsr {
+		if _, ok := t.(*Bool); ok {
+			// Bool has 8 values per byte, which threads must not share
+			nper = (nper + 7) / 8 * 8
+			break
+		}
+	}
 	wait := sync.WaitGroup{}
 	for start := 0; start < n; start += nper {
 		end := min(start+nper, n)
