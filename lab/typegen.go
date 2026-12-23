@@ -79,8 +79,23 @@ var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.FileNode", IDNam
 // FileNode is databrowser version of FileNode for FileTree
 func NewFileNode(parent ...tree.Node) *FileNode { return tree.New[FileNode](parent...) }
 
-var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.Tabs", IDName: "tabs", Doc: "Tabs implements the [Tabber] interface.", Embeds: []types.Field{{Name: "Tabs"}}})
+var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/lab.Tabs", IDName: "tabs", Doc: "Tabs implements the [Tabber] interface.\n\nIts tabs can be dragged out into new windows, on desktop platforms, to see\nthem side by side (see [core.Tabs.DragToWindow]), and between these windows.\nThey remain tabs of the original tabs: they are found by their labels in\nall of the windows (as in [NewTab], [TabAt], and [Tabs.TabByName]), and are\nupdated where they are, and the tabs of a window that is closed go back to\nthe original tabs. The methods that use the index of a tab, or the current\none, are only for the tabs in the same window.\n\nEach window has its own lock, and these methods get that of the window of the\ntab when called with the lock of the window of the original tabs, as in its\nevent handling. Code that updates the data shown in the tabs from another\ngoroutine must also have the locks of the other windows, with\n[Tabs.LockWindows]. The event handling of a widget in a tab must use the\ntabs that it is in, and not the original tabs, which can be in another window.", Embeds: []types.Field{{Name: "Tabs"}}, Fields: []types.Field{{Name: "main", Doc: "main is the original tabs, for those of a window that a tab was\ndragged into, and nil for the original tabs."}, {Name: "windows", Doc: "windows are the tabs of the other windows that tabs were dragged into,\nfor the original tabs, in the order that they were made, in which they\nare locked. It is protected by windowsMu."}, {Name: "windowsMu"}, {Name: "locked", Doc: "locked is whether the window of these tabs is locked by a method of the\noriginal tabs, for the methods that it calls."}, {Name: "closing", Doc: "closing is whether the window of these tabs closes with its tabs, as\nthe original tabs are gone."}}})
 
 // NewTabs returns a new [Tabs] with the given optional parent:
 // Tabs implements the [Tabber] interface.
+//
+// Its tabs can be dragged out into new windows, on desktop platforms, to see
+// them side by side (see [core.Tabs.DragToWindow]), and between these windows.
+// They remain tabs of the original tabs: they are found by their labels in
+// all of the windows (as in [NewTab], [TabAt], and [Tabs.TabByName]), and are
+// updated where they are, and the tabs of a window that is closed go back to
+// the original tabs. The methods that use the index of a tab, or the current
+// one, are only for the tabs in the same window.
+//
+// Each window has its own lock, and these methods get that of the window of the
+// tab when called with the lock of the window of the original tabs, as in its
+// event handling. Code that updates the data shown in the tabs from another
+// goroutine must also have the locks of the other windows, with
+// [Tabs.LockWindows]. The event handling of a widget in a tab must use the
+// tabs that it is in, and not the original tabs, which can be in another window.
 func NewTabs(parent ...tree.Node) *Tabs { return tree.New[Tabs](parent...) }
