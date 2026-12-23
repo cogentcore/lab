@@ -227,11 +227,13 @@ func (fn *FileNode) OpenFile() error {
 			break
 		}
 		ts.AsLab().TensorTable(df, dirTable(d))
+		ts.AsLab().ShowTab(df)
 	case fn.Info.Cat == fileinfo.Data:
 		switch fn.Info.Known {
 		case fileinfo.Tensor:
 			d := TensorFS(ofn)
 			ts.AsLab().TensorEditor(df, d.Tensor)
+			ts.AsLab().ShowTab(df)
 		case fileinfo.Number:
 			dv := TensorFS(ofn)
 			if dv.Tensor.Len() == 0 {
@@ -268,6 +270,7 @@ func (fn *FileNode) OpenFile() error {
 			d.RunDialog(fn)
 		case fileinfo.TOML:
 			ts.AsLab().EditorFile(df, string(fn.Filepath))
+			ts.AsLab().ShowTab(df)
 
 		default:
 			dt := table.New()
@@ -276,6 +279,7 @@ func (fn *FileNode) OpenFile() error {
 				core.ErrorSnackbar(fn, err)
 			} else {
 				ts.AsLab().TensorTable(df, dt)
+				ts.AsLab().ShowTab(df)
 			}
 		}
 	case fn.Info.Known == fileinfo.Markdown && OpenNotebook != nil:
@@ -298,6 +302,7 @@ func (fn *FileNode) OpenFile() error {
 		fn.OpenFilesDefault()
 	default:
 		ts.AsLab().EditorFile(df, string(fn.Filepath))
+		ts.AsLab().ShowTab(df)
 	}
 	return nil
 }
@@ -325,6 +330,7 @@ func (fn *FileNode) EditFile() {
 	}
 	df := fsx.DirAndFile(string(fn.Filepath))
 	ts.AsLab().EditorFile(df, string(fn.Filepath))
+	ts.AsLab().ShowTab(df)
 }
 
 // PlotFiles calls PlotFile on selected files
@@ -345,11 +351,14 @@ func (fn *FileNode) PlotFile() {
 	}
 	d := TensorFS(fn.AsNode())
 	if d != nil && d.IsDir() {
-		ts.AsLab().PlotTable(DirAndFileNoSlash(d.Path())+" Plot", dirTable(d))
+		label := DirAndFileNoSlash(d.Path()) + " Plot"
+		ts.AsLab().PlotTable(label, dirTable(d))
+		ts.AsLab().ShowTab(label)
 		return
 	}
 	if d != nil {
 		ts.AsLab().PlotTensorFS(d)
+		ts.AsLab().ShowTab(DirAndFileNoSlash(d.Path()) + " Plot")
 		return
 	}
 	if fn.Info.Cat != fileinfo.Data {
@@ -364,6 +373,7 @@ func (fn *FileNode) PlotFile() {
 		return
 	}
 	ts.AsLab().PlotTable(ptab, dt)
+	ts.AsLab().ShowTab(ptab)
 }
 
 // todo: this is too redundant -- need a better soln
@@ -385,7 +395,9 @@ func (fn *FileNode) GridFile() {
 	}
 	d := TensorFS(fn.AsNode())
 	if d != nil {
-		ts.AsLab().GridTensorFS(d)
+		if ts.AsLab().GridTensorFS(d) != nil {
+			ts.AsLab().ShowTab(DirAndFileNoSlash(d.Path()) + " Grid")
+		}
 		return
 	}
 }

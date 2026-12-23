@@ -317,7 +317,7 @@ func Load(path string) (*tensorfs.Node, error) {
 // the results of other notebooks. See [Load] to only load its saved data.
 func Run(path string) (*Notebook, error) {
 	if running != nil && running.tabber != nil {
-		nb := NewTab(running.tabber, notebookName(path), "")
+		nb := NewTab(running.labTabs(), notebookName(path), "")
 		if nb == nil {
 			return nil, fmt.Errorf("notebook.Run: cannot open %s", path)
 		}

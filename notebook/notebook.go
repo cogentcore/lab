@@ -232,6 +232,19 @@ func (nb *Notebook) DataDir() *tensorfs.Node {
 // that the code of a cell calls, such as [Dir] and [SaveData].
 var running *Notebook
 
+// labTabs returns the lab tabs that the notebook is now in, or nil if it is
+// not in any: its tabber, or the tabs of the window that its tab was dragged
+// into (see [lab.Tabs]).
+func (nb *Notebook) labTabs() *lab.Tabs {
+	if nb.tabber == nil {
+		return nil
+	}
+	if ts := tree.ParentByType[*lab.Tabs](nb); ts != nil {
+		return ts
+	}
+	return nb.tabber.AsLab()
+}
+
 // beginRun prepares to run a cell of the notebook, with its output in the
 // given parent widget (b in the code): the current directory of tensorfs is
 // the data directory of the notebook, and it is the running notebook. It
@@ -242,10 +255,15 @@ var running *Notebook
 func (nb *Notebook) beginRun(parent *core.Frame) func() {
 	prevNB, prevDir, prevParent := running, tensorfs.CurDir, core.ExternalParent
 	running = nb
+	prevLab := lab.Lab
+	if ts := nb.labTabs(); ts != nil && ts != nb.tabber.AsLab() {
+		lab.Lab = ts // the tabs that it makes go in its window
+	}
 	tensorfs.CurDir = nb.DataDir()
 	mvmcore.SetParent(parent)
 	return func() {
 		running = prevNB
+		lab.Lab = prevLab
 		if prevNB != nil { // a notebook run from a cell of another one
 			tensorfs.CurDir = prevDir
 		} // otherwise the current directory is where the cell left it
@@ -562,8 +580,8 @@ func (nb *Notebook) MakeToolbar(p *tree.Plan) {
 // ShowOutput shows the output of the notebook: in another tab of its lab
 // tabs, if it is in lab tabs, and otherwise in a new window.
 func (nb *Notebook) ShowOutput() *Output { //types:add
-	if nb.tabber != nil {
-		op := lab.NewTab(nb.tabber, "Output: "+nb.name(), func(tab *core.Frame) *Output {
+	if ts := nb.labTabs(); ts != nil {
+		op := lab.NewTab(ts, "Output: "+nb.name(), func(tab *core.Frame) *Output {
 			tb := core.NewToolbar(tab)
 			op := NewOutput(tab).SetNotebook(nb)
 			tb.Maker(op.MakeToolbar)
@@ -571,7 +589,6 @@ func (nb *Notebook) ShowOutput() *Output { //types:add
 		})
 		if op != nil {
 			nb.output = op
-			ts := nb.tabber.AsLab()
 			ts.SelectTabByName("Output: " + nb.name())
 			ts.Update() // makes the content of a new output
 			op.Refresh()
@@ -606,6 +623,6 @@ func (nb *Notebook) dataChanged() {
 		return
 	}
 	if br.Tabs.AsLab() == nb.tabber.AsLab() { // the notebook is in its tabs
-		br.UpdateFiles()
+		runInWindowOf(br.Tabs.AsLab(), nb, br.UpdateFiles)
 	}
 }

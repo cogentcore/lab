@@ -342,14 +342,24 @@ func (pl *Editor) GoUpdatePlot() {
 	if core.TheApp.Platform() == system.Web {
 		time.Sleep(time.Millisecond) // critical to prevent hanging!
 	}
+	// (not locked if it is closed, or moving into another window)
+	if !pl.AsyncLockIfShown() {
+		return
+	}
+	defer pl.AsyncUnlock()
+	pl.UpdateLatest()
+}
+
+// UpdateLatest does the update of [Editor.GoUpdatePlot], with the latest data
+// of the table, if the plot is visible, with the lock of its window already
+// held (see [core.WidgetBase.AsyncLock]).
+func (pl *Editor) UpdateLatest() {
 	if !pl.IsVisible() || pl.table == nil || pl.inPlot {
 		return
 	}
-	pl.Scene.AsyncLock()
 	pl.table.Sequential()
 	pl.genPlot()
 	pl.NeedsRender()
-	pl.Scene.AsyncUnlock()
 }
 
 // UpdatePlot updates the display based on current Indexed view into table.

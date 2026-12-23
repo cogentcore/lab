@@ -8,10 +8,12 @@ import (
 	"fmt"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"cogentcore.org/core/base/fsx"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/styles"
+	"cogentcore.org/core/system"
 	"cogentcore.org/core/text/textcore"
 	"cogentcore.org/lab/plot"
 	"cogentcore.org/lab/plotcore"
@@ -38,7 +40,8 @@ type Tabber interface {
 // with given type of widget within it. The existing that is returned
 // is the last one in the frame, allowing for there to be a toolbar at the top.
 // mkfun function is called to create and configure a new widget
-// if not already existing.
+// if not already existing. A tab that is in another window of the tabs
+// (see [Tabs]) is returned without selecting it there.
 func NewTab[T any](tb Tabber, label string, mkfun func(tab *core.Frame) T) T {
 	tab := tb.AsLab().RecycleTab(label)
 	var zv T
@@ -77,26 +80,14 @@ func TabAt[T any](tb Tabber, label string) T {
 	return zv
 }
 
-// Tabs implements the [Tabber] interface.
-type Tabs struct {
-	core.Tabs
-}
-
-func (ts *Tabs) Init() {
-	ts.Tabs.Init()
-	ts.Type = core.FunctionalTabs
-}
-
-func (ts *Tabs) AsLab() *Tabs {
-	return ts
-}
-
 // TensorTable recycles a tab with a tensorcore.Table widget
 // to view given table.Table, using its own table.Table as tv.Table.
 // Use tv.Table.Table to get the underlying *table.Table
 // Use tv.Table.Sequential to update the Indexed to view
 // all of the rows when done updating the Table, and then call br.Update()
 func (ts *Tabs) TensorTable(label string, dt *table.Table) *tensorcore.Table {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	tv := NewTab(ts, label, func(tab *core.Frame) *tensorcore.Table {
 		tb := core.NewToolbar(tab)
 		tv := tensorcore.NewTable(tab)
@@ -104,13 +95,15 @@ func (ts *Tabs) TensorTable(label string, dt *table.Table) *tensorcore.Table {
 		return tv
 	})
 	tv.SetTable(dt)
-	ts.Update()
+	in.Update()
 	return tv
 }
 
 // TensorEditor recycles a tab with a tensorcore.TensorEditor widget
 // to view given Tensor.
 func (ts *Tabs) TensorEditor(label string, tsr tensor.Tensor) *tensorcore.TensorEditor {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	tv := NewTab(ts, label, func(tab *core.Frame) *tensorcore.TensorEditor {
 		tb := core.NewToolbar(tab)
 		tv := tensorcore.NewTensorEditor(tab)
@@ -118,13 +111,15 @@ func (ts *Tabs) TensorEditor(label string, tsr tensor.Tensor) *tensorcore.Tensor
 		return tv
 	})
 	tv.SetTensor(tsr)
-	ts.Update()
+	in.Update()
 	return tv
 }
 
 // TensorGrid recycles a tab with a tensorcore.TensorGrid widget
 // to view given Tensor.
 func (ts *Tabs) TensorGrid(label string, tsr tensor.Tensor) *tensorcore.TensorGrid {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	tv := NewTab(ts, label, func(tab *core.Frame) *tensorcore.TensorGrid {
 		tb := core.NewToolbar(tab)
 		tv := tensorcore.NewTensorGrid(tab)
@@ -132,7 +127,7 @@ func (ts *Tabs) TensorGrid(label string, tsr tensor.Tensor) *tensorcore.TensorGr
 		return tv
 	})
 	tv.SetTensor(tsr)
-	ts.Update()
+	in.Update()
 	return tv
 }
 
@@ -155,6 +150,8 @@ func (ts *Tabs) GridTensorFS(dfs *tensorfs.Node) *tensorcore.TensorGrid {
 
 // PlotTable recycles a tab with a Plot of given table.Table.
 func (ts *Tabs) PlotTable(label string, dt *table.Table) *plotcore.Editor {
+	_, unlock := ts.lockTab(label)
+	defer unlock()
 	pl := NewTab(ts, label, func(tab *core.Frame) *plotcore.Editor {
 		tb := core.NewToolbar(tab)
 		pl := plotcore.NewEditor(tab)
@@ -167,7 +164,7 @@ func (ts *Tabs) PlotTable(label string, dt *table.Table) *plotcore.Editor {
 	})
 	if pl != nil {
 		pl.PlotTableFunc = func(name string, dt *table.Table) {
-			ts.PlotTable(name, dt)
+			ts.windowOf(pl).PlotTable(name, dt)
 		}
 		pl.SetTable(dt)
 	}
@@ -211,6 +208,8 @@ func (ts *Tabs) PlotTensorFS(dfs *tensorfs.Node) *plotcore.Editor {
 
 // Plot recycles a tab with given Plot using given label.
 func (ts *Tabs) Plot(label string, plt *plot.Plot) *plotcore.Plot {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	pl := NewTab(ts, label, func(tab *core.Frame) *plotcore.Plot {
 		pl := plotcore.NewPlot(tab)
 		pl.Styler(func(s *styles.Style) {
@@ -221,17 +220,33 @@ func (ts *Tabs) Plot(label string, plt *plot.Plot) *plotcore.Plot {
 		return pl
 	})
 	if pl != nil {
-		ts.Update()
+		in.Update()
 	}
 	return pl
 }
 
-// GoUpdatePlot calls GoUpdatePlot on plot at tab with given name.
-// Does nothing if tab name doesn't exist (returns nil).
+// GoUpdatePlot updates the plot at the tab with the given name, in any of the
+// windows of the tabs, with the latest data of its table, from another
+// goroutine (see [plotcore.Editor.GoUpdatePlot]), without any of the windows
+// locked. Does nothing if tab name doesn't exist (returns nil).
 func (ts *Tabs) GoUpdatePlot(label string) *plotcore.Editor {
-	pl := TabAt[*plotcore.Editor](ts, label)
+	if core.TheApp.Platform() == system.Web {
+		time.Sleep(time.Millisecond) // critical to prevent hanging!
+	}
+	in := ts.tabsWith(label)
+	if in.Tabs.TabByName(label) == nil {
+		return nil
+	}
+	if !in.AsyncLockIfShown() {
+		return TabAt[*plotcore.Editor](in, label)
+	}
+	defer in.AsyncUnlock()
+	if in.Tabs.TabByName(label) == nil {
+		return nil // (it has just moved into another window)
+	}
+	pl := TabAt[*plotcore.Editor](in, label)
 	if pl != nil {
-		pl.GoUpdatePlot()
+		pl.UpdateLatest()
 	}
 	return pl
 }
@@ -241,6 +256,8 @@ func (ts *Tabs) GoUpdatePlot(label string) *plotcore.Editor {
 func (ts *Tabs) UpdatePlot(label string) *plotcore.Editor {
 	pl := TabAt[*plotcore.Editor](ts, label)
 	if pl != nil {
+		_, unlock := ts.lockTab(label)
+		defer unlock()
 		pl.UpdatePlot()
 	}
 	return pl
@@ -249,16 +266,20 @@ func (ts *Tabs) UpdatePlot(label string) *plotcore.Editor {
 // SliceTable recycles a tab with a core.Table widget
 // to view the given pointer to a slice of structs.
 func (ts *Tabs) SliceTable(label string, slc any) *core.Table {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	tv := NewTab(ts, label, func(tab *core.Frame) *core.Table {
 		return core.NewTable(tab)
 	})
 	tv.SetSlice(slc)
-	ts.Update()
+	in.Update()
 	return tv
 }
 
 // EditorString recycles a [textcore.Editor] tab, displaying given string.
 func (ts *Tabs) EditorString(label, content string) *textcore.Editor {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	ed := NewTab(ts, label, func(tab *core.Frame) *textcore.Editor {
 		ed := textcore.NewEditor(tab)
 		ed.Styler(func(s *styles.Style) {
@@ -269,12 +290,14 @@ func (ts *Tabs) EditorString(label, content string) *textcore.Editor {
 	if content != "" {
 		ed.Lines.SetText([]byte(content))
 	}
-	ts.Update()
+	in.Update()
 	return ed
 }
 
 // EditorFile opens an editor tab for given file.
 func (ts *Tabs) EditorFile(label, filename string) *textcore.Editor {
+	in, unlock := ts.lockTab(label)
+	defer unlock()
 	ed := NewTab(ts, label, func(tab *core.Frame) *textcore.Editor {
 		ed := textcore.NewEditor(tab)
 		ed.Styler(func(s *styles.Style) {
@@ -283,7 +306,7 @@ func (ts *Tabs) EditorFile(label, filename string) *textcore.Editor {
 		return ed
 	})
 	ed.Lines.Open(filename)
-	ts.Update()
+	in.Update()
 	return ed
 }
 
@@ -291,6 +314,8 @@ func (ts *Tabs) EditorFile(label, filename string) *textcore.Editor {
 // This is the best way to update display widgets during running
 // an ongoing computation.
 func (ts *Tabs) TabUpdateRender(label string) core.Widget {
+	_, unlock := ts.lockTab(label)
+	defer unlock()
 	tab := ts.TabByName(label)
 	if tab == nil {
 		return nil
