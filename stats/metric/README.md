@@ -40,7 +40,9 @@ Here is general info about these functions:
 
 The output must be a `tensor.Values` tensor, and it is automatically shaped to hold the stat value(s) for the "cells" in higher-dimensional tensors, and a single scalar value for a 1D input tensor.
 
-All metric functions skip over `NaN`'s, as a missing value.
+All metric functions skip over `NaN`'s in either tensor, as a missing value, and the result is `NaN` if there are no other values.
+
+The results are always `float64`, for any type of input, except that the `Out` versions of the functions convert the results to the type of the output tensor provided, which should therefore be a float type.
 
 Metric functions cannot be computed in parallel, e.g., using VectorizeThreaded or GPU, due to shared writing to the same output values.  Special implementations are required if that is needed.
 

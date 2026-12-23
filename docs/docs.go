@@ -33,6 +33,12 @@ var econtent embed.FS
 var icon string
 
 func main() {
+	b, _ := newDocs()
+	b.RunMainWindow()
+}
+
+// newDocs returns the body and the content of the docs.
+func newDocs() (*core.Body, *content.Content) {
 	core.AppIcon = icon
 	b := core.NewBody("Cogent Lab")
 	ct := content.NewContent(b).SetContent(econtent)
@@ -79,5 +85,5 @@ func main() {
 		return true
 	})
 
-	b.RunMainWindow()
+	return b, ct
 }

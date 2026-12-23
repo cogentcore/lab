@@ -488,6 +488,50 @@ func TestMathGo(t *testing.T) {
 	}
 }
 
+// TestMathGoFuncs tests math mode with the results of Go functions, whose
+// type it does not know, struct fields, nil, and several variables, in a
+// sequence of lines: a is a tensor, and best is a tensor variable.
+func TestMathGoFuncs(t *testing.T) {
+	tests := []exIn{
+		{"##", ``},
+		{"a := zeros(5)", `a := tensor.Tensor(tensor.NewFloat64(5))`},
+		{"var best tensor.Tensor", `var best tensor.Tensor`},
+		{"n := len(objs)", `n := tensor.Tensor(tensor.NewIntScalar(tensor.AnyLen(objs)))`},
+		{"m := len(a)", `m := tensor.Tensor(tensor.NewIntScalar(a.Len()))`},
+		{"root := makeTree(a)", `root := makeTree(a)`},
+		{"b := root + 1", `b := tensor.Tensor(tmath.Add(tensor.ToTensor(root), tensor.NewIntScalar(1)))`},
+		{"root = nil", `root = nil`},
+		{"s := score(a[1:])", `s := score(tensor.AnySlice(a, tensor.Slice { Start:1 } ))`},
+		{"if best == nil || s > mc.Score {", `if best == nil || tensor.ToBool(tmath.Greater(tensor.ToTensor(s), tensor.ToTensor(mc.Score))) {`},
+		{"if !(best != nil && a[0] > 1) {", `if  ! (best != nil && tensor.ToBool(tmath.Greater(tensor.AnySlice(a, 0), tensor.NewIntScalar(1)))) {`},
+		{"mc.Score, best = s, clust", `mc.Score, best = s, tensor.ToTensor(clust)`},
+		{"best, _ = a * 2, nil", `best, _ = tmath.Mul(a, tensor.NewIntScalar(2)), nil`},
+		{"x, err := split(a * 2, 3)", `x, err := split(tmath.Mul(a, tensor.NewIntScalar(2)), 3)`},
+		{"x, err = split(a[0], 3)", `x, err = split(tensor.AnySlice(a, 0), 3)`},
+		{"rs := &result{}", `rs :=  & result { }`},
+		{"d := rs.Data.max(0)", `d := tensor.Tensor(stats.Reduce(tensor.ToTensor(rs.Data), stats.StatMax, 0))`},
+		{"e := rs.Data.T @ a", `e := tensor.Tensor(matrix.Mul(tensor.Transpose(tensor.ToTensor(rs.Data)), a))`},
+		{"rs.Size = rs.Data.Len()", `rs.Size = rs.Data.Len()`},
+		{`v := dir.Float64(nm + "_Mean")`, `v := dir.Float64(tensor.ConcatString(nm, "_Mean"))`},
+		{`dir.Float64(mc.Layer + "_" + nm).Add(a)`, `dir.Float64(tensor.ConcatString(mc.Layer, "_", nm)).Add(a)`},
+		{`record(a + "x", nm + x)`, `record(tmath.Add(a, tensor.NewStringScalar("x")), tmath.Add(tensor.ToTensor(nm), tensor.ToTensor(x)))`},
+		{`w := get(nm + "_Mean")`, `w := tensor.Tensor(tensorfs.Get(tmath.Add(tensor.ToTensor(nm), tensor.NewStringScalar("_Mean"))))`},
+		{"for _, st := range names {", `for _, st := range tensor.Iter(names) {`},
+		{`record("x", ["a", "b"] + "c")`, `record("x", tmath.Add(tensor.NewStringFromValues([]string { "a", "b" }  ...), tensor.NewStringScalar("c")))`},
+		{`fmt.Println(nm + "c")`, `fmt.Println(tmath.Add(tensor.ToTensor(nm), tensor.NewStringScalar("c")))`},
+		{`record("x_" + st, a)`, `record(tensor.ConcatString("x_", st), a)`},
+		{"}", `}`},
+		{"sz := protos.shape[1]", `sz := tensor.Tensor(tensor.AnySlice(tensor.NewIntFromValues(tensor.ToTensor(protos).Shape().Sizes ...), 1))`},
+		{"##", ``},
+	}
+	st := NewState()
+	st.MathRecord = false
+	for _, test := range tests {
+		o := st.TranspileLine(test.i)
+		assert.Equal(t, test.e, o, test.i)
+	}
+}
+
 // TestBackslashLiteral tests that a backslash is the path separator with
 // [BackslashLiteral] (Windows), unless it escapes a char that the shell
 // gives a meaning.

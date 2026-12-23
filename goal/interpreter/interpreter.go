@@ -20,7 +20,6 @@ import (
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/mvmcore/basesymbols"
 	"cogentcore.org/lab/goal"
-	"cogentcore.org/lab/goal/transpile"
 	"cogentcore.org/lab/mvmlab/tensorsymbols"
 	_ "cogentcore.org/lab/stats/metric"
 	_ "cogentcore.org/lab/stats/stats"
@@ -30,7 +29,6 @@ import (
 	"github.com/cogentcore/mvm/lang/golang"
 	"github.com/cogentcore/mvm/stdlib"
 	_ "github.com/cogentcore/mvm/stdlib/core" // the core standard library
-	"github.com/cogentcore/mvm/vm"
 	"github.com/cogentcore/readline"
 	"github.com/mattn/go-isatty"
 	"golang.org/x/term"
@@ -60,6 +58,13 @@ type Interpreter struct {
 	// size of the terminal changes (see [Interpreter.SizeChanged]).
 	sizeFuncs   []func()
 	sizeFuncsMu sync.Mutex
+
+	// chunks are the chunks of the code that ran, and callbackError is the
+	// function for the errors of the functions of the code that runs next
+	// (see [Interpreter.OnCallbackError]); chunksMu protects both.
+	chunks        []codeChunk
+	callbackError func(err error)
+	chunksMu      sync.Mutex
 }
 
 // Options are the options of a new [Interpreter]: its standard input and
@@ -90,6 +95,7 @@ func NewInterpreter(options Options) *Interpreter {
 	in.Goal.SaveOrigStdIO()
 	in.Interp = interp.NewInterpreter(golang.GoSpec)
 	in.Interp.SetIO(in.Goal.StdIOWrappers.In, in.Goal.StdIOWrappers.Out, in.Goal.StdIOWrappers.Err)
+	in.Interp.SetPanicFunc(in.panicFunc)
 	basesymbols.Load()
 	tensorsymbols.Load()
 	in.Use(stdlib.Values, basesymbols.Values, tensorsymbols.Values, in.goalrunValues())
@@ -215,10 +221,12 @@ func (in *Interpreter) RunCode() (reflect.Value, error) {
 			continue
 		}
 		in.Goal.StartContext()
+		chunk, done := in.startChunk(sources, ci)
 		v, err = in.Interp.Eval("goal", ch)
+		done()
 		in.Goal.EndContext()
 		if err != nil {
-			err = in.sourceError(err, sources, ci)
+			err = in.sourceError(err, chunk)
 			cancelled := errors.Is(err, context.Canceled)
 			// fmt.Println("cancelled:", cancelled)
 			in.Goal.DeleteAllJobs()
@@ -238,24 +246,6 @@ func (in *Interpreter) RunCode() (reflect.Value, error) {
 		}
 	}
 	return v, err
-}
-
-// sourceError returns the given error of running the Go code of the
-// given chunk as an error at its position in the Goal source code
-// (see [transpile.SourceError]), if it has a position.
-func (in *Interpreter) sourceError(err error, sources [][]transpile.SourceLine, chunk int) error {
-	d, ok := in.Interp.Diagnose(err)
-	if !ok || d.Source != "goal" {
-		return err
-	}
-	var le *LogError
-	switch {
-	case errors.As(err, &le): // logged by the Go code that the code called
-		d.Msg = le.Error()
-	case errors.Is(err, vm.ErrInterrupted): // by Ctrl-C
-		d.Msg = "interrupted"
-	}
-	return transpile.SourceError(sources, chunk, d.Line, d.Col, d.Msg, err)
 }
 
 // RunConfig runs the .goal startup config file in the user's

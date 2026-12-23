@@ -13,7 +13,7 @@ import (
 // ZScore computes Z-normalized values into output tensor,
 // subtracting the Mean and dividing by the standard deviation.
 func ZScore(a tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(ZScoreOut, a)
+	return tensor.CallOut1Float64(ZScoreOut, a)
 }
 
 // ZScoreOut computes Z-normalized values into given output tensor,
@@ -29,7 +29,7 @@ func ZScoreOut(a tensor.Tensor, out tensor.Values) error {
 // UnitNorm computes unit normalized values into given output tensor,
 // subtracting the Min value and dividing by the Max of the remaining numbers.
 func UnitNorm(a tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(UnitNormOut, a)
+	return tensor.CallOut1Float64(UnitNormOut, a)
 }
 
 // UnitNormOut computes unit normalized values into given output tensor,

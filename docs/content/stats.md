@@ -31,6 +31,8 @@ fmt.Println("mean d:", meand)
 
 You can see that the stats on n-dimensional data are automatically computed across the _row_ (outer-most) dimension. You can reshape your data and the results as needed to get the statistics you want.
 
+The results are always `float64`, for any type of data, and `NaN` values are skipped as missing data. If all of the values are `NaN`, the result is `NaN` (0 for `stats.Count`).
+
 ## Quantiles and box plots
 
 `stats.Quantiles` computes any quantiles of the values (e.g., 0.5 for the median), with linear interpolation between the sorted values, and `stats.BoxStats` computes the five values of a box plot: the low whisker, first quartile, median, third quartile, and high whisker, where the whiskers are the most extreme values within the given multiple (typically 1.5) of the interquartile range from the quartiles, and values beyond them are outliers. Both are computed across rows for n-dimensional data, as for the other stats:

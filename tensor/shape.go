@@ -256,10 +256,8 @@ func AddShapes(shape1, shape2 *Shape) *Shape {
 // Used for ensuring cell-wise outputs are the right size.
 func CellsSize(sizes []int) []int {
 	csz := slices.Clone(sizes)
-	if len(csz) == 1 {
-		csz[0] = 1
-	} else {
-		csz = csz[1:]
+	if len(csz) <= 1 {
+		return []int{1}
 	}
-	return csz
+	return csz[1:]
 }

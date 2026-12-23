@@ -6,6 +6,7 @@ package metric
 
 import (
 	"math"
+	"reflect"
 	"testing"
 
 	"cogentcore.org/lab/tensor"
@@ -232,4 +233,52 @@ func TestClosestRow(t *testing.T) {
 	assert.InDelta(t, math.Sqrt(2), cr.Float1D(1), 1.0e-9)
 
 	assert.Error(t, ClosestRowOut(1, probe, vocab, tensor.NewFloat64()))
+}
+
+// TestMetricsNoData tests that every metric is NaN if there are no rows in
+// which both values are not NaN, without affecting cells that do have them.
+func TestMetricsNoData(t *testing.T) {
+	nan := math.NaN()
+	// column 0: NaNs are in different rows of a and b
+	a := tensor.NewFloat64(2, 2)
+	b := tensor.NewFloat64(2, 2)
+	copy(a.Values, []float64{nan, .2, .3, .4})
+	copy(b.Values, []float64{.5, .6, nan, .9})
+	a1 := tensor.NewFloat64FromValues(.2, .4)
+	b1 := tensor.NewFloat64FromValues(.6, .9)
+	for met := range MetricsN {
+		out := met.Call(a, b)
+		assert.Equal(t, 2, out.Len(), met.String())
+		assert.True(t, math.IsNaN(out.Float1D(0)), "%s: %g", met, out.Float1D(0))
+		assert.InDelta(t, met.Call(a1, b1).Float1D(0), out.Float1D(1), 1.0e-12, met.String())
+		assert.True(t, math.IsNaN(met.Call(tensor.NewFloat64(0), tensor.NewFloat64(0)).Float1D(0)), met.String())
+	}
+
+	// a row without data is never the closest
+	vocab := tensor.NewFloat64(2, 2)
+	copy(vocab.Values, []float64{nan, nan, 1, 1})
+	cr := ClosestRow(L2Norm, a1, vocab)
+	assert.Equal(t, 1.0, cr.Float1D(0))
+	cr = ClosestRow(L2Norm, a1, tensor.NewRows(vocab, 0))
+	assert.Equal(t, -1.0, cr.Float1D(0))
+	assert.True(t, math.IsNaN(cr.Float1D(1)))
+}
+
+// TestMetricsFloat64 tests that every metric, and the matrixes of them,
+// have Float64 results for any type of input.
+func TestMetricsFloat64(t *testing.T) {
+	ai := tensor.NewIntFromValues(1, 2, 4, 0, 1, 3)
+	bi := tensor.NewIntFromValues(2, 2, 1, 1, 0, 3)
+	af, bf := tensor.AsFloat64(ai), tensor.AsFloat64(bi)
+	for met := range MetricsN {
+		out := met.Call(ai, bi)
+		assert.Equal(t, reflect.Float64, out.DataType(), met.String())
+		assert.InDelta(t, met.Call(af, bf).Float1D(0), out.Float1D(0), 1.0e-12, met.String())
+	}
+	m := tensor.Reshape(ai, 3, 2)
+	mf := tensor.Reshape(af, 3, 2)
+	assert.Equal(t, Matrix(Cosine, mf), Matrix(Cosine, m))
+	assert.Equal(t, CrossMatrix(Cosine, mf, mf), CrossMatrix(Cosine, m, m))
+	assert.Equal(t, CovarianceMatrix(Correlation, mf), CovarianceMatrix(Correlation, m))
+	assert.Equal(t, ClosestRow(L2Norm, tensor.NewFloat64FromValues(0, 2), mf), ClosestRow(L2Norm, tensor.NewIntFromValues(0, 2), m))
 }

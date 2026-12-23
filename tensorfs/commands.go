@@ -38,8 +38,18 @@ func init() {
 	CurDir = CurRoot
 }
 
-// Record saves given tensor to current directory with given name.
-func Record(tsr tensor.Tensor, name string) {
+// Record saves the given tensor to the current directory with the given
+// name. Other values, as of a variable that Goal math mode defines as the
+// result of a Go function, are saved as a tensor if they can be converted to
+// one (see [tensor.TryToTensor]), and otherwise not.
+func Record(val any, name string) {
+	if val == nil {
+		return
+	}
+	tsr, err := tensor.TryToTensor(val)
+	if err != nil {
+		return
+	}
 	if CurDir == nil {
 		CurDir = CurRoot
 	}

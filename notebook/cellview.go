@@ -16,6 +16,7 @@ import (
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/keymap"
+	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/abilities"
 	"cogentcore.org/core/styles/states"
@@ -227,15 +228,10 @@ func (cv *cellView) run() {
 	// a program that runs a window adds it to out, but only while it runs
 	defer nb.beginRun(out)()
 	nb.out.Reset()
-	err = func() (err error) {
-		defer func() {
-			if r := recover(); r != nil {
-				err = fmt.Errorf("panic: %v", r)
-			}
-		}()
-		_, err = in.Eval(c.Source)
-		return
-	}()
+	if ci, ok := in.(mvmcore.CallbackInterpreter); ok {
+		ci.OnCallbackError(mvmcore.ErrorFunc(cv.editor, out))
+	}
+	err = evalRecover(in, c.Source)
 	if s := nb.out.String(); len(s) > 0 {
 		ed := textcore.NewEditor(out)
 		ed.SetReadOnly(true)
@@ -249,6 +245,18 @@ func (cv *cellView) run() {
 	content.ShowCodeErrors(cv.editor, out, err)
 	out.Update()
 	nb.dataChanged()
+}
+
+// evalRecover runs the given code in the given interpreter, returning
+// a panic that the interpreter does not recover as an error.
+func evalRecover(in mvmcore.Interpreter, src string) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("panic: %v", r)
+		}
+	}()
+	_, err = in.Eval(src)
+	return err
 }
 
 // editorText returns the text of the given editor, without the newline

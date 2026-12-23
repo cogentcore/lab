@@ -6,7 +6,7 @@ Categories = ["Goal"]
 
 A `#` at the start of a line makes the line math mode (with an optional `#` at its end, as in `# m, se := mean(x), sem(x) #`), and `#` around an expression in a line of Go makes just that expression math mode, as in `x := # mean(y) #`, which can also be a list of expressions, as in `m, se := # mean(y), sem(y) #`.
 
-Variables defined with `:=` in math mode are tensors, and its operators work on tensors. Plain Go values, such as a `float64` defined outside of math mode, are converted to tensors where needed, and can also be converted explicitly using the `array` function. All of Go can be used in math mode as well; see [[#Go values and code]].
+Variables defined with `:=` as a math expression are tensors, and its operators work on tensors. Plain Go values, such as a `float64` defined outside of math mode, are converted to tensors where needed, and can also be converted explicitly using the `array` function. All of Go can be used in math mode as well; see [[#Go values and code]].
 
 ```Goal
 fv := 42.0 // this is a float64
@@ -29,7 +29,11 @@ Math mode transpiles each line into Go on its own, based only on its syntax, so 
 * Go numbers, bools and strings, and slices of them, can be used in math expressions with tensors: they are converted to tensors where needed (with `tensor.ToTensor`).
 * Assignments, including assignment operators like `+=`, work for variables that are either tensors or Go values.
 * Conversions get Go values from tensors: `float64(x)`, `int(x)`, `bool(x)` and `string(x)` work for both tensors and Go values.
-* Conditions of `if`, `for` and `switch` statements can be tensors or Go `bool`s.
+    A field or variable of a specific tensor type, such as `*tensor.Float64`, is set to the value converted to that type. Setting a Go number, bool or string to a tensor of more than one value is an error.
+* Conditions of `if`, `for` and `switch` statements can be tensors or Go `bool`s. The `&&`, `||` and `!` operators in them are those of Go, so that the second part is only evaluated if needed, as in `x != nil && x.max() > 0`.
+* `len(x)` works for tensors and for Go slices, maps and strings, and `x == nil` and `x = nil` are those of Go.
+* A sum with a string literal in an argument of a Go function is a Go string, as in `dir.Float64(name + "_Mean")`, where `name` is a Go string or a value of a `range` loop.
+* A variable defined as the result of a Go function, or as a field or another variable that math mode does not know, as in `root := makeTree(x)`, has the Go type of that value, which is converted to a tensor where needed.
 
 All of Go can be used in math mode, including `for` loops, `if` and `switch` statements, `var` declarations, and composite and function literals:
 
@@ -455,7 +459,7 @@ In Goal and NumPy, the standard `+, -, *, /` operators perform _element-wise_ op
 
 | `tensor` Go  |   Goal      | NumPy  | Notes            |
 | ------------ | ----------- | ------ | ---------------- |
-| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `sem` (the standard error of the mean, as `scipy.stats.sem`), `median` and `count` (the number of values that are not `NaN`) |
+| `stats.Reduce(a,` `stats.StatMax)` | `a.max()` or `max(a)` | `a.max()` or `np.nanmax(a)` | maximum element of `a`, Goal always ignores `NaN` as missing data; likewise for `min`, `sum`, `prod`, `mean`, `std`, `sem` (the standard error of the mean, as `scipy.stats.sem`), `median` and `count` (the number of values that are not `NaN`). The result is `float64` for any type of `a`, and `NaN` if all of the values are (0 for `count`) |
 | `stats.Reduce(a,` `stats.StatMax, 0)` | `a.max(0)` |`a.max(0)` | maximum element of each column of tensor `a`; also `sum(a, 0)` etc, except for `max` and `min` (see below). The Go stats functions such as `stats.Max(a)` compute the statistic of each cell over the rows (the first axis), as for the columns of a table, as `a.max(0)` does |
 | `stats.Reduce(a,` `stats.StatMax, 1)` | `a.max(1)` |`a.max(1)` | maximum element of each row of tensor `a` |
 | `tensor.ArgMax(a)` | `argmax(a)` or `a.argmax()` |`np.nanargmax(a)` | the 1D index of the maximum element of `a`, skipping `NaN` (-1 if all are `NaN`); `a.shape().IndexFrom1D` in Go gives the index of each dimension; likewise `argmin` |

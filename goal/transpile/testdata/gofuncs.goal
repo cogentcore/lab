@@ -1,0 +1,76 @@
+// Go functions, struct fields, nil and several variables in math mode,
+// as in a function that is all in math mode.
+
+type node struct {
+	name string
+	kids []*node
+}
+
+type result struct {
+	score float64
+	best  *tensor.Float64
+	has   tensor.Tensor
+	root  *node
+}
+
+func newNode(x tensor.Tensor) *node {
+	return &node{name: fmt.Sprint(x.Len())}
+}
+
+func scoreOf(x tensor.Tensor, k int) float64 {
+	return x.Float1D(0) * float64(k)
+}
+
+func split(x tensor.Tensor, ok bool) (tensor.Tensor, error) {
+	if !ok {
+		return nil, fmt.Errorf("not ok")
+	}
+	return x, nil
+}
+
+func show(name string, i int) {
+	fmt.Println(name, i)
+}
+
+var items = []string{"a", "b", "c"}
+
+func compute(vals *tensor.Float64, nk int) *result {
+##
+	rs := &result{}
+	n := len(items) // a tensor of the len of a Go slice
+	rs.has = zeros(n) + 1
+	rs.best = zeros(len(items), 0)
+	fmt.Println(rs.best.shape, vals.shape, ndim(vals))
+	root := newNode(vals) // the type of the Go function
+	fmt.Println(root.name, len(root.kids), root.kids == nil)
+	rs.root = root
+	kmin, kmax := 1, int(n)
+	if nk > 0 {
+		kmin = min(nk, n)
+		kmax = kmin
+	}
+	var best tensor.Tensor
+	for k := kmin; k <= kmax; k++ {
+		vk := vals * k
+		if s := scoreOf(vk, k); best == nil || s > rs.score && vk.max() < 100 {
+			rs.score, best = s, vk
+		}
+	}
+	rs.best = best
+	x, err := split(vals[1:] * 2, bool(vals.sum() > 0))
+	fmt.Println(x, err)
+	x, err = split(vals[0], bool(vals.sum() < 0))
+	fmt.Println(x == nil, err)
+	fmt.Println(rs.best.max(), rs.best.shape)
+	for i, it := range items {
+		show(rs.root.name + "_" + it, i)
+	}
+	rs.root = nil
+	return rs
+##
+}
+
+rs := compute(tensor.NewFloat64FromValues(1, 2, 3), 0)
+fmt.Println(rs.score, rs.best, rs.has, rs.root == nil)
+rs = compute(tensor.NewFloat64FromValues(1, 2, 3), 2)
+fmt.Println(rs.score, rs.best)

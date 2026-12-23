@@ -128,4 +128,47 @@ func TestSetVar(t *testing.T) {
 	SetVar(&ft, Tensor(f))
 	assert.Same(t, f, ft)
 	assert.Panics(t, func() { SetVar(x, 1) })
+
+	// specific types of tensors are converted
+	bt := NewBoolFromValues(true, false)
+	SetVar(&ft, bt)
+	assert.Equal(t, []float64{1, 0}, ft.Values)
+	SetVar(&ft, 3)
+	assert.Equal(t, []float64{3}, ft.Values)
+	var it *Int
+	SetVar(&it, NewFloat64FromValues(1, 2))
+	assert.Equal(t, []int{1, 2}, it.Values)
+	var ba *Bool
+	SetVar(&ba, NewFloat64FromValues(0, 2))
+	assert.False(t, ba.Value1D(0))
+	assert.True(t, ba.Value1D(1))
+	SetVar(&ba, bt)
+	assert.Same(t, bt, ba)
+
+	// a Go variable has one value
+	assert.Panics(t, func() { SetVar(&x, f) })
+	assert.Panics(t, func() { SetVar(&f32, f) })
+}
+
+func TestTryToTensor(t *testing.T) {
+	x, err := TryToTensor(uint8(3))
+	assert.NoError(t, err)
+	assert.Equal(t, 3.0, x.Float1D(0))
+	_, err = TryToTensor(nil)
+	assert.Error(t, err)
+	_, err = TryToTensor(struct{}{})
+	assert.Error(t, err)
+}
+
+func TestConcatString(t *testing.T) {
+	assert.Equal(t, "V1_Mean2", ConcatString("V1", "_", NewStringScalar("Mean"), 2))
+	assert.Panics(t, func() { ConcatString("a", NewStringFromValues("b", "c")) })
+	assert.Panics(t, func() { ConcatString("a", []string{"b", "c"}) })
+}
+
+func TestAnyLen(t *testing.T) {
+	assert.Equal(t, 6, AnyLen(NewFloat64(2, 3)))
+	assert.Equal(t, 2, AnyLen([]string{"a", "b"}))
+	assert.Equal(t, 1, AnyLen(map[string]int{"a": 1}))
+	assert.Equal(t, 3, AnyLen("abc"))
 }

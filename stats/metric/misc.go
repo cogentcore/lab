@@ -7,6 +7,7 @@ package metric
 import (
 	"math"
 
+	"cogentcore.org/core/base/errors"
 	"cogentcore.org/lab/tensor"
 )
 
@@ -17,9 +18,12 @@ import (
 // Output is a 1D tensor with 2 elements: the row index and metric value for that row.
 // Note: this does _not_ use any existing Indexes for the probe,
 // but does for the vocab, and the returned index is the logical index
-// into any existing Indexes.
+// into any existing Indexes. Rows with a NaN metric (no data to compare)
+// are skipped, and the output is -1, NaN if there are no other rows.
 func ClosestRow(fun any, probe, vocab tensor.Tensor) tensor.Values {
-	return tensor.CallOut2Gen1(ClosestRowOut, fun, probe, vocab)
+	out := tensor.NewFloat64()
+	errors.Log(ClosestRowOut(fun, probe, vocab, out))
+	return out
 }
 
 // ClosestRowOut returns the closest fit between probe pattern and patterns in
@@ -29,7 +33,8 @@ func ClosestRow(fun any, probe, vocab tensor.Tensor) tensor.Values {
 // Output is a 1D tensor with 2 elements: the row index and metric value for that row.
 // Note: this does _not_ use any existing Indexes for the probe,
 // but does for the vocab, and the returned index is the logical index
-// into any existing Indexes.
+// into any existing Indexes. Rows with a NaN metric (no data to compare)
+// are skipped, and the output is -1, NaN if there are no other rows.
 func ClosestRowOut(fun any, probe, vocab tensor.Tensor, out tensor.Values) error {
 	out.SetShapeSizes(2)
 	mfun, err := AsMetricFunc(fun)
@@ -48,6 +53,9 @@ func ClosestRowOut(fun any, probe, vocab tensor.Tensor, out tensor.Values) error
 			mi = ri
 			mind = d
 		}
+	}
+	if mi < 0 {
+		mind = math.NaN()
 	}
 	out.SetFloat1D(float64(mi), 0)
 	out.SetFloat1D(mind, 1)

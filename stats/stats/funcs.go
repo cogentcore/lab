@@ -18,7 +18,10 @@ import (
 // output is the shape of the remaining inner cells (a scalar for 1D inputs).
 // Use [tensor.As1D], [tensor.NewRowCellsView], [tensor.Cells1D] etc
 // to reshape and reslice the data as needed.
-// All stats functions skip over NaN's, as a missing value.
+// The output is always Float64, for any type of input (e.g., the sum of a
+// Bool tensor is the number of true values).
+// All stats functions skip over NaN's, as a missing value, and the result
+// is NaN if there are no other values, except for [Count], which is 0.
 // Stats functions cannot be computed in parallel,
 // e.g., using VectorizeThreaded or GPU, due to shared writing
 // to the same output values.  Special implementations are required
@@ -28,7 +31,8 @@ type StatsFunc = func(in tensor.Tensor) tensor.Values
 // StatsOutFunc is the function signature for a stats function,
 // that takes output values as final argument. See [StatsFunc]
 // This version is for computationally demanding cases and saves
-// reallocation of output.
+// reallocation of output. The results are converted to the type of the
+// output, which must be a float type to represent all of them.
 type StatsOutFunc = func(in tensor.Tensor, out tensor.Values) error
 
 // CountOut64 computes the count of non-NaN tensor values,
@@ -45,7 +49,7 @@ func CountOut64(in tensor.Tensor, out tensor.Values) *tensor.Float64 {
 // Count computes the count of non-NaN tensor values.
 // See [StatsFunc] for general information.
 func Count(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(CountOut, in)
+	return tensor.CallOut1Float64(CountOut, in)
 }
 
 // CountOut computes the count of non-NaN tensor values.
@@ -58,12 +62,14 @@ func CountOut(in tensor.Tensor, out tensor.Values) error {
 // SumOut64 computes the sum of tensor values,
 // and returns the Float64 output values for subsequent use.
 func SumOut64(in tensor.Tensor, out tensor.Values) *tensor.Float64 {
-	return VectorizeOut64(in, out, 0, func(val, agg float64) float64 {
+	sum64 := VectorizeOut64(in, out, 0, func(val, agg float64) float64 {
 		if math.IsNaN(val) {
 			return agg
 		}
 		return agg + val
 	})
+	setNoData(in, out, sum64)
+	return sum64
 }
 
 // SumOut computes the sum of tensor values.
@@ -76,15 +82,13 @@ func SumOut(in tensor.Tensor, out tensor.Values) error {
 // Sum computes the sum of tensor values.
 // See [StatsFunc] for general information.
 func Sum(in tensor.Tensor) tensor.Values {
-	out := tensor.NewOfType(in.DataType())
-	SumOut64(in, out)
-	return out
+	return tensor.CallOut1Float64(SumOut, in)
 }
 
 // L1Norm computes the sum of absolute-value-of tensor values.
 // See [StatsFunc] for general information.
 func L1Norm(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(L1NormOut, in)
+	return tensor.CallOut1Float64(L1NormOut, in)
 }
 
 // L1NormOut computes the sum of absolute-value-of tensor values.
@@ -96,13 +100,14 @@ func L1NormOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return agg + math.Abs(val)
 	})
+	setNoData(in, out)
 	return nil
 }
 
 // Prod computes the product of tensor values.
 // See [StatsFunc] for general information.
 func Prod(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(ProdOut, in)
+	return tensor.CallOut1Float64(ProdOut, in)
 }
 
 // ProdOut computes the product of tensor values.
@@ -114,13 +119,14 @@ func ProdOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return agg * val
 	})
+	setNoData(in, out)
 	return nil
 }
 
 // Min computes the min of tensor values.
 // See [StatsFunc] for general information.
 func Min(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(MinOut, in)
+	return tensor.CallOut1Float64(MinOut, in)
 }
 
 // MinOut computes the min of tensor values.
@@ -132,13 +138,14 @@ func MinOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return math.Min(agg, val)
 	})
+	setNoData(in, out)
 	return nil
 }
 
 // Max computes the max of tensor values.
 // See [StatsFunc] for general information.
 func Max(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(MaxOut, in)
+	return tensor.CallOut1Float64(MaxOut, in)
 }
 
 // MaxOut computes the max of tensor values.
@@ -150,13 +157,14 @@ func MaxOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return math.Max(agg, val)
 	})
+	setNoData(in, out)
 	return nil
 }
 
 // MinAbs computes the min of absolute-value-of tensor values.
 // See [StatsFunc] for general information.
 func MinAbs(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(MinAbsOut, in)
+	return tensor.CallOut1Float64(MinAbsOut, in)
 }
 
 // MinAbsOut computes the min of absolute-value-of tensor values.
@@ -168,13 +176,14 @@ func MinAbsOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return math.Min(agg, math.Abs(val))
 	})
+	setNoData(in, out)
 	return nil
 }
 
 // MaxAbs computes the max of absolute-value-of tensor values.
 // See [StatsFunc] for general information.
 func MaxAbs(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(MaxAbsOut, in)
+	return tensor.CallOut1Float64(MaxAbsOut, in)
 }
 
 // MaxAbsOut computes the max of absolute-value-of tensor values.
@@ -186,6 +195,7 @@ func MaxAbsOut(in tensor.Tensor, out tensor.Values) error {
 		}
 		return math.Max(agg, math.Abs(val))
 	})
+	setNoData(in, out)
 	return nil
 }
 
@@ -213,13 +223,14 @@ func MeanOut64(in tensor.Tensor, out tensor.Values) (mean64, count64 *tensor.Flo
 		sum64.SetFloat1D(mean, i)
 		out.SetFloat1D(mean, i)
 	}
+	setNoData(in, out, sum64)
 	return sum64, count64
 }
 
 // Mean computes the mean of tensor values.
 // See [StatsFunc] for general information.
 func Mean(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(MeanOut, in)
+	return tensor.CallOut1Float64(MeanOut, in)
 }
 
 // MeanOut computes the mean of tensor values.
@@ -240,6 +251,7 @@ func SumSqDevOut64(in tensor.Tensor, out tensor.Values) (ssd64, mean64, count64 
 		dv := val - mean
 		return agg + dv*dv
 	})
+	setNoData(in, out, ssd64)
 	return
 }
 
@@ -264,7 +276,7 @@ func VarOut64(in tensor.Tensor, out tensor.Values) (var64, mean64, count64 *tens
 // Squared deviations from mean, divided by n-1. See also [VarPopFunc].
 // See [StatsFunc] for general information.
 func Var(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(VarOut, in)
+	return tensor.CallOut1Float64(VarOut, in)
 }
 
 // VarOut computes the sample variance of tensor values.
@@ -292,7 +304,7 @@ func StdOut64(in tensor.Tensor, out tensor.Values) (std64, mean64, count64 *tens
 // Sqrt of variance from [VarFunc]. See also [StdPopFunc].
 // See [StatsFunc] for general information.
 func Std(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(StdOut, in)
+	return tensor.CallOut1Float64(StdOut, in)
 }
 
 // StdOut computes the sample standard deviation of tensor values.
@@ -307,7 +319,7 @@ func StdOut(in tensor.Tensor, out tensor.Values) error {
 // Standard deviation [StdFunc] / sqrt(n). See also [SemPopFunc].
 // See [StatsFunc] for general information.
 func Sem(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(SemOut, in)
+	return tensor.CallOut1Float64(SemOut, in)
 }
 
 // SemOut computes the sample standard error of the mean of tensor values.
@@ -347,7 +359,7 @@ func VarPopOut64(in tensor.Tensor, out tensor.Values) (var64, mean64, count64 *t
 // Squared deviations from mean, divided by n. See also [VarFunc].
 // See [StatsFunc] for general information.
 func VarPop(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(VarPopOut, in)
+	return tensor.CallOut1Float64(VarPopOut, in)
 }
 
 // VarPopOut computes the population variance of tensor values.
@@ -362,7 +374,7 @@ func VarPopOut(in tensor.Tensor, out tensor.Values) error {
 // Sqrt of variance from [VarPopFunc]. See also [StdFunc].
 // See [StatsFunc] for general information.
 func StdPop(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(StdPopOut, in)
+	return tensor.CallOut1Float64(StdPopOut, in)
 }
 
 // StdPopOut computes the population standard deviation of tensor values.
@@ -381,7 +393,7 @@ func StdPopOut(in tensor.Tensor, out tensor.Values) error {
 // Standard deviation [StdPopFunc] / sqrt(n). See also [SemFunc].
 // See [StatsFunc] for general information.
 func SemPop(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(SemPopOut, in)
+	return tensor.CallOut1Float64(SemPopOut, in)
 }
 
 // SemPopOut computes the population standard error of the mean of tensor values.
@@ -440,13 +452,14 @@ func SumSqOut64(in tensor.Tensor, out tensor.Values) *tensor.Float64 {
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(in, out, scale64)
 	return scale64
 }
 
 // SumSq computes the sum of squares of tensor values,
 // See [StatsFunc] for general information.
 func SumSq(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(SumSqOut, in)
+	return tensor.CallOut1Float64(SumSqOut, in)
 }
 
 // SumSqOut computes the sum of squares of tensor values,
@@ -476,6 +489,7 @@ func L2NormOut64(in tensor.Tensor, out tensor.Values) *tensor.Float64 {
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(in, out, scale64)
 	return scale64
 }
 
@@ -483,7 +497,7 @@ func L2NormOut64(in tensor.Tensor, out tensor.Values) *tensor.Float64 {
 // known as the L2 norm.
 // See [StatsFunc] for general information.
 func L2Norm(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(L2NormOut, in)
+	return tensor.CallOut1Float64(L2NormOut, in)
 }
 
 // L2NormOut computes the square root of the sum of squares of tensor values,
@@ -498,7 +512,7 @@ func L2NormOut(in tensor.Tensor, out tensor.Values) error {
 // for the starting point in a naturally-ordered set of data.
 // See [StatsFunc] for general information.
 func First(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(FirstOut, in)
+	return tensor.CallOut1Float64(FirstOut, in)
 }
 
 // FirstOut returns the first tensor value(s), as a stats function,
@@ -510,12 +524,15 @@ func FirstOut(in tensor.Tensor, out tensor.Values) error {
 		out.SetShapeSizes(1)
 		if rows > 0 {
 			out.SetFloat1D(in.Float1D(0), 0)
+		} else {
+			setNoData(in, out)
 		}
 		return nil
 	}
 	osz := tensor.CellsSize(in.ShapeSizes())
 	out.SetShapeSizes(osz...)
 	if rows == 0 {
+		setNoData(in, out)
 		return nil
 	}
 	for i := range cells {
@@ -528,7 +545,7 @@ func FirstOut(in tensor.Tensor, out tensor.Values) error {
 // for the ending point in a naturally-ordered set of data.
 // See [StatsFunc] for general information.
 func Final(in tensor.Tensor) tensor.Values {
-	return tensor.CallOut1(FinalOut, in)
+	return tensor.CallOut1Float64(FinalOut, in)
 }
 
 // FinalOut returns the first tensor value(s), as a stats function,
@@ -540,12 +557,15 @@ func FinalOut(in tensor.Tensor, out tensor.Values) error {
 		out.SetShapeSizes(1)
 		if rows > 0 {
 			out.SetFloat1D(in.Float1D(rows-1), 0)
+		} else {
+			setNoData(in, out)
 		}
 		return nil
 	}
 	osz := tensor.CellsSize(in.ShapeSizes())
 	out.SetShapeSizes(osz...)
 	if rows == 0 {
+		setNoData(in, out)
 		return nil
 	}
 	st := (rows - 1) * cells

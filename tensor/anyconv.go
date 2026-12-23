@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"iter"
 	"reflect"
+	"strings"
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/reflectx"
@@ -22,10 +23,37 @@ import (
 // ToTensor returns the given value as a [Tensor]: a Tensor as itself,
 // a number, bool or string as a scalar tensor, and a slice of them as a
 // 1D tensor that wraps the slice values without copying them.
+// It panics for a value that cannot be converted: see [TryToTensor].
 func ToTensor(v any) Tensor {
+	t, err := TryToTensor(v)
+	if err != nil {
+		panic("tensor.ToTensor: " + err.Error())
+	}
+	return t
+}
+
+// TryToTensor returns the given value as a [Tensor], as [ToTensor] does,
+// or an error if it cannot be converted to one.
+func TryToTensor(v any) (Tensor, error) {
+	if x, ok := v.(Tensor); ok {
+		return x, nil
+	}
+	if x := basicToTensor(v); x != nil {
+		return x, nil
+	}
+	if v == nil {
+		return nil, errors.New("nil value")
+	}
+	if f, err := reflectx.ToFloat(v); err == nil {
+		return NewFloat64Scalar(f), nil
+	}
+	return nil, fmt.Errorf("cannot convert value of type %T to a tensor", v)
+}
+
+// basicToTensor returns a tensor of the given value of a standard basic
+// type, or slice of one, and otherwise nil.
+func basicToTensor(v any) Tensor {
 	switch x := v.(type) {
-	case Tensor:
-		return x
 	case float64:
 		return NewFloat64Scalar(x)
 	case float32:
@@ -46,13 +74,18 @@ func ToTensor(v any) Tensor {
 		return NewBoolFromValues(x...)
 	case []string:
 		return NewStringFromValues(x...)
-	case nil:
-		panic("tensor.ToTensor: nil value")
 	}
-	if f, err := reflectx.ToFloat(v); err == nil {
-		return NewFloat64Scalar(f)
+	return nil
+}
+
+// AnyLen returns the length of the given value: the number of elements of
+// a [Tensor], and the Go len of other values, such as a slice, map or
+// string, for the len function of Goal math mode.
+func AnyLen(v any) int {
+	if x, ok := v.(Tensor); ok {
+		return x.Len()
 	}
-	panic(fmt.Sprintf("tensor.ToTensor: cannot convert value of type %T to a tensor", v))
+	return reflect.ValueOf(v).Len()
 }
 
 // ToFloat64 returns the given value as a float64: the first value of a
@@ -113,6 +146,23 @@ func ToString(v any) string {
 	return reflectx.ToString(v)
 }
 
+// ConcatString returns the concatenation of the given values as strings (see
+// [ToString]), for a sum with a string in an arg of a Go function in Goal
+// math mode. A [Tensor] must have a single value, and other values cannot be
+// slices: it panics otherwise.
+func ConcatString(vals ...any) string {
+	var sb strings.Builder
+	for _, v := range vals {
+		if x, ok := v.(Tensor); ok && x.Len() != 1 {
+			panic(fmt.Sprintf("tensor.ConcatString: a tensor of %d values cannot be used in a Go string", x.Len()))
+		} else if !ok && reflect.ValueOf(v).Kind() == reflect.Slice {
+			panic(fmt.Sprintf("tensor.ConcatString: a slice of type %T cannot be used in a Go string", v))
+		}
+		sb.WriteString(ToString(v))
+	}
+	return sb.String()
+}
+
 // ToInts returns the given value as a slice of ints, as used for the
 // sizes of a shape: the values of a [Tensor], a slice of ints, and any
 // number as a slice of one int.
@@ -168,7 +218,10 @@ func Iter(v any) iter.Seq2[int, Tensor] {
 // value, converted to its type, for the assignments of Goal math mode,
 // whose variables can be either tensors or plain Go values:
 // a [Tensor] variable is set to the value as a Tensor (see [ToTensor]),
-// and a number, bool or string variable to the value converted to its type.
+// a variable of a specific type of tensor, such as [*Float64], to the value
+// converted to that type (see [AsFloat64]), and a number, bool or string
+// variable to the value converted to its type, which must be a single value:
+// it panics for a tensor of more values, instead of using only the first one.
 func SetVar(ptr any, v any) {
 	switch p := ptr.(type) {
 	case *Tensor:
@@ -177,16 +230,44 @@ func SetVar(ptr any, v any) {
 	case *Values:
 		*p = ToTensor(v).AsValues()
 		return
+	case **Float64:
+		*p = AsFloat64(ToTensor(v))
+		return
+	case **Float32:
+		*p = AsFloat32(ToTensor(v))
+		return
+	case **Int:
+		*p = AsInt(ToTensor(v))
+		return
+	case **String:
+		*p = AsString(ToTensor(v))
+		return
+	case **Bool:
+		x := ToTensor(v)
+		if b, ok := x.(*Bool); ok {
+			*p = b
+			return
+		}
+		b := NewBool(x.ShapeSizes()...)
+		for i := range x.Len() {
+			b.SetBool1D(x.Float1D(i) != 0, i)
+		}
+		*p = b
+		return
 	case *float64:
+		mustBeOneValue(ptr, v)
 		*p = ToFloat64(v)
 		return
 	case *int:
+		mustBeOneValue(ptr, v)
 		*p = ToInt(v)
 		return
 	case *bool:
+		mustBeOneValue(ptr, v)
 		*p = ToBool(v)
 		return
 	case *string:
+		mustBeOneValue(ptr, v)
 		*p = ToString(v)
 		return
 	}
@@ -202,8 +283,17 @@ func SetVar(ptr any, v any) {
 	case val.IsValid() && val.Type().AssignableTo(dst.Type()):
 		dst.Set(val)
 	case reflectx.KindIsNumber(dst.Kind()):
+		mustBeOneValue(ptr, v)
 		dst.Set(reflect.ValueOf(ToFloat64(v)).Convert(dst.Type()))
 	default:
 		panic(fmt.Sprintf("tensor.SetVar: cannot set a variable of type %s to a value of type %T", dst.Type(), v))
+	}
+}
+
+// mustBeOneValue panics if the given value for the Go variable that ptr
+// points to is a tensor of more than one value.
+func mustBeOneValue(ptr, v any) {
+	if x, ok := v.(Tensor); ok && x.Len() > 1 {
+		panic(fmt.Sprintf("tensor.SetVar: cannot set a variable of type %s to a tensor of %d values", reflect.TypeOf(ptr).Elem(), x.Len()))
 	}
 }

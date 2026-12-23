@@ -6,6 +6,7 @@ package mvmlab
 
 import (
 	"bytes"
+	"regexp"
 	"testing"
 
 	"cogentcore.org/core/core"
@@ -63,6 +64,46 @@ func TestBindTextEditor(t *testing.T) {
 	oed, ok := parent.Child(0).(*textcore.Editor)
 	require.True(t, ok)
 	assert.Equal(t, "bound 42\n", oed.Lines.String())
+}
+
+// TestBindTextEditorPanic tests that a panic of the Goal code of a text
+// editor, as of a code block of the docs, does not crash the app: its
+// message is shown below the output that the code printed before it, with its
+// line and column, which are marked in the editor, and the code that runs
+// after it works, with the variables made before the panic.
+func TestBindTextEditorPanic(t *testing.T) {
+	mvmcore.ResetGoalInterpreter()
+	defer mvmcore.ResetGoalInterpreter()
+	b := core.NewBody()
+	ed := textcore.NewEditor(b)
+	parent := core.NewFrame(b)
+	ed.Lines.SetString("names := []string{\"a\", \"b\"}\nfmt.Println(\"before\")\n##\nx := strings.ToUpper(names + \"_c\")\n##\nfmt.Println(x)")
+	require.NotPanics(t, func() { BindTextEditor(ed, parent, "Goal") })
+	require.Equal(t, 2, parent.NumChildren())
+	assert.Equal(t, "before\n", parent.Child(0).(*textcore.Editor).Lines.String())
+	msg := "panic: tensor.ConcatString: a slice of type []string cannot be used in a Go string"
+	errs := ed.CodeErrors()
+	require.Len(t, errs, 1)
+	assert.Equal(t, msg, errs[0].Msg)
+	assert.Equal(t, 3, errs[0].Region.Start.Line) // from 0
+	fr := parent.Child(1).(*core.Frame)
+	require.Equal(t, 1, fr.NumChildren())
+	assert.Regexp(t, `^4:\d+: `+regexp.QuoteMeta(msg)+`$`, fr.Child(0).(*core.Text).Text)
+
+	// a panic in a thread of a tensor function
+	ed2 := textcore.NewEditor(b)
+	ed2.Lines.SetString("tensor.VectorizeOnThreads(4, tensor.NFirstLen, func(i int, tsr ...tensor.Tensor) {\n\tpanic(\"on a thread\")\n}, tensor.NewFloat64(1000))")
+	require.NotPanics(t, func() { BindTextEditor(ed2, parent, "Goal") })
+	errs = ed2.CodeErrors()
+	require.Len(t, errs, 1)
+	assert.Equal(t, "panic: on a thread", errs[0].Msg)
+	assert.Equal(t, 1, errs[0].Region.Start.Line)
+
+	ed3 := textcore.NewEditor(b)
+	ed3.Lines.SetString("fmt.Println(\"after\", len(names))")
+	BindTextEditor(ed3, parent, "Goal")
+	assert.Empty(t, ed3.CodeErrors())
+	assert.Equal(t, "after 2\n", parent.Child(0).(*textcore.Editor).Lines.String())
 }
 
 // TestFormatGoalErrors tests that FormatGoal keeps a missing final newline,

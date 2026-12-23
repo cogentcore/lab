@@ -19,6 +19,8 @@ fmt.Println("r:", r)
 ## 
 ```
 
+The results are always `float64`, for any type of data, and `NaN` values in either tensor are skipped as missing data, with a `NaN` result if there are no other values.
+
 As with statistics, n-dimensional data is treated in a row-based manner, computing a metric value over the data across rows:
 
 ```Goal

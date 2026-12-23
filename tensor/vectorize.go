@@ -82,6 +82,9 @@ func DefaultNumThreads() int {
 // it is likely to be beneficial, in terms of the ThreadingThreshold.
 // If threads is 0, then the [DefaultNumThreads] will be used:
 // GOMAXPROCS subject to NumThreads constraint if non-zero.
+// If the function panics on any thread, the first such panic is raised again
+// here once all of the threads are done, so that the caller can recover it,
+// as the Goal interpreter does: otherwise, it would crash the program.
 func VectorizeOnThreads(threads int, nfun func(tsr ...Tensor) int, fun func(idx int, tsr ...Tensor), tsr ...Tensor) {
 	if threads == 0 {
 		threads = DefaultNumThreads()
@@ -91,16 +94,33 @@ func VectorizeOnThreads(threads int, nfun func(tsr ...Tensor) int, fun func(idx 
 		return
 	}
 	nper := int(math.Ceil(float64(n) / float64(threads)))
+	for _, t := range tsr {
+		if _, ok := t.(*Bool); ok {
+			// Bool has 8 values per byte, which threads must not share
+			nper = (nper + 7) / 8 * 8
+			break
+		}
+	}
+	var panicked any
+	var once sync.Once
 	wait := sync.WaitGroup{}
 	for start := 0; start < n; start += nper {
 		end := min(start+nper, n)
 		wait.Go(func() {
+			defer func() {
+				if r := recover(); r != nil {
+					once.Do(func() { panicked = r })
+				}
+			}()
 			for idx := start; idx < end; idx++ {
 				fun(idx, tsr...)
 			}
 		})
 	}
 	wait.Wait()
+	if panicked != nil {
+		panic(panicked)
+	}
 }
 
 // NFirstRows is an N function for Vectorize that returns the number of

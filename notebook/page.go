@@ -12,6 +12,7 @@ import (
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/core"
+	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/units"
 	"cogentcore.org/core/tree"
@@ -304,8 +305,12 @@ func (pg *Page) runHidden(idx int, c *Cell) {
 	// in a body that is not shown, which has a scene, as plots need
 	defer nb.beginRun(core.NewFrame(core.NewBody()))()
 	nb.out.Reset()
-	if _, err := in.Eval(c.Source); err != nil {
-		err = fmt.Errorf("%s: cell %d: %w", pg.Filename, idx+1, err)
+	cellError := func(err error) error { return fmt.Errorf("%s: cell %d: %w", pg.Filename, idx+1, err) }
+	if ci, ok := in.(mvmcore.CallbackInterpreter); ok {
+		ci.OnCallbackError(func(err error) { errors.Log(cellError(err)) })
+	}
+	if err := evalRecover(in, c.Source); err != nil {
+		err = cellError(err)
 		errors.Log(err) // also where there is no window, as in tests
 		core.ErrorSnackbar(pg, err)
 	}

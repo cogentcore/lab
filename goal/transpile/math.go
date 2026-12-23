@@ -592,7 +592,7 @@ func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 			if goRange { // of a Go slice etc
 				mp.state.math.declare(id.Name, mp.depth+1, mathGo, "")
 			} else { // a scalar tensor of tensor.Iter
-				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, "")
+				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, scalarTensor)
 			}
 		}
 	}
@@ -861,11 +861,33 @@ func (mp *mathParse) toTensor(ex ast.Expr) {
 
 // cond transpiles a condition, of an if, for or a case of a switch without
 // a tag: a Go condition as such, and others with [tensor.ToBool],
-// which works for tensors and Go values.
+// which works for tensors and Go values. The && || and ! operators are
+// those of Go, so that the second condition is only evaluated if it is
+// needed, as in x != nil && x.max() > 0.
 func (mp *mathParse) cond(ex ast.Expr) {
 	if g, _ := mp.goExpr(ex); g {
 		mp.goExprOut(ex)
 		return
+	}
+	switch x := ex.(type) {
+	case *ast.BinaryExpr:
+		if x.Op == token.LAND || x.Op == token.LOR {
+			mp.cond(x.X)
+			mp.addToken(x.Op)
+			mp.cond(x.Y)
+			return
+		}
+	case *ast.ParenExpr:
+		mp.addToken(token.LPAREN)
+		mp.cond(x.X)
+		mp.addToken(token.RPAREN)
+		return
+	case *ast.UnaryExpr:
+		if x.Op == token.NOT {
+			mp.addToken(token.NOT)
+			mp.cond(x.X)
+			return
+		}
 	}
 	mp.emit(token.IDENT, "tensor.ToBool")
 	mp.emit(token.LPAREN)
@@ -969,6 +991,9 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 		if _, isPow := x.Y.(*ast.StarExpr); isPow && x.Op == token.MUL {
 			return "", false, false
 		}
+		if (x.Op == token.EQL || x.Op == token.NEQ) && (isNil(x.X) || isNil(x.Y)) {
+			return "bool", true, true // whatever the other one is
+		}
 		tx, gx, hx := mp.goType(x.X)
 		ty, gy, hy := mp.goType(x.Y)
 		if !gx || !gy {
@@ -990,6 +1015,9 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 		}
 		return typ, true, hx || hy
 	case *ast.SelectorExpr: // a field or method of a Go value
+		if mp.isFieldProp(x) {
+			return "", false, false
+		}
 		if _, g, h := mp.goType(x.X); g && h {
 			return "", true, true
 		}
@@ -1040,6 +1068,35 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 		return "", true, true
 	}
 	return "", false, false
+}
+
+// fieldProps are the tensor properties and methods of math mode that are
+// used as such on a field or element of a Go value, which can be a tensor,
+// as in rs.Data.shape and rs.Data.max(0). Others, such as size, are more
+// likely those of Go.
+var fieldProps = map[string]bool{
+	"shape": true, "ndim": true, "T": true, "reshape": true, "flatten": true, "squeeze": true,
+}
+
+// isFieldProp returns whether the given selector is a tensor property or
+// method of a field or element of a Go value (see [fieldProps]).
+func (mp *mathParse) isFieldProp(x *ast.SelectorExpr) bool {
+	switch ast.Unparen(x.X).(type) {
+	case *ast.SelectorExpr, *ast.IndexExpr:
+	default:
+		return false
+	}
+	if _, isStat := reductions[x.Sel.Name]; !isStat && !fieldProps[x.Sel.Name] {
+		return false
+	}
+	typ, g, _ := mp.goType(x.X)
+	return g && typ == ""
+}
+
+// isNil returns whether the given expression is nil.
+func isNil(ex ast.Expr) bool {
+	id, ok := ast.Unparen(ex).(*ast.Ident)
+	return ok && id.Name == "nil"
 }
 
 // goExpr returns whether the given expression is a Go value, and whether
@@ -1120,6 +1177,14 @@ func (mp *mathParse) conversion(x *ast.CallExpr) {
 		mp.addCur() // )
 		return
 	}
+	mp.idx += 2 // type and (
+	mp.convertTo(typ, arg)
+	mp.idx++ // )
+}
+
+// convertTo transpiles an expression that is not a Go value converted to
+// the given Go basic type, with the To function of [tensor] for the type.
+func (mp *mathParse) convertTo(typ string, arg ast.Expr) {
 	fn, wrap := "", typ
 	switch typ {
 	case "float64":
@@ -1140,10 +1205,9 @@ func (mp *mathParse) conversion(x *ast.CallExpr) {
 		mp.emit(token.LPAREN)
 	}
 	mp.emit(token.IDENT, fn)
-	mp.idx++ // type
-	mp.addToken(token.LPAREN)
+	mp.emit(token.LPAREN)
 	mp.anyExpr(arg)
-	mp.addToken(token.RPAREN)
+	mp.emit(token.RPAREN)
 	if wrap != "" {
 		mp.emit(token.RPAREN)
 	}
@@ -1175,7 +1239,7 @@ func (mp *mathParse) argsList(ex []ast.Expr) {
 		return
 	}
 	if n == 1 {
-		mp.expr(ex[0])
+		mp.argExpr(ex[0])
 		return
 	}
 	for i := range n {
@@ -1183,12 +1247,65 @@ func (mp *mathParse) argsList(ex []ast.Expr) {
 		// if i != cfun.curArg {
 		// 	fmt.Println(cfun, "arg should be:", i, "is:", cfun.curArg)
 		// }
-		mp.expr(ex[i])
+		mp.argExpr(ex[i])
 		if i < n-1 {
 			mp.nextArg()
 			mp.addToken(token.COMMA)
 		}
 	}
+}
+
+// argExpr transpiles an arg of a call. The sum of a string literal and other
+// values, as in dir.Float64(name + "_Mean"), is a Go string for a Go
+// function, with [tensor.ConcatString], and not a string tensor, which only
+// the registered tensor functions take. [fmt.Println] and [fmt.Print] can
+// print all of the values of a tensor, so their args are not changed.
+func (mp *mathParse) argExpr(ex ast.Expr) {
+	cfun := mp.funcs.Peek()
+	if cfun == nil || cfun.Fun != nil || cfun.Name == "fmt.Println" || cfun.Name == "fmt.Print" || mp.isGoExpr(ex) {
+		mp.expr(ex)
+		return
+	}
+	_, isSum := ex.(*ast.BinaryExpr)
+	if isStr, ok := mp.isConcat(ex); !isSum || !isStr || !ok {
+		mp.expr(ex)
+		return
+	}
+	mp.emit(token.IDENT, "tensor.ConcatString")
+	mp.emit(token.LPAREN)
+	mp.concat(ex)
+	mp.emit(token.RPAREN)
+}
+
+// isConcat returns whether the given expression is a sum with a string
+// literal, and whether its other terms can be single values: a variable that
+// is known to be a tensor cannot, except for a value of a range loop.
+func (mp *mathParse) isConcat(ex ast.Expr) (isStr, ok bool) {
+	if x, is := ex.(*ast.BinaryExpr); is && x.Op == token.ADD {
+		xs, xok := mp.isConcat(x.X)
+		ys, yok := mp.isConcat(x.Y)
+		return xs || ys, xok && yok
+	}
+	if lit, is := ex.(*ast.BasicLit); is {
+		return lit.Kind == token.STRING, true
+	}
+	if id, is := ex.(*ast.Ident); is {
+		if nm := mp.state.math.lookup(id.Name); nm.kind == mathTensor {
+			return false, nm.typ == scalarTensor
+		}
+	}
+	return false, mp.needsToTensor(ex) || mp.isGoExpr(ex)
+}
+
+// concat transpiles the terms of a sum of [mathParse.isConcat] as args.
+func (mp *mathParse) concat(ex ast.Expr) {
+	if x, ok := ex.(*ast.BinaryExpr); ok && x.Op == token.ADD {
+		mp.concat(x.X)
+		mp.addToken(token.COMMA) // replaces +
+		mp.concat(x.Y)
+		return
+	}
+	mp.anyExpr(ex)
 }
 
 // atSource sets the position of the last output token to that of the
@@ -1315,7 +1432,9 @@ func (mp *mathParse) unaryExpr(ex *ast.UnaryExpr) {
 // defineStmt transpiles a := definition. It defines Go variables if it is
 // Go code: of several variables, of a value that only Go has, such as a
 // composite literal, or of a Go expression (see [mathParse.goExpr]).
-// Otherwise, it defines a tensor.
+// It defines a tensor for an expression of math mode, and otherwise a
+// variable of the type of the value, which math mode does not know, such as
+// the result of a Go function (see [mathParse.defineValue]).
 func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 	if mp.isTensorsDefine(as) {
 		mp.exprList(as.Lhs)
@@ -1333,7 +1452,11 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 		return
 	}
 	if mp.isGoDefine(as) {
-		mp.goStmt(as)
+		if mp.isMultiCall(as) {
+			mp.multiCall(as)
+		} else {
+			mp.goStmt(as)
+		}
 		for i, l := range as.Lhs {
 			id, ok := l.(*ast.Ident)
 			if !ok {
@@ -1355,19 +1478,9 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 	firstStmt := mp.idx == 0
 	mp.exprList(as.Lhs)
 	mp.addToken(as.Tok)
-	if mp.needsToTensor(as.Rhs[0]) {
-		mp.toTensor(as.Rhs[0])
-	} else {
-		mp.startFunc("tensor.Tensor")
-		mp.emit(token.LPAREN)
-		mp.exprList(as.Rhs)
-		mp.emit(token.RPAREN)
-		mp.endFunc()
-	}
-	for _, l := range as.Lhs {
-		if id, ok := l.(*ast.Ident); ok {
-			mp.state.math.declare(id.Name, mp.depth, mathTensor, "")
-		}
+	kind := mp.defineValue(as.Rhs[0])
+	if id, ok := as.Lhs[0].(*ast.Ident); ok {
+		mp.state.math.declare(id.Name, mp.depth, kind, "")
 	}
 	if firstStmt && mp.state.MathRecord {
 		nvar, ok := as.Lhs[0].(*ast.Ident)
@@ -1378,8 +1491,30 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 	}
 }
 
+// defineValue transpiles the value of a := definition of one variable, and
+// returns the kind of the variable. A value that is not known to be a tensor,
+// such as the result of a Go function, or a field, is used as such, as it can
+// be anything, including what cannot be a tensor: the variable is converted
+// where a tensor is needed.
+func (mp *mathParse) defineValue(rhs ast.Expr) mathKind {
+	if !mp.needsToTensor(rhs) {
+		mp.startFunc("tensor.Tensor")
+		mp.emit(token.LPAREN)
+		mp.expr(rhs)
+		mp.emit(token.RPAREN)
+		mp.endFunc()
+		return mathTensor
+	}
+	if g, _ := mp.goExpr(rhs); g { // a constant
+		mp.toTensor(rhs)
+		return mathTensor
+	}
+	mp.anyExpr(rhs)
+	return mathUnknown
+}
+
 // isTensorsDefineList returns whether the given := definition defines
-// several tensor variables, each with its own value, none of which is a Go
+// several variables, each with its own value, none of which is a Go
 // value (see [mathParse.isGoDefine]), as in m, se := get("Mean"), get("SEM").
 func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
 	if len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
@@ -1396,30 +1531,23 @@ func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
 	return true
 }
 
-// defineList transpiles a := definition of several tensor variables, each
-// with its own value (see [mathParse.isTensorsDefineList]), recording them
+// defineList transpiles a := definition of several variables, each with its
+// own value (see [mathParse.defineValue] and [mathParse.isTensorsDefineList]), recording them
 // all in tensorfs if it is the first statement and math values are recorded.
 func (mp *mathParse) defineList(as *ast.AssignStmt) {
 	firstStmt := mp.idx == 0
 	mp.exprList(as.Lhs)
 	mp.addToken(as.Tok)
+	kinds := make([]mathKind, len(as.Rhs))
 	for i, r := range as.Rhs {
 		if i > 0 {
 			mp.addToken(token.COMMA)
 		}
-		if mp.needsToTensor(r) {
-			mp.toTensor(r)
-		} else {
-			mp.startFunc("tensor.Tensor")
-			mp.emit(token.LPAREN)
-			mp.expr(r)
-			mp.emit(token.RPAREN)
-			mp.endFunc()
-		}
+		kinds[i] = mp.defineValue(r)
 	}
-	for _, l := range as.Lhs {
+	for i, l := range as.Lhs {
 		id := l.(*ast.Ident)
-		mp.state.math.declare(id.Name, mp.depth, mathTensor, "")
+		mp.state.math.declare(id.Name, mp.depth, kinds[i], "")
 		if firstStmt && mp.state.MathRecord {
 			mp.emit(token.SEMICOLON)
 			mp.emit(token.IDENT, "tensorfs.Record("+id.Name+",`"+id.Name+"`)")
@@ -1503,6 +1631,73 @@ func (mp *mathParse) isGoValue(ex ast.Expr) bool {
 	return g
 }
 
+// isMultiCall returns whether the given statement assigns or defines
+// several variables with the values of one call, as in x, err := f(a).
+func (mp *mathParse) isMultiCall(as *ast.AssignStmt) bool {
+	if len(as.Lhs) < 2 || len(as.Rhs) != 1 {
+		return false
+	}
+	_, ok := as.Rhs[0].(*ast.CallExpr)
+	return ok && !mp.isGoExpr(as.Rhs[0])
+}
+
+// multiCall transpiles a statement of [mathParse.isMultiCall], whose
+// variables are those of Go, with the args of the call in math mode.
+func (mp *mathParse) multiCall(as *ast.AssignStmt) {
+	mp.copyTo(exprPos(as.Rhs[0]))
+	mp.anyExpr(as.Rhs[0])
+}
+
+// isAssignList returns whether the given statement assigns several
+// variables or fields, each with its own value, as in a, b = b, a + 1.
+func (mp *mathParse) isAssignList(as *ast.AssignStmt) bool {
+	if as.Tok != token.ASSIGN || len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
+		return false
+	}
+	for _, l := range as.Lhs {
+		switch l.(type) {
+		case *ast.Ident, *ast.SelectorExpr, *ast.StarExpr:
+		default:
+			if !mp.isGoExpr(l) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// assignList transpiles a statement of [mathParse.isAssignList], as a Go
+// assignment, with each value converted to a tensor or the basic Go type of
+// its variable, if it is known to be one.
+func (mp *mathParse) assignList(as *ast.AssignStmt) {
+	mp.copyTo(exprPos(as.Rhs[0]))
+	for i, r := range as.Rhs {
+		if i > 0 {
+			mp.addToken(token.COMMA)
+		}
+		var nm mathName
+		if id, ok := as.Lhs[i].(*ast.Ident); ok {
+			nm = mp.state.math.lookup(id.Name)
+		}
+		switch g, _ := mp.goExpr(r); {
+		case isNil(r):
+			mp.copyNode(r)
+		case nm.kind == mathTensor && mp.needsToTensor(r):
+			mp.toTensor(r)
+		case nm.kind == mathTensor:
+			mp.startFunc("")
+			mp.expr(r)
+			mp.endFunc()
+		case nm.kind == mathGo && !g && basicTypes[nm.typ]:
+			mp.convertTo(nm.typ, r)
+		case g:
+			mp.goExprOut(r)
+		default:
+			mp.anyExpr(r)
+		}
+	}
+}
+
 // assignFuncs are the names of the tmath functions of the assignment
 // operators.
 var assignFuncs = map[token.Token]string{
@@ -1519,6 +1714,18 @@ var assignFuncs = map[token.Token]string{
 // any kind, with [tensor.SetVar] or [tmath.AddAssignVar] etc.
 func (mp *mathParse) assignStmt(as *ast.AssignStmt) {
 	fn := assignFuncs[as.Tok]
+	switch {
+	case mp.isGoStmt(as):
+	case mp.isAssignList(as):
+		mp.assignList(as)
+		return
+	case mp.isMultiCall(as):
+		mp.multiCall(as)
+		return
+	case as.Tok == token.ASSIGN && len(as.Rhs) == 1 && isNil(as.Rhs[0]):
+		mp.copyNode(as)
+		return
+	}
 	if mp.isGoStmt(as) || len(as.Lhs) != 1 || len(as.Rhs) != 1 || fn == "" {
 		mp.goStmt(as)
 		return
@@ -1673,6 +1880,16 @@ func (fw *funWrap) wrapFunc(mp *mathParse) bool {
 	return ellip
 }
 
+// propExpr transpiles the expression that a property of [numpyProps] is of,
+// which must be a tensor.
+func (mp *mathParse) propExpr(ex ast.Expr) {
+	if mp.needsToTensor(ex) {
+		mp.toTensor(ex)
+		return
+	}
+	mp.expr(ex)
+}
+
 func (mp *mathParse) selectorExpr(ex *ast.SelectorExpr) {
 	fw, ok := numpyProps[ex.Sel.Name]
 	if !ok {
@@ -1683,7 +1900,7 @@ func (mp *mathParse) selectorExpr(ex *ast.SelectorExpr) {
 		return
 	}
 	ellip := fw.wrapFunc(mp)
-	mp.expr(ex.X)
+	mp.propExpr(ex.X)
 	if fw.fun != "" {
 		mp.addToken(token.PERIOD)
 		mp.emit(token.IDENT, fw.fun)
@@ -2172,9 +2389,19 @@ func funcReturnsTensor(name string) bool {
 func (mp *mathParse) callPropFun(cf *ast.CallExpr, fw funWrap) {
 	ellip := fw.wrapFunc(mp)
 	mp.idx += 2
-	mp.exprList(cf.Args) // this is the tensor
-	mp.addToken(token.PERIOD)
-	mp.emit(token.IDENT, fw.fun)
+	if len(cf.Args) == 1 && fw.fun == "Len()" && mp.needsToTensor(cf.Args[0]) {
+		// it can be any Go value that has a len
+		mp.emit(token.IDENT, "tensor.AnyLen")
+		mp.emit(token.LPAREN)
+		mp.anyExpr(cf.Args[0])
+		mp.addToken(token.RPAREN)
+	} else {
+		for _, a := range cf.Args { // this is the tensor
+			mp.propExpr(a)
+		}
+		mp.addToken(token.PERIOD)
+		mp.emit(token.IDENT, fw.fun)
+	}
 	if ellip {
 		mp.emit(token.ELLIPSIS)
 	}

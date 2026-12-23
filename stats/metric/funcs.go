@@ -17,8 +17,9 @@ import (
 // output is the shape of the remaining inner cells (a scalar for 1D inputs).
 // Use [tensor.As1D], [tensor.NewRowCellsView], [tensor.Cells1D] etc
 // to reshape and reslice the data as needed.
-// All metric functions skip over NaN's, as a missing value,
-// and use the min of the length of the two tensors.
+// The output is always Float64, for any type of input.
+// All metric functions skip over NaN's, as a missing value, in either of
+// the two tensors, and the result is NaN if there are no other values.
 // Metric functions cannot be computed in parallel,
 // e.g., using VectorizeThreaded or GPU, due to shared writing
 // to the same output values.  Special implementations are required
@@ -28,7 +29,8 @@ type MetricFunc = func(a, b tensor.Tensor) tensor.Values
 // MetricOutFunc is the function signature for a metric function,
 // that takes output values as the final argument. See [MetricFunc].
 // This version is for computationally demanding cases and saves
-// reallocation of output.
+// reallocation of output. The results are converted to the type of the
+// output, which must be a float type to represent all of them.
 type MetricOutFunc = func(a, b tensor.Tensor, out tensor.Values) error
 
 // SumSquaresScaleOut64 computes the sum of squares differences between tensor values,
@@ -79,6 +81,7 @@ func SumSquaresOut64(a, b tensor.Tensor, out tensor.Values) (*tensor.Float64, er
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(a, b, out, scale64)
 	return scale64, err
 }
 
@@ -92,7 +95,7 @@ func SumSquaresOut(a, b tensor.Tensor, out tensor.Values) error {
 // SumSquares computes the sum of squares differences between tensor values,
 // See [MetricFunc] for general information.
 func SumSquares(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(SumSquaresOut, a, b)
+	return tensor.CallOut2Float64(SumSquaresOut, a, b)
 }
 
 // L2NormOut computes the L2 Norm: square root of the sum of squares
@@ -117,6 +120,7 @@ func L2NormOut(a, b tensor.Tensor, out tensor.Values) error {
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(a, b, out, scale64)
 	return nil
 }
 
@@ -124,7 +128,7 @@ func L2NormOut(a, b tensor.Tensor, out tensor.Values) error {
 // differences between tensor values, aka the Euclidean distance.
 // See [MetricFunc] for general information.
 func L2Norm(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(L2NormOut, a, b)
+	return tensor.CallOut2Float64(L2NormOut, a, b)
 }
 
 // L1NormOut computes the sum of the absolute value of differences between the
@@ -140,6 +144,7 @@ func L1NormOut(a, b tensor.Tensor, out tensor.Values) error {
 		}
 		return agg + math.Abs(a-b)
 	})
+	setNoData(a, b, out)
 	return nil
 }
 
@@ -147,7 +152,7 @@ func L1NormOut(a, b tensor.Tensor, out tensor.Values) error {
 // tensor values, the L1 Norm.
 // See [MetricFunc] for general information.
 func L1Norm(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(L1NormOut, a, b)
+	return tensor.CallOut2Float64(L1NormOut, a, b)
 }
 
 // HammingOut computes the sum of 1s for every element that is different,
@@ -166,6 +171,7 @@ func HammingOut(a, b tensor.Tensor, out tensor.Values) error {
 		}
 		return agg
 	})
+	setNoData(a, b, out)
 	return nil
 }
 
@@ -173,7 +179,7 @@ func HammingOut(a, b tensor.Tensor, out tensor.Values) error {
 // i.e., "city block" distance.
 // See [MetricFunc] for general information.
 func Hamming(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(HammingOut, a, b)
+	return tensor.CallOut2Float64(HammingOut, a, b)
 }
 
 // SumSquaresBinTolScaleOut64 computes the sum of squares differences between tensor values,
@@ -226,6 +232,7 @@ func L2NormBinTolOut(a, b tensor.Tensor, out tensor.Values) error {
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(a, b, out, scale64)
 	return nil
 }
 
@@ -234,7 +241,7 @@ func L2NormBinTolOut(a, b tensor.Tensor, out tensor.Values) error {
 // differences < 0.5 are thresholded to 0.
 // See [MetricFunc] for general information.
 func L2NormBinTol(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(L2NormBinTolOut, a, b)
+	return tensor.CallOut2Float64(L2NormBinTolOut, a, b)
 }
 
 // SumSquaresBinTolOut computes the sum of squares differences between tensor values,
@@ -259,6 +266,7 @@ func SumSquaresBinTolOut(a, b tensor.Tensor, out tensor.Values) error {
 		scale64.SetFloat1D(v, i)
 		out.SetFloat1D(v, i)
 	}
+	setNoData(a, b, out, scale64)
 	return nil
 }
 
@@ -266,7 +274,7 @@ func SumSquaresBinTolOut(a, b tensor.Tensor, out tensor.Values) error {
 // with binary tolerance: differences < 0.5 are thresholded to 0.
 // See [MetricFunc] for general information.
 func SumSquaresBinTol(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(SumSquaresBinTolOut, a, b)
+	return tensor.CallOut2Float64(SumSquaresBinTolOut, a, b)
 }
 
 // CrossEntropyOut is a standard measure of the difference between two
@@ -294,6 +302,7 @@ func CrossEntropyOut(a, b tensor.Tensor, out tensor.Values) error {
 		}
 		return agg
 	})
+	setNoData(a, b, out)
 	return nil
 }
 
@@ -305,7 +314,7 @@ func CrossEntropyOut(a, b tensor.Tensor, out tensor.Values) error {
 // a * log(a/b) + (1-a) * log(1-a/1-b).
 // See [MetricFunc] for general information.
 func CrossEntropy(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(CrossEntropyOut, a, b)
+	return tensor.CallOut2Float64(CrossEntropyOut, a, b)
 }
 
 // DotProductOut computes the sum of the element-wise products of the
@@ -321,6 +330,7 @@ func DotProductOut(a, b tensor.Tensor, out tensor.Values) error {
 		}
 		return agg + a*b
 	})
+	setNoData(a, b, out)
 	return nil
 }
 
@@ -328,7 +338,7 @@ func DotProductOut(a, b tensor.Tensor, out tensor.Values) error {
 // two tensors (aka the inner product).
 // See [MetricFunc] for general information.
 func DotProduct(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(DotProductOut, a, b)
+	return tensor.CallOut2Float64(DotProductOut, a, b)
 }
 
 // CovarianceOut computes the co-variance between two vectors,
@@ -357,6 +367,7 @@ func CovarianceOut(a, b tensor.Tensor, out tensor.Values) error {
 		cov := cov64.Float1D(i) / c
 		out.SetFloat1D(cov, i)
 	}
+	setNoData(a, b, out)
 	return nil
 }
 
@@ -365,7 +376,7 @@ func CovarianceOut(a, b tensor.Tensor, out tensor.Values) error {
 // the mean of that vector: cov(A,B) = E[(A - E(A))(B - E(B))].
 // See [MetricFunc] for general information.
 func Covariance(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(CovarianceOut, a, b)
+	return tensor.CallOut2Float64(CovarianceOut, a, b)
 }
 
 // CorrelationOut64 computes the correlation between two vectors,
@@ -404,6 +415,7 @@ func CorrelationOut64(a, b tensor.Tensor, out tensor.Values) (*tensor.Float64, e
 		ss64.SetFloat1D(ss, i)
 		out.SetFloat1D(ss, i)
 	}
+	setNoData(a, b, out, ss64)
 	return ss64, nil
 }
 
@@ -426,7 +438,7 @@ func CorrelationOut(a, b tensor.Tensor, out tensor.Values) error {
 // Equivalent to the [Cosine] of mean-normalized vectors.
 // See [MetricFunc] for general information.
 func Correlation(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(CorrelationOut, a, b)
+	return tensor.CallOut2Float64(CorrelationOut, a, b)
 }
 
 // InvCorrelationOut computes 1 minus the correlation between two vectors,
@@ -460,7 +472,7 @@ func InvCorrelationOut(a, b tensor.Tensor, out tensor.Values) error {
 // where more different vectors have larger metric values.
 // See [MetricFunc] for general information.
 func InvCorrelation(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(InvCorrelationOut, a, b)
+	return tensor.CallOut2Float64(InvCorrelationOut, a, b)
 }
 
 // CosineOut64 computes the high-dimensional angle between two vectors,
@@ -491,6 +503,7 @@ func CosineOut64(a, b tensor.Tensor, out tensor.Values) (*tensor.Float64, error)
 		ss64.SetFloat1D(ss, i)
 		out.SetFloat1D(ss, i)
 	}
+	setNoData(a, b, out, ss64)
 	return ss64, nil
 }
 
@@ -507,7 +520,7 @@ func CosineOut(a, b tensor.Tensor, out tensor.Values) error {
 // dot product / sqrt(ssA * ssB).  See also [Correlation]
 // See [MetricFunc] for general information.
 func Cosine(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(CosineOut, a, b)
+	return tensor.CallOut2Float64(CosineOut, a, b)
 }
 
 // InvCosineOut computes 1 minus the cosine between two vectors,
@@ -535,5 +548,5 @@ func InvCosineOut(a, b tensor.Tensor, out tensor.Values) error {
 // where more different vectors have larger metric values.
 // See [MetricFunc] for general information.
 func InvCosine(a, b tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(InvCosineOut, a, b)
+	return tensor.CallOut2Float64(InvCosineOut, a, b)
 }

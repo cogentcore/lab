@@ -6,6 +6,7 @@ package stats
 
 import (
 	"math"
+	"reflect"
 	"testing"
 
 	"cogentcore.org/core/base/metadata"
@@ -105,17 +106,80 @@ func TestStatsKnownValues(t *testing.T) {
 	}
 }
 
+// testNoData tests that the given value is the result of the given stat
+// for data without any values: 0 for Count, else NaN.
+func testNoData(t *testing.T, stat Stats, v float64) {
+	t.Helper()
+	if stat == StatCount {
+		assert.Equal(t, 0.0, v, stat.String())
+	} else {
+		assert.True(t, math.IsNaN(v), "%s: %g", stat, v)
+	}
+}
+
+// TestStatsAllNaN tests that every stat is NaN if all of the values are
+// NaN (0 for Count), in 1D, per cell, and as reduced over an axis,
+// without affecting the cells that do have values.
+func TestStatsAllNaN(t *testing.T) {
+	nan := math.NaN()
+	d1 := tensor.NewFloat64FromValues(nan, nan)
+	d2 := tensor.NewFloat64(3, 2) // column 0 is all NaN
+	for i, v := range []float64{nan, 4, nan, 2, nan, 5} {
+		d2.SetFloat1D(v, i)
+	}
+	ok := tensor.NewFloat64FromValues(4, 2, 5)
+	for _, sc := range statCases() {
+		testNoData(t, sc.stat, sc.stat.Call(d1).Float1D(0))
+		testNoData(t, sc.stat, sc.stat.Call(tensor.NewFloat32FromValues(float32(nan))).Float1D(0))
+		if sc.only1 {
+			continue
+		}
+		want := sc.stat.Call(ok).Float1D(0)
+		for _, out := range []tensor.Values{sc.stat.Call(d2), Reduce(d2, sc.stat, 0)} {
+			require.Equal(t, 2, out.Len(), sc.stat.String())
+			testNoData(t, sc.stat, out.Float1D(0))
+			assert.InDelta(t, want, out.Float1D(1), 1.0e-12, sc.stat.String())
+		}
+	}
+}
+
+// TestStatsFloat64 tests that every stat has Float64 results for any type
+// of input, so that they are not truncated or saturated.
+func TestStatsFloat64(t *testing.T) {
+	b := tensor.NewBool(4)
+	for _, i := range []int{0, 1, 3} {
+		b.SetBool1D(true, i)
+	}
+	ints := tensor.NewIntFromValues(1, 2, 4, 6)
+	bytes := tensor.NewByte(3)
+	for i := range 3 {
+		bytes.SetFloat1D(200, i)
+	}
+	for st := range StatsN {
+		for _, in := range []tensor.Tensor{b, ints, bytes, tensor.NewFloat32FromValues(1, 2)} {
+			out := st.Call(in)
+			assert.Equal(t, reflect.Float64, out.DataType(), "%s of %s", st, in.DataType())
+			assert.InDelta(t, st.Call(tensor.AsFloat64(in)).Float1D(0), out.Float1D(0), 1.0e-6, "%s of %s", st, in.DataType())
+		}
+	}
+	assert.Equal(t, 3.0, Sum(b).Float1D(0))
+	assert.Equal(t, 0.75, Mean(b).Float1D(0))
+	assert.Equal(t, 3.25, Mean(ints).Float1D(0))
+	assert.Equal(t, 600.0, Sum(bytes).Float1D(0))
+	assert.Equal(t, 3.0, Median(ints).Float1D(0))
+	assert.Equal(t, 0.2, UnitNorm(ints).Float1D(1))
+	assert.InDelta(t, 0, Mean(ZScore(ints)).Float1D(0), 1.0e-12)
+}
+
 // TestStatsEmpty tests that stats on empty inputs do not panic
-// and return zero-valued outputs.
+// and return NaN (0 for Count), as there is nothing to compute.
 func TestStatsEmpty(t *testing.T) {
 	for _, sc := range statCases() {
 		out := tensor.NewFloat64()
 		in := tensor.NewFloat64(0)
 		assert.NoError(t, sc.fun(in, out), sc.stat.String())
-		if out.Len() > 0 {
-			v := out.Float1D(0)
-			assert.True(t, v == 0 || math.IsNaN(v), sc.stat.String())
-		}
+		require.Equal(t, 1, out.Len(), sc.stat.String())
+		testNoData(t, sc.stat, out.Float1D(0))
 	}
 	out := tensor.NewFloat64()
 	assert.NoError(t, FirstOut(tensor.NewFloat64(0, 3), out))
@@ -139,7 +203,7 @@ func TestQuantiles(t *testing.T) {
 	assert.Equal(t, 4.0, Q3(in).Float1D(0))
 
 	empty := tensor.NewFloat64FromValues(math.NaN())
-	assert.Equal(t, 0.0, Median(empty).Float1D(0))
+	assert.True(t, math.IsNaN(Median(empty).Float1D(0)))
 
 	o2 := tensor.NewFloat64()
 	assert.Error(t, QuantilesOut(in, tensor.NewFloat64(2, 2), o2))
@@ -186,7 +250,11 @@ func TestBoxStats(t *testing.T) {
 	assert.Equal(t, 10.0, bs.Float(4, 1))
 
 	// no values
-	assert.Equal(t, []float64{0, 0, 0, 0, 0}, tensor.AsFloat64(BoxStats(tensor.NewFloat64FromValues(math.NaN()), 1.5)).Values)
+	none := BoxStats(tensor.NewFloat64FromValues(math.NaN()), 1.5)
+	assert.Equal(t, 5, none.Len())
+	for i := range 5 {
+		assert.True(t, math.IsNaN(none.Float1D(i)))
+	}
 }
 
 // TestStatsHelpers tests StripPackage, AsStatsFunc, and the generated
