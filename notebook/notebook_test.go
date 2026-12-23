@@ -5,9 +5,12 @@
 package notebook
 
 import (
+	"fmt"
 	"image"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -37,19 +40,42 @@ func TestNotebook(t *testing.T) {
 	core.AssertRender(t, b, "example")
 }
 
-func TestNotebookLab(t *testing.T) {
+// labWindow returns a new lab window for the tests of its image, with a
+// fixed program in its terminal instead of the shell of the user, and a
+// function that waits for the prompt of the program, for
+// [core.AssertRender]. The output of a shell depends on the user, the
+// directory, and the timing: it was starting while the window was rendered,
+// and while the first layouts changed the size of the terminal, for which
+// bash can draw its prompt over the line above it.
+func labWindow(t *testing.T) (*core.Body, *lab.Basic, func()) {
 	b, br := lab.NewBasicWindow(tensorfs.CurRoot, ".")
+	br.Terminal.Func = func(in, out *os.File) error {
+		fmt.Fprint(out, "goal> ")
+		_, err := io.Copy(io.Discard, in) // until the terminal is closed
+		return err
+	}
+	return b, br, func() {
+		require.Eventually(t, func() bool {
+			b.AsyncLock()
+			defer b.AsyncUnlock()
+			return strings.HasPrefix(br.Terminal.LinesView().Lines.String(), "goal>")
+		}, 10*time.Second, 5*time.Millisecond, "the prompt of the terminal")
+	}
+}
+
+func TestNotebookLab(t *testing.T) {
+	b, br, waitPrompt := labWindow(t)
 	nb := NewTab(br.Tabs, "example", "testdata/example.md")
 	require.NotNil(t, nb)
-	core.AssertRender(t, b, "lab")
+	core.AssertRender(t, b, "lab", waitPrompt)
 }
 
 func TestNotebookOutput(t *testing.T) {
-	b, br := lab.NewBasicWindow(tensorfs.CurRoot, ".")
+	b, br, waitPrompt := labWindow(t)
 	nb := NewTab(br.Tabs, "example", "testdata/example.md")
-	core.AssertRender(t, b, "output", func() {
+	core.AssertRender(t, b, "output", waitPrompt, core.Locked(b, func() {
 		nb.ShowOutput()
-	})
+	}))
 }
 
 func TestNotebookSave(t *testing.T) {
