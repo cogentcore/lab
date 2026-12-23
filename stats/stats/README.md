@@ -22,7 +22,9 @@ All stats are registered in the `tensor.Funcs` global list (for use in Goal), an
 stats.Mean.Call(in, out)
 ```
 
-All stats functions skip over `NaN`s as a missing value, so they are equivalent to the `nanmean` etc versions in NumPy.
+All stats functions skip over `NaN`s as a missing value, so they are equivalent to the `nanmean` etc versions in NumPy. The result is `NaN` if there are no other values (including `Sum` and `Prod`, unlike in NumPy), except for `Count`, which is 0.
+
+The results are always `float64`, for any type of input, so that the mean of `int` data is not truncated, and the sum of a `bool` tensor is the number of true values. The `Out` versions of the functions convert the results to the type of the output tensor provided, which should therefore be a float type.
 
 ## Stats
 

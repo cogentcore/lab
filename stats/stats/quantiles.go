@@ -19,11 +19,11 @@ import (
 // quantiles are computed for each cell across the rows (the outermost
 // dimension), as for the other stats, with an output of the cells shape
 // for one quantile, and nq x the cells shape for nq quantiles.
-// The quantiles are 0 if there are no values.
+// The quantiles are NaN if there are no values.
 // Because this requires a sort, it is more efficient to get as many
 // quantiles as needed in one pass.
 func Quantiles(in, qs tensor.Tensor) tensor.Values {
-	return tensor.CallOut2(QuantilesOut, in, qs)
+	return tensor.CallOut2Float64(QuantilesOut, in, qs)
 }
 
 // QuantilesOut returns the given quantile(s) of the non-NaN values of the
@@ -73,11 +73,11 @@ func sortedValues(vals []float64, in tensor.Tensor, start, stride, n int) []floa
 }
 
 // quantile returns the q quantile of the given sorted values,
-// using linear interpolation, and 0 if there are none.
+// using linear interpolation, and NaN if there are none.
 func quantile(vals []float64, q float64) float64 {
 	sz := len(vals) - 1
 	if sz < 0 {
-		return 0
+		return math.NaN()
 	}
 	qi := q * float64(sz)
 	lwi := math.Floor(qi)
@@ -101,7 +101,7 @@ func quantile(vals []float64, q float64) float64 {
 // Values beyond the whiskers are outliers. For a 1D tensor, the output
 // has 5 values; for a higher-dimensional tensor, the box stats are
 // computed for each cell across the rows, with an output of 5 x the
-// cells shape. The values are all 0 if there are no values.
+// cells shape. The values are all NaN if there are no values.
 func BoxStats(in tensor.Tensor, whisker float64) tensor.Values {
 	out := tensor.NewFloat64()
 	errors.Log(BoxStatsOut(in, whisker, out))

@@ -19,7 +19,9 @@ import (
 // column of a 2D tensor for axis 0, and of each row for axis 1. In
 // comparison, the stats functions such as [Max] compute the statistic over
 // the rows (the first dimension) of a tensor for each of its cells, as for
-// the columns of a table, which is the same as axis 0.
+// the columns of a table, which is the same as axis 0. The result is
+// Float64 for any type of input, and NaN where all of the values are NaN
+// (0 for [StatCount]): see [StatsFunc].
 func Reduce(a tensor.Tensor, stat Stats, axis ...int) tensor.Values {
 	if len(axis) == 0 {
 		return stat.Call(tensor.As1D(a))

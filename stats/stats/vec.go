@@ -5,6 +5,8 @@
 package stats
 
 import (
+	"math"
+
 	"cogentcore.org/lab/tensor"
 )
 
@@ -18,6 +20,8 @@ func VectorizeOut64(in tensor.Tensor, out tensor.Values, ini float64, fun func(v
 	rows, cells := in.Shape().RowCellSize()
 	o64 := tensor.NewFloat64(cells)
 	if rows <= 0 {
+		out.SetShapeSizes(tensor.CellsSize(in.ShapeSizes())...)
+		out.SetZeros()
 		return o64
 	}
 	if cells == 1 {
@@ -78,6 +82,8 @@ func VectorizePreOut64(in tensor.Tensor, out tensor.Values, ini float64, pre *te
 	rows, cells := in.Shape().RowCellSize()
 	o64 := tensor.NewFloat64(cells)
 	if rows <= 0 {
+		out.SetShapeSizes(tensor.CellsSize(in.ShapeSizes())...)
+		out.SetZeros()
 		return o64
 	}
 	if cells == 1 {
@@ -194,4 +200,27 @@ func Vectorize2Out64(in tensor.Tensor, iniX, iniY float64, fun func(val, ox, oy 
 		}
 	}
 	return
+}
+
+// setNoData sets the values of the given outputs to NaN for each cell of
+// the input that has no data, i.e., all of its values are NaN (which are
+// missing data), or it has no rows, so that there is nothing to compute
+// a statistic on.
+func setNoData(in tensor.Tensor, outs ...tensor.Values) {
+	rows, cells := in.Shape().RowCellSize()
+	for j := range cells {
+		hasData := false
+		for i := range rows {
+			if !math.IsNaN(in.Float1D(i*cells + j)) {
+				hasData = true
+				break
+			}
+		}
+		if hasData {
+			continue
+		}
+		for _, out := range outs {
+			out.SetFloat1D(math.NaN(), j)
+		}
+	}
 }

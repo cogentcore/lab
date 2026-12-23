@@ -5,6 +5,8 @@
 package metric
 
 import (
+	"math"
+
 	"cogentcore.org/lab/tensor"
 )
 
@@ -19,6 +21,8 @@ func VectorizeOut64(a, b tensor.Tensor, out tensor.Values, ini float64, fun func
 	rows, cells := a.Shape().RowCellSize()
 	o64 := tensor.NewFloat64(cells)
 	if rows <= 0 {
+		out.SetShapeSizes(tensor.CellsSize(a.ShapeSizes())...)
+		out.SetZeros()
 		return o64
 	}
 	if cells == 1 {
@@ -166,6 +170,8 @@ func VectorizePreOut64(a, b tensor.Tensor, out tensor.Values, ini float64, preA,
 	rows, cells := a.Shape().RowCellSize()
 	o64 := tensor.NewFloat64(cells)
 	if rows <= 0 {
+		out.SetShapeSizes(tensor.CellsSize(a.ShapeSizes())...)
+		out.SetZeros()
 		return o64
 	}
 	if cells == 1 {
@@ -821,4 +827,27 @@ func VectorizePre3Out64(a, b tensor.Tensor, iniX, iniY, iniZ float64, preA, preB
 		}
 	}
 	return
+}
+
+// setNoData sets the values of the given outputs to NaN for each cell
+// that has no data to compare, i.e., there are no rows in which neither
+// a nor b is NaN (which are missing data).
+func setNoData(a, b tensor.Tensor, outs ...tensor.Values) {
+	rows, cells := a.Shape().RowCellSize()
+	for j := range cells {
+		hasData := false
+		for i := range rows {
+			k := i*cells + j
+			if !math.IsNaN(a.Float1D(k)) && !math.IsNaN(b.Float1D(k)) {
+				hasData = true
+				break
+			}
+		}
+		if hasData {
+			continue
+		}
+		for _, out := range outs {
+			out.SetFloat1D(math.NaN(), j)
+		}
+	}
 }
