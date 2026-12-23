@@ -592,7 +592,7 @@ func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
 			if goRange { // of a Go slice etc
 				mp.state.math.declare(id.Name, mp.depth+1, mathGo, "")
 			} else { // a scalar tensor of tensor.Iter
-				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, "")
+				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, scalarTensor)
 			}
 		}
 	}
@@ -1239,7 +1239,7 @@ func (mp *mathParse) argsList(ex []ast.Expr) {
 		return
 	}
 	if n == 1 {
-		mp.expr(ex[0])
+		mp.argExpr(ex[0])
 		return
 	}
 	for i := range n {
@@ -1247,12 +1247,65 @@ func (mp *mathParse) argsList(ex []ast.Expr) {
 		// if i != cfun.curArg {
 		// 	fmt.Println(cfun, "arg should be:", i, "is:", cfun.curArg)
 		// }
-		mp.expr(ex[i])
+		mp.argExpr(ex[i])
 		if i < n-1 {
 			mp.nextArg()
 			mp.addToken(token.COMMA)
 		}
 	}
+}
+
+// argExpr transpiles an arg of a call. The sum of a string literal and other
+// values, as in dir.Float64(name + "_Mean"), is a Go string for a Go
+// function, with [tensor.ConcatString], and not a string tensor, which only
+// the registered tensor functions take. [fmt.Println] and [fmt.Print] can
+// print all of the values of a tensor, so their args are not changed.
+func (mp *mathParse) argExpr(ex ast.Expr) {
+	cfun := mp.funcs.Peek()
+	if cfun == nil || cfun.Fun != nil || cfun.Name == "fmt.Println" || cfun.Name == "fmt.Print" || mp.isGoExpr(ex) {
+		mp.expr(ex)
+		return
+	}
+	_, isSum := ex.(*ast.BinaryExpr)
+	if isStr, ok := mp.isConcat(ex); !isSum || !isStr || !ok {
+		mp.expr(ex)
+		return
+	}
+	mp.emit(token.IDENT, "tensor.ConcatString")
+	mp.emit(token.LPAREN)
+	mp.concat(ex)
+	mp.emit(token.RPAREN)
+}
+
+// isConcat returns whether the given expression is a sum with a string
+// literal, and whether its other terms can be single values: a variable that
+// is known to be a tensor cannot, except for a value of a range loop.
+func (mp *mathParse) isConcat(ex ast.Expr) (isStr, ok bool) {
+	if x, is := ex.(*ast.BinaryExpr); is && x.Op == token.ADD {
+		xs, xok := mp.isConcat(x.X)
+		ys, yok := mp.isConcat(x.Y)
+		return xs || ys, xok && yok
+	}
+	if lit, is := ex.(*ast.BasicLit); is {
+		return lit.Kind == token.STRING, true
+	}
+	if id, is := ex.(*ast.Ident); is {
+		if nm := mp.state.math.lookup(id.Name); nm.kind == mathTensor {
+			return false, nm.typ == scalarTensor
+		}
+	}
+	return false, mp.needsToTensor(ex) || mp.isGoExpr(ex)
+}
+
+// concat transpiles the terms of a sum of [mathParse.isConcat] as args.
+func (mp *mathParse) concat(ex ast.Expr) {
+	if x, ok := ex.(*ast.BinaryExpr); ok && x.Op == token.ADD {
+		mp.concat(x.X)
+		mp.addToken(token.COMMA) // replaces +
+		mp.concat(x.Y)
+		return
+	}
+	mp.anyExpr(ex)
 }
 
 // atSource sets the position of the last output token to that of the

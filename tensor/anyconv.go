@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"iter"
 	"reflect"
+	"strings"
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/reflectx"
@@ -143,6 +144,20 @@ func ToString(v any) string {
 		return AsStringScalar(x)
 	}
 	return reflectx.ToString(v)
+}
+
+// ConcatString returns the concatenation of the given values as strings (see
+// [ToString]), for a sum with a string in an arg of a Go function in Goal
+// math mode. A [Tensor] must have a single value: it panics otherwise.
+func ConcatString(vals ...any) string {
+	var sb strings.Builder
+	for _, v := range vals {
+		if x, ok := v.(Tensor); ok && x.Len() != 1 {
+			panic(fmt.Sprintf("tensor.ConcatString: a tensor of %d values cannot be used in a Go string", x.Len()))
+		}
+		sb.WriteString(ToString(v))
+	}
+	return sb.String()
 }
 
 // ToInts returns the given value as a slice of ints, as used for the

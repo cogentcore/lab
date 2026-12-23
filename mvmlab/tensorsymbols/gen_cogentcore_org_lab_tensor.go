@@ -108,6 +108,7 @@ type DataTypes interface {
 			"ColumnMajorStrides":      reflect.ValueOf(p_cogentcore_org_lab_tensor.ColumnMajorStrides),
 			"ColumnStack":             reflect.ValueOf(p_cogentcore_org_lab_tensor.ColumnStack),
 			"Comma":                   reflect.ValueOf(p_cogentcore_org_lab_tensor.Comma),
+			"ConcatString":            reflect.ValueOf(p_cogentcore_org_lab_tensor.ConcatString),
 			"Concatenate":             reflect.ValueOf(p_cogentcore_org_lab_tensor.Concatenate),
 			"ContainsFloat":           reflect.ValueOf(p_cogentcore_org_lab_tensor.ContainsFloat),
 			"ContainsInt":             reflect.ValueOf(p_cogentcore_org_lab_tensor.ContainsInt),

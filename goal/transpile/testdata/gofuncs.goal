@@ -28,6 +28,10 @@ func split(x tensor.Tensor, ok bool) (tensor.Tensor, error) {
 	return x, nil
 }
 
+func show(name string, i int) {
+	fmt.Println(name, i)
+}
+
 var items = []string{"a", "b", "c"}
 
 func compute(vals *tensor.Float64, nk int) *result {
@@ -58,6 +62,9 @@ func compute(vals *tensor.Float64, nk int) *result {
 	x, err = split(vals[0], bool(vals.sum() < 0))
 	fmt.Println(x == nil, err)
 	fmt.Println(rs.best.max(), rs.best.shape)
+	for i, it := range items {
+		show(rs.root.name + "_" + it, i)
+	}
 	rs.root = nil
 	return rs
 ##

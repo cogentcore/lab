@@ -160,6 +160,11 @@ func TestTryToTensor(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestConcatString(t *testing.T) {
+	assert.Equal(t, "V1_Mean2", ConcatString("V1", "_", NewStringScalar("Mean"), 2))
+	assert.Panics(t, func() { ConcatString("a", NewStringFromValues("b", "c")) })
+}
+
 func TestAnyLen(t *testing.T) {
 	assert.Equal(t, 6, AnyLen(NewFloat64(2, 3)))
 	assert.Equal(t, 2, AnyLen([]string{"a", "b"}))

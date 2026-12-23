@@ -52,9 +52,14 @@ type mathName struct {
 	depth int
 	kind  mathKind
 
-	// typ is the Go basic type of a Go variable, if known, such as int.
+	// typ is the Go basic type of a Go variable, if known, such as int,
+	// or [scalarTensor] for a tensor variable that is known to be a scalar.
 	typ string
 }
+
+// scalarTensor is the type of a tensor variable with a single value, which
+// is that of a range loop.
+const scalarTensor = "scalar"
 
 // mathSwitch is a switch statement whose block is open.
 type mathSwitch struct {

@@ -32,6 +32,7 @@ Math mode transpiles each line into Go on its own, based only on its syntax, so 
     A field or variable of a specific tensor type, such as `*tensor.Float64`, is set to the value converted to that type. Setting a Go number, bool or string to a tensor of more than one value is an error.
 * Conditions of `if`, `for` and `switch` statements can be tensors or Go `bool`s. The `&&`, `||` and `!` operators in them are those of Go, so that the second part is only evaluated if needed, as in `x != nil && x.max() > 0`.
 * `len(x)` works for tensors and for Go slices, maps and strings, and `x == nil` and `x = nil` are those of Go.
+* A sum with a string literal in an argument of a Go function is a Go string, as in `dir.Float64(name + "_Mean")`, where `name` is a Go string or a value of a `range` loop.
 * A variable defined as the result of a Go function, or as a field or another variable that math mode does not know, as in `root := makeTree(x)`, has the Go type of that value, which is converted to a tensor where needed.
 
 All of Go can be used in math mode, including `for` loops, `if` and `switch` statements, `var` declarations, and composite and function literals:
