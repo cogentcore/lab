@@ -11,6 +11,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"io"
 	"io/fs"
 	"math/rand"
 	"regexp"
@@ -24,7 +25,9 @@ import (
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/mvmcore"
 	"cogentcore.org/core/text/textcore"
+	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/mvmlab"
+	"cogentcore.org/lab/tensor"
 )
 
 var goalFence = regexp.MustCompile("(?m)^(\\s*)```Goal\\s*\n((?:.*\n)*?)\\s*```")
@@ -151,6 +154,49 @@ func TestEditGoal(t *testing.T) {
 	}
 	if got := strings.TrimSpace(out.Lines.String()); got != "8" {
 		t.Errorf("output %q, want 8", got)
+	}
+}
+
+// TestGoalPanic checks that a panic in a Goal code block does not crash the
+// docs: compiled into the app, its message is shown below the code, and
+// once it is edited, so that it runs in the interpreter, with its line too.
+func TestGoalPanic(t *testing.T) {
+	src := "x := tensor.NewFloat64(3)\nfmt.Println(x.Float1D(7))\n"
+	key := "goal-panic-test"
+	old := content.CompiledCode
+	defer func() { content.CompiledCode = old }()
+	content.CompiledCode = map[string]content.CodeFunc{content.CodeKey(key): func(b *core.Frame, out io.Writer) {
+		fmt.Fprintln(out, tensor.NewFloat64(3).Float1D(7))
+	}}
+	errText := func(parent *core.Frame) string {
+		s := ""
+		parent.WalkDown(func(n tree.Node) bool {
+			if x, ok := n.(*core.Text); ok {
+				s += x.Text
+			}
+			return tree.Continue
+		})
+		return s
+	}
+	b := core.NewBody("panic")
+	parent := core.NewFrame(b)
+	ed := textcore.NewEditor(b)
+	ed.Lines.SetString(key)
+	content.BindCode(ed, parent, "Go")
+	if got := errText(parent); !strings.HasPrefix(got, "panic: ") || !strings.Contains(got, "out of range") {
+		t.Errorf("compiled: error shown is %q", got)
+	}
+
+	mvmcore.ResetGoalInterpreter()
+	defer mvmcore.ResetGoalInterpreter()
+	ed = textcore.NewEditor(b)
+	ed.Lines.SetString(src)
+	content.BindCode(ed, parent, "Goal")
+	if got := errText(parent); !strings.HasPrefix(got, "2:") || !strings.Contains(got, "out of range") {
+		t.Errorf("interpreted: error shown is %q", got)
+	}
+	if errs := ed.CodeErrors(); len(errs) != 1 || errs[0].Region.Start.Line != 1 {
+		t.Errorf("interpreted: errors marked in the editor: %v", errs)
 	}
 }
 

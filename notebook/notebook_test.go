@@ -22,6 +22,7 @@ import (
 	"cogentcore.org/core/styles"
 	"cogentcore.org/core/styles/states"
 	"cogentcore.org/core/styles/units"
+	"cogentcore.org/core/text/textcore"
 	"cogentcore.org/core/tree"
 	"cogentcore.org/lab/lab"
 	"cogentcore.org/lab/tensorfs"
@@ -300,5 +301,89 @@ func TestNotebookData(t *testing.T) {
 		nb.RunAll()
 		assert.Nil(t, dir.Node("old"), "RunAll clears the data")
 		assert.NotNil(t, dir.Node("sine").Node("x"))
+	}))
+}
+
+// TestNotebookPanic tests that a panic in a cell does not crash the app: its
+// message is shown in the output of the cell, with its line, and the
+// next cells run, as does a cell that has no view.
+func TestNotebookPanic(t *testing.T) {
+	b := core.NewBody()
+	nb := NewNotebook(b)
+	bad := &Cell{Kind: Goal, Source: "fmt.Println(\"before\")\n##\na := zeros(3)\nb1 := a[7]\n##"}
+	next := &Cell{Kind: Goal, Source: "fmt.Println(\"after\", 6*7)"}
+	b.Update()
+	core.RenderImage(b, core.Locked(b, func() {
+		nb.SetCells([]*Cell{bad, next})
+		nb.Update()
+		require.NotPanics(t, func() { nb.RunAll() })
+		require.NotNil(t, bad.view)
+		errs := bad.view.editor.CodeErrors()
+		require.Len(t, errs, 1)
+		msg := "panic: tensor: index 7 out of range for dimension 0 of size 3"
+		assert.Equal(t, msg, errs[0].Msg)
+		assert.Equal(t, 3, errs[0].Region.Start.Line) // from 0
+		texts := func(c *Cell) string {
+			s := ""
+			c.view.output.WalkDown(func(n tree.Node) bool {
+				switch x := n.(type) {
+				case *textcore.Editor:
+					s += x.Lines.String()
+				case *core.Text:
+					s += x.Text + "\n"
+				}
+				return tree.Continue
+			})
+			return s
+		}
+		assert.Regexp(t, `(?s)^before\n.*4:\d+: `+msg+`\n$`, texts(bad))
+		assert.Empty(t, next.view.editor.CodeErrors())
+		assert.Equal(t, "after 42\n", strings.TrimRight(texts(next), "\n")+"\n")
+		require.NotPanics(t, func() { nb.Pages[0].runHidden(0, bad) })
+	}))
+}
+
+// TestNotebookCallbackPanic tests that a panic of an event handler that a cell
+// made, which runs after the cell, does not crash the app: it is shown in the
+// output of that cell, with its line, after its widgets, until it runs again.
+func TestNotebookCallbackPanic(t *testing.T) {
+	b := core.NewBody()
+	nb := NewNotebook(b)
+	bad := &Cell{Kind: Goal, Source: "bt := core.NewButton(b).SetText(\"Run\")\nbt.OnClick(func(e events.Event) {\n\t##\n\ta := zeros(3)\n\ta[7] = 1\n\t##\n})"}
+	next := &Cell{Kind: Goal, Source: "fmt.Println(\"after\", 6*7)"}
+	b.Update()
+	core.RenderImage(b, core.Locked(b, func() {
+		nb.SetCells([]*Cell{bad, next})
+		nb.Update()
+		assert.NoError(t, nb.RunAll())
+		assert.Empty(t, bad.view.editor.CodeErrors())
+	}), core.Locked(b, func() {
+		bad.view.output.Child(0).(*core.Button).Send(events.Click)
+	}), func() {
+		for range 200 { // the error is added later, from another goroutine
+			b.AsyncLock()
+			n := len(bad.view.editor.CodeErrors())
+			b.AsyncUnlock()
+			if n > 0 {
+				break
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+	}, core.Locked(b, func() {
+		msg := "panic: tensor: index 7 out of range for dimension 0 of size 3"
+		errs := bad.view.editor.CodeErrors()
+		if assert.Len(t, errs, 1) {
+			assert.Equal(t, msg, errs[0].Msg)
+			assert.Equal(t, 4, errs[0].Region.Start.Line) // from 0
+		}
+		out := bad.view.output
+		if assert.Equal(t, 2, out.NumChildren()) {
+			assert.IsType(t, &core.Button{}, out.Child(0))
+			assert.Regexp(t, `^5:\d+: `+msg+`$`, out.Child(1).AsTree().Child(0).(*core.Text).Text)
+		}
+		assert.Empty(t, next.view.editor.CodeErrors())
+		bad.view.run()
+		assert.Empty(t, bad.view.editor.CodeErrors())
+		assert.Equal(t, 1, out.NumChildren())
 	}))
 }

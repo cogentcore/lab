@@ -16,6 +16,7 @@ import (
 	"reflect"
 	"strings"
 
+	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/content"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/mvmcore"
@@ -87,9 +88,13 @@ func NewInterpreter(out io.Writer) (*Interpreter, error) {
 // be used without an import. Apps with a GUI that run Goal call it before
 // [interpreter.Interpreter.Config]. It also closes the interpreter when the
 // app quits, which restores the terminal if its interactive shell is
-// reading a line (see [interpreter.Interpreter.Close]).
+// reading a line (see [interpreter.Interpreter.Close]), and logs the errors of
+// event handlers and other functions of the code that panic after it ran,
+// which would otherwise crash the app (see
+// [interpreter.Interpreter.OnCallbackError]).
 func UseGUI(in *interpreter.Interpreter, values ...map[string]map[string]reflect.Value) {
 	core.TheApp.AddQuitCleanFunc(in.Close)
+	in.OnCallbackError(func(err error) { errors.Log(err) })
 	mvmcore.Load()
 	labsymbols.Load()
 	all := append([]map[string]map[string]reflect.Value{coresymbols.Values, labsymbols.Values}, extraValues...)

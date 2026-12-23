@@ -310,6 +310,53 @@
     b := a[5]
          ^
 
+######## math-concat-tensor
+  1 | s := []string{"a", "b"}
+  2 | ##
+  3 | x := strings.ToUpper(s + "_c")
+  4 | fmt.Println(x)
+  5 | ##
+-------- error:
+3:22: panic: tensor.ConcatString: a slice of type []string cannot be used in a Go string
+    x := strings.ToUpper(s + "_c")
+                         ^
+
+######## math-setvar-tensor
+  1 | x := 1.0
+  2 | ##
+  3 | a := zeros(3)
+  4 | x = a
+  5 | ##
+-------- error:
+4:1: panic: tensor.SetVar: cannot set a variable of type float64 to a tensor of 3 values
+    x = a
+    ^
+
+######## math-panic-in-func
+  1 | func scale(a tensor.Tensor) tensor.Tensor {
+  2 | ##
+  3 | 	return a[7] * 2
+  4 | ##
+  5 | }
+  6 | ##
+  7 | a := zeros(3)
+  8 | b := scale(a)
+  9 | ##
+-------- error:
+3:9: panic: tensor: index 7 out of range for dimension 0 of size 3
+     return a[7] * 2
+            ^
+
+######## go-panic-on-threads
+  1 | a := tensor.NewFloat64(1000)
+  2 | tensor.VectorizeOnThreads(4, tensor.NFirstLen, func(i int, tsr ...tensor.Tensor) {
+  3 | 	panic("on a thread")
+  4 | }, a)
+-------- error:
+3:7: panic: on a thread
+     panic("on a thread")
+          ^
+
 ######## math-switch-tensor
   1 | ##
   2 | a := [1, 2]
