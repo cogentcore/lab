@@ -146,8 +146,15 @@ func TestTabsWindows(t *testing.T) {
 		assert.Equal(t, []string{"plot", "grid"}, tabLabels(ts))
 		b.Close()
 	})()
+	closed := func(w *Tabs) bool {
+		if w.lockWindow() {
+			w.AsyncUnlock() // not closed yet, which needs the lock
+			return false
+		}
+		return true
+	}
 	assert.Eventually(t, func() bool {
-		return !w1.lockWindow() && !w2.lockWindow()
+		return closed(w1) && closed(w2)
 	}, 5*time.Second, 10*time.Millisecond, "closed with it")
 }
 
