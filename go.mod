@@ -3,8 +3,8 @@ module cogentcore.org/lab
 go 1.27.0
 
 require (
-	cogentcore.org/core v0.5.71
-	github.com/cogentcore/mvm v0.0.0-20261223123658-1b4fc96b6849
+	cogentcore.org/core v0.5.72
+	github.com/cogentcore/mvm v0.0.0-20261228205954-2f006572e0da
 	github.com/cogentcore/readline v0.1.4-0.20261119092756-95afccb36c85
 	github.com/hack-pad/hackpadfs v0.2.4
 	github.com/mattn/go-isatty v0.0.20

@@ -96,17 +96,21 @@ type PlotStyle struct { //types:add -setters
 	// The default is [colors.Scheme.Surface].
 	Background image.Image
 
-	// Scale multiplies the plot DPI value, to change the overall scale
-	// of the rendered plot.  Larger numbers produce larger scaling.
+	// Scale multiplies the size of the text of the plot, and of what is
+	// sized to go with it: padding, tick marks, points, and the lengths of
+	// dashes. It does not change the widths of lines, so it is not the same
+	// as a different DPI, which scales everything.
 	// Typically use larger numbers when generating plots for inclusion in
-	// documents or other cases where the overall plot size will be small.
+	// documents or other cases where the overall plot size will be small,
+	// so that the text is still readable.
 	Scale float32 `default:"1,2"`
 
 	// SaveScale multiplies the Scale of the plot when it is saved with
-	// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
-	// bigger relative to its size, for an image that is shrunk, as for a
-	// publication (2 is good for that). The plot as shown, or in a PDF,
-	// is not changed. 0 (the default) uses the global [SaveScale].
+	// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger
+	// relative to its size, but not the widths of its lines, for an image
+	// that is shrunk, as for a publication (2 is good for that).
+	// The plot as shown, or in a PDF, is not changed.
+	// 0 (the default) uses the global [SaveScale].
 	SaveScale float32
 
 	// Palette is the palette of the colors that the elements of the plot
@@ -347,10 +351,10 @@ func (pt *Plot) SetSize(sz image.Point) {
 
 // SaveScale is the default [PlotStyle.SaveScale] for all plots, which
 // multiplies the [PlotStyle.Scale] of a plot that is saved with
-// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text and lines
-// bigger relative to its size, for an image that is shrunk, as for a
-// publication (2 is good for that). The plot as shown, or in a PDF, is
-// not changed.
+// [Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger
+// relative to its size, but not the widths of its lines, for an image
+// that is shrunk, as for a publication (2 is good for that).
+// The plot as shown, or in a PDF, is not changed.
 var SaveScale float32 = 1
 
 // SetSaveScale sets the global [SaveScale].

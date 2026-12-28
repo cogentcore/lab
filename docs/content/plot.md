@@ -47,7 +47,7 @@ errors.Log(plt.SaveImage("walks.png"))
 errors.Log(plt.SaveImage("walks_small.png", 600, 450))
 ```
 
-The plots that are saved can be scaled with `plot.SaveScale` (as in `plot.SaveScale = 2`), which makes their text and lines bigger relative to their size, for images that are shrunk, as for a publication, without changing the plots as shown. A plot can set its own scale for saving in `PlotStyle.SaveScale`, as in `s.Plot.SaveScale = 2` in a styler.
+The plots that are saved can be scaled with `plot.SaveScale` (as in `plot.SaveScale = 2`), which makes their text bigger relative to their size, but not the widths of their lines, for images that are shrunk, as for a publication, without changing the plots as shown. A plot can set its own scale for saving in `PlotStyle.SaveScale`, as in `s.Plot.SaveScale = 2` in a styler.
 
 ## Styles
 
