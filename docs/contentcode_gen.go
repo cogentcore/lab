@@ -670,7 +670,7 @@ func contentGoal2() content.GoalBlock {
 																															meanOf := func(x tensor.Tensor, name string) {
 
 																																tensorfs.Pushd(name)
-																																Mean := tensor.Tensor(stats.Reduce(x, stats.StatMean, 1))
+																																Mean := tensor.Tensor(stats.Reduce(tensor.ToTensor(x), stats.StatMean, 1))
 																																tensorfs.Record(Mean, `Mean`) // recorded in the name directory
 																																tensorfs.Popd()
 
