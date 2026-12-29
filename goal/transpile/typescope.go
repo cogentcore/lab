@@ -378,7 +378,11 @@ func (gn *generator) typeOf(ex ast.Expr) mathType {
 func (gn *generator) isMathCall(x *ast.CallExpr) bool {
 	switch f := x.Fun.(type) {
 	case *ast.Ident:
-		return gn.scopes.lookup(f.Name) == nil && types.Universe.Lookup(f.Name) == nil && gn.callIsTensor(x)
+		o := gn.scopes.lookup(f.Name)
+		if _, ok := o.(*types.PkgName); ok { // as rand(3), when there is a rand package
+			o = nil
+		}
+		return o == nil && types.Universe.Lookup(f.Name) == nil && gn.callIsTensor(x)
 	case *ast.SelectorExpr:
 		if id, ok := f.X.(*ast.Ident); ok && gn.scopes.lookup(id.Name) == nil {
 			return gn.callIsTensor(x) // of a package that is only in math mode, as linalg

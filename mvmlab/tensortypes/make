@@ -1,0 +1,15 @@
+#!/bin/sh
+# make generates types.gz, the types of the packages.
+set -e
+cd "$(dirname "$0")"
+
+# The Cogent Lab packages of tensorsymbols.
+lab="tensor tensor/tmath table vector matrix stats/cluster stats/convolve stats/glm stats/histogram stats/metric stats/stats tensorfs goal/goalib"
+
+# The packages of the standard library that are most used with them. The types
+# of others are not known in math mode, which converts their values at run time.
+std="bytes errors fmt io maps math math/bits math/rand os slices sort strconv strings time"
+
+pkgs="$std"
+for p in $lab; do pkgs="$pkgs cogentcore.org/lab/$p"; done
+go run gen.go $pkgs

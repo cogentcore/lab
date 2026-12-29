@@ -75,7 +75,7 @@ In math mode, an operator on two values of Go is that of Go, as `a / b` of two i
 Edited code of the docs runs in the browser, where goscript has compiled the transpiler to JavaScript. `go/types` works there, with the same results. The types of the packages have to come from somewhere else than the go command:
 
 * Not from the symbols of the interpreter with `reflect`: in goscript, the methods of generic types have the wrong types, such as `any` for the result of `Float64.Value`, and it does not have generic functions and untyped constants anywhere.
-* The export data of the packages (`gcexportdata`), embedded next to the symbols, has the same types on all platforms. It is about 210 KB compressed for the packages of `tensorsymbols` and the main ones of the standard library.
+* The export data of the packages (`gcexportdata`), which is embedded in `mvmlab/tensortypes`, has the same types on all platforms. It is 57 KB compressed for the packages of `tensorsymbols` and the main ones of the standard library. `go generate` there makes it again, which its test asks for when the exported declarations of the packages change. The types of other packages, such as those of the GUI, are not known, so their values are converted at run time. The interpreter does not use it yet.
 
 So `NewTypes` takes an importer. `typeload` has that of the go command, in its own package, as it is not for the web.
 

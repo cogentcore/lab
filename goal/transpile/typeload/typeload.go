@@ -114,7 +114,7 @@ func load(dir string, opts transpile.GoOptions) (*Package, error) {
 		}
 	}
 	slices.Sort(imps)
-	pk.Importer, err = newImporter(dir, pk.Fset, slices.Compact(imps))
+	pk.Importer, err = NewImporter(dir, pk.Fset, slices.Compact(imps))
 	return pk, err
 }
 
@@ -151,9 +151,10 @@ func (pk *Package) others(gofile string) []*ast.File {
 	return files
 }
 
-// newImporter returns an importer of the given packages, from the export data
-// that the go command makes for them, building them if needed.
-func newImporter(dir string, fset *token.FileSet, paths []string) (types.Importer, error) {
+// NewImporter returns an importer of the given packages, from the export data
+// that the go command makes for them in the given directory, building them if
+// needed.
+func NewImporter(dir string, fset *token.FileSet, paths []string) (types.Importer, error) {
 	args := append([]string{"-e", "-export", "-deps", "-f", "{{if .Export}}{{.ImportPath}}\t{{.Export}}{{end}}", "--"}, paths...)
 	out, err := goList(dir, args...)
 	if err != nil {
