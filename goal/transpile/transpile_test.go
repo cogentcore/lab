@@ -603,6 +603,92 @@ Name("a")`},
 	}
 }
 
+// TestMathFuncBody tests the bodies of function literals over lines in math
+// mode, whose lines are transpiled one at a time, as any others are, so that
+// they can be commands, or end math mode.
+func TestMathFuncBody(t *testing.T) {
+	tests := []exIn{
+		{"##\nf(a, func() {\n\tcd data\n\ty := a * 2\n}, a * b)", `
+f(a, func() {
+tensorfs.Chdir("data")
+y := tensor.Tensor(tmath.Mul(tensor.ToTensor(a), tensor.NewIntScalar(2)))
+} , tmath.Mul(tensor.ToTensor(a), tensor.ToTensor(b)))`},
+		{"##\nx := f(func(v tensor.Tensor) int {\n\tg(v, func() {\n\t\tls\n\t}, [1,\n\t\t2])\n\treturn v }, func(n int) {\n\tk := n + 1\n}, 3)\ny := x", `
+x := f(func(v tensor.Tensor)int {
+g(v, func() {
+tensorfs.List()
+} , tensor.NewIntFromValues([]int { 1,
+2 }  ...))
+return tensor.ToInt(v) } , func(n int) {
+k := n + 1
+} , 3)
+y := x`},
+		{"##\nm := map[string]func(){\n\t\"a\": func() {\n\t\tmkdir d\n\t},\n\t\"b\": g,\n}", `
+m := map[string]func() {
+"a": func() {
+tensorfs.Mkdir("d")
+} ,
+"b": g,
+}`},
+		{"##\nf(func() {\n##\nls -l\n##\n\ty := -a\n}, -a)\nz := -a", `
+f(func() {
+
+goalrun.Run("ls", "-l")
+
+y := tensor.Tensor(tmath.Negate(tensor.ToTensor(a)))
+} , tmath.Negate(tensor.ToTensor(a)))
+z := tensor.Tensor(tmath.Negate(tensor.ToTensor(a)))`},
+		{"# f(a * b, func() {\n\tls -l\n\ty := a * 2\n}, a * b)\nz := 2",
+			`f(tmath.Mul(tensor.ToTensor(a), tensor.ToTensor(b)), func() {
+goalrun.Run("ls", "-l")
+y := a *2
+} , tmath.Mul(tensor.ToTensor(a), tensor.ToTensor(b)))
+z := 2`},
+		{"##\nif x := f(func() bool {\n\treturn a > b\n}); x {\n\ty := a\n} else if g(func() {\n\tcd\n}) {\n\ty := b\n}", `
+if x := f(func()bool {
+return tensor.ToBool(tmath.Greater(tensor.ToTensor(a), tensor.ToTensor(b)))
+} ); tensor.ToBool(x) {
+y := a
+} else if tensor.ToBool(g(func() {
+tensorfs.Chdir("")
+} )) {
+y := b
+}`},
+		// a raw string can have a line that starts with ##
+		{"##\ns := f(`a\n## b\n`)", "\ns := f(`a\n## b\n` )"},
+		// len of a Go slice is an int, converted where a tensor is needed
+		{"##\nfunc f(s []string) {\n\tx := min(len(s), n)\n}", `
+f := func(s[]string) {
+x := tensor.Tensor(tmath.Min(tensor.ToTensor(len(s)), tensor.ToTensor(n)))
+}`},
+	}
+	for _, test := range tests {
+		// all at once, and by line, as in an interactive shell
+		for _, code := range [][]string{{test.i}, strings.Split(test.i, "\n")} {
+			st := NewState()
+			st.MathRecord = false
+			for _, c := range code {
+				st.TranspileCode(c)
+			}
+			assert.Equal(t, 0, st.TotalDepth(), test.i)
+			assert.Empty(t, st.Errors, test.i)
+			assert.Equal(t, test.e, st.Code(), test.i)
+		}
+	}
+	// an error in a body, and one in the statement after it, are at their lines
+	st := NewState()
+	st.TranspileCode("##\nf(func() {\n\ty := 2 + / 3\n}, 2 + / 3)")
+	if assert.Len(t, st.Errors, 2) {
+		assert.Contains(t, st.Errors[0].Error(), "3:11:")
+		assert.Contains(t, st.Errors[1].Error(), "4:8:")
+	}
+	// code that ends in a body
+	st = NewState()
+	st.TranspileCode("##\nf(func() {\n\ty := 2")
+	assert.Greater(t, st.TotalDepth(), 0)
+	assert.Contains(t, st.UnclosedError().Error(), "2:10:")
+}
+
 // TestMathBlockErrors tests the position of errors in statements over lines.
 func TestMathBlockErrors(t *testing.T) {
 	st := NewState()

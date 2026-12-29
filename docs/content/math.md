@@ -24,7 +24,7 @@ fmt.Printf("tfv: %v %T\n", tfv, tfv)
 
 ## Go values and code
 
-A `##` block can have any Go code in it, including functions, types, and statements over many lines, such as calls with function literals. It can be all of the code of a program, or an entire loop that makes plots or widgets, with no need to turn math mode on and off for the lines that use it. A `#` within the block is ignored.
+A `##` block can have any Go code in it, including functions, types, and statements over many lines, such as calls with function literals. It can be all of the code of a program, or an entire loop that makes plots or widgets, with no need to turn math mode on and off for the lines that use it. A `#` within the block is ignored. The lines of the body of a function literal are like any other lines, in and out of math mode: in a `##` block they are math, and can be commands such as `cd`, and `##` can turn math mode off and on in them. After a `#` at the start of the line of a call, only the call itself is math, not the lines of such a body.
 
 Math mode transpiles each statement into Go on its own, based only on its syntax, so it does not know whether a variable that it did not define is a tensor or a Go value. Instead, it uses functions that work for both, so that tensors and Go values can be mixed freely:
 

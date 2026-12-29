@@ -87,11 +87,9 @@ type State struct {
 	// one statement.
 	curSrc string
 
-	// mathLines are the lines so far of a statement in math mode that
-	// continues on the next line, and mathDepths are the paren, brace and
-	// bracket depths before it.
-	mathLines  []string
-	mathDepths [3]int
+	// statements are the statements that are open, with each one after the
+	// first in a function body of the one before it (see [statement]).
+	statements []*statement
 
 	// nextLines are the source lines after the one being transpiled,
 	// of the code given to [State.TranspileCode].
@@ -108,59 +106,9 @@ func NewState() *State {
 // adding the results to the LineStack
 func (st *State) TranspileCode(code string) {
 	lns := strings.Split(code, "\n")
-	n := len(lns)
-	if n == 0 {
-		return
-	}
-	for i := 0; i < n; i++ {
-		ln := lns[i]
+	for i, ln := range lns {
 		st.nextLines = lns[i+1:]
-		if st.addMathLine(ln) {
-			continue
-		}
-		// a top-level declaration is a chunk (not one in a function)
-		hasDecl := st.DeclDepth > 0 && st.declBrace == 0 && st.declParen == 0
-		// a raw string or block comment over lines is in one statement with
-		// its lines
-		nsrc := 1
-		if openBlockComment(ln) || !st.MathMode {
-			if openBlockComment(ln) {
-				for i+nsrc < n {
-					next := lns[i+nsrc]
-					ln += "\n" + next
-					nsrc++
-					if strings.Contains(next, "*/") {
-						break
-					}
-				}
-			} else {
-				for i+nsrc < n && openRawString(ln) {
-					ln += "\n" + lns[i+nsrc]
-					nsrc++
-				}
-			}
-		}
-		st.curSrc = ln
-		st.lastCols = nil
-		line, paren, brace, brack := st.lineNumber(), st.ParenDepth, st.BraceDepth, st.BrackDepth
-		tl := st.TranspileLine(ln)
-		st.fixDepths(ln, line, paren, brace, brack)
-		if nsrc == 1 {
-			st.AddLine(tl)
-			st.SourceLines[len(st.SourceLines)-1] = SourceLine{Src: ln, Cols: st.lastCols}
-		} else {
-			st.addLines(tl, lns[i:i+nsrc])
-			i += nsrc - 1
-		}
-		if st.BraceDepth == 0 && st.BrackDepth == 0 && st.ParenDepth == 1 && st.lastCommand != "" {
-			st.lastCommand = ""
-			nl := len(st.Lines)
-			st.Lines[nl-1] = st.Lines[nl-1] + ")"
-			st.ParenDepth--
-		}
-		if hasDecl && st.DeclDepth == 0 { // break at decl
-			st.AddChunk()
-		}
+		st.transpileSourceLine(ln)
 	}
 	st.nextLines = nil
 }
@@ -251,7 +199,7 @@ func (st *State) GoFile(in, out, code string) ([]byte, error) {
 // and at least 1 for a statement that continues on the next line.
 func (st *State) TotalDepth() int {
 	depth := num.Abs(st.ParenDepth) + num.Abs(st.BraceDepth) + num.Abs(st.BrackDepth)
-	if len(st.mathLines) > 0 {
+	if len(st.statements) > 0 {
 		return max(depth, 1)
 	}
 	return depth
@@ -263,14 +211,14 @@ func (st *State) ResetCode() {
 	st.ChunkSources = nil
 	st.Lines = nil
 	st.SourceLines = nil
-	st.mathLines = nil
+	st.statements = nil
 }
 
 // ResetDepth resets the current depths to 0
 func (st *State) ResetDepth() {
 	st.ParenDepth, st.BraceDepth, st.BrackDepth, st.TypeDepth, st.DeclDepth = 0, 0, 0, 0, 0
 	st.goContinues = false
-	st.mathLines = nil
+	st.statements = nil
 }
 
 // DepthError reports an error if any of the parsing depths are not zero,
@@ -339,7 +287,7 @@ func (st *State) AddLine(ln string) {
 // Code returns the current transpiled lines,
 // split into chunks that should be compiled separately.
 func (st *State) Code() string {
-	st.endMathLines()
+	st.endStatements()
 	st.AddChunk()
 	if len(st.Chunks) == 0 {
 		return ""

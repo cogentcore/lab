@@ -77,12 +77,16 @@ func (st *State) UnclosedError() error {
 		scan(ch)
 	}
 	scan(st.SourceLines)
-	for _, ln := range st.mathLines {
+	var last []string // the lines of the statement that is not complete
+	if s := st.openStatement(); s != nil && s.bodyDepth == 0 {
+		last = s.src
+	}
+	for _, ln := range last {
 		scan([]SourceLine{{Src: ln}})
 	}
 	if len(stack) == 0 {
-		if n := len(st.mathLines); n > 0 { // ends in an operator
-			src := strings.TrimRight(st.mathLines[n-1], " \t")
+		if n := len(last); n > 0 { // ends in an operator, or a raw string
+			src := strings.TrimRight(last[n-1], " \t")
 			return &Error{Line: line, Col: max(len(src), 1), Src: src, Msg: "the code ends in the middle of a statement"}
 		}
 		return nil
