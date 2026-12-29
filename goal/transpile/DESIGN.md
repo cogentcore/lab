@@ -60,7 +60,24 @@ One function, `generator.node`, goes through the statements of both modes. It co
 
 Math mode does not know the types of all variables, as there is no type checking. `mathnames.go` and `mathtypes.go` have what is known from the code: whether a variable is a tensor or a Go value, and its type if it is a basic one. In math mode, a variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
 
-A real type checker (`go/types`) could replace this. The syntax tree has the standard Go nodes for all Go code, so that it could be checked after replacing the nodes that only Goal has. It would take the place of most of `mathtypes.go` and `mathnames.go`.
+A real type checker (`go/types`) is to replace this. It is used as it is, without changes to it, in `typescope.go`:
+
+* The types of the declarations of the package, without the bodies of its functions, are those of Go (`NewTypes`).
+* `typeScope` has the variables at the current position. Their types are from checking the Go code that is generated for the statement that declares them, so they are right in math mode too.
+* `generator.typeOf` has the type of an expression: the parts that only math mode has, such as an operator with a tensor, have rules there, and `types.CheckExpr` has the types of all others.
+
+It does not change the code yet: `State.TypeLog` gets what math mode takes each expression to be, with its type. `go test -v ./typeload` logs those that differ, for the `.goal` files here and in the directories of `GOAL_TYPE_DIRS`, and tests that the types of variables are those of the compiler.
+
+In math mode, an operator on two values of Go is that of Go, as `a / b` of two ints.
+
+### Types on the web
+
+Edited code of the docs runs in the browser, where goscript has compiled the transpiler to JavaScript. `go/types` works there, with the same results. The types of the packages have to come from somewhere else than the go command:
+
+* Not from the symbols of the interpreter with `reflect`: in goscript, the methods of generic types have the wrong types, such as `any` for the result of `Float64.Value`, and it does not have generic functions and untyped constants anywhere.
+* The export data of the packages (`gcexportdata`), embedded next to the symbols, has the same types on all platforms. It is about 210 KB compressed for the packages of `tensorsymbols` and the main ones of the standard library.
+
+So `NewTypes` takes an importer. `typeload` has that of the go command, in its own package, as it is not for the web.
 
 ## Interactive use
 

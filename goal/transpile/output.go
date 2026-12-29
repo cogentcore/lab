@@ -41,6 +41,31 @@ type outputLine struct {
 	cols []token.Pos
 }
 
+// outputPos is a position in the code: a line, and a byte in it.
+type outputPos struct {
+	line, col int
+}
+
+// outputPos returns the current position in the code.
+func (o *output) outputPos() outputPos {
+	return outputPos{len(o.lines) - 1, len(o.last().code)}
+}
+
+// textFrom returns the code from the given position to the current one.
+func (o *output) textFrom(from outputPos) string {
+	var b strings.Builder
+	for i, ln := range o.lines[from.line:] {
+		code := ln.code
+		if i == 0 {
+			code = code[min(from.col, len(code)):]
+		} else {
+			b.WriteByte('\n')
+		}
+		b.Write(code)
+	}
+	return b.String()
+}
+
 // queued is a comment or a newline at the given offset in the source.
 type queued struct {
 	text   string

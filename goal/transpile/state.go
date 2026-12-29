@@ -56,6 +56,17 @@ type State struct {
 	// stack of runtime errors.
 	Errors []error
 
+	// Types has the types of the package of the code, if known. They are not
+	// used for the code yet: only TypeLog uses them.
+	Types *Types
+
+	// TypeLog is called, if Types is set, for the expressions of math mode, with
+	// what math mode takes them to be, and their types.
+	TypeLog func(g TypeGuess)
+
+	// scopeObjects are the variables of the code so far, with their types.
+	scopeObjects []scopeObject
+
 	// math has what math mode knows about the variables of the code so far.
 	math mathNames
 
@@ -106,6 +117,9 @@ func (st *State) transpile(isEnd bool) {
 		}
 		st.math = names
 		return
+	}
+	if gn.scopes != nil {
+		st.scopeObjects = gn.scopes.objs
 	}
 	line := st.numLines()
 	errs := append(gn.errs, bracketErrs...)

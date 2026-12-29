@@ -133,6 +133,7 @@ func (gn *generator) forHeader(x *ast.ForStmt) {
 		} else {
 			gn.goStmt(x.Init)
 		}
+		gn.declareTypes("; ; {}")
 	}
 	gn.part(x.Cond, gn.cond)
 	if x.Post != nil {

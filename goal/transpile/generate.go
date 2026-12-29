@@ -35,6 +35,16 @@ type generator struct {
 	// names is what is known about the variables of the code.
 	names *mathNames
 
+	// scopes has the types of the variables of the code, or nil if there are
+	// no types: see [State.Types].
+	scopes *typeScope
+
+	// start is the start of the code of the current statement.
+	start outputPos
+
+	// typeSwitch is the header of the current type switch, in the source.
+	typeSwitch string
+
 	// depth is the depth of the current block, for names.
 	depth int
 
@@ -85,6 +95,9 @@ func newGenerator(st *State, src string, math bool) *generator {
 		types: map[ast.Expr]bool{},
 	}
 	gn.caseExpr = gn.goArg
+	if st.Types != nil {
+		gn.scopes = &typeScope{Types: st.Types, objs: slices.Clone(st.scopeObjects)}
+	}
 	return gn
 }
 
@@ -131,13 +144,21 @@ func (gn *generator) stmtList(sts []ast.Stmt) {
 
 // stmt generates the given statement, in the mode that it is in.
 func (gn *generator) stmt(st ast.Stmt) {
+	start := gn.start
+	gn.start = gn.outputPos()
+	defer func() { gn.start = start }()
 	switch x := st.(type) {
 	case *goalparser.ShellStmt:
 		gn.shellStmt(x)
 	case *goalparser.CommandDef:
 		gn.emit(fmt.Sprintf("goalrun.AddCommand(%q, func(args ...string) ", x.Name))
 		gn.skipTo(x.Body.Lbrace)
+		gn.depth++
+		if gn.scopes != nil {
+			gn.scopes.declareStmts("args := []string{}", gn.depth)
+		}
 		gn.block(x.Body)
+		gn.endScope()
 		if x.Body.Rbrace.IsValid() {
 			gn.emit(")")
 		}
@@ -160,7 +181,27 @@ func (gn *generator) stmt(st ast.Stmt) {
 		gn.math = gn.file.IsMath(st)
 		gn.node(st)
 		gn.math = math
+		switch x := st.(type) {
+		case *ast.AssignStmt:
+			if x.Tok == token.DEFINE {
+				gn.declareTypes("")
+			}
+		case *ast.DeclStmt:
+			if _, ok := x.Decl.(*ast.GenDecl); ok {
+				gn.declareTypes("")
+			}
+		}
 	}
+}
+
+// declareTypes declares the types of the variables that the current statement
+// declares, in the code that is generated for it so far, which the given text
+// completes.
+func (gn *generator) declareTypes(end string) {
+	if gn.scopes == nil || gn.depth == 0 && !gn.state.FuncToVar { // has those of the package
+		return
+	}
+	gn.scopes.declareStmts(gn.textFrom(gn.start)+end, gn.depth)
 }
 
 // badStmt generates a statement with a syntax error, which is copied as it is,
@@ -213,6 +254,9 @@ func (gn *generator) block(b *ast.BlockStmt) {
 func (gn *generator) endScope() {
 	gn.depth--
 	gn.names.endBlocks(gn.depth)
+	if gn.scopes != nil {
+		gn.scopes.endBlocks(gn.depth)
+	}
 }
 
 // funcName generates the start of a function declaration, up to its params,
@@ -220,6 +264,9 @@ func (gn *generator) endScope() {
 func (gn *generator) funcName(fd *ast.FuncDecl) {
 	if fd.Recv == nil {
 		gn.names.declareFunc(fd.Name.Name, gn.depth, fd.Type)
+		if gn.scopes != nil && gn.state.FuncToVar {
+			gn.scopes.declareStmts(fd.Name.Name+" := "+gn.text(fd.Type.Pos(), fd.Type.Pos()+4)+gn.text(fd.Type.Params.Pos(), fd.Type.End())+"{}", gn.depth)
+		}
 		if gn.state.FuncToVar && fd.Type.TypeParams == nil {
 			gn.emitAt(fd.Name.Name, fd.Name.Pos())
 			gn.emit(" := func")
@@ -260,7 +307,7 @@ func (gn *generator) node(n ast.Node) {
 			rest := *x
 			rest.Init = nil
 			gn.depth++
-			gn.initStmt(x.Init, &rest)
+			gn.initStmt(x.Init, &rest, "; true {}")
 			gn.part(x.Cond, gn.cond)
 			gn.block(x.Body)
 			if x.Else != nil {
@@ -273,7 +320,9 @@ func (gn *generator) node(n ast.Node) {
 			if gn.math {
 				gn.forHeader(x)
 			} else {
-				gn.nodes(x.Init, x.Cond, x.Post)
+				gn.nodes(x.Init)
+				gn.declareTypes("; ; {}")
+				gn.nodes(x.Cond, x.Post)
 			}
 			gn.block(x.Body)
 			gn.endScope()
@@ -287,39 +336,58 @@ func (gn *generator) node(n ast.Node) {
 					gn.hideNames(x.Key, x.Value)
 				}
 			}
+			if x.Tok == token.DEFINE {
+				gn.copyTo(x.Body.Lbrace)
+				gn.declareTypes("{}")
+			}
 			gn.block(x.Body)
 			gn.endScope()
 		case *ast.SwitchStmt:
 			rest := *x
 			rest.Init = nil
 			gn.depth++
-			gn.initStmt(x.Init, &rest)
+			gn.initStmt(x.Init, &rest, "; {}")
 			gn.part(x.Tag, gn.switchTag)
+			prev := gn.typeSwitch
+			gn.typeSwitch = ""
 			if x.Tag == nil {
 				gn.cases(x.Body, gn.cond)
 			} else {
 				gn.cases(x.Body, gn.goArg)
 			}
+			gn.typeSwitch = prev
 			gn.endScope()
 		case *ast.TypeSwitchStmt:
 			rest := *x
 			rest.Init = nil
 			gn.depth++
-			gn.initStmt(x.Init, &rest)
+			gn.initStmt(x.Init, &rest, "; {}")
 			gn.goHeader(x.Assign)
+			prev := gn.typeSwitch
+			gn.typeSwitch = gn.text(x.Assign.Pos(), x.Assign.End())
 			gn.cases(x.Body, func(ex ast.Expr) { gn.copyNode(ex) })
+			gn.typeSwitch = prev
 			gn.endScope()
 		case *ast.SelectStmt:
+			prev := gn.typeSwitch
+			gn.typeSwitch = ""
 			gn.cases(x.Body, nil)
+			gn.typeSwitch = prev
 		case *ast.CaseClause:
 			for _, ex := range x.List {
 				gn.part(ex, gn.caseExpr)
+			}
+			if gn.scopes != nil && gn.typeSwitch != "" {
+				gn.scopes.declareStmts("switch "+gn.typeSwitch+" {"+gn.text(x.Pos(), x.Colon)+":}", gn.depth+1)
 			}
 			gn.clauseBody(x.Colon, x.Body)
 		case *ast.CommClause:
 			gn.depth++
 			gn.goHeader(x.Comm)
 			gn.depth--
+			if gn.scopes != nil && x.Comm != nil {
+				gn.scopes.declareStmts("select {"+gn.text(x.Pos(), x.Colon)+":}", gn.depth+1)
+			}
 			gn.clauseBody(x.Colon, x.Body)
 
 		default:
@@ -359,11 +427,13 @@ func (gn *generator) part(ex ast.Expr, math func(ex ast.Expr)) {
 }
 
 // initStmt generates the first statement of the header of a statement, if any,
-// given the rest of that statement.
-func (gn *generator) initStmt(init, rest ast.Stmt) {
+// given the rest of that statement, and the code that completes it for
+// [generator.declareTypes].
+func (gn *generator) initStmt(init, rest ast.Stmt, end string) {
 	if init != nil {
 		gn.scope = []ast.Stmt{rest}
 		gn.nodes(init)
+		gn.declareTypes(end)
 	}
 }
 
@@ -418,6 +488,9 @@ func (gn *generator) function(recv *ast.FieldList, ft *ast.FuncType, body *ast.B
 		}
 	}
 	gn.names.addFunc(ft, gn.depth)
+	if gn.scopes != nil {
+		gn.scopes.declareFunc(recv, ft, gn.depth)
+	}
 	inArray := gn.inArray
 	gn.inArray = false
 	gn.startFunc("", true) // the args of the function it is in are not those of its calls

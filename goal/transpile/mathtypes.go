@@ -158,6 +158,7 @@ func isTensorUnary(op token.Token) bool {
 // needsToTensor returns whether the given expression, where a tensor is
 // needed, is not known to be one, and needs [tensor.ToTensor].
 func (gn *generator) needsToTensor(ex ast.Expr) bool {
+	gn.logType(ex)
 	switch x := ex.(type) {
 	case *ast.Ident:
 		if gn.isConst(x.Name) {
@@ -388,6 +389,7 @@ func isNil(ex ast.Expr) bool {
 // goExpr returns whether the given expression is a Go value, and whether
 // it has any Go variable or conversion (see [generator.goType]).
 func (gn *generator) goExpr(ex ast.Expr) (isGo, hasName bool) {
+	gn.logType(ex)
 	_, g, h := gn.goType(ex)
 	return g, h
 }
