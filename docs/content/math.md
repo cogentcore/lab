@@ -24,7 +24,9 @@ fmt.Printf("tfv: %v %T\n", tfv, tfv)
 
 ## Go values and code
 
-Math mode transpiles each line into Go on its own, based only on its syntax, so it does not know whether a variable that it did not define is a tensor or a Go value. Instead, it uses functions that work for both, so that tensors and Go values can be mixed freely:
+A `##` block can have any Go code in it, including functions, types, and statements over many lines, such as calls with function literals. It can be all of the code of a program, or an entire loop that makes plots or widgets, with no need to turn math mode on and off for the lines that use it. A `#` within the block is ignored.
+
+Math mode transpiles each statement into Go on its own, based only on its syntax, so it does not know whether a variable that it did not define is a tensor or a Go value. Instead, it uses functions that work for both, so that tensors and Go values can be mixed freely:
 
 * Go numbers, bools and strings, and slices of them, can be used in math expressions with tensors: they are converted to tensors where needed (with `tensor.ToTensor`).
 * Assignments, including assignment operators like `+=`, work for variables that are either tensors or Go values.
@@ -39,6 +41,26 @@ All of Go can be used in math mode, including `for` loops, `if` and `switch` sta
 
 * In `for i := range n` and `for i, v := range x`, the index `i` is a Go `int`, while `n` and `x` can be either tensors or Go values. As in NumPy, `v` is each value of `x` (a tensor or a slice, of numbers or strings), as a scalar tensor of its type: a string, an int, or a float64 for other numbers, so that the same loop works on any values. The init and post statements of a `for i := 0; i < n; i++` loop are Go.
 * A `switch` with a tag compares Go values, so a tensor tag must be converted, as in `switch int(x)`.
+
+* The arguments of functions that are defined in the same code are converted to the types of their parameters, so that a tensor can be used for an `int` or a `string` one.
+* A variable defined as a string literal, or as a new map or slice, is that Go value.
+* A `return` value is converted to the result type of the function, if that is a basic type or a tensor.
+
+### Differences from Go
+
+The same syntax means different things for tensors and Go values in a few cases, where math mode has to choose one of them. If the other is needed, there is a way to write it:
+
+| In math mode | What it is | For the Go value |
+| ------------ | ---------- | ---------------- |
+| `x := 1` | a tensor, so that `x / 2` and `x * 0.5` work as in NumPy. It cannot be used as the `int` argument of a function in a Go package. | `var x = 1`, or `f(int(x))` |
+| `f(a * b)` | a tensor, for a function `f` in a Go package, if `a` and `b` are not known to be Go values. With one variable and constants, as in `f(a + 1)`, it has the type of `a`. | `f(float32(a * b))` |
+| `v := s[i]`, `s[1:3]` | a tensor of these elements of `s`, which can be a slice of numbers or strings. If `v` is used as only a Go value can be, as in `v.Name`, it is the Go element. | `string(s[i])` |
+| `for _, v := range x` | each `v` is a tensor, if `x` is not known to be a Go value, unless `v` is used as only a Go value can be. | `range slices.All(x)`, or `maps.All(x)` for a map (with `import "maps"`) |
+| `name := a + "_x"` | a tensor of strings, if `a` is not known to be a Go string. | `string(a + "_x")` |
+| `switch x` | an error for a tensor `x`, as the cases are Go values. | `switch int(x)` |
+| `ls`, `cd`, `mkdir` | at the start of a line, these are [[tensorfs]] commands, except if used as a variable, as in `ls := 1`. | another name |
+
+A function literal on one line, such as `func(a, b int) bool { return a < b }`, is all Go, without math: put its body on lines of its own to use math in it. For types that math mode does not know about, such as those of the fields of a `struct`, the Go compiler or interpreter reports an error where a tensor is used as another type. It is always possible to end the block for Go code, and to use `#` for the math in it.
 
 Operators on Go values that math mode knows about are Go operators, which are much faster than tensor operations. These are the index variables of `for` loops, variables declared with `var`, variables defined with `:=` as a conversion such as `int(x)` or as an expression of other such Go values, and function parameters of basic types, as well as variables defined as a number outside of math mode, as in `n := 10`. As in Go, the types must match: an `int` times a `float64` is done with tensors (and `float64(i) * x` with Go).
 

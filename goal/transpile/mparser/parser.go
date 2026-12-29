@@ -588,6 +588,33 @@ func (p *parser) parseList(inRhs bool) []ast.Expr {
 	return list
 }
 
+// math: an element of an index or array list: an expression, or a slice
+// (range) that starts with one, as in i:n+1.
+func (p *parser) parseArrayElem() ast.Expr {
+	x := p.parseExpr()
+	if p.tok == token.COLON {
+		return p.parseSliceExpr(x)
+	}
+	return x
+}
+
+// math: a list of elements, which can be over several lines, with or
+// without a comma after the last one.
+func (p *parser) parseArrayElems() (list []ast.Expr) {
+	list = append(list, p.parseArrayElem())
+	for p.tok == token.COMMA {
+		p.next()
+		if p.tok == token.RBRACK {
+			break
+		}
+		list = append(list, p.parseArrayElem())
+	}
+	if p.tok == token.SEMICOLON && p.lit == "\n" {
+		p.next()
+	}
+	return list
+}
+
 // math: allow full array list expressions
 func (p *parser) parseArrayList(lbrack token.Pos) *ast.IndexListExpr {
 	if p.trace {
@@ -596,7 +623,7 @@ func (p *parser) parseArrayList(lbrack token.Pos) *ast.IndexListExpr {
 	p.exprLev++
 	p.indexLev++
 	// x := p.parseRhs()
-	x := p.parseExprList()
+	x := p.parseArrayElems()
 	p.indexLev--
 	p.exprLev--
 	rbrack := p.expect(token.RBRACK)
@@ -1454,7 +1481,14 @@ func (p *parser) tryIdentOrType() ast.Expr {
 		if p.tok == token.RBRACK || p.tok == token.ELLIPSIS { // math: Go []T or [...]T type
 			return p.parseArrayType(lbrack, nil)
 		}
-		return p.parseArrayList(lbrack) // math: full array exprs
+		list := p.parseArrayList(lbrack) // math: full array exprs
+		if len(list.Indices) == 1 {
+			switch p.tok { // math: a Go array type, as [2]float32
+			case token.IDENT, token.MAP, token.STRUCT, token.INTERFACE, token.CHAN, token.FUNC:
+				return &ast.ArrayType{Lbrack: lbrack, Len: list.Indices[0], Elt: p.parseType()}
+			}
+		}
+		return list
 		//		return p.parseArrayType(lbrack, nil)
 	case token.STRUCT:
 		return p.parseStructType()
@@ -1562,11 +1596,6 @@ func (p *parser) parseOperand() ast.Expr {
 		x := &ast.BasicLit{ValuePos: p.pos, Kind: p.tok, Value: p.lit}
 		// fmt.Println("operand lit:", p.lit)
 		p.next()
-		// math: a literal followed by a colon starts a slice (range) in an
-		// index or array list, but not elsewhere (as in case 1: or {1: 2}).
-		if p.tok == token.COLON && p.indexLev > 0 {
-			return p.parseSliceExpr(x)
-		}
 		return x
 
 	case token.LPAREN:
@@ -2481,6 +2510,9 @@ func (p *parser) parseSelectStmt() *ast.SelectStmt {
 	var list []ast.Stmt
 	for p.tok == token.CASE || p.tok == token.DEFAULT {
 		list = append(list, p.parseCommClause())
+	}
+	if p.tok == token.EOF { // math: allow start only
+		return &ast.SelectStmt{Select: pos, Body: &ast.BlockStmt{Lbrace: lbrace}}
 	}
 	rbrace := p.expect(token.RBRACE)
 	p.expectSemi()

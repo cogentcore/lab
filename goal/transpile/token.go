@@ -27,6 +27,10 @@ type Token struct {
 	// this is only set for the original parse,
 	// not for transpiled additions.
 	Pos token.Pos
+
+	// added is whether the token is one that math mode adds, whose Pos
+	// is that of the source token that it is added at.
+	added bool
 }
 
 // TokensFromString converts the string into tokens

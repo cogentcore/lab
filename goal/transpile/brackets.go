@@ -7,6 +7,7 @@ package transpile
 import (
 	"fmt"
 	"go/token"
+	"strings"
 )
 
 // bracketPairs maps each closing bracket to its opening one.
@@ -42,7 +43,7 @@ func (st *State) checkClosers(src string, line int, paren, brace, brack int) boo
 		}
 		depths[open]--
 		if depths[open] < 0 {
-			st.AddError(&Error{Line: line, Col: int(t.Pos), Src: src, Msg: fmt.Sprintf("%s without a matching %s", t.Tok, open)})
+			st.AddError(newSourceError(line, int(t.Pos), src, fmt.Sprintf("%s without a matching %s", t.Tok, open)))
 			st.ParenDepth, st.BraceDepth, st.BrackDepth = 0, 0, 0
 			return true
 		}
@@ -76,7 +77,14 @@ func (st *State) UnclosedError() error {
 		scan(ch)
 	}
 	scan(st.SourceLines)
+	for _, ln := range st.mathLines {
+		scan([]SourceLine{{Src: ln}})
+	}
 	if len(stack) == 0 {
+		if n := len(st.mathLines); n > 0 { // ends in an operator
+			src := strings.TrimRight(st.mathLines[n-1], " \t")
+			return &Error{Line: line, Col: max(len(src), 1), Src: src, Msg: "the code ends in the middle of a statement"}
+		}
 		return nil
 	}
 	ob := stack[len(stack)-1]

@@ -532,6 +532,92 @@ func TestMathGoFuncs(t *testing.T) {
 	}
 }
 
+// tutorialBlock is Go code that makes plots, all in math mode, with a nested
+// # expression, as in the compression tutorial of the docs.
+const tutorialBlock = `##
+for i := range x {
+	v := U[:, i]
+	fig2 := plot.New()
+	pw := plotcore.NewPlot(fr).SetPlot(fig2)
+	pw.Styler(func(s *styles.Style) {
+		s.Min.Y.Dp(80)
+	})
+	plot.Styler(v, func(s *plot.Style) {
+		s.Plot.Axis.On = false
+		s.Range.SetMin(-0.5).SetMax(0.5)
+	})
+	plots.NewPointLine(fig2, v)
+	plots.NewLine(fig2, #zeros(len(x))#)
+}
+##`
+
+// TestMathBlock tests Go code with statements over many lines in a block of
+// math mode, with the output on the same lines as the source.
+func TestMathBlock(t *testing.T) {
+	tests := []exIn{
+		{tutorialBlock, `
+for i := range tensor.Iter(x) {
+v := tensor.Tensor(tensor.AnySlice(tensor.ToTensor(U), tensor.FullAxis, i))
+fig2 := plot.New()
+pw := plotcore.NewPlot(fr).SetPlot(fig2)
+pw.Styler(func(s *styles.Style) {
+s.Min.Y.Dp(80)
+} )
+plot.Styler(v, func(s *plot.Style) {
+tensor.SetVar( & s.Plot.Axis.On, false)
+s.Range.SetMin(-0.5).SetMax(0.5)
+} )
+plots.NewPointLine(fig2, v)
+plots.NewLine(fig2, tensor.NewFloat64(tensor.ToInts(tensor.NewIntScalar(tensor.AnyLen(x))) ...))
+}
+`},
+		{"##\na := [\n\t[1, 2], // first\n\t[3, 4],\n]\nb := f(a,\n\t3)", `
+a := tensor.Tensor(tensor.Reshape(tensor.NewIntFromValues([]int {
+1, 2,  // first
+3, 4, }  ...),
+2, 2))
+b := f(a,
+3)`},
+		{"##\nx := g(1).\n\tAdd(2).\n\tName(\"a\")", `
+x := g(1).
+Add(2).
+Name("a")`},
+		{"##\nm.L[c] = append(m.L[c], 2)", "\nm.L[c] = append(m.L[c], 2)"},
+		{"##\nm[\"a_\"+k] = v", "\ntensor.SetColumnByName(m, tensor.ConcatString(\"a_\", k), v)"},
+		{"##\nf(x.i+1, len(s)-1, 2*time.Second)", "\nf(tensor.AsTypeOf(x.i, tmath.Add(tensor.ToTensor(x.i), tensor.NewIntScalar(1)), false), tensor.AsTypeOf(0, tmath.Sub(tensor.NewIntScalar(tensor.AnyLen(s)), tensor.NewIntScalar(1)), false), 2 *time.Second)"},
+		{"##\npi := get()\ny := pi", "\npi := tensor.Tensor(tensorfs.Get())\ny := tensor.Tensor(pi)"},
+		{"##\nls := &list{}\nls.add(1)", "\nls :=  & list { }\nls.add(1)"},
+		{"##\nsum := 0.0\ny := sum(a)", "\nsum := tensor.Tensor(tensor.NewFloat64Scalar(0.0))\ny := tensor.Tensor(stats.Reduce(tensor.ToTensor(a), stats.StatSum))"},
+		{"##\nmax(a, b, 1)", "\ntmath.Max(tmath.Max(tensor.ToTensor(a), tensor.ToTensor(b)), tensor.NewIntScalar(1))"},
+		{"##\nw := lg.Child(ix[0]).(core.Widget)", "\nw := lg.Child(tensor.AnySlice(tensor.ToTensor(ix), 0)).(core.Widget)"},
+		{"##\nif err == io.EOF {\n}", "\nif tensor.AnyEqual(err, io.EOF) {\n}"},
+		{"##\ncore.Bind[int](x)\nvar p atomic.Pointer[int]", "\ncore.Bind[int](x)\nvar p atomic.Pointer[int]"},
+		{"func rep(s string, n int, t tensor.Tensor) {\n}\n##\nn := 3\nrep(\"a\", n, 2)", "rep := func(s string, n int, t tensor.Tensor) {\n}\n\nn := tensor.Tensor(tensor.NewIntScalar(3))\nrep(\"a\", tensor.ToInt(n), tensor.ToTensor(2))"},
+	}
+	for _, test := range tests {
+		st := NewState()
+		st.MathRecord = false
+		st.TranspileCode(test.i)
+		assert.Empty(t, st.Errors, test.i)
+		assert.Equal(t, test.e, st.Code(), test.i)
+	}
+}
+
+// TestMathBlockErrors tests the position of errors in statements over lines.
+func TestMathBlockErrors(t *testing.T) {
+	st := NewState()
+	st.TranspileCode("##\nx := f(1,\n\t2 + / 3)\n")
+	if assert.NotEmpty(t, st.Errors) {
+		assert.Contains(t, st.Errors[0].Error(), "3:6:")
+	}
+	st = NewState()
+	st.TranspileCode("##\nx := f(1,\n\t2,")
+	assert.Greater(t, st.TotalDepth(), 0, "more lines are needed")
+	st.TranspileCode("\t3)")
+	assert.Equal(t, 0, st.TotalDepth())
+	assert.Empty(t, st.Errors)
+}
+
 // TestBackslashLiteral tests that a backslash is the path separator with
 // [BackslashLiteral] (Windows), unless it escapes a char that the shell
 // gives a meaning.

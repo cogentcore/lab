@@ -83,8 +83,19 @@ type State struct {
 	// (see [SourceLine.Cols]).
 	lastCols []token.Pos
 
-	// curSrc is the source line being transpiled.
+	// curSrc is the source line being transpiled, or the lines of
+	// one statement.
 	curSrc string
+
+	// mathLines are the lines so far of a statement in math mode that
+	// continues on the next line, and mathDepths are the paren, brace and
+	// bracket depths before it.
+	mathLines  []string
+	mathDepths [3]int
+
+	// nextLines are the source lines after the one being transpiled,
+	// of the code given to [State.TranspileCode].
+	nextLines []string
 }
 
 // NewState returns a new transpiling state; mostly for testing
@@ -103,12 +114,16 @@ func (st *State) TranspileCode(code string) {
 	}
 	for i := 0; i < n; i++ {
 		ln := lns[i]
+		st.nextLines = lns[i+1:]
+		if st.addMathLine(ln) {
+			continue
+		}
 		// a top-level declaration is a chunk (not one in a function)
 		hasDecl := st.DeclDepth > 0 && st.declBrace == 0 && st.declParen == 0
 		// a raw string or block comment over lines is in one statement with
 		// its lines
 		nsrc := 1
-		if !st.MathMode {
+		if openBlockComment(ln) || !st.MathMode {
 			if openBlockComment(ln) {
 				for i+nsrc < n {
 					next := lns[i+nsrc]
@@ -129,11 +144,7 @@ func (st *State) TranspileCode(code string) {
 		st.lastCols = nil
 		line, paren, brace, brack := st.lineNumber(), st.ParenDepth, st.BraceDepth, st.BrackDepth
 		tl := st.TranspileLine(ln)
-		if st.ParenDepth < 0 || st.BraceDepth < 0 || st.BrackDepth < 0 {
-			if !st.checkClosers(ln, line, paren, brace, brack) {
-				st.ParenDepth, st.BraceDepth, st.BrackDepth = max(st.ParenDepth, 0), max(st.BraceDepth, 0), max(st.BrackDepth, 0)
-			}
-		}
+		st.fixDepths(ln, line, paren, brace, brack)
 		if nsrc == 1 {
 			st.AddLine(tl)
 			st.SourceLines[len(st.SourceLines)-1] = SourceLine{Src: ln, Cols: st.lastCols}
@@ -150,6 +161,18 @@ func (st *State) TranspileCode(code string) {
 		if hasDecl && st.DeclDepth == 0 { // break at decl
 			st.AddChunk()
 		}
+	}
+	st.nextLines = nil
+}
+
+// fixDepths adds an error for a closing bracket of the given source without
+// an opening one, given its line number and the depths before it.
+func (st *State) fixDepths(src string, line, paren, brace, brack int) {
+	if st.ParenDepth >= 0 && st.BraceDepth >= 0 && st.BrackDepth >= 0 {
+		return
+	}
+	if !st.checkClosers(src, line, paren, brace, brack) {
+		st.ParenDepth, st.BraceDepth, st.BrackDepth = max(st.ParenDepth, 0), max(st.BraceDepth, 0), max(st.BrackDepth, 0)
 	}
 }
 
@@ -224,9 +247,14 @@ func (st *State) GoFile(in, out, code string) ([]byte, error) {
 	return res, st.DepthError()
 }
 
-// TotalDepth returns the sum of any unresolved paren, brace, or bracket depths.
+// TotalDepth returns the sum of any unresolved paren, brace, or bracket depths,
+// and at least 1 for a statement that continues on the next line.
 func (st *State) TotalDepth() int {
-	return num.Abs(st.ParenDepth) + num.Abs(st.BraceDepth) + num.Abs(st.BrackDepth)
+	depth := num.Abs(st.ParenDepth) + num.Abs(st.BraceDepth) + num.Abs(st.BrackDepth)
+	if len(st.mathLines) > 0 {
+		return max(depth, 1)
+	}
+	return depth
 }
 
 // ResetCode resets the stack of transpiled code
@@ -235,12 +263,14 @@ func (st *State) ResetCode() {
 	st.ChunkSources = nil
 	st.Lines = nil
 	st.SourceLines = nil
+	st.mathLines = nil
 }
 
 // ResetDepth resets the current depths to 0
 func (st *State) ResetDepth() {
 	st.ParenDepth, st.BraceDepth, st.BrackDepth, st.TypeDepth, st.DeclDepth = 0, 0, 0, 0, 0
 	st.goContinues = false
+	st.mathLines = nil
 }
 
 // DepthError reports an error if any of the parsing depths are not zero,
@@ -309,6 +339,7 @@ func (st *State) AddLine(ln string) {
 // Code returns the current transpiled lines,
 // split into chunks that should be compiled separately.
 func (st *State) Code() string {
+	st.endMathLines()
 	st.AddChunk()
 	if len(st.Chunks) == 0 {
 		return ""
@@ -354,5 +385,5 @@ func (st *State) lineNumber() int {
 // addSourceError adds an [Error] at the given 1-based column of the source
 // line being transpiled.
 func (st *State) addSourceError(col int, msg string) {
-	st.AddError(&Error{Line: st.lineNumber(), Col: col, Src: st.curSrc, Msg: msg})
+	st.AddError(newSourceError(st.lineNumber(), col, st.curSrc, msg))
 }

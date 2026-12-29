@@ -5,6 +5,7 @@
 package tensor
 
 import (
+	"errors"
 	"reflect"
 	"testing"
 
@@ -171,4 +172,33 @@ func TestAnyLen(t *testing.T) {
 	assert.Equal(t, 2, AnyLen([]string{"a", "b"}))
 	assert.Equal(t, 1, AnyLen(map[string]int{"a": 1}))
 	assert.Equal(t, 3, AnyLen("abc"))
+}
+
+func TestAsTypeOf(t *testing.T) {
+	assert.Equal(t, 3, AsTypeOf(1, NewIntScalar(3), false))
+	assert.Equal(t, 2, AsTypeOf(5, NewFloat64Scalar(2.5), false), "as int division")
+	assert.Panics(t, func() { AsTypeOf(5, NewFloat64Scalar(2.5), true) })
+	assert.Equal(t, float32(2.5), AsTypeOf(float32(5), NewFloat64Scalar(2.5), true))
+	x := NewFloat64FromValues(1, 2)
+	assert.Equal(t, []float64{1, 2}, AsTypeOf(NewFloat64(2), Tensor(x), true).Values)
+	assert.Equal(t, Tensor(x), AsTypeOf(Tensor(NewInt(1)), Tensor(x), false))
+	assert.Equal(t, 2, AsTypeOf(NewSliced(x), Tensor(x), false).Len())
+	assert.Equal(t, 2, AsTypeOf(NewRows(x), Tensor(x), false).Len())
+}
+
+func TestAnyEqual(t *testing.T) {
+	err := errors.New("e")
+	assert.True(t, AnyEqual(err, err))
+	assert.False(t, AnyEqual(err, nil))
+	assert.True(t, AnyEqual(NewIntScalar(2), 2))
+	assert.False(t, AnyEqual(NewIntScalar(2), 3))
+	assert.True(t, AnyEqual("a", "a"))
+}
+
+func TestColumnByNameMap(t *testing.T) {
+	m := map[string]int{"a": 1}
+	assert.Equal(t, 1.0, ColumnByName(m, "a").Float1D(0))
+	assert.Equal(t, 0.0, ColumnByName(m, "b").Float1D(0))
+	SetColumnByName(m, "b", NewFloat64Scalar(3))
+	assert.Equal(t, 3, m["b"])
 }

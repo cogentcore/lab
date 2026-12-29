@@ -371,15 +371,18 @@
            ^
 
 ######## math-range-map
-  1 | m := map[string]int{"a": 1}
-  2 | ##
-  3 | for k, v := range m {
-  4 | 	fmt.Println(k, v)
-  5 | }
-  6 | ##
+  1 | type conf struct {
+  2 | 	m map[string]int
+  3 | }
+  4 | c := conf{map[string]int{"a": 1}}
+  5 | ##
+  6 | for k, v := range c.m {
+  7 | 	fmt.Println(k, v)
+  8 | }
+  9 | ##
 -------- error:
-3:19: panic: tensor.ToTensor: cannot convert value of type map[string]int to a tensor
-    for k, v := range m {
+6:19: panic: tensor.Iter: math mode ranges over tensors here, not values of type map[string]int: use maps.All(x)
+    for k, v := range c.m {
                       ^
 
 ######## math-go-int-float
