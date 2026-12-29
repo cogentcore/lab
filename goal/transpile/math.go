@@ -8,228 +8,15 @@ import (
 	"fmt"
 	"go/ast"
 	"go/parser"
-	"go/scanner"
 	"go/token"
 	"reflect"
 	"slices"
 	"strconv"
 	"strings"
 
-	"cogentcore.org/core/base/stack"
-	"cogentcore.org/lab/goal/transpile/mparser"
+	"cogentcore.org/lab/goal/transpile/goalparser"
 	"cogentcore.org/lab/tensor"
 )
-
-// TranspileMath does math mode transpiling. fullLine indicates code should be
-// full statement(s).
-func (st *State) TranspileMath(toks Tokens, code string, fullLine bool) Tokens {
-	if fullLine {
-		st.math.endBlocks(st.BraceDepth)
-	}
-	toks, code, comments := cleanMath(toks, code)
-	out := st.transpileMath(toks, code, fullLine, st.BraceDepth)
-	if !fullLine {
-		return out
-	}
-	return addComments(out, comments, code)
-}
-
-// transpileMath does math mode transpiling of the given tokens, which are
-// in the block of the given brace depth.
-func (st *State) transpileMath(toks Tokens, code string, fullLine bool, depth int) Tokens {
-	nt := len(toks)
-	if nt == 0 {
-		return nil
-	}
-	if fullLine {
-		switch toks[0].Tok {
-		case token.RBRACE:
-			return st.mathCloseLine(toks, code, depth)
-		case token.CASE, token.DEFAULT:
-			return st.mathCaseLine(toks, code, depth)
-		case token.IDENT: // a label on its own line
-			if nt == 2 && toks[1].Tok == token.COLON {
-				return toks
-			}
-		case token.FUNC:
-			if isFuncDecl(toks) {
-				return st.mathFuncLine(toks, depth)
-			}
-		}
-	}
-
-	str := mathSource(toks, code)
-	mp := mathParse{state: st, toks: toks, code: code, depth: depth}
-	// mp.trace = true
-
-	mods := mparser.AllErrors // | Trace
-
-	if fullLine {
-		ewords, _ := ExecWords(str)
-		if isTensorfsCommand(ewords, toks) {
-			mp.ewords = ewords
-			if err := tensorfsCommands[ewords[0]](&mp); err != nil {
-				st.addSourceError(int(toks[0].Pos), ewords[0]+": "+err.Error())
-				return nil
-			}
-			return mp.out
-		}
-
-		stmts, err := mparser.ParseLine(str, mods)
-		if err != nil {
-			if !isGoStmts(str) { // otherwise, it is Go that math mode does not parse, as a generic type
-				st.addParseError(toks, err)
-			} else if toks[0].Tok == token.VAR || (nt > 1 && toks[1].Tok == token.DEFINE) {
-				st.math.declare(toks[min(1, nt-1)].Str, depth, mathUnknown, "")
-				st.math.declare(toks[0].Str, depth, mathUnknown, "")
-			}
-			return toks
-		}
-		if len(stmts) == 0 {
-			return toks
-		}
-		mp.stmtList(stmts)
-	} else {
-		// a list of expressions, as in x, y := # a, b #
-		start := 0
-		for start < nt {
-			end := topLevelIndex(toks, start, token.COMMA)
-			if end < 0 {
-				end = nt
-			}
-			part := toks[start:end]
-			ex, err := mparser.ParseExpr(mathSource(part, code), mods)
-			if err != nil {
-				st.addParseError(part, err)
-				return toks
-			}
-			mp.expr(ex)
-			if end < nt {
-				mp.addToken(token.COMMA)
-			}
-			start = end + 1
-		}
-	}
-
-	if mp.idx != len(toks) {
-		col := int(toks[min(mp.idx, len(toks)-1)].Pos)
-		st.addSourceError(col, "math mode cannot transpile this code (it may not be supported in math mode yet)")
-	}
-
-	return mp.out
-}
-
-// addParseError adds the given error of parsing the code of the given
-// tokens in math mode, at its position in the source line.
-func (st *State) addParseError(toks Tokens, err error) {
-	col, msg := int(toks[0].Pos), err.Error()
-	if el, ok := err.(scanner.ErrorList); ok && len(el) > 0 {
-		col += el[0].Pos.Offset
-		msg = el[0].Msg
-	}
-	for _, end := range []string{", found 'EOF'", ", found newline"} {
-		if m, ok := strings.CutSuffix(msg, end); ok {
-			msg = m + " at the end of the line"
-		}
-	}
-	st.addSourceError(col, msg)
-}
-
-// mathSource returns the source code of the given tokens.
-func mathSource(toks Tokens, code string) string {
-	last := toks[len(toks)-1]
-	n := len(last.Str)
-	if n == 0 { // operators and other tokens without their text
-		n = len(last.Tok.String())
-	}
-	return code[toks[0].Pos-1 : int(last.Pos)-1+n]
-}
-
-// mathCloseLine transpiles a line of the given block depth that starts with
-// a closing brace, such as "} else if x > 0 {". The rest of it is in the
-// enclosing block.
-func (st *State) mathCloseLine(toks Tokens, code string, depth int) Tokens {
-	out := Tokens{toks[0]}
-	rest := toks[1:]
-	if len(rest) > 0 && rest[0].Tok == token.ELSE {
-		out = append(out, rest[0])
-		rest = rest[1:]
-		if len(rest) > 0 && rest[0].Tok == token.IF {
-			return append(out, st.transpileMath(rest, code, true, depth-1)...)
-		}
-	}
-	return append(out, rest...) // "{", or the end of an expression, such as ")"
-}
-
-// mathCaseLine transpiles a case or default line of a switch statement
-// whose block is at the given depth: the cases of a switch without a tag
-// are conditions (see [mathParse.cond]), and the others expressions.
-// Statements after the colon are transpiled as in the case block.
-func (st *State) mathCaseLine(toks Tokens, code string, depth int) Tokens {
-	colon := topLevelIndex(toks, 0, token.COLON)
-	if colon < 0 {
-		return toks
-	}
-	out := Tokens{toks[0]}
-	if toks[0].Tok == token.CASE {
-		tagless := st.math.taglessSwitch(depth)
-		start := 1
-		for start < colon {
-			end := topLevelIndex(toks[:colon], start, token.COMMA)
-			if end < 0 {
-				end = colon
-			}
-			out = append(out, st.mathCaseExpr(toks[start:end], code, depth, tagless)...)
-			if end < colon {
-				out = append(out, toks[end])
-			}
-			start = end + 1
-		}
-	}
-	out = append(out, toks[colon])
-	if colon+1 < len(toks) {
-		out = append(out, st.transpileMath(toks[colon+1:], code, true, depth)...)
-	}
-	return out
-}
-
-// mathCaseExpr transpiles an expression of a case, as a condition if cond.
-func (st *State) mathCaseExpr(toks Tokens, code string, depth int, cond bool) Tokens {
-	if len(toks) == 0 {
-		return nil
-	}
-	mp := mathParse{state: st, toks: toks, code: code, depth: depth}
-	ex, err := mparser.ParseExpr(mathSource(toks, code), mparser.AllErrors)
-	if err != nil {
-		return toks
-	}
-	if cond {
-		mp.cond(ex)
-	} else {
-		mp.goArg(ex)
-	}
-	return mp.out
-}
-
-// topLevelIndex returns the index of the first token of the given kind at
-// or after start that is not within parentheses, brackets or braces,
-// or -1 if there is none.
-func topLevelIndex(toks Tokens, start int, tok token.Token) int {
-	depth := 0
-	for i := start; i < len(toks); i++ {
-		switch toks[i].Tok {
-		case token.LPAREN, token.LBRACK, token.LBRACE:
-			depth++
-		case token.RPAREN, token.RBRACK, token.RBRACE:
-			depth--
-		case tok:
-			if depth == 0 {
-				return i
-			}
-		}
-	}
-	return -1
-}
 
 // funcInfo is info about the function being processed
 type funcInfo struct {
@@ -246,28 +33,9 @@ type funcInfo struct {
 	argOffset int
 }
 
-// mathParse has the parsing state, active only during a parsing pass
-// on one specific chunk of code and tokens.
-type mathParse struct {
-	state   *State
-	code    string   // code string
-	toks    Tokens   // source tokens we are parsing
-	ewords  []string // exec words
-	idx     int      // current index in source tokens -- critical to sync as we "use" source
-	out     Tokens   // output tokens we generate
-	trace   bool     // trace of parsing -- turn on to see alignment
-	inArray bool     // we are in an array
-
-	// depth is the brace depth of the block of the code.
-	depth int
-
-	// stack of function info -- top of stack reflects the current function
-	funcs stack.Stack[*funcInfo]
-}
-
 // returns the current argument for current function
-func (mp *mathParse) curArg() *tensor.Arg {
-	cfun := mp.funcs.Peek()
+func (gn *generator) curArg() *tensor.Arg {
+	cfun := gn.funcs.Peek()
 	if cfun == nil {
 		return nil
 	}
@@ -277,8 +45,8 @@ func (mp *mathParse) curArg() *tensor.Arg {
 	return nil
 }
 
-func (mp *mathParse) nextArg() {
-	cfun := mp.funcs.Peek()
+func (gn *generator) nextArg() {
+	cfun := gn.funcs.Peek()
 	if cfun == nil || len(cfun.Args) == 0 {
 		// fmt.Println("next arg no fun or no args")
 		return
@@ -294,16 +62,16 @@ func (mp *mathParse) nextArg() {
 	cfun.curArg++
 }
 
-func (mp *mathParse) curArgIsTensor() bool {
-	carg := mp.curArg()
+func (gn *generator) curArgIsTensor() bool {
+	carg := gn.curArg()
 	if carg == nil {
 		return false
 	}
 	return carg.IsTensor
 }
 
-func (mp *mathParse) curArgIsInts() bool {
-	carg := mp.curArg()
+func (gn *generator) curArgIsInts() bool {
+	carg := gn.curArg()
 	if carg == nil {
 		return false
 	}
@@ -313,20 +81,19 @@ func (mp *mathParse) curArgIsInts() bool {
 // curArgIsInt returns whether the current arg is an int, and if so,
 // whether it is the only arg of a variadic ...int parameter, which then
 // takes a slice of ints.
-func (mp *mathParse) curArgIsInt() (isInt, ints bool) {
-	carg := mp.curArg()
+func (gn *generator) curArgIsInt() (isInt, ints bool) {
+	carg := gn.curArg()
 	if carg == nil || !carg.IsInt {
 		return false, false
 	}
-	cfun := mp.funcs.Peek()
+	cfun := gn.funcs.Peek()
 	return true, carg.IsVariadic && cfun.nargs == len(cfun.Args)
 }
 
-// startFunc is called when starting a new function.
-// empty is "dummy" assign case using Inc.
-// optional noLookup indicates to not lookup type and just
-// push the name -- for internal cases to prevent arg conversions.
-func (mp *mathParse) startFunc(name string, noLookup ...bool) *funcInfo {
+// startFunc is called when starting the args of the function of the given
+// name, which converts them to the types of its params. noLookup is for a
+// function that does not convert its args. "" is a function of one tensor.
+func (gn *generator) startFunc(name string, noLookup ...bool) *funcInfo {
 	fi := &funcInfo{}
 	sname := name
 	if name == "" || name == "tensor.Tensor" {
@@ -341,345 +108,122 @@ func (mp *mathParse) startFunc(name string, noLookup ...bool) *funcInfo {
 			fi.Name = name
 		}
 	}
-	mp.funcs.Push(fi)
-	if name != "" {
-		mp.emit(token.IDENT, name)
-	}
+	gn.funcs.Push(fi)
 	return fi
 }
 
-func (mp *mathParse) endFunc() {
-	mp.funcs.Pop()
+func (gn *generator) endFunc() {
+	gn.funcs.Pop()
 }
 
-// emit adds an output token, with the position of the current source
-// token, from which the code that it is part of comes.
-func (mp *mathParse) emit(tok token.Token, str ...string) *Token {
-	t := mp.out.Add(tok, str...)
-	if n := len(mp.toks); n > 0 {
-		t.Pos = mp.toks[min(mp.idx, n-1)].Pos
-	}
-	t.added = true
-	return t
-}
-
-// emitMulti adds output tokens (not IDENT), as [mathParse.emit].
-func (mp *mathParse) emitMulti(toks ...token.Token) {
-	for _, t := range toks {
-		mp.emit(t)
-	}
-}
-
-// addToken adds output token and increments idx
-func (mp *mathParse) addToken(tok token.Token) {
-	mp.emit(tok).added = false
-	if mp.trace {
-		ctok := &Token{}
-		if mp.idx < len(mp.toks) {
-			ctok = mp.toks[mp.idx]
-		}
-		fmt.Printf("%d\ttok: %s \t replaces: %s\n", mp.idx, tok, ctok)
-	}
-	mp.idx++
-}
-
-func (mp *mathParse) addCur() {
-	if len(mp.toks) > mp.idx {
-		mp.out.AddTokens(mp.toks[mp.idx])
-		mp.idx++
-		return
-	}
-	fmt.Println("out of tokens!", mp.idx, mp.toks)
-}
-
-// astPos returns the position in the parsed source of source token i.
-func (mp *mathParse) astPos(i int) token.Pos {
-	return mp.toks[i].Pos - mp.toks[0].Pos + 1
-}
-
-// copyTo copies the source tokens before the given position to the output.
-func (mp *mathParse) copyTo(end token.Pos) {
-	for mp.idx < len(mp.toks) && mp.astPos(mp.idx) < end {
-		mp.addCur()
-	}
-}
-
-// exprPos returns the position of the given expression, including that of
-// an array literal ([1, 2]) or a slice (1:2), which are an IndexListExpr and
-// SliceExpr without the indexed expression, whose Pos method would panic.
-func exprPos(ex ast.Expr) token.Pos {
-	if il, ok := ex.(*ast.IndexListExpr); ok && il.X == nil {
-		return il.Lbrack
-	}
-	if se, ok := ex.(*ast.SliceExpr); ok && se.X == nil {
-		if se.Low != nil {
-			return exprPos(se.Low)
-		}
-		return se.Lbrack
-	}
-	return ex.Pos()
-}
-
-// copyNode copies the source tokens of the given node (and of any before
-// it that are not yet used) to the output, as plain Go code.
-func (mp *mathParse) copyNode(n ast.Node) {
-	mp.copyTo(n.End())
-}
-
-// copySemi copies a semicolon that is the current source token.
-func (mp *mathParse) copySemi() {
-	if mp.idx < len(mp.toks) && mp.toks[mp.idx].Tok == token.SEMICOLON {
-		mp.addCur()
-	}
-}
-
-func (mp *mathParse) stmtList(sts []ast.Stmt) {
-	for _, st := range sts {
-		mp.stmt(st)
-		mp.copySemi()
-	}
-}
-
-func (mp *mathParse) stmt(st ast.Stmt) {
-	if st == nil {
-		return
-	}
-	switch x := st.(type) {
-	case *ast.BadStmt:
-		fmt.Println("bad stmt!")
-
-	case *ast.DeclStmt:
-		mp.declStmt(x)
-
-	case *ast.LabeledStmt:
-		mp.addCur() // label
-		mp.addCur() // :
-		mp.stmt(x.Stmt)
-
-	case *ast.ExprStmt:
-		mp.expr(x.X)
-
-	case *ast.SendStmt:
-		mp.expr(x.Chan)
-		mp.addToken(token.ARROW)
-		mp.expr(x.Value)
-
-	case *ast.IncDecStmt:
-		mp.incDecStmt(x)
-
-	case *ast.AssignStmt:
-		switch x.Tok {
-		case token.DEFINE:
-			mp.defineStmt(x)
-		default:
-			mp.assignStmt(x)
-		}
-
-	case *ast.GoStmt:
-		mp.addToken(token.GO)
-		mp.callExpr(x.Call)
-
-	case *ast.DeferStmt:
-		mp.addToken(token.DEFER)
-		mp.callExpr(x.Call)
-
-	case *ast.ReturnStmt:
-		mp.returnStmt(x)
-
-	case *ast.BranchStmt:
-		mp.addToken(x.Tok)
-		mp.ident(x.Label)
-
-	case *ast.BlockStmt:
-		mp.block(x)
-
-	case *ast.IfStmt:
-		mp.addToken(token.IF)
-		if x.Init != nil {
-			mp.stmt(x.Init)
-			mp.addToken(token.SEMICOLON)
-		}
-		mp.cond(x.Cond)
-		mp.block(x.Body)
-		if x.Else != nil {
-			mp.addToken(token.ELSE)
-			mp.stmt(x.Else)
-		}
-
-	case *ast.ForStmt:
-		mp.forStmt(x)
-
-	case *ast.RangeStmt:
-		mp.rangeStmt(x)
-
-	case *ast.SwitchStmt:
-		mp.addToken(token.SWITCH)
-		if x.Init != nil {
-			mp.stmt(x.Init)
-			mp.copySemi()
-		}
-		if x.Tag != nil {
-			if mp.isTensorExpr(x.Tag) {
-				mp.state.addSourceError(int(mp.toks[mp.idx].Pos), "the cases of a switch are Go values, so a tensor must be converted to one, as in switch int(x)")
-			}
-			mp.anyExpr(x.Tag)
-		}
-		if x.Body.Rbrace.IsValid() {
-			mp.switchBody(x.Body, x.Tag == nil)
-			return
-		}
-		mp.state.math.addSwitch(mp.depth+1, x.Tag == nil)
-		mp.copyNode(x.Body)
-
-	case *ast.TypeSwitchStmt:
-		if as, ok := x.Assign.(*ast.AssignStmt); ok {
-			if id, ok := as.Lhs[0].(*ast.Ident); ok {
-				mp.state.math.declare(id.Name, mp.depth+1, mathUnknown, "")
-			}
-		}
-		if x.Body.Rbrace.IsValid() {
-			mp.copyTo(x.Body.Lbrace)
-			mp.caseBody(x.Body, func(cc *ast.CaseClause) {})
-			return
-		}
-		mp.copyNode(x)
-		mp.state.math.addSwitch(mp.depth+1, false)
-
-	case *ast.SelectStmt:
-		if x.Body.Rbrace.IsValid() {
-			mp.copyTo(x.Body.Lbrace)
-			mp.caseBody(x.Body, nil)
-			return
-		}
-		mp.copyNode(x)
-
-	default: // plain Go
-		mp.copyNode(x)
-	}
-}
-
-// block transpiles a block, which can be only its opening brace, at the
-// end of a line.
-func (mp *mathParse) block(b *ast.BlockStmt) {
-	if b == nil {
-		return
-	}
-	mp.addToken(token.LBRACE)
-	mp.depth++
-	mp.stmtList(b.List)
-	mp.depth--
-	if b.Rbrace.IsValid() {
-		mp.state.math.endBlocks(mp.depth)
-		mp.addToken(token.RBRACE)
-	}
-}
-
-// forStmt transpiles a for loop, whose init and post statements are plain
+// forStmt generates a for loop, whose init and post statements are plain
 // Go, so that its variables are Go values, and whose condition is a
-// condition (see [mathParse.cond]).
-func (mp *mathParse) forStmt(x *ast.ForStmt) {
-	mp.addToken(token.FOR)
+// condition (see [generator.cond]).
+func (gn *generator) forStmt(x *ast.ForStmt) {
+	gn.depth++
 	if x.Init != nil {
-		if as, ok := x.Init.(*ast.AssignStmt); ok && as.Tok == token.DEFINE {
+		as, ok := x.Init.(*ast.AssignStmt)
+		if ok && as.Tok == token.DEFINE {
 			for i, l := range as.Lhs {
 				if id, ok := l.(*ast.Ident); ok {
 					typ := ""
 					if len(as.Lhs) == len(as.Rhs) {
-						typ, _, _ = mp.goType(as.Rhs[i])
+						typ, _, _ = gn.goType(as.Rhs[i])
 					}
-					mp.state.math.declare(id.Name, mp.depth+1, mathGo, defaultType(typ))
+					gn.names.declare(id.Name, gn.depth, mathGo, defaultType(typ))
 				}
 			}
 		}
-		if as, ok := x.Init.(*ast.AssignStmt); ok && len(as.Rhs) == 1 && mp.isTensorSum(as.Rhs[0]) { // i := n - 1
-			mp.copyTo(exprPos(as.Rhs[0]))
-			mp.intExpr(as.Rhs[0])
+		if ok && len(as.Rhs) == 1 && gn.isTensorSum(as.Rhs[0]) { // i := n - 1
+			gn.copyTo(as.Rhs[0].Pos())
+			gn.intExpr(as.Rhs[0])
 		} else {
-			mp.goStmt(x.Init)
+			gn.goStmt(x.Init)
 		}
 	}
-	mp.copySemi()
 	if x.Cond != nil {
-		mp.cond(x.Cond)
+		gn.copyTo(x.Cond.Pos())
+		gn.cond(x.Cond)
 	}
-	mp.copySemi()
 	if x.Post != nil {
-		if mp.isGoStmt(x.Post) {
-			mp.goStmt(x.Post)
+		gn.copyTo(x.Post.Pos())
+		if gn.isGoStmt(x.Post) {
+			gn.goStmt(x.Post)
 		} else {
-			mp.stmt(x.Post)
+			gn.mathStmt(x.Post)
 		}
 	}
-	mp.block(x.Body)
+	gn.block(x.Body)
+	gn.endScope()
 }
 
-// rangeStmt transpiles a range loop. A range over a Go int is plain Go.
+// rangeStmt generates a range loop. A range over a Go int is plain Go.
 // Otherwise, it is over [tensor.Iter], which ranges over an int, or the
 // indexes and values of a tensor or a slice, as scalar tensors of their
 // type (string, int or float64), so that its index is a Go int and its
 // value is a tensor, whatever the type of the values, as in NumPy.
 // isTensorSum returns whether the given expression is a tensor variable, or
 // has one in its operators.
-func (mp *mathParse) isTensorSum(ex ast.Expr) bool {
+func (gn *generator) isTensorSum(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.ParenExpr:
-		return mp.isTensorSum(x.X)
+		return gn.isTensorSum(x.X)
 	case *ast.BinaryExpr:
-		return mp.isTensorSum(x.X) || mp.isTensorSum(x.Y)
+		return gn.isTensorSum(x.X) || gn.isTensorSum(x.Y)
 	case *ast.Ident:
-		return mp.state.math.isTensor(x.Name)
+		return gn.names.isTensor(x.Name)
 	}
 	return false
 }
 
-func (mp *mathParse) rangeStmt(x *ast.RangeStmt) {
-	mp.addToken(token.FOR)
-	mp.copyTo(exprPos(x.X)) // key, value, := and range
-	goRange := mp.isGoExpr(x.X)
+func (gn *generator) rangeStmt(x *ast.RangeStmt) {
+	gn.copyTo(x.X.Pos())
+	goRange := gn.isGoExpr(x.X)
 	if lit, ok := x.X.(*ast.BasicLit); ok && lit.Kind == token.INT {
 		goRange = true
 	}
-	xtyp, _, _ := mp.goType(x.X)
+	xtyp, _, _ := gn.goType(x.X)
 	if goRange {
-		mp.goExprOut(x.X)
-	} else if mp.isGoRange(x) {
+		gn.goExprOut(x.X)
+	} else if gn.isGoRange(x) {
 		goRange = true
-		if ix, ok := x.X.(*ast.IndexExpr); ok && mp.isGoIndex(ix) {
-			mp.goIndex(ix)
+		if gn.isGoIndex(x.X) {
+			gn.goIndex(x.X.(*ast.IndexExpr))
 		} else {
-			mp.anyExpr(x.X)
+			gn.anyExpr(x.X)
 		}
 	} else {
-		mp.emit(token.IDENT, "tensor.Iter")
-		mp.emit(token.LPAREN)
-		mp.anyExpr(x.X)
-		mp.emit(token.RPAREN)
+		gn.emit("tensor.Iter(")
+		gn.anyExpr(x.X)
+		gn.emit(")")
 	}
+	gn.depth++
 	if x.Tok == token.DEFINE {
 		if id, ok := x.Key.(*ast.Ident); ok {
 			typ := "int"
 			if goRange {
 				typ = keyType(xtyp)
 			}
-			mp.state.math.declare(id.Name, mp.depth+1, mathGo, typ)
+			gn.names.declare(id.Name, gn.depth, mathGo, typ)
 		}
 		if id, ok := x.Value.(*ast.Ident); ok {
 			if goRange { // of a Go slice etc
-				mp.state.math.declare(id.Name, mp.depth+1, mathGo, elemType(xtyp))
+				gn.names.declare(id.Name, gn.depth, mathGo, elemType(xtyp))
 			} else { // a scalar tensor of tensor.Iter
-				mp.state.math.declare(id.Name, mp.depth+1, mathTensor, scalarTensor)
+				gn.names.declare(id.Name, gn.depth, mathTensor, scalarTensor)
 			}
 		}
 	}
-	mp.block(x.Body)
+	gn.block(x.Body)
+	gn.endScope()
 }
 
-// declStmt transpiles a var, const or type declaration, which is plain Go.
+// declStmt generates a var, const or type declaration, which is plain Go.
 // The variables of basic types, and of untyped Go values, are Go values.
-func (mp *mathParse) declStmt(ds *ast.DeclStmt) {
+func (gn *generator) declStmt(ds *ast.DeclStmt) {
 	gd, ok := ds.Decl.(*ast.GenDecl)
 	if !ok || gd.Tok == token.TYPE || gd.Tok == token.IMPORT {
-		mp.copyNode(ds)
+		gn.copyNode(ds)
 		return
 	}
 	for _, sp := range gd.Specs {
@@ -693,18 +237,18 @@ func (mp *mathParse) declStmt(ds *ast.DeclStmt) {
 			case vs.Type != nil:
 				kind, typ = typeKind(vs.Type)
 			case i < len(vs.Values):
-				if vt, g, _ := mp.goType(vs.Values[i]); g {
+				if vt, g, _ := gn.goType(vs.Values[i]); g {
 					kind, typ = mathGo, defaultType(vt)
 				}
 			}
-			mp.state.math.declare(nm.Name, mp.depth, kind, typ)
+			gn.names.declare(nm.Name, gn.depth, kind, typ)
 		}
 		for _, v := range vs.Values {
-			mp.copyTo(exprPos(v))
-			mp.goExprOut(v)
+			gn.copyTo(v.Pos())
+			gn.goExprOut(v)
 		}
 	}
-	mp.copyNode(ds)
+	gn.copyNode(ds)
 }
 
 // basicTypes are the Go basic types, whose values math mode handles.
@@ -744,61 +288,53 @@ func typeKind(typ ast.Expr) (mathKind, string) {
 	return mathUnknown, ""
 }
 
-// funcLit transpiles a function literal. The body of one over several lines
+// funcLit generates a function literal. The body of one over several lines
 // is in math mode, with its parameters declared in it, and one on a single
 // line is plain Go, such as the function of a sort.
-func (mp *mathParse) funcLit(fl *ast.FuncLit) {
-	complete := fl.Body != nil && fl.Body.Rbrace.IsValid()
-	if complete && !strings.Contains(mp.sourceText(fl.Body.Lbrace, fl.Body.Rbrace), "\n") {
-		mp.copyNode(fl)
+func (gn *generator) funcLit(fl *ast.FuncLit) {
+	if gn.isOneLine(fl.Body) {
+		gn.copyNode(fl)
 		return
 	}
-	if fl.Body != nil {
-		mp.state.math.declareParams(fl.Type.Params, mp.depth+1)
-		mp.state.math.addFunc(fl.Type, mp.depth+1)
-	}
-	if !complete {
-		mp.copyNode(fl)
-		return
-	}
-	mp.copyTo(fl.Body.Lbrace)
-	inArray := mp.inArray
-	mp.inArray = false
-	mp.startFunc("", true) // the args of the function it is in are not those of its calls
-	mp.block(fl.Body)
-	mp.endFunc()
-	mp.inArray = inArray
+	gn.names.declareParams(fl.Type.Params, gn.depth+1)
+	gn.names.addFunc(fl.Type, gn.depth+1)
+	inArray := gn.inArray
+	gn.inArray = false
+	gn.startFunc("", true) // the args of the function it is in are not those of its calls
+	gn.block(fl.Body)
+	gn.endFunc()
+	gn.inArray = inArray
 }
 
 // isGoStmt returns whether the given statement only involves Go values:
 // an increment of a Go variable, or an assignment of Go values to them.
-func (mp *mathParse) isGoStmt(s ast.Stmt) bool {
+func (gn *generator) isGoStmt(s ast.Stmt) bool {
 	switch x := s.(type) {
 	case *ast.IncDecStmt:
 		id, ok := x.X.(*ast.Ident)
-		return ok && mp.state.math.isGo(id.Name)
+		return ok && gn.names.isGo(id.Name)
 	case *ast.AssignStmt:
 		if x.Tok == token.DEFINE {
 			return false
 		}
 		for i, l := range x.Lhs {
 			id, ok := l.(*ast.Ident)
-			if !ok || (id.Name != "_" && !mp.state.math.isGo(id.Name)) {
+			if !ok || (id.Name != "_" && !gn.names.isGo(id.Name)) {
 				return false
 			}
 			if len(x.Lhs) != len(x.Rhs) {
 				continue
 			}
-			rt, g, _ := mp.goType(x.Rhs[i])
+			rt, g, _ := gn.goType(x.Rhs[i])
 			if !g {
 				return false
 			}
-			if _, ok := commonType(mp.state.math.lookup(id.Name).typ, rt); !ok && id.Name != "_" {
+			if _, ok := commonType(gn.names.lookup(id.Name).typ, rt); !ok && id.Name != "_" {
 				return false
 			}
 		}
 		for _, r := range x.Rhs {
-			if g, _ := mp.goExpr(r); !g {
+			if g, _ := gn.goExpr(r); !g {
 				return false
 			}
 		}
@@ -807,230 +343,213 @@ func (mp *mathParse) isGoStmt(s ast.Stmt) bool {
 	return false
 }
 
-// goStmt transpiles a statement as plain Go, in which only the
-// conversions are transpiled (see [mathParse.goExprOut]).
-func (mp *mathParse) goStmt(s ast.Stmt) {
+// goStmt generates a statement as plain Go, in which only the
+// conversions are transpiled (see [generator.goExprOut]).
+func (gn *generator) goStmt(s ast.Stmt) {
 	if as, ok := s.(*ast.AssignStmt); ok {
 		if as.Tok == token.ASSIGN {
 			for _, l := range as.Lhs {
-				if ix, ok := l.(*ast.IndexExpr); ok && mp.isGoIndex(ix) { // its index can be a tensor
-					mp.copyTo(exprPos(l))
-					mp.goIndex(ix)
+				if gn.isGoIndex(l) { // its index can be a tensor
+					gn.copyTo(l.Pos())
+					gn.goIndex(l.(*ast.IndexExpr))
 				}
 			}
 		}
 		for _, r := range as.Rhs {
-			mp.copyTo(exprPos(r))
-			if fl, ok := r.(*ast.FuncLit); ok {
-				mp.funcLit(fl)
-			} else {
-				mp.goExprOut(r)
-			}
+			gn.copyTo(r.Pos())
+			gn.goExprOut(r)
 		}
 	}
-	mp.copyNode(s)
+	gn.copyNode(s)
 }
 
-func (mp *mathParse) incDecStmt(x *ast.IncDecStmt) {
+func (gn *generator) incDecStmt(x *ast.IncDecStmt) {
 	fn := "Inc"
 	if x.Tok == token.DEC {
 		fn = "Dec"
 	}
-	if _, isIdent := x.X.(*ast.Ident); !isIdent && mp.isGoExpr(x.X) { // an element or field of a Go value
-		mp.copyNode(x)
+	if _, isIdent := x.X.(*ast.Ident); !isIdent && gn.isGoExpr(x.X) { // an element or field of a Go value
+		gn.copyNode(x)
 		return
 	}
 	switch lx := x.X.(type) {
 	case *ast.Ident:
-		switch mp.state.math.kind(lx.Name) {
+		switch gn.names.kind(lx.Name) {
 		case mathGo:
-			mp.copyNode(x)
+			gn.copyNode(x)
 			return
 		case mathUnknown:
-			mp.varAssign(x.X, x.Tok, nil)
+			gn.varAssign(x.X, x.Tok, x.TokPos, nil)
 			return
 		}
 	case *ast.SelectorExpr, *ast.StarExpr:
-		mp.varAssign(x.X, x.Tok, nil)
+		gn.varAssign(x.X, x.Tok, x.TokPos, nil)
 		return
 	}
-	mp.startFunc("tmath." + fn)
-	mp.emit(token.LPAREN)
-	mp.expr(x.X)
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+	gn.startCall("tmath." + fn)
+	gn.expr(x.X)
+	gn.emit(")")
+	gn.skipTo(x.End())
+	gn.endFunc()
 }
 
-func (mp *mathParse) expr(ex ast.Expr) {
-	if ex == nil {
+func (gn *generator) expr(ex ast.Expr) {
+	if gn.curArgIsTensor() && gn.needsToTensor(ex) {
+		gn.toTensor(ex)
 		return
 	}
-	if mp.curArgIsTensor() && mp.needsToTensor(ex) {
-		mp.toTensor(ex)
-		return
-	}
-	if isInt, ints := mp.curArgIsInt(); isInt && mp.needsInts(ex) {
+	if isInt, ints := gn.curArgIsInt(); isInt && gn.needsInts(ex) {
 		if ints {
-			mp.emit(token.IDENT, "tensor.ToInts")
+			gn.emit("tensor.ToInts(")
 		} else {
-			mp.emit(token.IDENT, "tensor.ToInt")
+			gn.emit("tensor.ToInt(")
 		}
-		mp.emit(token.LPAREN)
-		mp.anyExpr(ex)
-		mp.emit(token.RPAREN)
+		gn.anyExpr(ex)
+		gn.emit(")")
 		if ints {
-			mp.emit(token.ELLIPSIS)
+			gn.emit("...")
 		}
 		return
 	}
-	if mp.isGoExpr(ex) {
-		mp.goExprOut(ex)
+	if gn.isGoExpr(ex) {
+		gn.goExprOut(ex)
 		return
 	}
 	switch x := ex.(type) {
-	case *ast.BadExpr:
-		fmt.Println("bad expr!")
-
 	case *ast.Ident:
-		mp.ident(x)
+		gn.ident(x)
 
 	case *ast.UnaryExpr:
-		mp.unaryExpr(x)
+		gn.unaryExpr(x)
 
 	case *ast.Ellipsis:
-		cfun := mp.funcs.Peek()
+		cfun := gn.funcs.Peek()
 		if cfun != nil && cfun.Name == "tensor.AnySlice" {
-			mp.emit(token.IDENT, "tensor.Ellipsis")
-			mp.idx++
+			gn.emit("tensor.Ellipsis")
+			gn.skipTo(x.End())
 		} else {
-			mp.addToken(token.ELLIPSIS)
+			gn.copyNode(x)
 		}
 
 	case *ast.StarExpr:
-		mp.addToken(token.MUL)
-		mp.expr(x.X)
+		gn.copyTo(x.X.Pos())
+		gn.expr(x.X)
 
 	case *ast.BinaryExpr:
-		mp.binaryExpr(x)
+		gn.binaryExpr(x)
 
 	case *ast.BasicLit:
-		mp.basicLit(x)
+		gn.basicLit(x)
 
 	case *ast.FuncLit:
-		mp.funcLit(x)
+		gn.funcLit(x)
 
 	case *ast.ParenExpr:
-		mp.addToken(token.LPAREN)
-		mp.expr(x.X)
-		mp.addToken(token.RPAREN)
+		gn.copyTo(x.X.Pos())
+		gn.expr(x.X)
+		gn.copyNode(x)
 
 	case *ast.SelectorExpr:
-		mp.selectorExpr(x)
+		gn.selectorExpr(x)
 
-	case *ast.IndexExpr:
-		mp.indexExpr(x)
+	case *ast.IndexExpr, *ast.IndexListExpr:
+		gn.indexExpr(x)
 
-	case *ast.IndexListExpr:
-		if x.X == nil { // array literal
-			mp.arrayLiteral(x)
-		} else {
-			mp.indexListExpr(x)
-		}
+	case *goalparser.ArrayLit:
+		gn.arrayLiteral(x)
 
-	case *ast.SliceExpr:
-		mp.sliceExpr(x)
+	case *goalparser.RangeExpr:
+		gn.rangeExpr(x)
 
 	case *ast.CallExpr:
-		mp.callExpr(x)
+		gn.callExpr(x)
 
 	case *ast.CompositeLit:
-		mp.compositeLit(x)
+		gn.compositeLit(x)
 
 	case *ast.TypeAssertExpr:
-		if ix, ok := x.X.(*ast.IndexExpr); ok && mp.isGoIndex(ix) { // not an element of a tensor
-			mp.goIndex(ix)
+		if gn.isGoIndex(x.X) { // not an element of a tensor
+			gn.goIndex(x.X.(*ast.IndexExpr))
 		} else {
-			mp.anyExpr(x.X)
+			gn.anyExpr(x.X)
 		}
-		mp.copyNode(x)
+		gn.copyNode(x)
 
 	default: // types: plain Go
-		mp.copyNode(x)
+		gn.copyNode(x)
 	}
 }
 
-// anyExpr transpiles an expression in a position that takes any value,
+// anyExpr generates an expression in a position that takes any value,
 // such as the arg of a Go function, which does not convert it.
-func (mp *mathParse) anyExpr(ex ast.Expr) {
-	mp.startFunc("", true)
-	mp.expr(ex)
-	mp.endFunc()
+func (gn *generator) anyExpr(ex ast.Expr) {
+	gn.startFunc("", true)
+	gn.expr(ex)
+	gn.endFunc()
 }
 
-// toTensor transpiles an expression that is not known to be a tensor
+// toTensor generates an expression that is not known to be a tensor
 // where a tensor is needed, converting it with [tensor.ToTensor].
-func (mp *mathParse) toTensor(ex ast.Expr) {
-	mp.emit(token.IDENT, "tensor.ToTensor")
-	mp.emit(token.LPAREN)
-	mp.anyExpr(ex)
-	mp.emit(token.RPAREN)
+func (gn *generator) toTensor(ex ast.Expr) {
+	gn.emit("tensor.ToTensor(")
+	gn.anyExpr(ex)
+	gn.emit(")")
 }
 
-// cond transpiles a condition, of an if, for or a case of a switch without
+// cond generates a condition, of an if, for or a case of a switch without
 // a tag: a Go condition as such, and others with [tensor.ToBool],
 // which works for tensors and Go values. The && || and ! operators are
 // those of Go, so that the second condition is only evaluated if it is
 // needed, as in x != nil && x.max() > 0.
-func (mp *mathParse) cond(ex ast.Expr) {
-	if g, _ := mp.goExpr(ex); g {
-		mp.goExprOut(ex)
+func (gn *generator) cond(ex ast.Expr) {
+	if g, _ := gn.goExpr(ex); g {
+		gn.goExprOut(ex)
 		return
 	}
 	switch x := ex.(type) {
 	case *ast.BinaryExpr:
 		if x.Op == token.LAND || x.Op == token.LOR {
-			mp.cond(x.X)
-			mp.addToken(x.Op)
-			mp.cond(x.Y)
+			gn.cond(x.X)
+			gn.copyTo(x.Y.Pos())
+			gn.cond(x.Y)
+			return
+		}
+		if (x.Op == token.EQL || x.Op == token.NEQ) && gn.canBeAny(x.X) && gn.canBeAny(x.Y) {
+			// any Go values can be compared, as in err == io.EOF
+			fun := "tensor.AnyEqual("
+			if x.Op == token.NEQ {
+				fun = "!" + fun
+			}
+			gn.emitAt(fun, x.OpPos)
+			gn.anyExpr(x.X)
+			gn.next(x.Y)
+			gn.anyExpr(x.Y)
+			gn.emit(")")
 			return
 		}
 	case *ast.ParenExpr:
-		mp.addToken(token.LPAREN)
-		mp.cond(x.X)
-		mp.addToken(token.RPAREN)
+		gn.copyTo(x.X.Pos())
+		gn.cond(x.X)
+		gn.copyNode(x)
 		return
 	case *ast.UnaryExpr:
 		if x.Op == token.NOT {
-			mp.addToken(token.NOT)
-			mp.cond(x.X)
+			gn.copyTo(x.X.Pos())
+			gn.cond(x.X)
 			return
 		}
 	}
-	if x, ok := ex.(*ast.BinaryExpr); ok && (x.Op == token.EQL || x.Op == token.NEQ) && mp.canBeAny(x.X) && mp.canBeAny(x.Y) {
-		// any Go values can be compared, as in err == io.EOF
-		if x.Op == token.NEQ {
-			mp.emit(token.NOT)
-		}
-		mp.emit(token.IDENT, "tensor.AnyEqual")
-		mp.emit(token.LPAREN)
-		mp.anyExpr(x.X)
-		mp.addToken(token.COMMA) // replaces the operator
-		mp.anyExpr(x.Y)
-		mp.emit(token.RPAREN)
-		return
-	}
-	mp.emit(token.IDENT, "tensor.ToBool")
-	mp.emit(token.LPAREN)
-	mp.anyExpr(ex)
-	mp.emit(token.RPAREN)
+	gn.emit("tensor.ToBool(")
+	gn.anyExpr(ex)
+	gn.emit(")")
 }
 
 // canBeAny returns whether the given expression can be any Go value: a
 // variable, field or call that math mode does not know.
-func (mp *mathParse) canBeAny(ex ast.Expr) bool {
+func (gn *generator) canBeAny(ex ast.Expr) bool {
 	switch x := ast.Unparen(ex).(type) {
 	case *ast.Ident, *ast.SelectorExpr, *ast.CallExpr, *ast.StarExpr, *ast.TypeAssertExpr, *ast.CompositeLit:
-		return mp.needsToTensor(x)
+		return gn.needsToTensor(x)
 	case *ast.UnaryExpr:
 		return x.Op == token.AND
 	}
@@ -1040,21 +559,20 @@ func (mp *mathParse) canBeAny(ex ast.Expr) bool {
 // isTensorExpr returns whether the given expression is known to be a
 // tensor: a tensor variable, an index of math mode, a call of a tensor
 // function, or an operator of math mode.
-func (mp *mathParse) isTensorExpr(ex ast.Expr) bool {
+func (gn *generator) isTensorExpr(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.Ident:
-		return mp.state.math.isTensor(x.Name)
+		return gn.names.isTensor(x.Name)
 	case *ast.ParenExpr:
-		return mp.isTensorExpr(x.X)
-	case *ast.IndexExpr:
-		_, isList := x.Index.(*ast.IndexListExpr)
-		return isList && !mp.isGoExpr(x)
+		return gn.isTensorExpr(x.X)
+	case *ast.IndexExpr, *ast.IndexListExpr:
+		return !gn.isGoExpr(ex)
 	case *ast.CallExpr:
-		return mp.callIsTensor(x)
+		return gn.callIsTensor(x)
 	case *ast.BinaryExpr:
-		return !isBitOp(x.Op) && !mp.isGoExpr(ex)
+		return !isBitOp(x.Op) && !gn.isGoExpr(ex)
 	case *ast.UnaryExpr:
-		return isTensorUnary(x.Op) && !mp.isGoExpr(ex)
+		return isTensorUnary(x.Op) && !gn.isGoExpr(ex)
 	}
 	return false
 }
@@ -1076,26 +594,26 @@ func isTensorUnary(op token.Token) bool {
 
 // needsToTensor returns whether the given expression, where a tensor is
 // needed, is not known to be one, and needs [tensor.ToTensor].
-func (mp *mathParse) needsToTensor(ex ast.Expr) bool {
+func (gn *generator) needsToTensor(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.Ident:
-		if mp.isConst(x.Name) {
+		if gn.isConst(x.Name) {
 			return false
 		}
-		return !mp.state.math.isTensor(x.Name)
+		return !gn.names.isTensor(x.Name)
 	case *ast.ParenExpr:
-		return mp.needsToTensor(x.X)
+		return gn.needsToTensor(x.X)
 	case *ast.SelectorExpr:
 		_, isProp := numpyProps[x.Sel.Name]
 		return !isProp
 	case *ast.CallExpr:
-		return !mp.callIsTensor(x) || mp.isGoExpr(ex) // as len of a Go slice
-	case *ast.IndexExpr:
-		return mp.isGoExpr(ex)
+		return !gn.callIsTensor(x) || gn.isGoExpr(ex) // as len of a Go slice
+	case *ast.IndexExpr, *ast.IndexListExpr:
+		return gn.isGoExpr(ex)
 	case *ast.BinaryExpr:
-		return isBitOp(x.Op) || mp.isGoExpr(ex)
+		return isBitOp(x.Op) || gn.isGoExpr(ex)
 	case *ast.UnaryExpr:
-		return !isTensorUnary(x.Op) || mp.isGoExpr(ex)
+		return !isTensorUnary(x.Op) || gn.isGoExpr(ex)
 	case *ast.CompositeLit, *ast.TypeAssertExpr, *ast.StarExpr:
 		return true
 	}
@@ -1104,20 +622,20 @@ func (mp *mathParse) needsToTensor(ex ast.Expr) bool {
 
 // needsInts returns whether the given expression, where an int is needed,
 // is not known to be one, and needs [tensor.ToInt] or [tensor.ToInts].
-func (mp *mathParse) needsInts(ex ast.Expr) bool {
+func (gn *generator) needsInts(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.BasicLit:
 		return false
-	case *ast.IndexListExpr:
-		return x.X != nil // not an array literal
+	case *goalparser.ArrayLit:
+		return false
 	case *ast.ParenExpr:
-		return mp.needsInts(x.X)
+		return gn.needsInts(x.X)
 	case *ast.UnaryExpr:
 		if _, ok := x.X.(*ast.BasicLit); ok {
 			return false
 		}
 	}
-	return !mp.isGoExpr(ex)
+	return !gn.isGoExpr(ex)
 }
 
 // goType returns the Go type of the given expression, and whether it is a
@@ -1126,10 +644,10 @@ func (mp *mathParse) needsInts(ex ast.Expr) bool {
 // type is "" if not known, and an untyped type for a constant, such as
 // "untyped int". An operator on values of types that Go does not allow it
 // on, such as an int and a float64, is not a Go value.
-func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
+func (gn *generator) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 	switch x := ex.(type) {
 	case *ast.Ident:
-		if n := mp.state.math.lookup(x.Name); n.kind == mathGo {
+		if n := gn.names.lookup(x.Name); n.kind == mathGo {
 			return n.typ, true, true
 		}
 		if x.Name == "true" || x.Name == "false" {
@@ -1138,27 +656,24 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 	case *ast.BasicLit:
 		return literalTypes[x.Kind], true, false
 	case *ast.ParenExpr:
-		return mp.goType(x.X)
+		return gn.goType(x.X)
 	case *ast.UnaryExpr:
 		switch x.Op {
 		case token.SUB, token.ADD, token.XOR:
-			return mp.goType(x.X)
+			return gn.goType(x.X)
 		case token.NOT:
-			_, g, h := mp.goType(x.X)
+			_, g, h := gn.goType(x.X)
 			return "bool", g, h
 		}
 	case *ast.BinaryExpr:
-		if x.Op == token.ILLEGAL { // @ matmul
-			return "", false, false
-		}
-		if _, isPow := x.Y.(*ast.StarExpr); isPow && x.Op == token.MUL {
+		if x.Op == goalparser.MatMul || x.Op == goalparser.Pow {
 			return "", false, false
 		}
 		if (x.Op == token.EQL || x.Op == token.NEQ) && (isNil(x.X) || isNil(x.Y)) {
 			return "bool", true, true // whatever the other one is
 		}
-		tx, gx, hx := mp.goType(x.X)
-		ty, gy, hy := mp.goType(x.Y)
+		tx, gx, hx := gn.goType(x.X)
+		ty, gy, hy := gn.goType(x.Y)
 		if !gx || !gy {
 			return "", false, false
 		}
@@ -1178,10 +693,10 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 		}
 		return typ, true, hx || hy
 	case *ast.SelectorExpr: // a field or method of a Go value
-		if mp.isFieldProp(x) {
+		if gn.isFieldProp(x) {
 			return "", false, false
 		}
-		if pkg, ok := x.X.(*ast.Ident); ok && !mp.state.math.isDeclared(pkg.Name) {
+		if pkg, ok := x.X.(*ast.Ident); ok && !gn.names.isDeclared(pkg.Name) {
 			switch {
 			case pkg.Name == "time": // durations, as in 2*time.Second
 				return "", true, true
@@ -1189,27 +704,18 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 				return "untyped float", true, true
 			}
 		}
-		if _, g, h := mp.goType(x.X); g && h {
+		if _, g, h := gn.goType(x.X); g && h {
 			return "", true, true
 		}
 	case *ast.IndexExpr: // an element of a Go value
-		xt, g, h := mp.goType(x.X)
+		xt, g, h := gn.goType(x.X)
 		if !g || !h {
 			return "", false, false
 		}
-		il, ok := x.Index.(*ast.IndexListExpr)
-		if !ok {
-			return "", false, false
+		if rng, ok := x.Index.(*goalparser.RangeExpr); ok {
+			return xt, gn.isGoSlice(rng), true
 		}
-		for _, ix := range il.Indices {
-			if se, ok := ix.(*ast.SliceExpr); ok {
-				return xt, len(il.Indices) == 1 && mp.isGoSlice(se), true
-			}
-			if _, g, _ := mp.goType(ix); !g {
-				return "", false, false
-			}
-		}
-		if len(il.Indices) > 1 {
+		if _, g, _ := gn.goType(x.Index); !g {
 			return "", false, false
 		}
 		return elemType(xt), true, true
@@ -1232,26 +738,26 @@ func (mp *mathParse) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
 				if len(x.Args) != 1 {
 					return "", false, false
 				}
-				_, g, h := mp.goType(x.Args[0])
+				_, g, h := gn.goType(x.Args[0])
 				return "int", g && h, true
 			}
 			if f.Name == "append" && len(x.Args) > 0 {
-				typ, g, _ := mp.goType(x.Args[0])
+				typ, g, _ := gn.goType(x.Args[0])
 				for _, a := range x.Args[1:] {
-					g = g && mp.isGoOrConst(a)
+					g = g && gn.isGoOrConst(a)
 				}
 				return typ, g, true
 			}
-			if !mp.state.math.isGo(f.Name) {
+			if !gn.names.isGo(f.Name) {
 				return "", false, false
 			}
 		default:
-			if _, g, h := mp.goType(f); !g || !h {
+			if _, g, h := gn.goType(f); !g || !h {
 				return "", false, false
 			}
 		}
 		for _, a := range x.Args {
-			if _, g, _ := mp.goType(a); !g {
+			if _, g, _ := gn.goType(a); !g {
 				return "", false, false
 			}
 		}
@@ -1269,18 +775,18 @@ func isMathConst(name string) bool {
 // isGoSlice returns whether the given slice of a Go value is one of Go, with
 // bounds that are Go values, and not one that only tensors have, with
 // a step or a negative bound.
-func (mp *mathParse) isGoSlice(se *ast.SliceExpr) bool {
-	if se.Max != nil {
+func (gn *generator) isGoSlice(x *goalparser.RangeExpr) bool {
+	if x.Step != nil {
 		return false
 	}
-	for _, b := range []ast.Expr{se.Low, se.High} {
+	for _, b := range []ast.Expr{x.Low, x.High} {
 		if b == nil {
 			continue
 		}
 		if un, ok := b.(*ast.UnaryExpr); ok && un.Op == token.SUB {
 			return false
 		}
-		if g, _ := mp.goExpr(b); !g {
+		if g, _ := gn.goExpr(b); !g {
 			return false
 		}
 	}
@@ -1297,7 +803,7 @@ var fieldProps = map[string]bool{
 
 // isFieldProp returns whether the given selector is a tensor property or
 // method of a field or element of a Go value (see [fieldProps]).
-func (mp *mathParse) isFieldProp(x *ast.SelectorExpr) bool {
+func (gn *generator) isFieldProp(x *ast.SelectorExpr) bool {
 	switch ast.Unparen(x.X).(type) {
 	case *ast.SelectorExpr, *ast.IndexExpr:
 	default:
@@ -1306,7 +812,7 @@ func (mp *mathParse) isFieldProp(x *ast.SelectorExpr) bool {
 	if _, isStat := reductions[x.Sel.Name]; !isStat && !fieldProps[x.Sel.Name] {
 		return false
 	}
-	typ, g, _ := mp.goType(x.X)
+	typ, g, _ := gn.goType(x.X)
 	return g && typ == ""
 }
 
@@ -1317,76 +823,64 @@ func isNil(ex ast.Expr) bool {
 }
 
 // goExpr returns whether the given expression is a Go value, and whether
-// it has any Go variable or conversion (see [mathParse.goType]).
-func (mp *mathParse) goExpr(ex ast.Expr) (isGo, hasName bool) {
-	_, g, h := mp.goType(ex)
+// it has any Go variable or conversion (see [generator.goType]).
+func (gn *generator) goExpr(ex ast.Expr) (isGo, hasName bool) {
+	_, g, h := gn.goType(ex)
 	return g, h
 }
 
 // isGoExpr returns whether the given expression is a Go value with at least
 // one Go variable or conversion, so that its operators are Go operators.
 // Expressions of only literals are tensors.
-func (mp *mathParse) isGoExpr(ex ast.Expr) bool {
-	g, h := mp.goExpr(ex)
+func (gn *generator) isGoExpr(ex ast.Expr) bool {
+	g, h := gn.goExpr(ex)
 	return g && h
 }
 
-// goExprOut transpiles a Go expression as such, except for conversions
-// (see [mathParse.conversion]).
-func (mp *mathParse) goExprOut(ex ast.Expr) {
+// goExprOut generates a Go expression as such, except for conversions
+// (see [generator.conversion]).
+func (gn *generator) goExprOut(ex ast.Expr) {
 	switch x := ex.(type) {
 	case *ast.ParenExpr:
-		mp.addCur()
-		mp.goExprOut(x.X)
-		mp.addCur()
+		gn.goExprsOut(x.X)
 	case *ast.UnaryExpr:
-		mp.addCur()
-		mp.goExprOut(x.X)
+		gn.goExprsOut(x.X)
 	case *ast.BinaryExpr:
-		mp.goExprOut(x.X)
-		mp.addCur()
-		mp.goExprOut(x.Y)
+		gn.goExprsOut(x.X, x.Y)
 	case *ast.CallExpr:
 		if isConversion(x) {
-			mp.conversion(x)
+			gn.conversion(x)
 			return
 		}
-		mp.goExprOut(x.Fun)
-		mp.goExprsOut(x.Args)
-		mp.copyNode(x)
+		gn.goExprsOut(x.Fun)
+		gn.goExprsOut(x.Args...)
 	case *ast.SelectorExpr:
-		mp.goExprOut(x.X)
-		mp.copyNode(x)
+		gn.goExprsOut(x.X)
 	case *ast.IndexExpr:
-		mp.goExprOut(x.X)
-		if il, ok := x.Index.(*ast.IndexListExpr); ok {
-			mp.goExprsOut(il.Indices)
-		}
-		mp.copyNode(x)
+		gn.goExprsOut(x.X, x.Index)
+	case *ast.IndexListExpr:
+		gn.goExprsOut(x.X)
+		gn.goExprsOut(x.Indices...)
 	case *ast.TypeAssertExpr:
-		mp.expr(x)
+		gn.expr(x)
 	case *ast.FuncLit:
-		mp.funcLit(x)
+		gn.funcLit(x)
 	case *ast.CompositeLit:
-		mp.compositeLit(x)
-	case *ast.SliceExpr: // in an index
-		for _, b := range []ast.Expr{x.Low, x.High} {
-			if b != nil {
-				mp.copyTo(exprPos(b))
-				mp.goExprOut(b)
-			}
-		}
-	default:
-		mp.copyNode(x)
+		gn.compositeLit(x)
+	case *goalparser.RangeExpr: // in an index
+		gn.goExprsOut(x.Low, x.High)
 	}
+	gn.copyNode(ex)
 }
 
-// goExprsOut transpiles the given Go expressions, such as the args of a
-// call, with the source between them.
-func (mp *mathParse) goExprsOut(exs []ast.Expr) {
+// goExprsOut generates the given parts of a Go expression, such as the args of
+// a call, with the source between them. Any of them can be nil.
+func (gn *generator) goExprsOut(exs ...ast.Expr) {
 	for _, ex := range exs {
-		mp.copyTo(exprPos(ex))
-		mp.goExprOut(ex)
+		if ex != nil {
+			gn.copyTo(ex.Pos())
+			gn.goExprOut(ex)
+		}
 	}
 }
 
@@ -1397,145 +891,86 @@ func isConversion(x *ast.CallExpr) bool {
 	return ok && basicTypes[id.Name] && len(x.Args) == 1
 }
 
-// conversion transpiles a conversion to a Go basic type: of a Go value as
+// conversion generates a conversion to a Go basic type: of a Go value as
 // such, and of others with the To function of [tensor] for the type,
 // such as [tensor.ToFloat64], which works for tensors and Go values.
-func (mp *mathParse) conversion(x *ast.CallExpr) {
+func (gn *generator) conversion(x *ast.CallExpr) {
 	typ := x.Fun.(*ast.Ident).Name
 	arg := x.Args[0]
-	if g, _ := mp.goExpr(arg); g {
-		mp.addCur() // type
-		mp.addCur() // (
-		mp.goExprOut(arg)
-		mp.addCur() // )
+	if g, _ := gn.goExpr(arg); g {
+		gn.goExprsOut(arg)
+		gn.copyNode(x)
 		return
 	}
-	mp.idx += 2 // type and (
-	mp.convertTo(typ, arg)
-	mp.idx++ // )
+	fun := convertFunc(typ)
+	gn.emit(fun)
+	gn.skipTo(arg.Pos())
+	gn.anyExpr(arg)
+	gn.emit(strings.Repeat(")", strings.Count(fun, "(")))
+	gn.skipTo(x.End())
 }
 
-// convertTo transpiles an expression that is not a Go value converted to
+// convertTo generates an expression that is not a Go value converted to
 // the given Go basic type, with the To function of [tensor] for the type.
-func (mp *mathParse) convertTo(typ string, arg ast.Expr) {
-	fn, wrap := "", typ
-	switch typ {
-	case "float64":
-		fn, wrap = "tensor.ToFloat64", ""
-	case "float32":
-		fn = "tensor.ToFloat64"
-	case "int":
-		fn, wrap = "tensor.ToInt", ""
-	case "bool":
-		fn, wrap = "tensor.ToBool", ""
-	case "string":
-		fn, wrap = "tensor.ToString", ""
-	default: // other ints
-		fn = "tensor.ToInt"
-	}
-	if wrap != "" {
-		mp.emit(token.IDENT, wrap)
-		mp.emit(token.LPAREN)
-	}
-	mp.emit(token.IDENT, fn)
-	mp.emit(token.LPAREN)
-	mp.anyExpr(arg)
-	mp.emit(token.RPAREN)
-	if wrap != "" {
-		mp.emit(token.RPAREN)
+func (gn *generator) convertTo(typ string, arg ast.Expr) {
+	fun := convertFunc(typ)
+	gn.emit(fun)
+	gn.anyExpr(arg)
+	gn.emit(strings.Repeat(")", strings.Count(fun, "(")))
+}
+
+func (gn *generator) exprList(ex []ast.Expr) {
+	for _, x := range ex {
+		gn.copyTo(x.Pos())
+		gn.expr(x)
 	}
 }
 
-func (mp *mathParse) exprList(ex []ast.Expr) {
-	n := len(ex)
-	if n == 0 {
-		return
+func (gn *generator) argsList(ex []ast.Expr) {
+	if cfun := gn.funcs.Peek(); cfun != nil {
+		cfun.nargs = len(ex) + cfun.argOffset
 	}
-	if n == 1 {
-		mp.expr(ex[0])
-		return
-	}
-	for i := range n {
-		mp.expr(ex[i])
-		if i < n-1 {
-			mp.addToken(token.COMMA)
+	for i, x := range ex {
+		if i > 0 {
+			gn.nextArg()
 		}
+		gn.copyTo(x.Pos())
+		gn.argExpr(x)
 	}
 }
 
-func (mp *mathParse) argsList(ex []ast.Expr) {
-	n := len(ex)
-	if cfun := mp.funcs.Peek(); cfun != nil {
-		cfun.nargs = n + cfun.argOffset
-	}
-	if n == 0 {
-		return
-	}
-	if n == 1 {
-		mp.argExpr(ex[0])
-		mp.trailingComma()
-		return
-	}
-	for i := range n {
-		// cfun := mp.funcs.Peek()
-		// if i != cfun.curArg {
-		// 	fmt.Println(cfun, "arg should be:", i, "is:", cfun.curArg)
-		// }
-		mp.argExpr(ex[i])
-		if i < n-1 {
-			mp.nextArg()
-			mp.addToken(token.COMMA)
-		}
-	}
-	mp.trailingComma()
-}
-
-// trailingComma copies a comma after the last arg or element of a list, which
-// is needed if its closing bracket is on the next line.
-func (mp *mathParse) trailingComma() {
-	if mp.idx < len(mp.toks) && mp.toks[mp.idx].Tok == token.COMMA {
-		mp.addCur()
-	}
-}
-
-// argExpr transpiles an arg of a call. The sum of a string literal and other
+// argExpr generates an arg of a call. The sum of a string literal and other
 // values, as in dir.Float64(name + "_Mean"), is a Go string for a Go
 // function, with [tensor.ConcatString], and not a string tensor, which only
 // the registered tensor functions take. [fmt.Println] and [fmt.Print] can
 // print all of the values of a tensor, so their args are not changed.
-func (mp *mathParse) argExpr(ex ast.Expr) {
-	cfun := mp.funcs.Peek()
-	if cfun == nil || cfun.Fun != nil || cfun.Name == "fmt.Println" || cfun.Name == "fmt.Print" || mp.isGoExpr(ex) {
-		mp.expr(ex)
+func (gn *generator) argExpr(ex ast.Expr) {
+	cfun := gn.funcs.Peek()
+	if cfun == nil || cfun.Fun != nil || cfun.Name == "fmt.Println" || cfun.Name == "fmt.Print" || gn.isGoExpr(ex) {
+		gn.expr(ex)
 		return
 	}
-	if mp.lenInt(ex) {
+	if gn.lenInt(ex) {
 		return
 	}
-	if mp.isBoolExpr(ex) {
-		mp.cond(ex)
+	if gn.isBoolExpr(ex) {
+		gn.cond(ex)
 		return
 	}
-	if like, hasFloat := mp.typeOfExpr(ex); like != "" {
-		mp.emit(token.IDENT, "tensor.AsTypeOf")
-		mp.emit(token.LPAREN)
-		mp.emit(token.IDENT, like)
-		mp.emit(token.COMMA)
-		mp.expr(ex)
-		mp.emit(token.COMMA)
-		mp.emit(token.IDENT, strconv.FormatBool(hasFloat))
-		mp.emit(token.RPAREN)
+	if like, hasFloat := gn.typeOfExpr(ex); like != "" {
+		gn.emit("tensor.AsTypeOf(" + like + ", ")
+		gn.expr(ex)
+		gn.emit(", " + strconv.FormatBool(hasFloat) + ")")
 		return
 	}
 	_, isSum := ex.(*ast.BinaryExpr)
-	if isStr, ok := mp.isConcat(ex); !isSum || !isStr || !ok {
-		mp.expr(ex)
+	if isStr, ok := gn.isConcat(ex); !isSum || !isStr || !ok {
+		gn.expr(ex)
 		return
 	}
-	mp.emit(token.IDENT, "tensor.ConcatString")
-	mp.emit(token.LPAREN)
-	mp.concat(ex)
-	mp.emit(token.RPAREN)
+	gn.emit("tensor.ConcatString(")
+	gn.concat(ex)
+	gn.emit(")")
 }
 
 // typeOfExpr returns the code of a value that has the type that the given
@@ -1543,7 +978,7 @@ func (mp *mathParse) argExpr(ex ast.Expr) {
 // not known to be a tensor or a Go value, with number constants, as in i + 1,
 // or an int if it has a len, and whether any of the constants are floats.
 // It returns "" otherwise.
-func (mp *mathParse) typeOfExpr(ex ast.Expr) (like string, hasFloat bool) {
+func (gn *generator) typeOfExpr(ex ast.Expr) (like string, hasFloat bool) {
 	if _, ok := ast.Unparen(ex).(*ast.BinaryExpr); !ok {
 		return "", false
 	}
@@ -1583,8 +1018,8 @@ func (mp *mathParse) typeOfExpr(ex ast.Expr) (like string, hasFloat bool) {
 				}
 				break
 			}
-			nm := mp.sourceText(x.Pos(), x.End())
-			if !mp.canBeAny(ex) || mp.isGoExpr(ex) || (like != "" && nm != like) {
+			nm := gn.text(x.Pos(), x.End())
+			if !gn.canBeAny(ex) || gn.isGoExpr(ex) || (like != "" && nm != like) {
 				ok = false
 				return
 			}
@@ -1606,26 +1041,26 @@ func (mp *mathParse) typeOfExpr(ex ast.Expr) (like string, hasFloat bool) {
 // isBoolExpr returns whether the given expression is a Go bool, as an arg of a
 // Go function: a comparison to nil, or a condition with one, or a condition
 // of values that are not known to be tensors.
-func (mp *mathParse) isBoolExpr(ex ast.Expr) bool {
+func (gn *generator) isBoolExpr(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.ParenExpr:
-		return mp.isBoolExpr(x.X)
+		return gn.isBoolExpr(x.X)
 	case *ast.UnaryExpr:
-		return x.Op == token.NOT && !mp.usesMath(x.X)
+		return x.Op == token.NOT && !gn.usesMath(x.X)
 	case *ast.BinaryExpr:
 		if x.Op == token.LAND || x.Op == token.LOR {
-			return mp.isBoolExpr(x.X) || mp.isBoolExpr(x.Y) || !mp.usesMath(x)
+			return gn.isBoolExpr(x.X) || gn.isBoolExpr(x.Y) || !gn.usesMath(x)
 		}
 		return (x.Op == token.EQL || x.Op == token.NEQ) && (isNil(x.X) || isNil(x.Y))
 	}
 	return false
 }
 
-// lenInt transpiles the len of a value as a Go int, for a position that needs
+// lenInt generates the len of a value as a Go int, for a position that needs
 // a Go value, such as an arg of a Go function, returning false if the given
 // expression is not one. In the operators of math mode, it is a tensor, so
 // that i / len(x) is not a division of ints.
-func (mp *mathParse) lenInt(ex ast.Expr) bool {
+func (gn *generator) lenInt(ex ast.Expr) bool {
 	call, ok := ex.(*ast.CallExpr)
 	if !ok || len(call.Args) != 1 {
 		return false
@@ -1633,148 +1068,69 @@ func (mp *mathParse) lenInt(ex ast.Expr) bool {
 	if id, ok := call.Fun.(*ast.Ident); !ok || id.Name != "len" {
 		return false
 	}
-	mp.idx++ // len
-	mp.emit(token.IDENT, "tensor.AnyLen")
-	mp.addToken(token.LPAREN)
-	mp.anyExpr(call.Args[0])
-	mp.addToken(token.RPAREN)
+	gn.emit("tensor.AnyLen")
+	gn.skipTo(call.Lparen)
+	gn.copyTo(call.Args[0].Pos())
+	gn.anyExpr(call.Args[0])
+	gn.copyNode(call)
 	return true
 }
 
 // isConcat returns whether the given expression is a sum with a string
 // literal, and whether its other terms can be single values: a variable that
 // is known to be a tensor cannot, except for a value of a range loop.
-func (mp *mathParse) isConcat(ex ast.Expr) (isStr, ok bool) {
+func (gn *generator) isConcat(ex ast.Expr) (isStr, ok bool) {
 	if x, is := ex.(*ast.BinaryExpr); is && x.Op == token.ADD {
-		xs, xok := mp.isConcat(x.X)
-		ys, yok := mp.isConcat(x.Y)
+		xs, xok := gn.isConcat(x.X)
+		ys, yok := gn.isConcat(x.Y)
 		return xs || ys, xok && yok
 	}
 	if lit, is := ex.(*ast.BasicLit); is {
 		return lit.Kind == token.STRING, true
 	}
 	if id, is := ex.(*ast.Ident); is {
-		if nm := mp.state.math.lookup(id.Name); nm.kind == mathTensor {
+		if nm := gn.names.lookup(id.Name); nm.kind == mathTensor {
 			return false, nm.typ == scalarTensor
 		}
 	}
-	return false, mp.needsToTensor(ex) || mp.isGoExpr(ex)
+	return false, gn.needsToTensor(ex) || gn.isGoExpr(ex)
 }
 
-// concat transpiles the terms of a sum of [mathParse.isConcat] as args.
-func (mp *mathParse) concat(ex ast.Expr) {
+// concat generates the terms of a sum of [generator.isConcat] as args.
+func (gn *generator) concat(ex ast.Expr) {
 	if x, ok := ex.(*ast.BinaryExpr); ok && x.Op == token.ADD {
-		mp.concat(x.X)
-		mp.addToken(token.COMMA) // replaces +
-		mp.concat(x.Y)
+		gn.concat(x.X)
+		gn.next(x.Y)
+		gn.concat(x.Y)
 		return
 	}
-	mp.anyExpr(ex)
+	gn.anyExpr(ex)
 }
 
-// atSource sets the position of the last output token to that of the
-// source token at the given position of the parsed code, such as that of
-// an operator for the call of its tmath function, so that the errors of
-// the call are shown there.
-func (mp *mathParse) atSource(pos token.Pos) {
-	if len(mp.out) == 0 {
-		return
-	}
-	for i := range mp.toks {
-		if mp.astPos(i) == pos {
-			mp.out[len(mp.out)-1].Pos = mp.toks[i].Pos
-			return
-		}
-	}
-}
-
-func (mp *mathParse) binaryExpr(ex *ast.BinaryExpr) {
+func (gn *generator) binaryExpr(ex *ast.BinaryExpr) {
 	if isBitOp(ex.Op) {
-		mp.anyExpr(ex.X)
-		mp.addToken(ex.Op)
-		mp.anyExpr(ex.Y)
+		gn.anyExpr(ex.X)
+		gn.copyTo(ex.Y.Pos())
+		gn.anyExpr(ex.Y)
 		return
 	}
-	if ex.Op == token.ILLEGAL { // @ = matmul
-		mp.startFunc("matrix.Mul")
-		mp.atSource(ex.OpPos)
-		mp.emit(token.LPAREN)
-		mp.atSource(ex.OpPos)
-		mp.expr(ex.X)
-		mp.emit(token.COMMA)
-		mp.idx++
-		mp.expr(ex.Y)
-		mp.emit(token.RPAREN)
-		mp.endFunc()
-		return
-	}
-
-	fn := ""
-	switch ex.Op {
-	case token.ADD:
-		fn = "Add"
-	case token.SUB:
-		fn = "Sub"
-	case token.MUL:
-		fn = "Mul"
-		if un, ok := ex.Y.(*ast.StarExpr); ok { // ** power operator
-			ex.Y = un.X
-			fn = "Pow"
-		}
-	case token.QUO:
-		fn = "Div"
-	case token.REM:
-		fn = "Mod"
-	case token.EQL:
-		fn = "Equal"
-	case token.LSS:
-		fn = "Less"
-	case token.GTR:
-		fn = "Greater"
-	case token.NEQ:
-		fn = "NotEqual"
-	case token.LEQ:
-		fn = "LessEqual"
-	case token.GEQ:
-		fn = "GreaterEqual"
-	case token.LOR:
-		fn = "Or"
-	case token.LAND:
-		fn = "And"
-	default:
-		fmt.Println("binary token:", ex.Op)
-	}
-	mp.startFunc("tmath." + fn)
-	mp.atSource(ex.OpPos)
-	mp.emit(token.LPAREN)
-	mp.atSource(ex.OpPos) // the call, at its paren
-	mp.expr(ex.X)
-	mp.emit(token.COMMA)
-	mp.idx++
-	if fn == "Pow" {
-		mp.idx++
-	}
-	mp.nextArg()
-	mp.expr(ex.Y)
-	mp.emit(token.RPAREN)
-	mp.endFunc()
+	gn.startOpCall(opFuncs[ex.Op], ex.OpPos)
+	gn.expr(ex.X)
+	gn.next(ex.Y)
+	gn.nextArg()
+	gn.expr(ex.Y)
+	gn.emit(")")
+	gn.endFunc()
 }
 
-func (mp *mathParse) unaryExpr(ex *ast.UnaryExpr) {
-	if se, ok := ex.X.(*ast.SliceExpr); ok && ex.Op == token.SUB && se.Low != nil {
-		// -2: is parsed as -(2:), whose sign is that of the start
-		mp.idx++
-		mp.sliceExpr(se, "-")
-		return
-	}
+func (gn *generator) unaryExpr(ex *ast.UnaryExpr) {
 	if lit, isbl := ex.X.(*ast.BasicLit); isbl {
-		if mp.curArgIsTensor() && (ex.Op == token.SUB || ex.Op == token.ADD) {
-			mp.idx++ // the sign goes in the literal
-			mp.tensorLit(lit, ex.Op.String())
+		if gn.curArgIsTensor() && (ex.Op == token.SUB || ex.Op == token.ADD) {
+			gn.tensorLit(lit) // with the sign in it
 			return
 		}
-		mp.addToken(ex.Op)
-		mp.expr(ex.X)
+		gn.copyTo(ex.X.Pos())
+		gn.expr(ex.X)
 		return
 	}
 	fn := ""
@@ -1784,57 +1140,52 @@ func (mp *mathParse) unaryExpr(ex *ast.UnaryExpr) {
 	case token.SUB:
 		fn = "Negate"
 	case token.ADD:
-		mp.idx++
-		mp.expr(ex.X)
+		gn.skipTo(ex.X.Pos())
+		gn.expr(ex.X)
 		return
 	default: // * goes to StarExpr, & and <- are Go
-		mp.addToken(ex.Op)
-		if ix, ok := ex.X.(*ast.IndexExpr); ok && ex.Op == token.AND && mp.isGoIndex(ix) { // the address of an element
-			mp.goIndex(ix)
+		gn.copyTo(ex.X.Pos())
+		if ex.Op == token.AND && gn.isGoIndex(ex.X) { // the address of an element
+			gn.goIndex(ex.X.(*ast.IndexExpr))
 			return
 		}
-		mp.anyExpr(ex.X)
+		gn.anyExpr(ex.X)
 		return
 	}
-	mp.startFunc("tmath." + fn)
-	mp.addToken(token.LPAREN)
-	mp.expr(ex.X)
-	mp.emit(token.RPAREN)
-	mp.endFunc()
+	gn.startCall("tmath." + fn)
+	gn.skipTo(ex.X.Pos())
+	gn.expr(ex.X)
+	gn.emit(")")
+	gn.endFunc()
 }
 
-// defineStmt transpiles a := definition. It defines Go variables if it is
+// defineStmt generates a := definition. It defines Go variables if it is
 // Go code: of several variables, of a value that only Go has, such as a
-// composite literal, or of a Go expression (see [mathParse.goExpr]).
+// composite literal, or of a Go expression (see [generator.goExpr]).
 // It defines a tensor for an expression of math mode, and otherwise a
 // variable of the type of the value, which math mode does not know, such as
-// the result of a Go function (see [mathParse.defineValue]).
-func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
-	if mp.isTensorsDefine(as) {
-		mp.exprList(as.Lhs)
-		mp.addToken(as.Tok)
-		mp.expr(as.Rhs[0])
+// the result of a Go function (see [generator.defineValue]).
+func (gn *generator) defineStmt(as *ast.AssignStmt) {
+	if gn.isTensorsDefine(as) {
+		gn.copyTo(as.Rhs[0].Pos())
+		gn.expr(as.Rhs[0])
 		for _, l := range as.Lhs {
 			if id, ok := l.(*ast.Ident); ok {
-				mp.state.math.declare(id.Name, mp.depth, mathTensor, "")
+				gn.names.declare(id.Name, gn.depth, mathTensor, "")
 			}
 		}
 		return
 	}
-	if mp.isTensorsDefineList(as) {
-		mp.defineList(as)
-		return
-	}
-	if mp.isGoDefine(as) {
-		if mp.isMultiCall(as) {
-			mp.multiCall(as)
+	if gn.isGoDefine(as) && !gn.isTensorsDefineList(as) {
+		if gn.isMultiCall(as) {
+			gn.multiCall(as)
 		} else {
 			if id, ok := as.Lhs[0].(*ast.Ident); ok {
 				if fl, isFunc := as.Rhs[0].(*ast.FuncLit); isFunc { // before its body
-					mp.state.math.declareFunc(id.Name, mp.depth, fl.Type)
+					gn.names.declareFunc(id.Name, gn.depth, fl.Type)
 				}
 			}
-			mp.goStmt(as)
+			gn.goStmt(as)
 		}
 		for i, l := range as.Lhs {
 			id, ok := l.(*ast.Ident)
@@ -1846,66 +1197,67 @@ func (mp *mathParse) defineStmt(as *ast.AssignStmt) {
 			if len(as.Lhs) == len(as.Rhs) {
 				rhs = as.Rhs[i]
 				if fl, isFunc := rhs.(*ast.FuncLit); isFunc {
-					mp.state.math.declareFunc(id.Name, mp.depth, fl.Type)
+					gn.names.declareFunc(id.Name, gn.depth, fl.Type)
 					continue
 				}
-				typ, _, _ = mp.goType(rhs)
+				typ, _, _ = gn.goType(rhs)
 			}
-			if mp.isGoValue(rhs) {
+			if gn.isGoValue(rhs) {
 				kind = mathGo
 			}
-			mp.state.math.declare(id.Name, mp.depth, kind, defaultType(typ))
+			gn.names.declare(id.Name, gn.depth, kind, defaultType(typ))
 		}
 		return
 	}
-	firstStmt := mp.idx == 0
-	mp.copyTo(as.TokPos) // not as exprs, as for a variable named pi
-	mp.addToken(as.Tok)
-	kind := mp.defineValue(as.Lhs[0], as.Rhs[0])
-	if id, ok := as.Lhs[0].(*ast.Ident); ok {
-		mp.state.math.declare(id.Name, mp.depth, kind, "")
+	isRecord := gn.state.MathRecord && gn.isFirst(as.Pos())
+	kinds := make([]mathKind, len(as.Rhs))
+	for i, r := range as.Rhs {
+		gn.copyTo(r.Pos())
+		kinds[i] = gn.defineValue(as.Lhs[i], r)
 	}
-	if firstStmt && mp.state.MathRecord {
-		nvar, ok := as.Lhs[0].(*ast.Ident)
-		if ok {
-			mp.emit(token.SEMICOLON)
-			mp.emit(token.IDENT, "tensorfs.Record("+nvar.Name+",`"+nvar.Name+"`)")
+	for i, l := range as.Lhs {
+		id, ok := l.(*ast.Ident)
+		if !ok {
+			continue
+		}
+		gn.names.declare(id.Name, gn.depth, kinds[i], "")
+		if isRecord {
+			gn.emit("; tensorfs.Record(" + id.Name + ", `" + id.Name + "`)")
 		}
 	}
 }
 
-// defineValue transpiles the value of a := definition of one variable, and
+// defineValue generates the value of a := definition of one variable, and
 // returns the kind of the variable. A value that is not known to be a tensor,
 // such as the result of a Go function, or a field, is used as such, as it can
 // be anything, including what cannot be a tensor: the variable is converted
 // where a tensor is needed.
-func (mp *mathParse) defineValue(lhs, rhs ast.Expr) mathKind {
-	if ix, ok := rhs.(*ast.IndexExpr); ok && mp.isGoIndex(ix) {
-		if id, ok := lhs.(*ast.Ident); ok && mp.usedAsGo(id.Name, false) { // an element that is not a number
-			mp.goIndex(ix)
+func (gn *generator) defineValue(lhs, rhs ast.Expr) mathKind {
+	if gn.isGoIndex(rhs) {
+		if id, ok := lhs.(*ast.Ident); ok && gn.usedAsGo(id.Name, false) { // an element that is not a number
+			gn.goIndex(rhs.(*ast.IndexExpr))
 			return mathUnknown
 		}
 	}
-	if !mp.needsToTensor(rhs) {
-		mp.startFunc("tensor.Tensor")
-		mp.emit(token.LPAREN)
-		mp.expr(rhs)
-		mp.emit(token.RPAREN)
-		mp.endFunc()
+	if !gn.needsToTensor(rhs) {
+		gn.startCall("tensor.Tensor")
+		gn.expr(rhs)
+		gn.emit(")")
+		gn.endFunc()
 		return mathTensor
 	}
-	if g, _ := mp.goExpr(rhs); g { // a constant
-		mp.toTensor(rhs)
+	if g, _ := gn.goExpr(rhs); g { // a constant
+		gn.toTensor(rhs)
 		return mathTensor
 	}
-	mp.anyExpr(rhs)
+	gn.anyExpr(rhs)
 	return mathUnknown
 }
 
 // isTensorsDefineList returns whether the given := definition defines
 // several variables, each with its own value, none of which is a Go
-// value (see [mathParse.isGoDefine]), as in m, se := get("Mean"), get("SEM").
-func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
+// value (see [generator.isGoDefine]), as in m, se := get("Mean"), get("SEM").
+func (gn *generator) isTensorsDefineList(as *ast.AssignStmt) bool {
 	if len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
 		return false
 	}
@@ -1913,41 +1265,17 @@ func (mp *mathParse) isTensorsDefineList(as *ast.AssignStmt) bool {
 		if _, ok := l.(*ast.Ident); !ok {
 			return false
 		}
-		if mp.isGoDefine(&ast.AssignStmt{Lhs: as.Lhs[i : i+1], Tok: as.Tok, Rhs: as.Rhs[i : i+1]}) {
+		if gn.isGoDefine(&ast.AssignStmt{Lhs: as.Lhs[i : i+1], Tok: as.Tok, Rhs: as.Rhs[i : i+1]}) {
 			return false
 		}
 	}
 	return true
 }
 
-// defineList transpiles a := definition of several variables, each with its
-// own value (see [mathParse.defineValue] and [mathParse.isTensorsDefineList]), recording them
-// all in tensorfs if it is the first statement and math values are recorded.
-func (mp *mathParse) defineList(as *ast.AssignStmt) {
-	firstStmt := mp.idx == 0
-	mp.copyTo(as.TokPos) // not as exprs, as for a variable named pi
-	mp.addToken(as.Tok)
-	kinds := make([]mathKind, len(as.Rhs))
-	for i, r := range as.Rhs {
-		if i > 0 {
-			mp.addToken(token.COMMA)
-		}
-		kinds[i] = mp.defineValue(as.Lhs[i], r)
-	}
-	for i, l := range as.Lhs {
-		id := l.(*ast.Ident)
-		mp.state.math.declare(id.Name, mp.depth, kinds[i], "")
-		if firstStmt && mp.state.MathRecord {
-			mp.emit(token.SEMICOLON)
-			mp.emit(token.IDENT, "tensorfs.Record("+id.Name+",`"+id.Name+"`)")
-		}
-	}
-}
-
 // isTensorsDefine returns whether the given := definition defines more
 // than one tensor variable with the values of a function call that returns
 // only tensors, as in xs, ys := meshgrid(x, y).
-func (mp *mathParse) isTensorsDefine(as *ast.AssignStmt) bool {
+func (gn *generator) isTensorsDefine(as *ast.AssignStmt) bool {
 	if len(as.Lhs) < 2 || len(as.Rhs) != 1 {
 		return false
 	}
@@ -1981,7 +1309,7 @@ func (mp *mathParse) isTensorsDefine(as *ast.AssignStmt) bool {
 }
 
 // isGoDefine returns whether the given := definition defines Go variables.
-func (mp *mathParse) isGoDefine(as *ast.AssignStmt) bool {
+func (gn *generator) isGoDefine(as *ast.AssignStmt) bool {
 	if len(as.Lhs) != 1 || len(as.Rhs) != 1 {
 		return true
 	}
@@ -1999,13 +1327,13 @@ func (mp *mathParse) isGoDefine(as *ast.AssignStmt) bool {
 			return true
 		}
 	}
-	return mp.isGoExpr(as.Rhs[0])
+	return gn.isGoExpr(as.Rhs[0])
 }
 
 // isGoValue returns whether the given expression, the value of a Go
 // definition, is a Go value: a Go expression, or a value that only Go has,
 // such as a composite literal.
-func (mp *mathParse) isGoValue(ex ast.Expr) bool {
+func (gn *generator) isGoValue(ex ast.Expr) bool {
 	switch r := ast.Unparen(ex).(type) {
 	case *ast.TypeAssertExpr:
 		return true
@@ -2018,30 +1346,30 @@ func (mp *mathParse) isGoValue(ex ast.Expr) bool {
 			return true
 		}
 	}
-	g, _ := mp.goExpr(ex)
+	g, _ := gn.goExpr(ex)
 	return g
 }
 
 // isMultiCall returns whether the given statement assigns or defines
 // several variables with the values of one call, as in x, err := f(a).
-func (mp *mathParse) isMultiCall(as *ast.AssignStmt) bool {
+func (gn *generator) isMultiCall(as *ast.AssignStmt) bool {
 	if len(as.Lhs) < 2 || len(as.Rhs) != 1 {
 		return false
 	}
 	_, ok := as.Rhs[0].(*ast.CallExpr)
-	return ok && !mp.isGoExpr(as.Rhs[0])
+	return ok && !gn.isGoExpr(as.Rhs[0])
 }
 
-// multiCall transpiles a statement of [mathParse.isMultiCall], whose
+// multiCall generates a statement of [generator.isMultiCall], whose
 // variables are those of Go, with the args of the call in math mode.
-func (mp *mathParse) multiCall(as *ast.AssignStmt) {
-	mp.copyTo(exprPos(as.Rhs[0]))
-	mp.anyExpr(as.Rhs[0])
+func (gn *generator) multiCall(as *ast.AssignStmt) {
+	gn.copyTo(as.Rhs[0].Pos())
+	gn.anyExpr(as.Rhs[0])
 }
 
 // isAssignList returns whether the given statement assigns several
 // variables or fields, each with its own value, as in a, b = b, a + 1.
-func (mp *mathParse) isAssignList(as *ast.AssignStmt) bool {
+func (gn *generator) isAssignList(as *ast.AssignStmt) bool {
 	if as.Tok != token.ASSIGN || len(as.Lhs) < 2 || len(as.Lhs) != len(as.Rhs) {
 		return false
 	}
@@ -2049,7 +1377,7 @@ func (mp *mathParse) isAssignList(as *ast.AssignStmt) bool {
 		switch l.(type) {
 		case *ast.Ident, *ast.SelectorExpr, *ast.StarExpr:
 		default:
-			if !mp.isGoExpr(l) {
+			if !gn.isGoExpr(l) {
 				return false
 			}
 		}
@@ -2057,34 +1385,31 @@ func (mp *mathParse) isAssignList(as *ast.AssignStmt) bool {
 	return true
 }
 
-// assignList transpiles a statement of [mathParse.isAssignList], as a Go
+// assignList generates a statement of [generator.isAssignList], as a Go
 // assignment, with each value converted to a tensor or the basic Go type of
 // its variable, if it is known to be one.
-func (mp *mathParse) assignList(as *ast.AssignStmt) {
-	mp.copyTo(exprPos(as.Rhs[0]))
+func (gn *generator) assignList(as *ast.AssignStmt) {
 	for i, r := range as.Rhs {
-		if i > 0 {
-			mp.addToken(token.COMMA)
-		}
+		gn.copyTo(r.Pos())
 		var nm mathName
 		if id, ok := as.Lhs[i].(*ast.Ident); ok {
-			nm = mp.state.math.lookup(id.Name)
+			nm = gn.names.lookup(id.Name)
 		}
-		switch g, _ := mp.goExpr(r); {
+		switch g, _ := gn.goExpr(r); {
 		case isNil(r):
-			mp.copyNode(r)
-		case nm.kind == mathTensor && mp.needsToTensor(r):
-			mp.toTensor(r)
+			gn.copyNode(r)
+		case nm.kind == mathTensor && gn.needsToTensor(r):
+			gn.toTensor(r)
 		case nm.kind == mathTensor:
-			mp.startFunc("")
-			mp.expr(r)
-			mp.endFunc()
+			gn.startFunc("")
+			gn.expr(r)
+			gn.endFunc()
 		case nm.kind == mathGo && !g && basicTypes[nm.typ]:
-			mp.convertTo(nm.typ, r)
+			gn.convertTo(nm.typ, r)
 		case g:
-			mp.goExprOut(r)
+			gn.goExprOut(r)
 		default:
-			mp.anyExpr(r)
+			gn.anyExpr(r)
 		}
 	}
 }
@@ -2100,96 +1425,93 @@ var assignFuncs = map[token.Token]string{
 	token.REM_ASSIGN: "ModAssign",
 }
 
-// assignStmt transpiles an assignment: of Go values as such, to a tensor
+// assignStmt generates an assignment: of Go values as such, to a tensor
 // variable or element as a tensor, and to other variables, which can be of
 // any kind, with [tensor.SetVar] or [tmath.AddAssignVar] etc.
-func (mp *mathParse) assignStmt(as *ast.AssignStmt) {
+func (gn *generator) assignStmt(as *ast.AssignStmt) {
 	fn := assignFuncs[as.Tok]
 	switch {
-	case mp.isGoStmt(as):
-	case mp.isAssignList(as):
-		mp.assignList(as)
+	case gn.isGoStmt(as):
+	case gn.isAssignList(as):
+		gn.assignList(as)
 		return
-	case mp.isMultiCall(as):
-		mp.multiCall(as)
+	case gn.isMultiCall(as):
+		gn.multiCall(as)
 		return
 	case as.Tok == token.ASSIGN && len(as.Rhs) == 1 && isNil(as.Rhs[0]):
-		mp.copyNode(as)
+		gn.copyNode(as)
 		return
 	}
-	if mp.isGoStmt(as) || len(as.Lhs) != 1 || len(as.Rhs) != 1 || fn == "" {
-		mp.goStmt(as)
+	if gn.isGoStmt(as) || len(as.Lhs) != 1 || len(as.Rhs) != 1 || fn == "" {
+		gn.goStmt(as)
 		return
 	}
-	if il, ok := as.Lhs[0].(*ast.IndexExpr); ok && as.Tok == token.ASSIGN {
-		if call, ok := as.Rhs[0].(*ast.CallExpr); ok && mp.isGoIndex(il) { // m[k] = append(m[k], v)
+	lhs, rhs := as.Lhs[0], as.Rhs[0]
+	if il, ok := lhs.(*ast.IndexExpr); ok && as.Tok == token.ASSIGN {
+		if call, ok := rhs.(*ast.CallExpr); ok && gn.isGoIndex(il) { // m[k] = append(m[k], v)
 			if id, ok := call.Fun.(*ast.Ident); ok && id.Name == "append" {
-				mp.goIndex(il)
-				mp.copyTo(exprPos(call))
-				mp.callGoFunc(call)
+				gn.goIndex(il)
+				gn.copyTo(call.Pos())
+				gn.callGoFunc(call)
 				return
 			}
 		}
-		if _, ok := columnName(il); ok || mp.isNameIndex(il) {
-			mp.columnAssign(il, as.Rhs[0])
+		if isColumn(il) || gn.isNameIndex(il) {
+			gn.columnAssign(il, rhs)
 			return
 		}
 	}
-	if _, isIdent := as.Lhs[0].(*ast.Ident); !isIdent && mp.isGoExpr(as.Lhs[0]) { // an element or field of a Go value
-		if g, _ := mp.goExpr(as.Rhs[0]); g {
-			mp.goStmt(as)
+	if _, isIdent := lhs.(*ast.Ident); !isIdent && gn.isGoExpr(lhs) { // an element or field of a Go value
+		if g, _ := gn.goExpr(rhs); g {
+			gn.goStmt(as)
 		} else {
-			mp.varAssign(as.Lhs[0], as.Tok, as.Rhs[0])
+			gn.varAssign(lhs, as.Tok, as.TokPos, rhs)
 		}
 		return
 	}
-	switch x := as.Lhs[0].(type) {
+	switch x := lhs.(type) {
 	case *ast.Ident:
 		switch {
 		case x.Name == "_":
-			mp.copyTo(as.Rhs[0].Pos())
-			mp.anyExpr(as.Rhs[0])
+			gn.copyTo(rhs.Pos())
+			gn.anyExpr(rhs)
 			return
-		case mp.state.math.isTensor(x.Name):
+		case gn.names.isTensor(x.Name):
 			if as.Tok == token.ASSIGN {
-				mp.copyTo(as.Rhs[0].Pos())
-				mp.startFunc("")
-				mp.exprList(as.Rhs)
-				mp.endFunc()
+				gn.copyTo(rhs.Pos())
+				gn.startFunc("")
+				gn.expr(rhs)
+				gn.endFunc()
 				return
 			}
 		default:
-			mp.varAssign(x, as.Tok, as.Rhs[0])
+			gn.varAssign(x, as.Tok, as.TokPos, rhs)
 			return
 		}
 	case *ast.SelectorExpr, *ast.StarExpr:
-		mp.varAssign(x, as.Tok, as.Rhs[0])
+		gn.varAssign(x, as.Tok, as.TokPos, rhs)
 		return
 	}
-	mp.startFunc("tmath." + fn)
-	mp.atSource(as.TokPos)
-	mp.emit(token.LPAREN)
-	mp.atSource(as.TokPos) // the call, at its paren
-	mp.exprList(as.Lhs)
-	mp.emit(token.COMMA)
-	mp.idx++
-	mp.nextArg()
-	mp.exprList(as.Rhs)
-	mp.emit(token.RPAREN)
-	mp.endFunc()
+	gn.startOpCall("tmath."+fn, as.TokPos)
+	gn.expr(lhs)
+	gn.next(rhs)
+	gn.nextArg()
+	gn.expr(rhs)
+	gn.emit(")")
+	gn.endFunc()
 }
 
-// varAssign transpiles an assignment of the given operator (or ++ / --
+// varAssign generates an assignment of the given operator (or ++ / --
 // for a nil rhs) to a variable that can be either a tensor or a Go value,
 // with [tensor.SetVar] or [tmath.AddAssignVar] etc.
-func (mp *mathParse) varAssign(lhs ast.Expr, op token.Token, rhs ast.Expr) {
+func (gn *generator) varAssign(lhs ast.Expr, op token.Token, opPos token.Pos, rhs ast.Expr) {
 	if ix, ok := lhs.(*ast.IndexExpr); ok && op == token.ASSIGN && rhs != nil {
-		if typ, _, _ := mp.goType(ix.X); strings.HasPrefix(typ, "map[") { // which has no pointers to elements
-			mp.copyTo(exprPos(rhs))
+		if typ, _, _ := gn.goType(ix.X); strings.HasPrefix(typ, "map[") { // which has no pointers to elements
+			gn.copyTo(rhs.Pos())
 			if el := elemType(typ); basicTypes[el] {
-				mp.convertTo(el, rhs)
+				gn.convertTo(el, rhs)
 			} else {
-				mp.anyExpr(rhs)
+				gn.anyExpr(rhs)
 			}
 			return
 		}
@@ -2204,50 +1526,44 @@ func (mp *mathParse) varAssign(lhs ast.Expr, op token.Token, rhs ast.Expr) {
 	default:
 		fn = "tmath." + assignFuncs[op] + "Var"
 	}
-	mp.emit(token.IDENT, fn)
-	mp.emit(token.LPAREN)
-	mp.emit(token.AND)
-	mp.copyNode(lhs)
-	mp.emit(token.COMMA)
-	mp.idx++ // the operator
+	gn.emit(fn + "(&")
+	gn.copyNode(lhs)
 	if rhs == nil {
-		mp.emit(token.INT, "1").Pos = mp.toks[mp.idx-1].Pos
+		gn.emitAt(", 1", opPos)
+		gn.skipTo(opPos + 2)
 	} else {
-		mp.anyExpr(rhs)
+		gn.next(rhs)
+		gn.anyExpr(rhs)
 	}
-	mp.emit(token.RPAREN)
+	gn.emit(")")
 }
 
-func (mp *mathParse) basicLit(lit *ast.BasicLit) {
-	if mp.curArgIsTensor() {
-		mp.tensorLit(lit, "")
+func (gn *generator) basicLit(lit *ast.BasicLit) {
+	if gn.curArgIsTensor() {
+		gn.tensorLit(lit)
 		return
 	}
-	mp.emit(lit.Kind, lit.Value)
-	if mp.trace {
-		fmt.Printf("%d\ttok: %s literal\n", mp.idx, lit.Value)
-	}
-	mp.idx++
+	gn.copyNode(lit)
 }
 
-// tensorLit transpiles a literal as a scalar tensor, with the given sign.
-func (mp *mathParse) tensorLit(lit *ast.BasicLit, sign string) {
+// tensorLit generates a literal as a scalar tensor, with the sign that is
+// before it, if any.
+func (gn *generator) tensorLit(lit *ast.BasicLit) {
+	fun := ""
 	switch lit.Kind {
-	case token.INT:
-		mp.emit(token.IDENT, "tensor.NewIntScalar("+sign+lit.Value+")")
-		mp.idx++
+	case token.INT, token.CHAR:
+		fun = "tensor.NewIntScalar("
 	case token.FLOAT:
-		mp.emit(token.IDENT, "tensor.NewFloat64Scalar("+sign+lit.Value+")")
-		mp.idx++
-	case token.CHAR:
-		mp.emit(token.IDENT, "tensor.NewIntScalar("+sign+lit.Value+")")
-		mp.idx++
+		fun = "tensor.NewFloat64Scalar("
 	case token.STRING:
-		mp.emit(token.IDENT, "tensor.NewStringScalar("+lit.Value+")")
-		mp.idx++
+		fun = "tensor.NewStringScalar("
 	default:
-		mp.addCur()
+		gn.copyNode(lit)
+		return
 	}
+	gn.emit(fun)
+	gn.copyNode(lit)
+	gn.emit(")")
 }
 
 // funWrap is a function wrapper for simple numpy property / functions
@@ -2266,7 +1582,7 @@ var numpyProps = map[string]funWrap{
 }
 
 // tensorFunc outputs the wrapping function and whether it needs ellipsis
-func (fw *funWrap) wrapFunc(mp *mathParse) bool {
+func (fw *funWrap) wrapFunc(gn *generator) bool {
 	ellip := false
 	var wrapFun string
 	switch fw.wrap {
@@ -2288,275 +1604,156 @@ func (fw *funWrap) wrapFunc(mp *mathParse) bool {
 	default:
 		wrapFun = fw.wrap
 	}
-	mp.startFunc(wrapFun, true) // don't lookup -- don't auto-convert args
-	mp.emit(token.LPAREN)
+	gn.startFunc(wrapFun, true) // don't lookup -- don't auto-convert args
+	gn.emit(wrapFun + "(")
 	return ellip
 }
 
-// propExpr transpiles the expression that a property of [numpyProps] is of,
+// propExpr generates the expression that a property of [numpyProps] is of,
 // which must be a tensor.
-func (mp *mathParse) propExpr(ex ast.Expr) {
-	if mp.needsToTensor(ex) {
-		mp.toTensor(ex)
+func (gn *generator) propExpr(ex ast.Expr) {
+	if gn.needsToTensor(ex) {
+		gn.toTensor(ex)
 		return
 	}
-	mp.expr(ex)
+	gn.expr(ex)
 }
 
-func (mp *mathParse) selectorExpr(ex *ast.SelectorExpr) {
+func (gn *generator) selectorExpr(ex *ast.SelectorExpr) {
 	fw, ok := numpyProps[ex.Sel.Name]
 	if !ok {
-		if mp.isGoElement(ex.X, ex.Sel.Name) {
-			mp.goIndex(ex.X.(*ast.IndexExpr))
+		if gn.isGoElement(ex.X, ex.Sel.Name) {
+			gn.goIndex(ex.X.(*ast.IndexExpr))
 		} else {
-			mp.anyExpr(ex.X)
+			gn.anyExpr(ex.X)
 		}
-		mp.addToken(token.PERIOD)
-		mp.emit(token.IDENT, ex.Sel.Name)
-		mp.idx++
+		gn.copyNode(ex)
 		return
 	}
-	ellip := fw.wrapFunc(mp)
-	mp.propExpr(ex.X)
+	ellip := fw.wrapFunc(gn)
+	gn.propExpr(ex.X)
 	if fw.fun != "" {
-		mp.addToken(token.PERIOD)
-		mp.emit(token.IDENT, fw.fun)
-		mp.idx++
-	} else {
-		mp.idx += 2
+		gn.emitAt("."+fw.fun, ex.Sel.Pos())
 	}
 	if ellip {
-		mp.emit(token.ELLIPSIS)
+		gn.emit("...")
 	}
-	mp.emit(token.RPAREN)
-	mp.endFunc()
+	gn.emit(")")
+	gn.skipTo(ex.End())
+	gn.endFunc()
 }
 
-func (mp *mathParse) indexListExpr(il *ast.IndexListExpr) {
-	// fmt.Println("slice expr", se)
-}
-
-func (mp *mathParse) indexExpr(il *ast.IndexExpr) {
-	if _, ok := il.Index.(*ast.IndexListExpr); ok {
-		if _, ok := columnName(il); ok {
-			mp.columnExpr(il)
-			return
-		}
-		mp.basicSlicingExpr(il)
+// indexExpr generates an index expression: of a column by name, such as
+// dt["mass"], with [tensor.ColumnByName], and otherwise with
+// [tensor.AnySlice].
+func (gn *generator) indexExpr(ex ast.Expr) {
+	x, _, indexes, _, _ := goalparser.Index(ex)
+	if isColumn(ex) {
+		gn.emit("tensor.ColumnByName(")
+		gn.anyExpr(x)
+		gn.next(indexes[0])
+		gn.copyNode(indexes[0])
+	} else {
+		gn.startCall("tensor.AnySlice")
+		gn.expr(x)
+		gn.next(indexes[0])
+		gn.nextArg()
+		gn.exprList(indexes)
+		gn.endFunc()
 	}
-}
-
-// columnName returns the name of the column of an index by name, such as
-// dt["mass"]: a single string literal index.
-func columnName(il *ast.IndexExpr) (*ast.BasicLit, bool) {
-	iil, ok := il.Index.(*ast.IndexListExpr)
-	if !ok || len(iil.Indices) != 1 {
-		return nil, false
-	}
-	lit, ok := iil.Indices[0].(*ast.BasicLit)
-	if !ok || lit.Kind != token.STRING {
-		return nil, false
-	}
-	return lit, true
+	gn.emit(")")
+	gn.skipTo(ex.End())
 }
 
 // isNameIndex returns whether the given index is by a name that is a sum with
 // a string literal, as in m["key"+x], which is that of a map or a table.
-func (mp *mathParse) isNameIndex(il *ast.IndexExpr) bool {
-	iil, ok := il.Index.(*ast.IndexListExpr)
-	if !ok || len(iil.Indices) != 1 {
-		return false
-	}
-	isStr, ok := mp.isConcat(iil.Indices[0])
+func (gn *generator) isNameIndex(ix *ast.IndexExpr) bool {
+	isStr, ok := gn.isConcat(ix.Index)
 	return isStr && ok
 }
 
-// columnExpr transpiles an index by name, such as dt["mass"], as the
-// column of that name, with [tensor.ColumnByName].
-func (mp *mathParse) columnExpr(il *ast.IndexExpr) {
-	lit, _ := columnName(il)
-	mp.startFunc("tensor.ColumnByName", true)
-	mp.emit(token.LPAREN)
-	mp.anyExpr(il.X)
-	mp.addToken(token.COMMA) // replaces [
-	mp.emit(token.STRING, lit.Value)
-	mp.idx++
-	mp.addToken(token.RPAREN) // replaces ]
-	mp.endFunc()
-}
-
-// columnAssign transpiles an assignment to an index by name, such as
+// columnAssign generates an assignment to an index by name, such as
 // dt["mass"] = x, which sets the column of that name, with
 // [tensor.SetColumnByName].
-func (mp *mathParse) columnAssign(il *ast.IndexExpr, rhs ast.Expr) {
-	mp.emit(token.IDENT, "tensor.SetColumnByName")
-	mp.emit(token.LPAREN)
-	mp.anyExpr(il.X)
-	mp.addToken(token.COMMA) // replaces [
-	if lit, ok := columnName(il); ok {
-		mp.emit(token.STRING, lit.Value)
-		mp.idx++
+func (gn *generator) columnAssign(ix *ast.IndexExpr, rhs ast.Expr) {
+	gn.emit("tensor.SetColumnByName(")
+	gn.anyExpr(ix.X)
+	gn.next(ix.Index)
+	if isColumn(ix) {
+		gn.copyNode(ix.Index)
 	} else {
-		mp.emit(token.IDENT, "tensor.ConcatString")
-		mp.emit(token.LPAREN)
-		mp.concat(il.Index.(*ast.IndexListExpr).Indices[0])
-		mp.emit(token.RPAREN)
+		gn.emit("tensor.ConcatString(")
+		gn.concat(ix.Index)
+		gn.emit(")")
 	}
-	mp.idx++ // ]
-	mp.emit(token.COMMA)
-	mp.idx++ // =
-	mp.anyExpr(rhs)
-	mp.emit(token.RPAREN)
+	gn.next(rhs)
+	gn.anyExpr(rhs)
+	gn.emit(")")
 }
 
-func (mp *mathParse) basicSlicingExpr(il *ast.IndexExpr) {
-	iil := il.Index.(*ast.IndexListExpr)
-	fun := "tensor.AnySlice"
-	mp.startFunc(fun)
-	mp.emit(token.LPAREN)
-	mp.expr(il.X)
-	mp.nextArg()
-	mp.addToken(token.COMMA) // use the [ -- can't use ( to preserve X
-	mp.exprList(iil.Indices)
-	mp.addToken(token.RPAREN) // replaces ]
-	mp.endFunc()
-}
-
-// sliceExpr transpiles a slice expression, such as 1:5:2, as a
-// tensor.Slice, with the given sign for its start.
-func (mp *mathParse) sliceExpr(se *ast.SliceExpr, startSign ...string) {
-	if se.Low == nil && se.High == nil && se.Max == nil {
-		mp.emit(token.IDENT, "tensor.FullAxis")
-		mp.idx++
-		return
-	}
-	mp.emit(token.IDENT, "tensor.Slice")
-	mp.emit(token.LBRACE)
-	prev := false
-	if se.Low != nil {
-		mp.emit(token.IDENT, "Start:")
-		if len(startSign) == 1 {
-			mp.emit(token.SUB)
-		}
-		mp.intExpr(se.Low)
-		prev = true
-		if se.High == nil && se.Max == nil {
-			mp.idx++
-		}
-	}
-	if se.High != nil {
-		if prev {
-			mp.emit(token.COMMA)
-		}
-		mp.emit(token.IDENT, "Stop:")
-		mp.idx++
-		mp.intExpr(se.High)
-		prev = true
-	}
-	if se.Max != nil {
-		if prev {
-			mp.emit(token.COMMA)
-		}
-		mp.idx++
-		if se.Low == nil && se.High == nil {
-			mp.idx++
-		}
-		mp.emit(token.IDENT, "Step:")
-		mp.intExpr(se.Max)
-	}
-	mp.emit(token.RBRACE)
-}
-
-// intExpr transpiles an expression where a Go int is needed, such as a
+// intExpr generates an expression where a Go int is needed, such as a
 // bound of a slice: a literal or Go value as such, and others with
 // [tensor.ToInt].
-func (mp *mathParse) intExpr(ex ast.Expr) {
-	if g, _ := mp.goExpr(ex); g {
-		mp.anyExpr(ex)
+func (gn *generator) intExpr(ex ast.Expr) {
+	if g, _ := gn.goExpr(ex); g {
+		gn.anyExpr(ex)
 		return
 	}
-	if mp.lenInt(ex) {
+	if gn.lenInt(ex) {
 		return
 	}
-	mp.emit(token.IDENT, "tensor.ToInt")
-	mp.emit(token.LPAREN)
-	mp.anyExpr(ex)
-	mp.emit(token.RPAREN)
+	gn.emit("tensor.ToInt(")
+	gn.anyExpr(ex)
+	gn.emit(")")
 }
 
-func (mp *mathParse) arrayLiteral(il *ast.IndexListExpr) {
-	kind := inferKindExprList(il.Indices)
-	if kind == token.ILLEGAL {
-		kind = token.FLOAT // default
+func (gn *generator) arrayLiteral(al *goalparser.ArrayLit) {
+	if gn.inArray || gn.curArgIsInts() { // only its elements
+		gn.skipTo(al.Elts[0].Pos())
+		gn.exprList(al.Elts)
+		gn.skipTo(al.End())
+		return
 	}
 	// todo: look for sub-arrays etc.
-	typ := "float64"
-	fun := "Float64"
-	switch kind {
-	case token.FLOAT:
+	typ, fun := "float64", "Float64"
+	switch inferKindExprList(al.Elts) {
 	case token.INT:
-		typ = "int"
-		fun = "Int"
+		typ, fun = "int", "Int"
 	case token.STRING:
-		typ = "string"
-		fun = "String"
+		typ, fun = "string", "String"
 	case kindBool:
-		typ = "bool"
-		fun = "Bool"
+		typ, fun = "bool", "Bool"
 	}
-	if mp.inArray || mp.curArgIsInts() {
-		mp.idx++ // opening brace we're not using
-		mp.exprList(il.Indices)
-		if mp.idx < len(mp.toks) && mp.toks[mp.idx].Tok == token.COMMA {
-			mp.idx++
-		}
-		mp.idx++ // closing brace we're not using
-		return
-	}
-	var sh []int
-	mp.inArray = true
-	mp.arrayShape(il.Indices, &sh)
+	sh := arrayShape(al.Elts)
 	if len(sh) > 1 {
-		mp.startFunc("tensor.Reshape")
-		mp.emit(token.LPAREN)
+		gn.emit("tensor.Reshape(")
 	}
-	mp.startFunc("tensor.New" + fun + "FromValues")
-	mp.emit(token.LPAREN)
-	mp.emit(token.IDENT, "[]"+typ)
-	mp.addToken(token.LBRACE)
-	mp.exprList(il.Indices)
-	mp.trailingComma()
-	mp.emit(token.RBRACE) // on the line of the last element
-	mp.idx++
-	mp.emitMulti(token.ELLIPSIS, token.RPAREN)
-	mp.endFunc()
+	gn.inArray = true
+	gn.startCall("tensor.New" + fun + "FromValues")
+	gn.emit("[]" + typ + "{")
+	gn.skipTo(al.Elts[0].Pos())
+	gn.exprList(al.Elts)
+	gn.emit("}...)")
+	gn.endFunc()
 	if len(sh) > 1 {
-		mp.emit(token.COMMA)
-		nsh := len(sh)
-		for i, s := range sh {
-			mp.emit(token.INT, fmt.Sprintf("%d", s))
-			if i < nsh-1 {
-				mp.emit(token.COMMA)
-			}
+		for _, s := range sh {
+			gn.emit(fmt.Sprintf(", %d", s))
 		}
-		mp.emit(token.RPAREN)
-		mp.endFunc()
+		gn.emit(")")
 	}
-	mp.inArray = false
+	gn.skipTo(al.End())
+	gn.inArray = false
 }
 
-func (mp *mathParse) arrayShape(ex []ast.Expr, sh *[]int) {
-	n := len(ex)
-	if n == 0 {
-		return
-	}
-	*sh = append(*sh, n)
-	for i := range n {
-		if il, ok := ex[i].(*ast.IndexListExpr); ok {
-			mp.arrayShape(il.Indices, sh)
-			return
+// arrayShape returns the sizes of the array literal of the given elements.
+func arrayShape(elts []ast.Expr) []int {
+	sh := []int{len(elts)}
+	for _, ex := range elts {
+		if al, ok := ex.(*goalparser.ArrayLit); ok {
+			return append(sh, arrayShape(al.Elts)...)
 		}
 	}
+	return sh
 }
 
 // nofun = do not accept a function version, just a method
@@ -2631,70 +1828,65 @@ var linalgFuncs = map[string]string{
 	"norm":        "matrix.Norm",
 }
 
-func (mp *mathParse) callExpr(ex *ast.CallExpr) {
+func (gn *generator) callExpr(ex *ast.CallExpr) {
 	if isConversion(ex) {
-		mp.conversion(ex)
+		gn.conversion(ex)
 		return
 	}
-	if mp.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
-		mp.goExprOut(ex)
+	if gn.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
+		gn.goExprOut(ex)
 		return
 	}
 	switch x := ex.Fun.(type) {
 	case *ast.Ident:
-		if mp.state.math.canCall(x.Name) || (x.Name == "copy" && len(ex.Args) == 2) || x.Name == "append" || x.Name == "make" || x.Name == "new" || x.Name == "cap" {
-			mp.callGoFunc(ex)
+		if gn.names.canCall(x.Name) || (x.Name == "copy" && len(ex.Args) == 2) || x.Name == "append" || x.Name == "make" || x.Name == "new" || x.Name == "cap" {
+			gn.callGoFunc(ex)
 			return
 		}
 		if fw, ok := numpyProps[x.Name]; ok && len(ex.Args) == 1 && fw.wrap != "nofun" {
-			mp.callPropFun(ex, fw)
+			gn.callPropFun(ex, fw)
 			return
 		}
 		if stat, ok := isReduction(x.Name, len(ex.Args)); ok {
-			mp.reduceFunc(stat, ex.Args)
+			gn.reduceFunc(stat, ex)
 			return
 		}
 		if (x.Name == "max" || x.Name == "min") && len(ex.Args) > 2 && !ex.Ellipsis.IsValid() {
-			mp.maxFunc("tmath."+strings.ToUpper(x.Name[:1])+x.Name[1:], ex)
+			gn.maxFunc("tmath."+strings.ToUpper(x.Name[:1])+x.Name[1:], ex)
 			return
 		}
-		mp.callName(x.Name, "")
+		gn.callName(ex, x.Name, "")
 	case *ast.SelectorExpr:
 		fun := x.Sel.Name
 		if lf, ok := isLinalg(x); ok {
-			mp.startFunc(lf)
-			mp.idx += 3
-			mp.addToken(token.LPAREN)
+			gn.callFunc(ex, lf)
 			break
 		}
 		if fw, ok := numpyFuncs[fun]; ok {
 			if strings.HasPrefix(fw.fun, "tensorfs.") { // which are not methods
-				mp.callOther(ex)
+				gn.callOther(ex)
 			} else {
-				mp.callPropSelFun(ex, x.X, fw)
+				gn.callPropSelFun(ex, x.X, fw)
 			}
 			return
 		}
 		if stat, ok := reductions[fun]; ok && len(ex.Args) <= 1 {
-			mp.reduceMethod(stat, x.X, ex.Args)
+			gn.reduceMethod(stat, x.X, ex)
 			return
 		}
 		pkg, ok := x.X.(*ast.Ident)
 		if !ok {
-			mp.callOther(ex)
+			gn.callOther(ex)
 			return
 		}
-		mp.callName(fun, pkg.Name)
+		gn.callName(ex, fun, pkg.Name)
 	default:
-		mp.callOther(ex)
+		gn.callOther(ex)
 		return
 	}
-	mp.argsList(ex.Args)
-	if ex.Ellipsis.IsValid() {
-		mp.addCur()
-	}
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+	gn.argsList(ex.Args)
+	gn.copyNode(ex)
+	gn.endFunc()
 }
 
 // reductions are the statistics of the NumPy style reductions of all the
@@ -2738,176 +1930,134 @@ func isLinalg(x *ast.SelectorExpr) (string, bool) {
 	return lf, ok
 }
 
-// reduceFunc transpiles a reduction function call, as max(a) or sum(a, 0),
+// reduceFunc generates a reduction function call, as max(a) or sum(a, 0),
 // of the given statistic, with [stats.Reduce].
-func (mp *mathParse) reduceFunc(stat string, args []ast.Expr) {
-	mp.startFunc("stats.Reduce").nargs = len(args) + 1
-	mp.idx++ // the name
-	mp.addToken(token.LPAREN)
-	mp.expr(args[0])
-	mp.nextArg()
-	mp.emit(token.COMMA)
-	mp.emit(token.IDENT, "stats."+stat)
-	if len(args) > 1 {
-		mp.nextArg()
-		mp.addToken(token.COMMA)
-		mp.expr(args[1])
-	}
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+func (gn *generator) reduceFunc(stat string, ex *ast.CallExpr) {
+	gn.startCall("stats.Reduce").nargs = len(ex.Args) + 1
+	gn.skipTo(ex.Args[0].Pos())
+	gn.reduceArgs(stat, ex, ex.Args[0], ex.Args[1:])
 }
 
-// reduceMethod transpiles a reduction method call on the given tensor, as
+// reduceMethod generates a reduction method call on the given tensor, as
 // a.max() or a.max(0), of the given statistic, with [stats.Reduce].
-func (mp *mathParse) reduceMethod(stat string, recv ast.Expr, args []ast.Expr) {
-	mp.startFunc("stats.Reduce").nargs = len(args) + 2
-	mp.emit(token.LPAREN)
-	mp.expr(recv)
-	mp.nextArg()
-	mp.emit(token.COMMA)
-	mp.emit(token.IDENT, "stats."+stat)
-	mp.idx += 2 // the . and the name
-	if len(args) > 0 {
-		mp.nextArg()
-		mp.addToken(token.COMMA) // at the (
-		mp.expr(args[0])
-	} else {
-		mp.idx++ // the (
-	}
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+func (gn *generator) reduceMethod(stat string, recv ast.Expr, ex *ast.CallExpr) {
+	gn.startCall("stats.Reduce").nargs = len(ex.Args) + 2
+	gn.reduceArgs(stat, ex, recv, ex.Args)
 }
 
-// maxFunc transpiles a call of max or min, with the given name of the
+// maxFunc generates a call of max or min, with the given name of the
 // function, of more than two args, as calls for the first two, and then with
 // each of the others.
-func (mp *mathParse) maxFunc(fun string, ex *ast.CallExpr) {
-	mp.idx += 2 // the name and (
+func (gn *generator) maxFunc(fun string, ex *ast.CallExpr) {
 	n := len(ex.Args)
-	for range n - 2 {
-		mp.emit(token.IDENT, fun)
-		mp.emit(token.LPAREN)
-	}
-	mp.startFunc(fun)
-	mp.emit(token.LPAREN)
+	gn.emit(strings.Repeat(fun+"(", n-2))
+	gn.startCall(fun)
+	gn.skipTo(ex.Args[0].Pos())
 	for i, a := range ex.Args {
-		if i > 0 {
-			mp.addToken(token.COMMA)
-		}
-		mp.expr(a)
+		gn.copyTo(a.Pos())
+		gn.expr(a)
 		if i > 0 && i < n-1 {
-			mp.emit(token.RPAREN)
+			gn.emit(")")
 		}
 	}
-	mp.trailingComma()
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+	gn.copyNode(ex)
+	gn.endFunc()
 }
 
-// callGoFunc transpiles a call of a Go function of the code or a Go builtin,
+// callGoFunc generates a call of a Go function of the code or a Go builtin,
 // that has a name that math mode can also have a function of. The sizes of
 // make are ints.
-func (mp *mathParse) callGoFunc(ex *ast.CallExpr) {
+func (gn *generator) callGoFunc(ex *ast.CallExpr) {
 	name := ex.Fun.(*ast.Ident).Name
 	elem := "" // of the slice of append
 	if name == "append" && len(ex.Args) > 1 && !ex.Ellipsis.IsValid() {
-		typ, _, _ := mp.goType(ex.Args[0])
+		typ, _, _ := gn.goType(ex.Args[0])
 		elem = elemType(typ)
 	}
-	mp.addCur() // name
-	mp.addToken(token.LPAREN)
 	for i, a := range ex.Args {
-		mp.copyTo(exprPos(a))
+		gn.copyTo(a.Pos())
 		switch {
 		case i == 0 && (name == "make" || name == "new"): // the type
-			mp.copyNode(a)
+			gn.copyNode(a)
 		case name == "make":
-			mp.intExpr(a)
+			gn.intExpr(a)
 		case i == 0 && name == "append":
-			if ix, ok := a.(*ast.IndexExpr); ok && mp.isGoIndex(ix) {
-				mp.goIndex(ix)
+			if gn.isGoIndex(a) {
+				gn.goIndex(a.(*ast.IndexExpr))
 			} else {
-				mp.anyExpr(a)
+				gn.anyExpr(a)
 			}
-		case i > 0 && basicTypes[elem] && !mp.isGoOrConst(a):
-			mp.convertTo(elem, a)
+		case i > 0 && basicTypes[elem] && !gn.isGoOrConst(a):
+			gn.convertTo(elem, a)
 		default:
-			pr, ok := mp.state.math.param(name, i)
+			pr, ok := gn.names.param(name, i)
 			if ok && !ex.Ellipsis.IsValid() {
-				mp.paramArg(pr, a)
+				gn.paramArg(pr, a)
 			} else {
-				mp.goArg(a)
+				gn.goArg(a)
 			}
 		}
 	}
-	mp.copyNode(ex)
+	gn.copyNode(ex)
 }
 
-// paramArg transpiles the given arg for the given parameter of a function of
+// paramArg generates the given arg for the given parameter of a function of
 // the code, converting it to its type if that is a tensor or a basic type.
-func (mp *mathParse) paramArg(pr mathParam, a ast.Expr) {
-	isGo := mp.isGoOrConst(a)
+func (gn *generator) paramArg(pr mathParam, a ast.Expr) {
+	isGo := gn.isGoOrConst(a)
 	switch {
-	case pr.kind == mathTensor && (isGo || mp.needsToTensor(a)):
-		mp.toTensor(a)
-	case isGo || mp.canBeAny(a):
-		mp.goArg(a)
+	case pr.kind == mathTensor && (isGo || gn.needsToTensor(a)):
+		gn.toTensor(a)
+	case isGo || gn.canBeAny(a):
+		gn.goArg(a)
 	case pr.typ == "bool":
-		mp.cond(a)
+		gn.cond(a)
 	case basicTypes[pr.typ]:
-		mp.convertTo(pr.typ, a)
-	case pr.goOnly:
-		if ix, ok := a.(*ast.IndexExpr); ok && mp.isGoIndex(ix) {
-			mp.goIndex(ix)
-			return
-		}
-		mp.goArg(a)
+		gn.convertTo(pr.typ, a)
+	case pr.goOnly && gn.isGoIndex(a):
+		gn.goIndex(a.(*ast.IndexExpr))
 	default:
-		mp.goArg(a)
+		gn.goArg(a)
 	}
 }
 
-// goArg transpiles the given expression as an arg of a Go function, or
+// goArg generates the given expression as an arg of a Go function, or
 // another Go value, such as that of a case of a switch.
-func (mp *mathParse) goArg(ex ast.Expr) {
-	mp.startFunc("", true)
-	mp.argExpr(ex)
-	mp.endFunc()
+func (gn *generator) goArg(ex ast.Expr) {
+	gn.startFunc("", true)
+	gn.argExpr(ex)
+	gn.endFunc()
 }
 
 // isGoOrConst returns whether the given expression is a Go value, including a
 // constant.
-func (mp *mathParse) isGoOrConst(ex ast.Expr) bool {
-	g, _ := mp.goExpr(ex)
+func (gn *generator) isGoOrConst(ex ast.Expr) bool {
+	g, _ := gn.goExpr(ex)
 	return g
 }
 
-// callOther transpiles a call of a function that is not named, such as
+// callOther generates a call of a function that is not named, such as
 // a method of an expression or a function value, whose args can be any
 // values.
-func (mp *mathParse) callOther(ex *ast.CallExpr) {
-	mp.startFunc("", true)
-	if ix, ok := ex.Fun.(*ast.IndexExpr); ok { // a generic function, or an element that is a function
-		mp.copyNode(ix)
+func (gn *generator) callOther(ex *ast.CallExpr) {
+	gn.startFunc("", true)
+	if _, _, _, _, ok := goalparser.Index(ex.Fun); ok { // a generic function, or an element that is a function
+		gn.copyNode(ex.Fun)
 	} else {
-		mp.expr(ex.Fun)
+		gn.expr(ex.Fun)
 	}
-	mp.addToken(token.LPAREN)
-	mp.argsList(ex.Args)
-	if ex.Ellipsis.IsValid() {
-		mp.addCur()
-	}
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+	gn.argsList(ex.Args)
+	gn.copyNode(ex)
+	gn.endFunc()
 }
 
 // callIsTensor returns whether the given call returns a tensor: a numpy
 // style function or property, or a registered tensor function that returns
 // one (see [tensor.Funcs]).
-func (mp *mathParse) callIsTensor(ex *ast.CallExpr) bool {
+func (gn *generator) callIsTensor(ex *ast.CallExpr) bool {
 	switch x := ex.Fun.(type) {
 	case *ast.Ident:
-		if isConversion(ex) || mp.state.math.isFunc(x.Name) {
+		if isConversion(ex) || gn.names.isFunc(x.Name) {
 			return false
 		}
 		if fw, ok := numpyProps[x.Name]; ok && fw.wrap != "nofun" {
@@ -2949,63 +2099,58 @@ func funcReturnsTensor(name string) bool {
 }
 
 // this calls a "prop" function like ndim(a) on the object.
-func (mp *mathParse) callPropFun(cf *ast.CallExpr, fw funWrap) {
-	ellip := fw.wrapFunc(mp)
-	mp.idx += 2
-	_, isLit := ast.Unparen(cf.Args[0]).(*ast.BasicLit)
-	if len(cf.Args) == 1 && fw.fun == "Len()" && (isLit || mp.needsToTensor(cf.Args[0])) {
+func (gn *generator) callPropFun(cf *ast.CallExpr, fw funWrap) {
+	arg := cf.Args[0]
+	ellip := fw.wrapFunc(gn)
+	gn.skipTo(arg.Pos())
+	_, isLit := ast.Unparen(arg).(*ast.BasicLit)
+	if fw.fun == "Len()" && (isLit || gn.needsToTensor(arg)) {
 		// it can be any Go value that has a len
-		mp.emit(token.IDENT, "tensor.AnyLen")
-		mp.emit(token.LPAREN)
-		mp.anyExpr(cf.Args[0])
-		mp.addToken(token.RPAREN)
+		gn.emit("tensor.AnyLen(")
+		gn.anyExpr(arg)
+		gn.emit(")")
 	} else {
-		for _, a := range cf.Args { // this is the tensor
-			mp.propExpr(a)
+		gn.propExpr(arg)
+		if fw.fun != "" {
+			gn.emit("." + fw.fun)
 		}
-		mp.addToken(token.PERIOD)
-		mp.emit(token.IDENT, fw.fun)
 	}
 	if ellip {
-		mp.emit(token.ELLIPSIS)
+		gn.emit("...")
 	}
-	mp.emit(token.RPAREN)
-	mp.endFunc()
+	gn.emit(")")
+	gn.skipTo(cf.End())
+	gn.endFunc()
 }
 
 // this calls global function through selector like: a.reshape()
-func (mp *mathParse) callPropSelFun(cf *ast.CallExpr, ex ast.Expr, fw funWrap) {
-	mp.startFunc(fw.fun).argOffset = 1 // the receiver is the first arg
-	mp.emit(token.LPAREN)              // use the (
-	mp.expr(ex)
-	mp.idx += 2
+func (gn *generator) callPropSelFun(cf *ast.CallExpr, ex ast.Expr, fw funWrap) {
+	gn.startCall(fw.fun).argOffset = 1 // the receiver is the first arg
+	gn.expr(ex)
 	if len(cf.Args) > 0 {
-		mp.nextArg() // did first
-		mp.addToken(token.COMMA)
-		mp.argsList(cf.Args)
+		gn.nextArg() // did first
+		gn.next(cf.Args[0])
+		gn.argsList(cf.Args)
+		gn.copyNode(cf)
 	} else {
-		mp.idx++
+		gn.emit(")")
+		gn.skipTo(cf.End())
 	}
-	mp.addToken(token.RPAREN)
-	mp.endFunc()
+	gn.endFunc()
 }
 
 // callName starts the call of a named function, of the given package if
 // non-empty, up to its opening paren: a numpy style function, a registered
 // tensor function (see [tensor.Funcs]), including those of tmath, which
 // are used without a package and lowercase, or another Go function.
-func (mp *mathParse) callName(funName, pkgName string) {
+func (gn *generator) callName(ex *ast.CallExpr, funName, pkgName string) {
 	if fw, ok := numpyFuncs[funName]; ok {
-		mp.startFunc(fw.fun)
-		mp.addToken(token.LPAREN) // use the (
-		mp.idx++                  // paren too
+		gn.callFunc(ex, fw.fun)
 		return
 	}
-	nameToks := 1
 	name := funName
 	var err error // validate name
 	if pkgName != "" {
-		nameToks = 3
 		name = pkgName + "." + funName
 		_, err = tensor.FuncByName(name)
 	} else { // non-package qualified names are _only_ in tmath! can be lowercase
@@ -3020,12 +2165,10 @@ func (mp *mathParse) callName(funName, pkgName string) {
 			name = "tmath." + funName
 		}
 	}
-	mp.startFunc(name)
+	fi := gn.callFunc(ex, name)
 	if err != nil { // not a registered tensor function: no arg conversions
-		mp.funcs.Peek().Args = nil
+		fi.Args = nil
 	}
-	mp.idx += nameToks
-	mp.addToken(token.LPAREN)
 }
 
 // basic ident replacements
@@ -3036,102 +2179,26 @@ var consts = map[string]string{
 
 // isConst returns whether the given name is one of [consts], and not
 // of a variable of the code.
-func (mp *mathParse) isConst(name string) bool {
+func (gn *generator) isConst(name string) bool {
 	_, ok := consts[name]
-	return ok && !mp.state.math.isDeclared(name)
+	return ok && !gn.names.isDeclared(name)
 }
 
-func (mp *mathParse) ident(id *ast.Ident) {
-	if id == nil {
+func (gn *generator) ident(id *ast.Ident) {
+	if gn.isConst(id.Name) {
+		gn.emit(consts[id.Name])
+		gn.skipTo(id.End())
 		return
 	}
-	if mp.isConst(id.Name) {
-		mp.emit(token.IDENT, consts[id.Name])
-		mp.idx++
-		return
-	}
-	mp.addCur()
+	gn.copyNode(id)
 }
 
 // mathTokens returns the given source tokens of math mode without the
 // comments, and the # of math mode, which has no effect in math mode.
 func mathTokens(toks Tokens) Tokens {
 	return slices.DeleteFunc(slices.Clone(toks), func(t *Token) bool {
-		return t.Tok == token.COMMENT || isHash(t)
+		return t.Tok == token.COMMENT || (t.Tok == token.ILLEGAL && t.Str == "#")
 	})
-}
-
-// isHash returns whether the given token is the # of math mode.
-func isHash(t *Token) bool { return t.Tok == token.ILLEGAL && t.Str == "#" }
-
-// cleanMath returns the given source tokens of math mode as [mathTokens],
-// the code with spaces in place of the removed ones, and the comments,
-// each on one line.
-func cleanMath(toks Tokens, code string) (Tokens, string, Tokens) {
-	mtoks := mathTokens(toks)
-	if len(mtoks) == len(toks) {
-		return toks, code, nil
-	}
-	var comments Tokens
-	buf := []byte(code)
-	for _, t := range toks {
-		if t.Tok != token.COMMENT && !isHash(t) {
-			continue
-		}
-		for i := int(t.Pos) - 1; i < min(int(t.Pos)-1+len(t.Str), len(buf)); i++ {
-			if buf[i] != '\n' {
-				buf[i] = ' '
-			}
-		}
-		if t.Tok == token.COMMENT {
-			ct := *t
-			if len(mtoks) > 0 { // otherwise, only comments
-				ct.Str = strings.ReplaceAll(ct.Str, "\n", " ")
-			}
-			comments = append(comments, &ct)
-		}
-	}
-	return mtoks, string(buf), comments
-}
-
-// addComments returns the given transpiled tokens with the given comments of
-// their source after the tokens of their lines.
-func addComments(out, comments Tokens, code string) Tokens {
-	for _, c := range comments {
-		end := len(code)
-		if i := strings.IndexByte(code[int(c.Pos)-1:], '\n'); i >= 0 {
-			end = int(c.Pos) - 1 + i
-		}
-		at := len(out)
-		for i, t := range out {
-			if int(t.Pos) > end+1 && !(t.added && t.isCloser()) {
-				at = i
-				break
-			}
-		}
-		out = slices.Insert(out, at, c)
-	}
-	return out
-}
-
-// mathFuncLine transpiles the first line of a function declaration in math
-// mode, which is Go, as is all of a function on one line.
-func (st *State) mathFuncLine(toks Tokens, depth int) Tokens {
-	if toks[len(toks)-1].Tok == token.LBRACE {
-		if ft, recv := parseFuncHeader(toks[:len(toks)-1]); ft != nil {
-			if toks[1].Tok == token.IDENT {
-				st.math.declareFunc(toks[1].Str, depth, ft)
-			}
-			st.math.declareParams(recv, depth+1)
-			st.math.declareParams(ft.Params, depth+1)
-			st.math.addFunc(ft, depth+1)
-		}
-	}
-	if st.FuncToVar && toks[1].Tok == token.IDENT { // as in TranspileGo
-		out := Tokens{toks[1], &Token{Tok: token.DEFINE, Pos: toks[1].Pos}, &Token{Tok: token.FUNC, Pos: toks[2].Pos}}
-		return append(out, toks[2:]...)
-	}
-	return toks
 }
 
 // isGoStmts returns whether the given code is valid Go statements.
@@ -3140,102 +2207,81 @@ func isGoStmts(code string) bool {
 	return err == nil
 }
 
-// returnStmt transpiles a return statement, with each value converted to the
+// returnStmt generates a return statement, with each value converted to the
 // type of the result of the function if it is a basic Go type or a tensor.
-func (mp *mathParse) returnStmt(x *ast.ReturnStmt) {
-	mp.addToken(token.RETURN)
+func (gn *generator) returnStmt(x *ast.ReturnStmt) {
 	var res []mathResult
-	if n := len(mp.state.math.funcs); n > 0 {
-		res = mp.state.math.funcs[n-1].results
-	}
-	if len(res) != len(x.Results) {
-		mp.exprList(x.Results)
-		return
+	if n := len(gn.names.funcs); n > 0 {
+		res = gn.names.funcs[n-1].results
 	}
 	for i, r := range x.Results {
-		if i > 0 {
-			mp.addToken(token.COMMA)
+		gn.copyTo(r.Pos())
+		if len(res) != len(x.Results) {
+			gn.expr(r)
+			continue
 		}
-		g, _ := mp.goExpr(r)
+		g, _ := gn.goExpr(r)
 		switch {
 		case isNil(r):
-			mp.copyNode(r)
+			gn.copyNode(r)
 		case res[i].kind == mathTensor:
-			if mp.needsToTensor(r) || g {
-				mp.toTensor(r)
+			if gn.needsToTensor(r) || g {
+				gn.toTensor(r)
 			} else {
-				mp.startFunc("")
-				mp.expr(r)
-				mp.endFunc()
+				gn.startFunc("")
+				gn.expr(r)
+				gn.endFunc()
 			}
 		case g:
-			mp.goExprOut(r)
+			gn.goExprOut(r)
 		case res[i].typ == "bool":
-			mp.cond(r)
+			gn.cond(r)
 		case res[i].kind == mathGo && basicTypes[res[i].typ]:
-			mp.convertTo(res[i].typ, r)
+			gn.convertTo(res[i].typ, r)
 		default:
-			mp.anyExpr(r)
+			gn.anyExpr(r)
 		}
 	}
+	gn.copyNode(x)
 }
 
-// sourceText returns the source code between the given positions.
-func (mp *mathParse) sourceText(from, to token.Pos) string {
-	base := int(mp.toks[0].Pos) - 2 // both are 1-based
-	return mp.code[base+int(from) : base+int(to)]
-}
-
-// switchBody transpiles the complete body of a switch statement: the cases of
-// one without a tag are conditions.
-func (mp *mathParse) switchBody(b *ast.BlockStmt, tagless bool) {
-	mp.caseBody(b, func(cc *ast.CaseClause) {
-		for i, ex := range cc.List {
-			if i > 0 {
-				mp.addToken(token.COMMA)
-			}
-			if tagless {
-				mp.cond(ex)
-			} else {
-				mp.goArg(ex)
-			}
-		}
-	})
-}
-
-// caseBody transpiles the complete body of a switch or select statement,
-// with the given function for the expressions of each case.
-func (mp *mathParse) caseBody(b *ast.BlockStmt, list func(cc *ast.CaseClause)) {
-	mp.addToken(token.LBRACE)
-	mp.depth++
-	for _, s := range b.List {
-		switch cc := s.(type) {
-		case *ast.CaseClause:
-			mp.addCur() // case or default
-			list(cc)
-			mp.copyTo(cc.Colon + 1)
-			mp.stmtList(cc.Body)
-		case *ast.CommClause:
-			if as, ok := cc.Comm.(*ast.AssignStmt); ok && as.Tok == token.DEFINE {
+// caseBody generates the body of a switch or select statement, with the given
+// function for the expressions of each case.
+func (gn *generator) caseBody(b *ast.BlockStmt, expr func(ex ast.Expr)) {
+	gn.copyTo(b.Lbrace + 1)
+	for _, st := range b.List {
+		gn.copyTo(st.Pos())
+		cc, isCase := st.(*ast.CaseClause)
+		comm, isComm := st.(*ast.CommClause)
+		switch {
+		case !gn.file.IsMath(st):
+			gn.stmt(st)
+		case isCase:
+			gn.caseClause(cc, expr)
+		case isComm:
+			gn.depth++
+			if as, ok := comm.Comm.(*ast.AssignStmt); ok && as.Tok == token.DEFINE {
 				for _, l := range as.Lhs {
 					if id, ok := l.(*ast.Ident); ok {
-						mp.state.math.declare(id.Name, mp.depth, mathUnknown, "")
+						gn.names.declare(id.Name, gn.depth, mathUnknown, "")
 					}
 				}
 			}
-			mp.copyTo(cc.Colon + 1)
-			mp.stmtList(cc.Body)
+			gn.depth--
+			gn.clauseBody(comm.Colon, comm.Body)
+		default:
+			gn.stmt(st)
 		}
 	}
-	mp.depth--
-	mp.state.math.endBlocks(mp.depth)
-	mp.addToken(token.RBRACE)
+	if b.Rbrace.IsValid() {
+		gn.copyTo(b.Rbrace + 1)
+	}
 }
 
-// compositeLit transpiles a composite literal, which is Go, with math mode
+// compositeLit generates a composite literal, which is Go, with math mode
 // for the elements that only it has, such as zeros(3), which are converted
 // to the type of the elements if it is a basic Go type or a tensor.
-func (mp *mathParse) compositeLit(cl *ast.CompositeLit) {
+func (gn *generator) compositeLit(cl *ast.CompositeLit) {
 	kind, typ := mathUnknown, ""
 	switch t := cl.Type.(type) {
 	case *ast.ArrayType:
@@ -3245,47 +2291,306 @@ func (mp *mathParse) compositeLit(cl *ast.CompositeLit) {
 	}
 	for _, e := range cl.Elts {
 		if kv, ok := e.(*ast.KeyValueExpr); ok {
-			mp.copyTo(kv.Colon + 1)
 			e = kv.Value
 		}
-		mp.copyTo(exprPos(e))
+		gn.copyTo(e.Pos())
 		switch x := e.(type) {
 		case *ast.CompositeLit:
-			mp.compositeLit(x)
+			gn.compositeLit(x)
 			continue
 		case *ast.FuncLit:
-			mp.funcLit(x)
+			gn.funcLit(x)
 			continue
 		}
 		switch {
-		case !mp.usesMath(e):
-			mp.goExprOut(e)
+		case !gn.usesMath(e):
+			gn.goExprOut(e)
 		case kind == mathGo && basicTypes[typ]:
-			mp.convertTo(typ, e)
-		case kind == mathTensor && mp.needsToTensor(e):
-			mp.toTensor(e)
+			gn.convertTo(typ, e)
+		case kind == mathTensor && gn.needsToTensor(e):
+			gn.toTensor(e)
 		default:
-			mp.anyExpr(e)
+			gn.anyExpr(e)
 		}
 	}
-	mp.copyNode(cl)
+	gn.copyNode(cl)
 }
 
-// goIndex transpiles an index expression as one of Go (see
-// [mathParse.isGoIndex]), in which only an index that is a tensor
+// goIndex generates an index expression as one of Go (see
+// [generator.isGoIndex]), in which only an index that is a tensor
 // is converted.
-func (mp *mathParse) goIndex(x *ast.IndexExpr) {
-	if in, ok := x.X.(*ast.IndexExpr); ok && mp.isGoIndex(in) {
-		mp.goIndex(in)
+func (gn *generator) goIndex(x *ast.IndexExpr) {
+	if gn.isGoIndex(x.X) {
+		gn.goIndex(x.X.(*ast.IndexExpr))
 	} else {
-		mp.anyExpr(x.X)
+		gn.anyExpr(x.X)
 	}
-	mp.addCur() // [
-	ix := x.Index.(*ast.IndexListExpr).Indices[0]
-	if mp.isTensorExpr(ix) {
-		mp.intExpr(ix)
+	gn.copyTo(x.Index.Pos())
+	if gn.isTensorExpr(x.Index) {
+		gn.intExpr(x.Index)
 	} else {
-		mp.anyExpr(ix)
+		gn.anyExpr(x.Index)
 	}
-	mp.addCur() // ]
+	gn.copyNode(x)
+}
+
+// mathExpr generates the math expressions in Go code, as in #a * b#.
+func (gn *generator) mathExpr(x *goalparser.MathExpr) {
+	gn.skipTo(x.List[0].Pos())
+	gn.exprList(x.List)
+	gn.skipTo(x.End())
+}
+
+// startCall starts a call of the given function, as [generator.startFunc].
+func (gn *generator) startCall(name string) *funcInfo {
+	gn.emit(name + "(")
+	return gn.startFunc(name)
+}
+
+// startOpCall starts the call of the given function for the operator at the
+// given position.
+func (gn *generator) startOpCall(name string, op token.Pos) {
+	gn.emitAt(name+"(", op)
+	gn.startFunc(name)
+}
+
+// next generates a comma, and moves to the given next arg.
+func (gn *generator) next(ex ast.Expr) {
+	gn.emit(", ")
+	gn.skipTo(ex.Pos())
+}
+
+// mathStmt generates a statement in math mode.
+func (gn *generator) mathStmt(st ast.Stmt) {
+	switch x := st.(type) {
+	case *ast.DeclStmt:
+		gn.declStmt(x)
+
+	case *ast.LabeledStmt:
+		gn.copyTo(x.Stmt.Pos())
+		gn.stmt(x.Stmt)
+
+	case *ast.ExprStmt:
+		gn.expr(x.X)
+
+	case *ast.SendStmt:
+		gn.expr(x.Chan)
+		gn.copyTo(x.Value.Pos())
+		gn.expr(x.Value)
+
+	case *ast.IncDecStmt:
+		gn.incDecStmt(x)
+
+	case *ast.AssignStmt:
+		switch x.Tok {
+		case token.DEFINE:
+			gn.defineStmt(x)
+		default:
+			gn.assignStmt(x)
+		}
+
+	case *ast.GoStmt:
+		gn.copyTo(x.Call.Pos())
+		gn.callExpr(x.Call)
+
+	case *ast.DeferStmt:
+		gn.copyTo(x.Call.Pos())
+		gn.callExpr(x.Call)
+
+	case *ast.ReturnStmt:
+		gn.returnStmt(x)
+
+	case *ast.BlockStmt:
+		gn.block(x)
+
+	case *ast.IfStmt:
+		gn.depth++
+		gn.initStmt(x.Init)
+		gn.copyTo(x.Cond.Pos())
+		gn.cond(x.Cond)
+		gn.block(x.Body)
+		if x.Else != nil {
+			gn.copyTo(x.Else.Pos())
+			gn.stmt(x.Else)
+		}
+		gn.endScope()
+
+	case *ast.ForStmt:
+		gn.forStmt(x)
+
+	case *ast.RangeStmt:
+		gn.rangeStmt(x)
+
+	case *ast.SwitchStmt:
+		gn.depth++
+		gn.initStmt(x.Init)
+		if x.Tag != nil {
+			if gn.isTensorExpr(x.Tag) {
+				gn.addError(x.Tag.Pos(), "the cases of a switch are Go values, so a tensor must be converted to one, as in switch int(x)")
+			}
+			gn.copyTo(x.Tag.Pos())
+			gn.anyExpr(x.Tag)
+		}
+		gn.caseBody(x.Body, func(ex ast.Expr) {
+			if x.Tag == nil {
+				gn.cond(ex)
+			} else {
+				gn.goArg(ex)
+			}
+		})
+		gn.endScope()
+
+	case *ast.TypeSwitchStmt:
+		gn.depth++
+		gn.initStmt(x.Init)
+		if as, ok := x.Assign.(*ast.AssignStmt); ok {
+			gn.names.declare(as.Lhs[0].(*ast.Ident).Name, gn.depth, mathUnknown, "")
+		}
+		gn.caseBody(x.Body, func(ex ast.Expr) { gn.copyNode(ex) })
+		gn.endScope()
+
+	case *ast.SelectStmt:
+		gn.caseBody(x.Body, nil)
+
+	case *ast.CaseClause: // not in a switch
+		gn.caseClause(x, gn.goArg)
+
+	default: // plain Go
+		gn.copyNode(x)
+	}
+}
+
+// initStmt generates the first statement of the header of a statement, if any.
+func (gn *generator) initStmt(st ast.Stmt) {
+	if st != nil {
+		gn.copyTo(st.Pos())
+		gn.mathStmt(st)
+	}
+}
+
+// isOneLine returns whether the given block is complete and on one line.
+func (gn *generator) isOneLine(b *ast.BlockStmt) bool {
+	return b.Rbrace.IsValid() && !strings.Contains(gn.text(b.Lbrace, b.Rbrace), "\n")
+}
+
+// convertFunc returns the start of the call that converts a value to the given
+// Go basic type.
+func convertFunc(typ string) string {
+	switch typ {
+	case "float64":
+		return "tensor.ToFloat64("
+	case "float32":
+		return "float32(tensor.ToFloat64("
+	case "int":
+		return "tensor.ToInt("
+	case "bool":
+		return "tensor.ToBool("
+	case "string":
+		return "tensor.ToString("
+	}
+	return typ + "(tensor.ToInt(" // other ints
+}
+
+// opFuncs are the tmath functions of the binary operators.
+var opFuncs = map[token.Token]string{
+	token.ADD:         "tmath.Add",
+	token.SUB:         "tmath.Sub",
+	token.MUL:         "tmath.Mul",
+	goalparser.Pow:    "tmath.Pow",
+	goalparser.MatMul: "matrix.Mul",
+	token.QUO:         "tmath.Div",
+	token.REM:         "tmath.Mod",
+	token.EQL:         "tmath.Equal",
+	token.LSS:         "tmath.Less",
+	token.GTR:         "tmath.Greater",
+	token.NEQ:         "tmath.NotEqual",
+	token.LEQ:         "tmath.LessEqual",
+	token.GEQ:         "tmath.GreaterEqual",
+	token.LOR:         "tmath.Or",
+	token.LAND:        "tmath.And",
+}
+
+// isColumn returns whether the given expression is an index by the name of a
+// column, such as dt["mass"]: a single string literal.
+func isColumn(ex ast.Expr) bool {
+	x, ok := ex.(*ast.IndexExpr)
+	if !ok {
+		return false
+	}
+	lit, ok := x.Index.(*ast.BasicLit)
+	return ok && lit.Kind == token.STRING
+}
+
+// rangeExpr generates a range of indexes, such as 1:5:2, as a tensor.Slice.
+func (gn *generator) rangeExpr(x *goalparser.RangeExpr) {
+	if x.Low == nil && x.High == nil && x.Step == nil {
+		gn.emit("tensor.FullAxis")
+		gn.skipTo(x.End())
+		return
+	}
+	gn.emit("tensor.Slice{")
+	sep := ""
+	for i, ex := range []ast.Expr{x.Low, x.High, x.Step} {
+		if ex == nil {
+			continue
+		}
+		gn.emit(sep)
+		sep = ", "
+		gn.skipTo(ex.Pos())
+		gn.emit([]string{"Start: ", "Stop: ", "Step: "}[i])
+		gn.intExpr(ex)
+	}
+	gn.emit("}")
+	gn.skipTo(x.End())
+}
+
+// callFunc starts the given call as one of the given function, up to its
+// opening paren.
+func (gn *generator) callFunc(ex *ast.CallExpr, name string) *funcInfo {
+	if gn.text(gn.pos(), ex.Fun.End()) != name {
+		gn.emit(name)
+		gn.skipTo(ex.Lparen)
+	}
+	gn.copyTo(ex.Lparen + 1)
+	return gn.startFunc(name)
+}
+
+// reduceArgs generates the args of a call of [stats.Reduce] for the given call,
+// for the given tensor, statistic, and optional axis.
+func (gn *generator) reduceArgs(stat string, ex *ast.CallExpr, tsr ast.Expr, axis []ast.Expr) {
+	gn.expr(tsr)
+	gn.nextArg()
+	gn.emit(", stats." + stat)
+	if len(axis) > 0 {
+		gn.nextArg()
+		gn.next(axis[0])
+		gn.expr(axis[0])
+	}
+	gn.emit(")")
+	gn.skipTo(ex.End())
+	gn.endFunc()
+}
+
+// caseClause generates a case of a switch, with the given function for its
+// expressions.
+func (gn *generator) caseClause(cc *ast.CaseClause, expr func(ex ast.Expr)) {
+	for _, ex := range cc.List {
+		gn.copyTo(ex.Pos())
+		expr(ex)
+	}
+	gn.clauseBody(cc.Colon, cc.Body)
+}
+
+// mathFuncDecl generates a function declaration in math mode, with its parameters
+// declared in its body. One on a single line is plain Go.
+func (gn *generator) mathFuncDecl(fd *ast.FuncDecl) {
+	gn.funcName(fd)
+	if fd.Body == nil || gn.isOneLine(fd.Body) {
+		gn.copyNode(fd)
+		return
+	}
+	gn.names.declareParams(fd.Recv, gn.depth+1)
+	gn.names.declareParams(fd.Type.Params, gn.depth+1)
+	gn.names.addFunc(fd.Type, gn.depth+1)
+	gn.block(fd.Body)
 }

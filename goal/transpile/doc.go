@@ -3,5 +3,6 @@
 // license that can be found in the LICENSE file.
 
 // Package transpile transpiles goal code, with its shell command and math
-// modes, to Go code.
+// modes, to Go code. The goalparser package parses the code, and the
+// generator writes the Go code for its syntax tree. See DESIGN.md.
 package transpile

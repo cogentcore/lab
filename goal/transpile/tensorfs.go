@@ -9,25 +9,35 @@ import (
 	"go/token"
 	"maps"
 	"slices"
+
+	"cogentcore.org/lab/goal/transpile/goalparser"
 )
 
-var tensorfsCommands = map[string]func(mp *mathParse) error{
-	"cd":      cd,
-	"mkdir":   mkdir,
-	"ls":      ls,
-	"pushd":   pushd,
-	"popd":    popd,
-	"persist": persist,
+// tensorfsCommands are the commands of math mode, with the function that
+// generates each, given its args.
+var tensorfsCommands map[string]func(gn *generator, args []execWord, pos token.Pos) error
+
+func init() { // they use the parser, which uses their names
+	tensorfsCommands = map[string]func(gn *generator, args []execWord, pos token.Pos) error{
+		"cd":      cd,
+		"mkdir":   mkdir,
+		"ls":      ls,
+		"pushd":   pushd,
+		"popd":    popd,
+		"persist": persist,
+	}
 }
 
-// isTensorfsCommand returns whether the given words of a line in math mode,
-// with the given tokens, are a command of [tensorfsCommands], as opposed to
-// Go code that uses a variable of the same name, as in ls := x or ls.Name.
-func isTensorfsCommand(ewords []string, toks Tokens) bool {
-	if len(ewords) == 0 || len(toks) == 0 {
+// isTensorfsCommand returns whether the given line of math mode is a command
+// of [tensorfsCommands], as opposed to Go code that uses a variable of
+// the same name, as in ls := x or ls.Name.
+func isTensorfsCommand(line string) bool {
+	toks := TokensFromString(line)
+	words, _ := ExecWords(line)
+	if len(words) == 0 || len(toks) == 0 {
 		return false
 	}
-	if _, ok := tensorfsCommands[ewords[0]]; !ok {
+	if _, ok := tensorfsCommands[words[0]]; !ok {
 		return false
 	}
 	if len(toks) == 1 {
@@ -49,103 +59,100 @@ func TensorfsCommands() []string {
 	return slices.Sorted(maps.Keys(tensorfsCommands))
 }
 
-// cmdArg is an argument of a tensorfs command: a word, which is a string,
-// or a Go expression in braces, as in mkdir {name}.
-type cmdArg struct {
-	code string
-	expr bool
-}
-
-// cmdArgs returns the arguments of the tensorfs command: its words after
-// the command name, where a Go expression in braces ({name}) is one
-// argument, as in shell mode.
-func (mp *mathParse) cmdArgs() ([]cmdArg, error) {
-	var args []cmdArg
-	ew := mp.ewords
-	for i := 1; i < len(ew); i++ {
-		if ew[i] != "{" {
-			args = append(args, cmdArg{code: ew[i]})
-			continue
-		}
-		if i+2 >= len(ew) || ew[i+2] != "}" {
-			return nil, errors.New("a Go expression argument must be in braces, as in {name}")
-		}
-		args = append(args, cmdArg{code: ew[i+1], expr: true})
-		i += 2
+// mathCommand generates a command of math mode.
+func (gn *generator) mathCommand(x *goalparser.MathCommand) {
+	words, _, err := execWords(x.Text)
+	name := words[0].text
+	if err == nil {
+		err = tensorfsCommands[name](gn, words[1:], x.From)
 	}
-	return args, nil
-}
-
-// addCall adds a call of the given function with the given arguments:
-// a Go string for a word, or the Go expression.
-func (mp *mathParse) addCall(fun string, args []cmdArg) {
-	mp.out.Add(token.IDENT, fun)
-	mp.out.Add(token.LPAREN)
-	for i, a := range args {
-		if i > 0 {
-			mp.out.Add(token.COMMA)
-		}
-		if a.expr {
-			mp.out.Add(token.IDENT, a.code)
-		} else {
-			mp.out.Add(token.STRING, `"`+a.code+`"`)
-		}
-	}
-	mp.out.Add(token.RPAREN)
-}
-
-// oneArg adds the call of the given function with the one argument of the
-// command, which is required, or "" if there is none.
-func (mp *mathParse) oneArg(fun string, required bool) error {
-	args, err := mp.cmdArgs()
 	if err != nil {
-		return err
+		gn.addError(x.From, name+": "+err.Error())
 	}
-	if len(args) > 1 {
+	gn.usedText(x.From, x.To)
+}
+
+// commandCall generates a call of the given function with the given args of
+// a command at the given position in the source: its words, which are
+// strings, and the Go expressions in braces, as in mkdir {name}.
+func (gn *generator) commandCall(fun string, args []execWord, pos token.Pos) error {
+	gn.emit(fun + "(")
+	for i := 0; i < len(args); i++ {
+		if i > 0 {
+			gn.emit(", ")
+		}
+		w := args[i]
+		gn.moveTo(pos + token.Pos(w.start))
+		switch {
+		case w.text != "{":
+			if q := w.text[0]; q == '"' || q == '`' {
+				gn.emit(w.text)
+			} else {
+				gn.emit(`"` + w.text + `"`)
+			}
+		case !isBraces(args[i:]):
+			return errBraces
+		default:
+			gn.moveTo(pos + token.Pos(args[i+1].start))
+			gn.embedded(pos+token.Pos(args[i+1].end), false)
+			i += 2
+		}
+	}
+	gn.emit(")")
+	return nil
+}
+
+var errBraces = errors.New("a Go expression argument must be in braces, as in {name}")
+
+// isBraces returns whether the given words of a command start with a Go
+// expression in braces.
+func isBraces(args []execWord) bool {
+	return len(args) > 2 && args[0].text == "{" && args[2].text == "}"
+}
+
+// oneArg generates the call of the given function with the one argument of the
+// command, which is required, or "" if there is none.
+func (gn *generator) oneArg(fun string, args []execWord, pos token.Pos, required bool) error {
+	switch {
+	case len(args) == 0 && required:
+		return errors.New("a directory name is required")
+	case len(args) == 0:
+		gn.emit(fun + `("")`)
+		return nil
+	case args[0].text == "{" && !isBraces(args):
+		return errBraces
+	case len(args) > 1 && (!isBraces(args) || len(args) > 3):
 		return errors.New("only one directory can be given")
 	}
+	return gn.commandCall(fun, args, pos)
+}
+
+func cd(gn *generator, args []execWord, pos token.Pos) error {
+	return gn.oneArg("tensorfs.Chdir", args, pos, false)
+}
+
+func mkdir(gn *generator, args []execWord, pos token.Pos) error {
 	if len(args) == 0 {
-		if required {
-			return errors.New("a directory name is required")
-		}
-		args = []cmdArg{{code: ""}}
-	}
-	mp.addCall(fun, args)
-	return nil
-}
-
-func cd(mp *mathParse) error {
-	return mp.oneArg("tensorfs.Chdir", false)
-}
-
-func mkdir(mp *mathParse) error {
-	if len(mp.ewords) == 1 {
 		return errors.New("tensorfs mkdir requires a directory name")
 	}
-	return mp.oneArg("tensorfs.Mkdir", true)
+	return gn.oneArg("tensorfs.Mkdir", args, pos, true)
 }
 
-func pushd(mp *mathParse) error {
-	return mp.oneArg("tensorfs.Pushd", true)
+func pushd(gn *generator, args []execWord, pos token.Pos) error {
+	return gn.oneArg("tensorfs.Pushd", args, pos, true)
 }
 
-func persist(mp *mathParse) error {
-	return mp.oneArg("tensorfs.Persist", false)
+func persist(gn *generator, args []execWord, pos token.Pos) error {
+	return gn.oneArg("tensorfs.Persist", args, pos, false)
 }
 
-func popd(mp *mathParse) error {
-	if len(mp.ewords) > 1 {
+func popd(gn *generator, args []execWord, pos token.Pos) error {
+	if len(args) > 0 {
 		return errors.New("popd takes no arguments")
 	}
-	mp.addCall("tensorfs.Popd", nil)
-	return nil
+	return gn.commandCall("tensorfs.Popd", nil, pos)
 }
 
-func ls(mp *mathParse) error {
-	args, err := mp.cmdArgs()
-	if err != nil {
-		return err
-	}
-	mp.addCall("tensorfs.List", args)
-	return nil
+func ls(gn *generator, args []execWord, pos token.Pos) error {
+	return gn.commandCall("tensorfs.List", args, pos)
 }

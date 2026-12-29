@@ -7,6 +7,8 @@ package transpile
 import (
 	"go/ast"
 	"go/token"
+
+	"cogentcore.org/lab/goal/transpile/goalparser"
 )
 
 // kindBool is the kind of the bool constants, true and false, which are
@@ -55,14 +57,8 @@ func inferKindExpr(ex ast.Expr) token.Token {
 
 	case *ast.TypeAssertExpr:
 
-	case *ast.IndexListExpr:
-		if x.X == nil { // array literal
-			return inferKindExprList(x.Indices)
-		} else {
-			return inferKindExpr(x.X)
-		}
-
-	case *ast.SliceExpr:
+	case *goalparser.ArrayLit:
+		return inferKindExprList(x.Elts)
 
 	case *ast.CallExpr:
 

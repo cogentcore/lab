@@ -6,18 +6,18 @@ package transpile
 
 import (
 	"go/ast"
-	"go/parser"
 	"go/token"
 	"reflect"
 	"slices"
 	"strings"
 	"sync"
 
+	"cogentcore.org/lab/goal/transpile/goalparser"
 	"cogentcore.org/lab/tensor"
 )
 
 // mathNames is what math mode knows about the variables and blocks of the
-// code so far, from its syntax only, as math mode transpiles one line at a
+// code so far, from its syntax only, as math mode generates one line at a
 // time without type information.
 //
 // A variable is known to be a plain Go value if math mode declared it in a
@@ -33,9 +33,6 @@ import (
 // is forgotten at the end of that block.
 type mathNames struct {
 	names []mathName
-
-	// switches are the switch statements whose blocks are open.
-	switches []mathSwitch
 
 	// funcs are the functions whose bodies are open.
 	funcs []mathFunc
@@ -157,19 +154,10 @@ func (mn *mathNames) isDeclared(name string) bool {
 	return slices.ContainsFunc(mn.names, func(n mathName) bool { return n.name == name })
 }
 
-// mathSwitch is a switch statement whose block is open.
-type mathSwitch struct {
-	depth int
-
-	// tagless is whether it has no tag, so that its cases are conditions.
-	tagless bool
-}
-
-// endBlocks forgets the names and switches of the blocks that are deeper
-// than the given brace depth, which have ended.
+// endBlocks forgets the names and functions of the blocks that are deeper
+// than the given depth, which have ended.
 func (mn *mathNames) endBlocks(depth int) {
 	mn.names = slices.DeleteFunc(mn.names, func(n mathName) bool { return n.depth > depth })
-	mn.switches = slices.DeleteFunc(mn.switches, func(s mathSwitch) bool { return s.depth > depth })
 	mn.funcs = slices.DeleteFunc(mn.funcs, func(f mathFunc) bool { return f.depth > depth })
 }
 
@@ -204,78 +192,32 @@ func (mn *mathNames) declare(name string, depth int, kind mathKind, typ string) 
 	mn.names = append(mn.names, mathName{name: name, depth: depth, kind: kind, typ: typ})
 }
 
-// addSwitch records a switch whose block is at the given depth.
-func (mn *mathNames) addSwitch(depth int, tagless bool) {
-	mn.switches = append(mn.switches, mathSwitch{depth: depth, tagless: tagless})
-}
-
-// taglessSwitch returns whether the switch whose block is at the given
-// depth has no tag.
-func (mn *mathNames) taglessSwitch(depth int) bool {
-	for i := len(mn.switches) - 1; i >= 0; i-- {
-		if mn.switches[i].depth == depth {
-			return mn.switches[i].tagless
+// isMapValue returns whether the given expression is a new map, whose elements
+// are not tensors.
+func isMapValue(ex ast.Expr) bool {
+	var typ ast.Expr
+	switch x := ex.(type) {
+	case *ast.CompositeLit:
+		typ = x.Type
+	case *ast.CallExpr:
+		if id, ok := x.Fun.(*ast.Ident); ok && id.Name == "make" && len(x.Args) > 0 {
+			typ = x.Args[0]
 		}
 	}
-	return false
+	_, ok := typ.(*ast.MapType)
+	return ok && !mentionsTensor(typ)
 }
 
-// forgetDefines records the names that the given line of Go code, outside
-// of math mode, defines with :=, as unknown, as they can be of any kind,
-// except for a name defined as a literal, such as n := 10, which is Go.
-func (st *State) forgetDefines(toks Tokens) {
-	for i, t := range toks {
-		if t.Tok == token.DEFINE {
-			kind, typ := mathUnknown, ""
-			if i == 1 {
-				if lt := literalType(toks[2:]); lt != "" {
-					kind, typ = mathGo, lt
-				} else if len(toks) > 2 && toks[2].Tok == token.FUNC {
-					if mn := &st.math; mn.isFunc(toks[0].Str) && mn.lookup(toks[0].Str).depth == st.BraceDepth {
-						return // recorded with its parameters by recordFunc
-					}
-					kind, typ = mathGo, funcType
-				} else if isMapValue(toks[2:]) {
-					kind = mathGo
-				}
-			}
-			for _, nt := range toks[:i] {
-				if nt.Tok == token.IDENT {
-					st.math.declare(nt.Str, st.BraceDepth, kind, typ)
-				}
-			}
-			return
-		}
-		if t.Tok != token.IDENT && t.Tok != token.COMMA {
-			return
-		}
+// literalType returns the Go type of the given value if it is a number,
+// string or char literal, with an optional sign, and otherwise "".
+func literalType(ex ast.Expr) string {
+	if x, ok := ex.(*ast.UnaryExpr); ok && (x.Op == token.SUB || x.Op == token.ADD) {
+		ex = x.X
 	}
-}
-
-// isMapValue returns whether the value of the given tokens is a new map,
-// whose elements are not tensors.
-func isMapValue(toks Tokens) bool {
-	if len(toks) > 2 && toks[0].Str == "make" && toks[1].Tok == token.LPAREN {
-		toks = toks[2:]
+	if lit, ok := ex.(*ast.BasicLit); ok {
+		return defaultType(literalTypes[lit.Kind])
 	}
-	return len(toks) > 0 && toks[0].Tok == token.MAP &&
-		!slices.ContainsFunc(toks, func(t *Token) bool { return t.Str == "tensor" || t.Str == "table" })
-}
-
-// literalType returns the Go type of the value of the given tokens if they
-// are a number, string or char literal, with an optional sign and comment,
-// and otherwise "".
-func literalType(toks Tokens) string {
-	if len(toks) > 0 && (toks[0].Tok == token.SUB || toks[0].Tok == token.ADD) {
-		toks = toks[1:]
-	}
-	if len(toks) == 2 && toks[1].Tok == token.COMMENT {
-		toks = toks[:1]
-	}
-	if len(toks) != 1 {
-		return ""
-	}
-	return defaultType(literalTypes[toks[0].Tok])
+	return ""
 }
 
 // literalTypes are the untyped types of the literals of each token.
@@ -470,48 +412,6 @@ func (mn *mathNames) declareParams(fl *ast.FieldList, depth int) {
 	}
 }
 
-// recordFunc records the function whose body starts at the end of the given
-// line of Go code outside of math mode, if any, for the values of the return
-// statements in math mode in it.
-func (st *State) recordFunc(toks Tokens) {
-	toks = mathTokens(toks)
-	i, ft := funcHeader(toks)
-	if ft == nil {
-		return
-	}
-	st.math.endBlocks(st.BraceDepth)
-	if toks[i+1].Tok == token.IDENT {
-		st.math.declareFunc(toks[i+1].Str, st.BraceDepth, ft)
-	} else if i == 2 && toks[1].Tok == token.DEFINE {
-		st.math.declareFunc(toks[0].Str, st.BraceDepth, ft)
-	}
-	st.math.addFunc(ft, st.BraceDepth+1)
-}
-
-// parseFuncHeader parses the given tokens of the header of a function, as Go,
-// returning its type and receiver, or nil if it is not valid.
-func parseFuncHeader(toks Tokens) (*ast.FuncType, *ast.FieldList) {
-	src := toks.Code() + " {}"
-	if isFuncDecl(toks) {
-		f, err := parser.ParseFile(token.NewFileSet(), "", "package p\n"+src, parser.SkipObjectResolution)
-		if err != nil || len(f.Decls) != 1 {
-			return nil, nil
-		}
-		if fd, ok := f.Decls[0].(*ast.FuncDecl); ok {
-			return fd.Type, fd.Recv
-		}
-		return nil, nil
-	}
-	ex, err := parser.ParseExpr(src)
-	if err != nil {
-		return nil, nil
-	}
-	if fl, ok := ex.(*ast.FuncLit); ok {
-		return fl.Type, nil
-	}
-	return nil, nil
-}
-
 // tensorNames returns the names of the methods of tensors, and of the
 // properties and methods that math mode adds: a selector of another name
 // is that of a Go value that is not a tensor.
@@ -546,13 +446,13 @@ var tensorNames = sync.OnceValue(func() map[string]bool {
 // usesMath returns whether the given expression has something that only math
 // mode has: an array literal, slicing, a matrix product or power, a function
 // of math mode, or a tensor variable.
-func (mp *mathParse) usesMath(ex ast.Expr) bool {
+func (gn *generator) usesMath(ex ast.Expr) bool {
 	uses := false
 	var visit func(ex ast.Expr)
 	visit = func(ex ast.Expr) {
 		switch x := ex.(type) {
 		case *ast.Ident:
-			uses = uses || mp.isConst(x.Name) || mp.state.math.isTensor(x.Name)
+			uses = uses || gn.isConst(x.Name) || gn.names.isTensor(x.Name)
 		case *ast.ParenExpr:
 			visit(x.X)
 		case *ast.UnaryExpr:
@@ -560,27 +460,19 @@ func (mp *mathParse) usesMath(ex ast.Expr) bool {
 		case *ast.StarExpr:
 			visit(x.X)
 		case *ast.BinaryExpr:
-			_, isPow := x.Y.(*ast.StarExpr)
-			uses = uses || x.Op == token.ILLEGAL || (isPow && x.Op == token.MUL)
+			uses = uses || x.Op == goalparser.MatMul || x.Op == goalparser.Pow
 			visit(x.X)
 			visit(x.Y)
 		case *ast.SelectorExpr:
 			visit(x.X)
-		case *ast.SliceExpr:
+		case *goalparser.RangeExpr, *goalparser.ArrayLit, *ast.IndexListExpr:
 			uses = true
-		case *ast.IndexListExpr:
-			uses = uses || x.X == nil
 		case *ast.IndexExpr:
 			visit(x.X)
-			if il, ok := x.Index.(*ast.IndexListExpr); ok {
-				uses = uses || len(il.Indices) > 1
-				for _, ix := range il.Indices {
-					visit(ix)
-				}
-			}
+			visit(x.Index)
 		case *ast.CallExpr:
 			if id, ok := x.Fun.(*ast.Ident); ok {
-				uses = uses || mp.callIsTensor(x) && id.Name != "len" && id.Name != "copy" && !mp.state.math.isGo(id.Name)
+				uses = uses || gn.callIsTensor(x) && id.Name != "len" && id.Name != "copy" && !gn.names.isGo(id.Name)
 			} else {
 				visit(x.Fun)
 			}
@@ -596,36 +488,36 @@ func (mp *mathParse) usesMath(ex ast.Expr) bool {
 // isGoElement returns whether the given expression is an element of a slice
 // or map of Go values that are not numbers, as objs[i] of objs[i].Name,
 // given that the given name is selected from it.
-func (mp *mathParse) isGoElement(ex ast.Expr, sel string) bool {
-	x, ok := ex.(*ast.IndexExpr)
-	return ok && !tensorNames()[sel] && mp.isGoIndex(x)
+func (gn *generator) isGoElement(ex ast.Expr, sel string) bool {
+	return !tensorNames()[sel] && gn.isGoIndex(ex)
 }
 
-// isGoIndex returns whether the given index expression can be one of Go: of
-// a variable or field that is not known to be a tensor, with one index.
-func (mp *mathParse) isGoIndex(x *ast.IndexExpr) bool {
-	il, ok := x.Index.(*ast.IndexListExpr)
-	if !ok || len(il.Indices) != 1 {
+// isGoIndex returns whether the given expression is an index expression that
+// can be one of Go ([ast.IndexExpr]): of a variable or field that is not
+// known to be a tensor, with one index.
+func (gn *generator) isGoIndex(ex ast.Expr) bool {
+	x, ok := ex.(*ast.IndexExpr)
+	if !ok {
 		return false
 	}
-	switch il.Indices[0].(type) {
-	case *ast.SliceExpr, *ast.Ellipsis, *ast.IndexListExpr:
+	switch x.Index.(type) {
+	case *goalparser.RangeExpr, *ast.Ellipsis, *goalparser.ArrayLit:
 		return false
 	}
-	if in, ok := x.X.(*ast.IndexExpr); ok {
-		return mp.isGoIndex(in)
+	if _, ok := x.X.(*ast.IndexExpr); ok {
+		return gn.isGoIndex(x.X)
 	}
-	return !mp.isTensorExpr(x.X)
+	return !gn.isTensorExpr(x.X)
 }
 
 // usedAsGo returns whether the variable of the given name that the current
 // statement defines is used as a Go value that is not a tensor in the rest of
 // its block, as in p.Name (see [tensorNames]). For a range loop, whose
 // variables are in its body, inBody is true.
-func (mp *mathParse) usedAsGo(name string, inBody bool) bool {
+func (gn *generator) usedAsGo(name string, inBody bool) bool {
 	depth := 0
-	used, done := false, false
-	scan := func(toks Tokens) {
+	used := false
+	gn.tokensFrom(func(toks Tokens) bool {
 		for i, t := range toks {
 			switch t.Tok {
 			case token.LBRACE:
@@ -633,39 +525,27 @@ func (mp *mathParse) usedAsGo(name string, inBody bool) bool {
 			case token.RBRACE:
 				depth--
 				if depth < 0 || (inBody && depth == 0) {
-					done = true
-					return
+					return false
 				}
 			case token.IDENT:
 				if t.Str != name || (i > 0 && toks[i-1].Tok == token.PERIOD) || i+2 >= len(toks) {
 					continue
 				}
-				if toks[i+1].Tok == token.DEFINE && depth == 0 {
-					done = true // another variable
-					return
+				n1, n2 := toks[i+1], toks[i+2]
+				if n1.Tok == token.DEFINE && depth == 0 { // another variable
+					return false
 				}
-				if mp.isGoOnlyArg(toks, i) {
-					used, done = true, true
-					return
-				}
-				if toks[i+1].Tok == token.LPAREN && t.Pos+token.Pos(len(t.Str)) == toks[i+1].Pos { // a call
-					used, done = true, true
-					return
-				}
-				if toks[i+1].Tok == token.PERIOD && (toks[i+2].Tok == token.LPAREN || toks[i+2].Tok == token.IDENT && !tensorNames()[toks[i+2].Str]) {
-					used, done = true, true
-					return
+				switch {
+				case gn.isGoOnlyArg(toks, i),
+					n1.Tok == token.LPAREN && t.Pos+token.Pos(len(t.Str)) == n1.Pos, // a call
+					n1.Tok == token.PERIOD && (n2.Tok == token.LPAREN || n2.Tok == token.IDENT && !tensorNames()[n2.Str]):
+					used = true
+					return false
 				}
 			}
 		}
-	}
-	scan(mp.toks[min(mp.idx, len(mp.toks)):])
-	for _, ln := range mp.state.nextLines {
-		if done {
-			break
-		}
-		scan(mathTokens(TokensFromString(ln)))
-	}
+		return true
+	})
 	return used
 }
 
@@ -673,7 +553,7 @@ func (mp *mathParse) usedAsGo(name string, inBody bool) bool {
 // is an arg of a function of the code whose parameter is not a tensor or
 // a basic value, or is appended to a slice that is not known to be one
 // of basic values.
-func (mp *mathParse) isGoOnlyArg(toks Tokens, i int) bool {
+func (gn *generator) isGoOnlyArg(toks Tokens, i int) bool {
 	if i < 2 || i+1 >= len(toks) || (toks[i+1].Tok != token.COMMA && toks[i+1].Tok != token.RPAREN) ||
 		(toks[i-1].Tok != token.COMMA && toks[i-1].Tok != token.LPAREN) {
 		return false
@@ -703,10 +583,10 @@ func (mp *mathParse) isGoOnlyArg(toks Tokens, i int) bool {
 		if toks[open+2].Tok != token.COMMA { // not one variable
 			return true
 		}
-		nm := mp.state.math.lookup(toks[open+1].Str)
+		nm := gn.names.lookup(toks[open+1].Str)
 		return nm.kind != mathTensor && !basicTypes[elemType(nm.typ)]
 	}
-	pr, ok := mp.state.math.param(fun, arg)
+	pr, ok := gn.names.param(fun, arg)
 	return ok && pr.goOnly
 }
 
@@ -716,12 +596,12 @@ var goIterFuncs = map[string]bool{"maps": true, "slices": true}
 
 // isGoRange returns whether the given range loop, over a value that is not
 // known to be a Go value, is over Go values that are not numbers or strings.
-func (mp *mathParse) isGoRange(x *ast.RangeStmt) bool {
-	if ix, ok := x.X.(*ast.IndexExpr); ok {
-		if !mp.isGoIndex(ix) {
+func (gn *generator) isGoRange(x *ast.RangeStmt) bool {
+	if _, _, _, _, ok := goalparser.Index(x.X); ok {
+		if !gn.isGoIndex(x.X) {
 			return false
 		}
-	} else if mp.isTensorExpr(x.X) {
+	} else if gn.isTensorExpr(x.X) {
 		return false
 	}
 	switch r := x.X.(type) {
@@ -731,13 +611,18 @@ func (mp *mathParse) isGoRange(x *ast.RangeStmt) bool {
 				return true
 			}
 		}
-	case *ast.UnaryExpr, *ast.BinaryExpr, *ast.IndexListExpr:
+	case *ast.UnaryExpr, *ast.BinaryExpr, *goalparser.ArrayLit:
 		return false
 	}
 	for _, v := range []ast.Expr{x.Key, x.Value} {
-		if id, ok := v.(*ast.Ident); ok && id.Name != "_" && mp.usedAsGo(id.Name, true) {
+		if id, ok := v.(*ast.Ident); ok && id.Name != "_" && gn.usedAsGo(id.Name, true) {
 			return true
 		}
 	}
 	return false
+}
+
+// clone returns a copy of the names.
+func (mn *mathNames) clone() mathNames {
+	return mathNames{names: slices.Clone(mn.names), funcs: slices.Clone(mn.funcs)}
 }

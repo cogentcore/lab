@@ -104,7 +104,6 @@ func TranspileGo(src, gofile string, opts GoOptions) *GoCode {
 	st := NewState()
 	st.FuncToVar = !gc.HasPackage
 	st.TranspileCode(src)
-	st.endStatements()
 	st.AddChunk()
 	for _, err := range st.Errors {
 		if te, ok := err.(*Error); ok {
@@ -232,26 +231,37 @@ func (gc *GoCode) ToGo(pos textpos.Pos) (textpos.Pos, bool) {
 	// is the last one that starts at or before it, at its offset in it.
 	best := -1
 	for i, c := range sl.Cols {
-		if c > 0 && int(c)-1 <= b && (best < 0 || c > sl.Cols[best]) {
+		if c <= 0 || int(c)-1 > b || (best >= 0 && c < sl.Cols[best]) {
+			continue
+		}
+		// what is copied from the source, next to other columns, not
+		// what is added at it
+		isCopy := isCopied(sl.Cols, i)
+		if best < 0 || c > sl.Cols[best] || isCopy {
 			best = i
 		}
 	}
 	if best < 0 {
 		return textpos.Pos{Line: gl}, true
 	}
-	end := best
-	for end < len(sl.Cols) && sl.Cols[end] == sl.Cols[best] {
-		end++
+	gb := best
+	if int(sl.Cols[best])-1 < b && isCopied(sl.Cols, best) { // after it
+		gb++
 	}
-	gb := min(best+b-(int(sl.Cols[best])-1), end, len(gtxt))
 	return textpos.Pos{Line: gl, Char: utf8.RuneCountInString(gtxt[:gb])}, true
+}
+
+// isCopied returns whether the byte of the code at the given index, with the
+// given source columns, is copied from the source, next to others.
+func isCopied(cols []token.Pos, i int) bool {
+	return i+1 < len(cols) && cols[i+1] == cols[i]+1 || i > 0 && cols[i-1] > 0 && cols[i-1] == cols[i]-1
 }
 
 // ToGoal returns the position in the Goal source of the given position
 // in the Go code, in lines and runes, and whether it has one: the code
 // that the transpiler adds before and after the code of the source, such
-// as the imports, does not. A position at a space is after the token
-// before it, as the spaces of the Go code are added around its tokens.
+// as the imports, does not. A position in what the
+// transpiler adds is that of the source that it is added at.
 func (gc *GoCode) ToGoal(pos textpos.Pos) (textpos.Pos, bool) {
 	ln := gc.SourceLine(pos.Line)
 	if ln < 0 {
@@ -267,24 +277,11 @@ func (gc *GoCode) ToGoal(pos textpos.Pos) (textpos.Pos, bool) {
 	if i >= len(sl.Cols) { // at the end
 		return textpos.Pos{Line: ln, Char: nsrc}, true
 	}
-	if i > 0 && gtxt[i] == ' ' {
-		p, ok := gc.ToGoal(textpos.Pos{Line: pos.Line, Char: pos.Char - 1})
-		p.Char = min(p.Char+1, nsrc)
-		return p, ok
-	}
 	c := sl.Cols[i]
 	if c == 0 {
 		return textpos.Pos{Line: ln}, true
 	}
-	// at the offset of the position in the Go code of its token, which
-	// starts after any space before it: a space can have the column of
-	// the token after it, as before a type, which put the tokens of the
-	// type one character after their source (as semantic tokens)
-	i0 := i
-	for i0 > 0 && sl.Cols[i0-1] == c && gtxt[i0-1] != ' ' {
-		i0--
-	}
-	b := min(int(c)-1+i-i0, len(sl.Src))
+	b := min(int(c)-1, len(sl.Src))
 	return textpos.Pos{Line: ln, Char: utf8.RuneCountInString(sl.Src[:b])}, true
 }
 
