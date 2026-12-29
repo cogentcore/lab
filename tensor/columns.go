@@ -4,7 +4,10 @@
 
 package tensor
 
-import "fmt"
+import (
+	"fmt"
+	"reflect"
+)
 
 // NamedColumns is implemented by types with named columns of tensors,
 // such as a table.Table, which math mode indexes by name:
@@ -25,6 +28,13 @@ type NamedColumns interface {
 func ColumnByName(x any, name string) Tensor {
 	nc, ok := x.(NamedColumns)
 	if !ok {
+		if m := reflect.ValueOf(x); isStringMap(m) {
+			v := m.MapIndex(reflect.ValueOf(name).Convert(m.Type().Key()))
+			if !v.IsValid() {
+				v = reflect.Zero(m.Type().Elem())
+			}
+			return ToTensor(v.Interface())
+		}
 		panic(fmt.Sprintf("tensor: %T has no named columns, for the column %q", x, name))
 	}
 	cl := nc.Column(name)
@@ -42,9 +52,21 @@ func ColumnByName(x any, name string) Tensor {
 func SetColumnByName(x any, name string, val any) {
 	nc, ok := x.(NamedColumns)
 	if !ok {
+		if m := reflect.ValueOf(x); isStringMap(m) {
+			v := reflect.New(m.Type().Elem())
+			SetVar(v.Interface(), val)
+			m.SetMapIndex(reflect.ValueOf(name).Convert(m.Type().Key()), v.Elem())
+			return
+		}
 		panic(fmt.Sprintf("tensor: %T has no named columns, for the column %q", x, name))
 	}
 	if err := nc.SetColumn(name, ToTensor(val)); err != nil {
 		panic(err)
 	}
+}
+
+// isStringMap returns whether the given value is a Go map with string keys,
+// whose elements can be used by name, as the columns of a table.
+func isStringMap(m reflect.Value) bool {
+	return m.Kind() == reflect.Map && m.Type().Key().Kind() == reflect.String
 }

@@ -1,0 +1,126 @@
+// Go code of many kinds in one large block of math mode, over many lines.
+##
+type item struct {
+	name string
+	vals []float64
+	kids []*item
+	opts map[string]int
+}
+
+func newItem(name string, vals ...float64) *item {
+	return &item{
+		name: name,
+		vals: vals, // over lines
+		opts: map[string]int{"n": len(vals)},
+	}
+}
+
+func add(it *item, kids ...*item) *item {
+	defer func() {
+		fmt.Println("added", len(kids), "to", it.name)
+	}()
+	for _, k := range kids {
+		it.kids = append(it.kids, k)
+	}
+	return it
+}
+
+func repeat(s string, n int) string {
+	return strings.Repeat(s, n)
+}
+
+func stats2(x tensor.Tensor) (float64, tensor.Tensor) {
+	return x.mean(), x - x.mean()
+}
+
+m := [
+	[1., 2., 3.],
+	[4., 5., 6.], // the second row
+]
+root := add(
+	newItem("root", 1, 2),
+	newItem("a", 3),
+	newItem("b", 4, 5, 6),
+)
+total := zeros(3)
+each := func(it *item, fun func(k *item, depth int)) {
+	fun(it, 0)
+	for _, k := range it.kids {
+		fun(k, 1)
+	}
+}
+each(root, func(k *item, depth int) {
+	fmt.Println(repeat("  ", depth)+k.name, len(k.vals), k.opts["n"])
+	for i, v := range k.vals {
+		total[i] += v
+	}
+})
+fmt.Println(total)
+
+for i := range m.shape[0] {
+	v := m[i, :]
+	mn, dev := stats2(v)
+	show := func(label string, x tensor.Tensor) {
+		if len(x) != 3 || label == "" {
+			return
+		}
+		fmt.Println(label, x, #zeros(len(x))#)
+	}
+	show("mean", v*0 + mn)
+	show("dev", dev)
+}
+
+counts := map[string]int{}
+words := []string{"x", "y", "x", "z", "x"}
+for _, w := range words {
+	counts[w]++
+}
+keys := make([]string, 0, len(counts))
+for k := range counts {
+	keys = append(keys, k)
+}
+slices.SortFunc(keys, func(a, b string) int {
+	if counts[a] != counts[b] {
+		return counts[b] - counts[a]
+	}
+	return strings.Compare(a, b)
+})
+fmt.Println(keys, counts["x"], keys[1:], words[len(words)-1])
+
+var err error
+switch v := any(root).(type) {
+case nil:
+	fmt.Println("nil")
+case *item:
+	fmt.Println("item", v.name)
+}
+if _, err = strconv.Atoi("no"); err != nil && errors.Is(err, strconv.ErrSyntax) {
+	fmt.Println("not a number")
+}
+fmt.Println(strings.NewReplacer("a", "b").
+	Replace("banana"))
+ch := make(chan int, 2)
+go func() {
+	for i := range 3 {
+		ch <- i * i
+	}
+	close(ch)
+}()
+for {
+	v, ok := <-ch
+	if !ok {
+		break
+	}
+	fmt.Println("got", v)
+}
+text := `a raw
+	string`
+fmt.Println(strings.Count(text, "\n"),
+	max(1.5, 2.5,
+		0.5))
+pi := repeat("p", 2)
+fmt.Println(pi, bits.Len(uint(1<<4|1)), 7&^2)
+/* a comment
+over lines */
+fmt.Println("done")
+##

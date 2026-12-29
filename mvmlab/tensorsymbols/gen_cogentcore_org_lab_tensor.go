@@ -14,6 +14,12 @@ var _ = register(func() {
 import cmp "cmp"
 import errors "cogentcore.org/core/base/errors"
 
+func AsTypeOf[T any](like T, v any, hasFloat bool) T {
+	var res T
+	SetTypeOf(&res, like, v, hasFloat)
+	return res
+}
+
 func CallOut1Gen1[T any](fun func(g T, a Tensor, out Values) error, g T, a Tensor) Values {
 	out := NewOfType(a.DataType())
 	errors.Log(fun(g, a, out))
@@ -52,13 +58,14 @@ func CompareAscending[T cmp.Ordered](a, b T, ascending SortOrder) int {
 type DataTypes interface {
 	string | bool | float32 | float64 | int | int64 | uint64 | int32 | uint32 | byte
 }
-`, []string{"FloatPromoteType", "NewOfType", "SortOrder", "Tensor", "Values"})
+`, []string{"FloatPromoteType", "NewOfType", "SetTypeOf", "SortOrder", "Tensor", "Values"})
 	add(map[string]map[string]reflect.Value{
 		"cogentcore.org/lab/tensor": {
 			"AddFunc":                 reflect.ValueOf(p_cogentcore_org_lab_tensor.AddFunc),
 			"AddShapes":               reflect.ValueOf(p_cogentcore_org_lab_tensor.AddShapes),
 			"AlignForAssign":          reflect.ValueOf(p_cogentcore_org_lab_tensor.AlignForAssign),
 			"AlignShapes":             reflect.ValueOf(p_cogentcore_org_lab_tensor.AlignShapes),
+			"AnyEqual":                reflect.ValueOf(p_cogentcore_org_lab_tensor.AnyEqual),
 			"AnyLen":                  reflect.ValueOf(p_cogentcore_org_lab_tensor.AnyLen),
 			"AnySlice":                reflect.ValueOf(p_cogentcore_org_lab_tensor.AnySlice),
 			"Arg":                     reflect.ValueOf((*p_cogentcore_org_lab_tensor.Arg)(nil)),
@@ -233,6 +240,7 @@ type DataTypes interface {
 			"SetShapeFrom":            reflect.ValueOf(p_cogentcore_org_lab_tensor.SetShapeFrom),
 			"SetShapeNames":           reflect.ValueOf(p_cogentcore_org_lab_tensor.SetShapeNames),
 			"SetShapeSizesFromTensor": reflect.ValueOf(p_cogentcore_org_lab_tensor.SetShapeSizesFromTensor),
+			"SetTypeOf":               reflect.ValueOf(p_cogentcore_org_lab_tensor.SetTypeOf),
 			"SetVar":                  reflect.ValueOf(p_cogentcore_org_lab_tensor.SetVar),
 			"Shape":                   reflect.ValueOf((*p_cogentcore_org_lab_tensor.Shape)(nil)),
 			"ShapeNames":              reflect.ValueOf(p_cogentcore_org_lab_tensor.ShapeNames),

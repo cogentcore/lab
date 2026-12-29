@@ -20,6 +20,29 @@ var tensorfsCommands = map[string]func(mp *mathParse) error{
 	"persist": persist,
 }
 
+// isTensorfsCommand returns whether the given words of a line in math mode,
+// with the given tokens, are a command of [tensorfsCommands], as opposed to
+// Go code that uses a variable of the same name, as in ls := x or ls.Name.
+func isTensorfsCommand(ewords []string, toks Tokens) bool {
+	if len(ewords) == 0 || len(toks) == 0 {
+		return false
+	}
+	if _, ok := tensorfsCommands[ewords[0]]; !ok {
+		return false
+	}
+	if len(toks) == 1 {
+		return true
+	}
+	next := toks[1]
+	switch t := next.Tok; {
+	case t == token.DEFINE || t == token.ASSIGN || t == token.COMMA || t == token.INC || t == token.DEC || (t >= token.ADD_ASSIGN && t <= token.AND_NOT_ASSIGN):
+		return false
+	case t == token.PERIOD || t == token.LPAREN || t == token.LBRACK: // not after a space
+		return int(next.Pos) > int(toks[0].Pos)+len(toks[0].Str)
+	}
+	return true
+}
+
 // TensorfsCommands returns the names of the commands that math mode runs
 // on the tensorfs directories, such as ls and cd, sorted.
 func TensorfsCommands() []string {

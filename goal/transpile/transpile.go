@@ -28,6 +28,12 @@ func (st *State) TranspileLine(code string) string {
 	if strings.HasPrefix(code, "#!") {
 		return ""
 	}
+	return st.finishLine(st.transpileDepths(code))
+}
+
+// transpileDepths returns the transpiled tokens for the given line, or lines
+// of one statement, updating the depths of the brackets.
+func (st *State) transpileDepths(code string) Tokens {
 	toks := st.TranspileLineTokens(code)
 	paren, brace, brack := toks.BracketDepths()
 	preBrace := st.BraceDepth
@@ -48,7 +54,7 @@ func (st *State) TranspileLine(code string) string {
 	if st.DeclDepth > 0 && st.ParenDepth <= st.declParen && st.BraceDepth <= st.declBrace {
 		st.DeclDepth = 0
 	}
-	return st.finishLine(toks)
+	return toks
 }
 
 // opensTypeLiteral returns whether the given tokens of a line have a struct
@@ -236,6 +242,7 @@ func (st *State) TranspileLineTokens(code string) Tokens {
 // goLine records whether the given tokens of a line of Go code continue
 // on the next line (see [State.goContinues]), returning the given code.
 func (st *State) goLine(code, toks Tokens) Tokens {
+	st.recordFunc(toks)
 	st.goContinues = continues(toks)
 	return code
 }
@@ -303,6 +310,7 @@ func (st *State) TranspileGo(toks Tokens, code string) Tokens {
 	}
 	if st.FuncToVar && toks[0].Tok == token.FUNC { // reorder as an assignment
 		if len(toks) > 1 && toks[1].Tok == token.IDENT {
+			toks = slices.Clone(toks) // the caller uses its tokens
 			toks[0] = toks[1]
 			toks.Insert(1, token.DEFINE)
 			toks[2] = &Token{Tok: token.FUNC}

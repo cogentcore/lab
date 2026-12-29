@@ -7,6 +7,7 @@ package tensor
 import (
 	"fmt"
 	"iter"
+	"math"
 	"reflect"
 	"strings"
 
@@ -137,6 +138,78 @@ func ToBool(v any) bool {
 	return b
 }
 
+// AsTypeOf returns the given value, which is that of an expression of like
+// and constants in Goal math mode, as in f(i + 1), converted to the type of
+// like (see [SetTypeOf]), so that it is an int for an int, and a tensor for
+// a tensor, as an arg of a Go function.
+func AsTypeOf[T any](like T, v any, hasFloat bool) T {
+	var res T
+	SetTypeOf(&res, like, v, hasFloat)
+	return res
+}
+
+// SetTypeOf sets the variable that ptr points to, which has the type of like,
+// to the given value, for [AsTypeOf]. A specific type of tensor is a new
+// one of that type, and others are set with [SetVar]. As in Go, the value of
+// an int is truncated, but if hasFloat, there are float constants in the
+// expression, which Go does not allow for an int: it panics if the value is
+// not that of an int.
+func SetTypeOf(ptr, like, v any, hasFloat bool) {
+	pv := reflect.ValueOf(ptr).Elem()
+	switch {
+	case reflectx.KindIsInt(pv.Kind()):
+		if f := ToFloat64(v); hasFloat && f != math.Trunc(f) {
+			panic(fmt.Sprintf("tensor.AsTypeOf: %v is not a value of type %T, which is that of the variable in the expression: convert it, as in float64(x)", f, like))
+		}
+	case pv.Kind() != reflect.Interface:
+		switch p := ptr.(type) {
+		case **Sliced:
+			*p = NewSliced(ToTensor(v))
+			return
+		case **Rows:
+			*p = NewRows(ToTensor(v).AsValues())
+			return
+		}
+		vl, ok := like.(Values)
+		if !ok {
+			break
+		}
+		tsr := ToTensor(v)
+		out := NewOfType(vl.DataType(), tsr.ShapeSizes()...)
+		if ov := reflect.ValueOf(out); ov.Type() == pv.Type() {
+			for i := range tsr.Len() {
+				if out.IsString() {
+					out.SetString1D(tsr.String1D(i), i)
+				} else {
+					out.SetFloat1D(tsr.Float1D(i), i)
+				}
+			}
+			pv.Set(ov)
+			return
+		}
+	}
+	SetVar(ptr, v)
+}
+
+// AnyEqual returns whether the given values are equal, for the == and != of
+// conditions in Goal math mode: the first values of tensors, numbers and
+// strings (see [ToTensor]), and other Go values, such as pointers and errors,
+// as in Go.
+func AnyEqual(a, b any) bool {
+	ta, aerr := TryToTensor(a)
+	tb, berr := TryToTensor(b)
+	if aerr != nil || berr != nil {
+		return a == b
+	}
+	if ta.Len() == 0 || tb.Len() == 0 {
+		return false
+	}
+	if ta.IsString() || tb.IsString() {
+		return ta.String1D(0) == tb.String1D(0)
+	}
+	return ta.Float1D(0) == tb.Float1D(0)
+}
+
 // ToString returns the given value as a string: the first value of a
 // [Tensor], and any other value formatted as a string.
 func ToString(v any) string {
@@ -194,7 +267,14 @@ func Iter(v any) iter.Seq2[int, Tensor] {
 			}
 		}
 	}
-	tsr := ToTensor(v)
+	tsr, err := TryToTensor(v)
+	if err != nil {
+		pkg := "slices"
+		if reflect.ValueOf(v).Kind() == reflect.Map {
+			pkg = "maps"
+		}
+		panic(fmt.Sprintf("tensor.Iter: math mode ranges over tensors here, not values of type %T: use %s.All(x)", v, pkg))
+	}
 	return func(yield func(int, Tensor) bool) {
 		n := tsr.Len()
 		for i := range n {

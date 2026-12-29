@@ -68,7 +68,7 @@ var goalErrorTests = []struct {
 	{"math-panic-in-func", "func scale(a tensor.Tensor) tensor.Tensor {\n##\n\treturn a[7] * 2\n##\n}\n##\na := zeros(3)\nb := scale(a)\n##"},
 	{"go-panic-on-threads", "a := tensor.NewFloat64(1000)\ntensor.VectorizeOnThreads(4, tensor.NFirstLen, func(i int, tsr ...tensor.Tensor) {\n\tpanic(\"on a thread\")\n}, a)"},
 	{"math-switch-tensor", "##\na := [1, 2]\nswitch a[0] {\ncase 1:\n\tfmt.Println(\"one\")\n}\n##"},
-	{"math-range-map", "m := map[string]int{\"a\": 1}\n##\nfor k, v := range m {\n\tfmt.Println(k, v)\n}\n##"},
+	{"math-range-map", "type conf struct {\n\tm map[string]int\n}\nc := conf{map[string]int{\"a\": 1}}\n##\nfor k, v := range c.m {\n\tfmt.Println(k, v)\n}\n##"},
 	{"math-go-int-float", "##\nvar n int = 3\nvar x float64 = 0.5\ny := n * x\nfmt.Println(y)\n##"},
 	{"math-range-float", "##\nvar x float64 = 2.5\nfor i := range x {\n\tfmt.Println(i)\n}\n##"},
 	{"math-string-tensor", "##\na := [\"a\", \"b\"]\nb := a * 2\nfmt.Println(b)\n##"},

@@ -104,6 +104,7 @@ func TranspileGo(src, gofile string, opts GoOptions) *GoCode {
 	st := NewState()
 	st.FuncToVar = !gc.HasPackage
 	st.TranspileCode(src)
+	st.endStatements()
 	st.AddChunk()
 	for _, err := range st.Errors {
 		if te, ok := err.(*Error); ok {
