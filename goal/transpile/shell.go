@@ -277,10 +277,10 @@ func (gn *generator) embedded(end token.Pos, math bool) {
 	conf.Start = gn.at
 	conf.Line = func(string) (goalparser.LineKind, int) { return goalparser.GoCode, 0 }
 	f := goalparser.Parse(gn.src[:offset(end)], conf)
-	prev := gn.file
+	prev, prevMath := gn.file, gn.math
 	gn.file = f
 	gn.stmtList(f.Stmts)
-	gn.file = prev
+	gn.file, gn.math = prev, prevMath
 	gn.copyTo(end)
 }
 

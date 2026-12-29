@@ -25,6 +25,13 @@ type generator struct {
 	state *State
 	file  *goalparser.File
 
+	// math is whether the current code is in math mode.
+	math bool
+
+	// caseExpr generates the expressions of the cases of the current switch
+	// in math mode.
+	caseExpr func(ex ast.Expr)
+
 	// names is what is known about the variables of the code.
 	names *mathNames
 
@@ -73,10 +80,12 @@ func parserConfig(math bool) goalparser.Config {
 // math mode or not.
 func newGenerator(st *State, src string, math bool) *generator {
 	f := goalparser.Parse(src, parserConfig(math))
-	return &generator{
+	gn := &generator{
 		output: newOutput(src, f.Removed()), state: st, file: f, names: &st.math,
 		types: map[ast.Expr]bool{},
 	}
+	gn.caseExpr = gn.goArg
+	return gn
 }
 
 // generate generates the code of the source.
@@ -147,17 +156,10 @@ func (gn *generator) stmt(st ast.Stmt) {
 	case *goalparser.BadStmt:
 		gn.badStmt(x)
 	default:
-		if ds, ok := st.(*ast.DeclStmt); ok && gn.file.IsMath(st) {
-			if fd, ok := ds.Decl.(*ast.FuncDecl); ok {
-				gn.mathFuncDecl(fd)
-				return
-			}
-		}
-		if gn.file.IsMath(st) {
-			gn.mathStmt(st)
-		} else {
-			gn.goNode(st)
-		}
+		math := gn.math
+		gn.math = gn.file.IsMath(st)
+		gn.node(st)
+		gn.math = math
 	}
 }
 
@@ -187,7 +189,7 @@ func (gn *generator) badStmt(x *goalparser.BadStmt) {
 		gn.addError(x.Err.Pos, x.Err.Msg)
 	}
 	for _, b := range x.Blocks {
-		gn.block(b)
+		gn.cases(b, gn.goArg) // it can be that of a switch
 	}
 	gn.copyNode(x)
 }
@@ -226,132 +228,162 @@ func (gn *generator) funcName(fd *ast.FuncDecl) {
 	}
 }
 
-////////  Go code
-
-// goNode generates a node of Go code, which is copied as it is, except for what
-// only Goal has: the output of commands, math expressions, elements of a
-// tensor, and the statements that are not Go.
-func (gn *generator) goNode(n ast.Node) {
-	ast.Inspect(n, func(n ast.Node) bool {
+// node generates a node of the syntax tree, which is copied as it is, except
+// for what is not Go in it. In math mode, this is for statements, and for the
+// expressions that are known to be Go, in which only conversions are
+// generated: see [generator.expr] for others.
+func (gn *generator) node(n ast.Node) {
+	goalparser.Inspect(n, func(n ast.Node) bool {
 		switch x := n.(type) {
 		case *goalparser.ShellStmt, *goalparser.CommandDef, *goalparser.GoLine, *goalparser.MathCommand,
 			*goalparser.PackageClause, *goalparser.StrayToken, *goalparser.BadStmt:
 			gn.copyTo(n.Pos())
 			gn.stmt(n.(ast.Stmt))
-			return false
 		case *goalparser.ShellExpr:
 			gn.copyTo(x.Pos())
 			gn.shellExpr(x)
-			return false
 		case *goalparser.MathExpr:
 			gn.copyTo(x.Pos())
 			gn.mathExpr(x)
-			return false
+
+		case *ast.FuncDecl:
+			gn.funcName(x)
+			gn.function(x.Recv, x.Type, x.Body)
+		case *ast.FuncLit:
+			gn.function(nil, x.Type, x.Body)
 		case *ast.BlockStmt:
 			gn.block(x)
-			return false
 		case *ast.LabeledStmt:
 			gn.copyTo(x.Stmt.Pos())
 			gn.stmt(x.Stmt)
-			return false
-		case *ast.FuncDecl:
-			gn.funcName(x)
-			gn.goFunc(x.Recv, x.Type, x.Body)
-			return false
-		case *ast.FuncLit:
-			gn.goFunc(nil, x.Type, x.Body)
-			return false
 		case *ast.IfStmt:
-			gn.goScope(x.Init, x.Cond, x.Body, x.Else)
-			return false
-		case *ast.ForStmt:
-			gn.goScope(x.Init, x.Cond, x.Post, x.Body)
-			return false
-		case *ast.SwitchStmt:
-			gn.goScope(x.Init, x.Tag, x.Body)
-			return false
-		case *ast.TypeSwitchStmt:
-			gn.goScope(x.Init, x.Assign, x.Body)
-			return false
-		case *ast.RangeStmt:
-			gn.goNodes(x.X)
+			rest := *x
+			rest.Init = nil
 			gn.depth++
-			if x.Tok == token.DEFINE {
-				gn.hideNames(x.Key, x.Value)
+			gn.initStmt(x.Init, &rest)
+			gn.part(x.Cond, gn.cond)
+			gn.block(x.Body)
+			if x.Else != nil {
+				gn.copyTo(x.Else.Pos())
+				gn.stmt(x.Else)
+			}
+			gn.endScope()
+		case *ast.ForStmt:
+			gn.depth++
+			if gn.math {
+				gn.forHeader(x)
+			} else {
+				gn.nodes(x.Init, x.Cond, x.Post)
 			}
 			gn.block(x.Body)
 			gn.endScope()
-			return false
-		case *ast.CaseClause:
-			for _, ex := range x.List {
-				gn.goNode(ex)
-			}
-			gn.clauseBody(x.Colon, x.Body)
-			return false
-		case *ast.CommClause:
-			gn.depth++
-			gn.goNodes(x.Comm)
-			gn.depth--
-			gn.clauseBody(x.Colon, x.Body)
-			return false
-		case *ast.ValueSpec:
-			for _, id := range x.Names {
-				gn.hideNames(id)
-			}
-		case *ast.AssignStmt:
-			if x.Tok == token.DEFINE {
-				gn.goDefine(x)
-			}
-			if len(x.Lhs) == 1 && len(x.Rhs) == 1 {
-				if fun, ok := setFuncs[x.Tok]; ok && gn.isTensorIndex(x.Lhs[0]) {
-					gn.tensorIndex(x.Lhs[0].(*ast.IndexListExpr), fun, x.Rhs[0])
-					return false
+		case *ast.RangeStmt:
+			if gn.math {
+				gn.rangeHeader(x)
+			} else {
+				gn.node(x.X)
+				gn.depth++
+				if x.Tok == token.DEFINE {
+					gn.hideNames(x.Key, x.Value)
 				}
 			}
-		case *ast.UnaryExpr:
-			if x.Op == token.AND && gn.isTensorIndex(x.X) {
-				gn.copyTo(x.Pos())
-				gn.skipTo(x.X.Pos())
-				gn.tensorIndex(x.X.(*ast.IndexListExpr), "ValuePtr", nil)
-				return false
+			gn.block(x.Body)
+			gn.endScope()
+		case *ast.SwitchStmt:
+			rest := *x
+			rest.Init = nil
+			gn.depth++
+			gn.initStmt(x.Init, &rest)
+			gn.part(x.Tag, gn.switchTag)
+			if x.Tag == nil {
+				gn.cases(x.Body, gn.cond)
+			} else {
+				gn.cases(x.Body, gn.goArg)
 			}
-		case *ast.IndexListExpr:
-			if gn.isTensorIndex(x) {
-				gn.tensorIndex(x, "Value", nil)
-				return false
+			gn.endScope()
+		case *ast.TypeSwitchStmt:
+			rest := *x
+			rest.Init = nil
+			gn.depth++
+			gn.initStmt(x.Init, &rest)
+			gn.goHeader(x.Assign)
+			gn.cases(x.Body, func(ex ast.Expr) { gn.copyNode(ex) })
+			gn.endScope()
+		case *ast.SelectStmt:
+			gn.cases(x.Body, nil)
+		case *ast.CaseClause:
+			for _, ex := range x.List {
+				gn.part(ex, gn.caseExpr)
 			}
-		case *ast.CallExpr:
-			gn.types[ast.Unparen(x.Fun)] = true
-			if id, ok := x.Fun.(*ast.Ident); ok && (id.Name == "make" || id.Name == "new") && len(x.Args) > 0 {
-				gn.types[x.Args[0]] = true
+			gn.clauseBody(x.Colon, x.Body)
+		case *ast.CommClause:
+			gn.depth++
+			gn.goHeader(x.Comm)
+			gn.depth--
+			gn.clauseBody(x.Colon, x.Body)
+
+		default:
+			if gn.math {
+				return gn.mathNode(n)
 			}
-		case *ast.CompositeLit:
-			gn.types[x.Type] = true
-		case *ast.StarExpr:
-			gn.types[x.X] = gn.types[x]
+			return gn.goNode(n)
 		}
-		return true
+		return false
 	})
 	if n.End() > gn.pos() {
 		gn.copyNode(n)
 	}
 }
 
-// goNodes generates the given nodes, any of which can be nil.
-func (gn *generator) goNodes(nodes ...ast.Node) {
+// nodes generates the given nodes, any of which can be nil.
+func (gn *generator) nodes(nodes ...ast.Node) {
 	for _, n := range nodes {
 		if n != nil {
-			gn.goNode(n)
+			gn.copyTo(n.Pos())
+			gn.node(n)
 		}
 	}
 }
 
-// goScope generates the given parts of a statement, any of which can be nil,
-// with a scope for the names that it defines before its block.
-func (gn *generator) goScope(nodes ...ast.Node) {
-	gn.depth++
-	gn.goNodes(nodes...)
-	gn.endScope()
+// part generates an expression of a statement, if any, with the given function
+// in math mode.
+func (gn *generator) part(ex ast.Expr, math func(ex ast.Expr)) {
+	switch {
+	case ex == nil:
+	case gn.math:
+		gn.copyTo(ex.Pos())
+		math(ex)
+	default:
+		gn.node(ex)
+	}
+}
+
+// initStmt generates the first statement of the header of a statement, if any,
+// given the rest of that statement.
+func (gn *generator) initStmt(init, rest ast.Stmt) {
+	if init != nil {
+		gn.scope = []ast.Stmt{rest}
+		gn.nodes(init)
+	}
+}
+
+// goHeader generates the statement of a type switch or of a case of a select,
+// if any, which is Go in math mode too.
+func (gn *generator) goHeader(st ast.Stmt) {
+	if !gn.math {
+		gn.nodes(st)
+	} else if as, ok := st.(*ast.AssignStmt); ok && as.Tok == token.DEFINE {
+		gn.goDefine(as)
+	}
+}
+
+// cases generates the body of a switch or select statement, with the given
+// function for the expressions of its cases in math mode.
+func (gn *generator) cases(body *ast.BlockStmt, expr func(ex ast.Expr)) {
+	prev := gn.caseExpr
+	gn.caseExpr = expr
+	gn.block(body)
+	gn.caseExpr = prev
 }
 
 // clauseBody generates the statements of a case, after its colon.
@@ -362,25 +394,83 @@ func (gn *generator) clauseBody(colon token.Pos, body []ast.Stmt) {
 	gn.endScope()
 }
 
-// goFunc generates a function of Go code, from its receiver or params.
-func (gn *generator) goFunc(recv *ast.FieldList, ft *ast.FuncType, body *ast.BlockStmt) {
-	if body == nil {
+// function generates the body of a function, after its receiver and params,
+// which are declared in it. In math mode, one on a single line is plain Go, such
+// as the function of a sort.
+func (gn *generator) function(recv *ast.FieldList, ft *ast.FuncType, body *ast.BlockStmt) {
+	if body == nil || gn.math && gn.isOneLine(body) {
 		return
 	}
 	gn.depth++
-	for _, fl := range []*ast.FieldList{recv, ft.Params, ft.Results} {
-		if fl == nil {
-			continue
-		}
-		for _, fd := range fl.List {
-			for _, id := range fd.Names {
-				gn.hideNames(id)
+	if gn.math {
+		gn.names.declareParams(recv, gn.depth)
+		gn.names.declareParams(ft.Params, gn.depth)
+	} else {
+		for _, fl := range []*ast.FieldList{recv, ft.Params, ft.Results} {
+			if fl == nil {
+				continue
+			}
+			for _, fd := range fl.List {
+				for _, id := range fd.Names {
+					gn.hideNames(id)
+				}
 			}
 		}
 	}
 	gn.names.addFunc(ft, gn.depth)
+	inArray := gn.inArray
+	gn.inArray = false
+	gn.startFunc("", true) // the args of the function it is in are not those of its calls
 	gn.block(body)
+	gn.endFunc()
+	gn.inArray = inArray
 	gn.endScope()
+}
+
+////////  Go code
+
+// goNode is [generator.node] for a node of Go code that can have what is not
+// Go: the elements of a tensor. It also records the variables that it defines.
+// It returns whether to generate the nodes in it.
+func (gn *generator) goNode(n ast.Node) bool {
+	switch x := n.(type) {
+	case *ast.ValueSpec:
+		for _, id := range x.Names {
+			gn.hideNames(id)
+		}
+	case *ast.AssignStmt:
+		if x.Tok == token.DEFINE {
+			gn.goDefine(x)
+		}
+		if len(x.Lhs) == 1 && len(x.Rhs) == 1 {
+			if fun, ok := setFuncs[x.Tok]; ok && gn.isTensorIndex(x.Lhs[0]) {
+				gn.tensorIndex(x.Lhs[0].(*ast.IndexListExpr), fun, x.Rhs[0])
+				return false
+			}
+		}
+	case *ast.UnaryExpr:
+		if x.Op == token.AND && gn.isTensorIndex(x.X) {
+			gn.copyTo(x.Pos())
+			gn.skipTo(x.X.Pos())
+			gn.tensorIndex(x.X.(*ast.IndexListExpr), "ValuePtr", nil)
+			return false
+		}
+	case *ast.IndexListExpr:
+		if gn.isTensorIndex(x) {
+			gn.tensorIndex(x, "Value", nil)
+			return false
+		}
+	case *ast.CallExpr:
+		gn.types[ast.Unparen(x.Fun)] = true
+		if id, ok := x.Fun.(*ast.Ident); ok && (id.Name == "make" || id.Name == "new") && len(x.Args) > 0 {
+			gn.types[x.Args[0]] = true
+		}
+	case *ast.CompositeLit:
+		gn.types[x.Type] = true
+	case *ast.StarExpr:
+		gn.types[x.X] = gn.types[x]
+	}
+	return true
 }
 
 // hideNames records that the given variables of Go code are not those of the
@@ -469,7 +559,7 @@ var setFuncs = map[token.Token]string{
 // and the variadic Value, Set etc for more indexes. The indexes are converted
 // to int, as they can be of any integer type.
 func (gn *generator) tensorIndex(x *ast.IndexListExpr, fun string, value ast.Expr) {
-	gn.goNode(x.X)
+	gn.node(x.X)
 	if n := len(x.Indices); n <= 5 {
 		fun += fmt.Sprintf("%dD", n)
 	}
@@ -477,7 +567,7 @@ func (gn *generator) tensorIndex(x *ast.IndexListExpr, fun string, value ast.Exp
 	if value != nil {
 		pos := gn.pos()
 		gn.moveTo(value.Pos())
-		gn.goNode(value)
+		gn.node(value)
 		gn.emit(", ")
 		gn.moveTo(pos)
 	}
@@ -487,7 +577,7 @@ func (gn *generator) tensorIndex(x *ast.IndexListExpr, fun string, value ast.Exp
 		}
 		gn.skipTo(ix.Pos())
 		gn.emit("int(")
-		gn.goNode(ix)
+		gn.node(ix)
 		gn.emit(")")
 	}
 	gn.emit(")")

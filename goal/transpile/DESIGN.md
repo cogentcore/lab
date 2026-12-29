@@ -3,7 +3,7 @@
 The transpiler parses all of the given Goal code into one syntax tree, and writes the Go code for it by copying the source, except for the parts that only Goal has.
 
 1. `goalparser.Parse` parses a file, or a part of one, such as a line that is typed in the interactive shell. It has nodes for commands, `$ls$`, `#a * b#` etc. (`goalparser/nodes.go`), and records which statements are in math mode.
-2. The `generator` goes through the tree in the order of the source, and writes the Go code of each node (`generate.go`: Go code, `shell.go`: commands, `tensorfs.go`: `cd`, `ls` etc. in math mode, `math.go`: math mode).
+2. The `generator` goes through the tree in the order of the source, and writes the Go code of each node (`generate.go`: all statements, and Go code, `shell.go`: commands, `tensorfs.go`: `cd`, `ls` etc. in math mode, `math.go`: math mode).
 3. The `State` keeps the lines of Go code, with a map to the columns of the source, and the lines of a statement that is not complete yet (`state.go`, `brackets.go`).
 
 ## The parser
@@ -30,7 +30,7 @@ git merge-file goal/transpile/goalparser/parser.go $OLD/src/go/parser/parser.go 
 Then:
 
 * Fix the conflicts, if any, keeping the lines with `goal:` comments.
-* If Go has a new kind of statement or expression node, add it to `goNode` in `generate.go`, and to `mathStmt` or `expr` in `math.go` if math mode has something to change in it.
+* If Go has a new kind of statement or expression node, add it to `goNode` in `generate.go`, or to `mathNode` or `expr` in `math.go`, if Goal has something to change in it: other nodes are copied, with the nodes in them.
 * Change the version in the comment at the start of `parser.go`, and here.
 * Run the tests. `TestGoStdlib` tests that code of the standard library has the same syntax tree as with the Go parser of the version of Go that runs it.
 
@@ -46,11 +46,21 @@ The `output` (`output.go`) is at a position in the source, and the generator mov
 
 A method of the generator for a node starts with the output at the start of the node, and ends with it at its end.
 
-## Names
+## Math mode
 
-Math mode does not know the types of all variables, as there is no type checking. `mathnames.go` has what is known from the code: whether a variable is a tensor or a Go value, and its type if it is a basic one. In math mode, a variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
+One function, `generator.node`, goes through the statements of both modes. It copies a node, with the nodes in it, except for the few that `goNode` or `mathNode` change. Math mode has these files:
 
-A real type checker (`go/types`) could replace this. The syntax tree has the standard Go nodes for all Go code, so that it could be checked after replacing the nodes that only Goal has. The places that would use it are `goType`, `goExpr` and `isTensorExpr` in `math.go`.
+* `math.go`: the statements and expressions.
+* `mathcalls.go`: the function calls, with their args converted to the types of the params.
+* `mathfuncs.go`: the tables of the functions for the names of NumPy and for the operators.
+* `mathtypes.go`: what is known about the types of expressions. It does not generate any code.
+* `mathnames.go`: what is known about the variables.
+
+### Types
+
+Math mode does not know the types of all variables, as there is no type checking. `mathnames.go` and `mathtypes.go` have what is known from the code: whether a variable is a tensor or a Go value, and its type if it is a basic one. In math mode, a variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
+
+A real type checker (`go/types`) could replace this. The syntax tree has the standard Go nodes for all Go code, so that it could be checked after replacing the nodes that only Goal has. It would take the place of most of `mathtypes.go` and `mathnames.go`.
 
 ## Interactive use
 

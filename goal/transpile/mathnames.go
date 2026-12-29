@@ -7,18 +7,13 @@ package transpile
 import (
 	"go/ast"
 	"go/token"
-	"reflect"
 	"slices"
-	"strings"
-	"sync"
 
 	"cogentcore.org/lab/goal/transpile/goalparser"
-	"cogentcore.org/lab/tensor"
 )
 
 // mathNames is what math mode knows about the variables and blocks of the
-// code so far, from its syntax only, as math mode generates one line at a
-// time without type information.
+// code so far, from its syntax only, without type information.
 //
 // A variable is known to be a plain Go value if math mode declared it in a
 // way that makes it one: the variables of a for loop header, var
@@ -192,179 +187,6 @@ func (mn *mathNames) declare(name string, depth int, kind mathKind, typ string) 
 	mn.names = append(mn.names, mathName{name: name, depth: depth, kind: kind, typ: typ})
 }
 
-// isMapValue returns whether the given expression is a new map, whose elements
-// are not tensors.
-func isMapValue(ex ast.Expr) bool {
-	var typ ast.Expr
-	switch x := ex.(type) {
-	case *ast.CompositeLit:
-		typ = x.Type
-	case *ast.CallExpr:
-		if id, ok := x.Fun.(*ast.Ident); ok && id.Name == "make" && len(x.Args) > 0 {
-			typ = x.Args[0]
-		}
-	}
-	_, ok := typ.(*ast.MapType)
-	return ok && !mentionsTensor(typ)
-}
-
-// literalType returns the Go type of the given value if it is a number,
-// string or char literal, with an optional sign, and otherwise "".
-func literalType(ex ast.Expr) string {
-	if x, ok := ex.(*ast.UnaryExpr); ok && (x.Op == token.SUB || x.Op == token.ADD) {
-		ex = x.X
-	}
-	if lit, ok := ex.(*ast.BasicLit); ok {
-		return defaultType(literalTypes[lit.Kind])
-	}
-	return ""
-}
-
-// literalTypes are the untyped types of the literals of each token.
-var literalTypes = map[token.Token]string{
-	token.INT:    "untyped int",
-	token.FLOAT:  "untyped float",
-	token.STRING: "untyped string",
-	token.CHAR:   "untyped rune",
-}
-
-// defaultType returns the default type of an untyped type, which is the
-// type of a variable defined as such a value, and other types as such.
-func defaultType(typ string) string {
-	switch typ {
-	case "untyped int":
-		return "int"
-	case "untyped float":
-		return "float64"
-	case "untyped string":
-		return "string"
-	case "untyped rune":
-		return "rune"
-	case "untyped bool":
-		return "bool"
-	}
-	return typ
-}
-
-// isUntyped returns whether the given type is that of an untyped constant.
-func isUntyped(typ string) bool { return strings.HasPrefix(typ, "untyped ") }
-
-// isFloatType returns whether the given type is a float type.
-func isFloatType(typ string) bool { return typ == "float64" || typ == "float32" }
-
-// isNumberType returns whether the given type is a number type.
-func isNumberType(typ string) bool {
-	return basicTypes[typ] && typ != "bool" && typ != "string"
-}
-
-// commonType returns the type of the result of a Go arithmetic operator on
-// values of the given types, and whether Go allows the operator on them,
-// as far as math mode knows: types that it does not know ("") are taken
-// to be allowed, and untyped constants are converted to the other type,
-// to which a float constant can only be converted if it is a float type.
-func commonType(a, b string) (string, bool) {
-	switch {
-	case isCompositeType(a) || isCompositeType(b): // no operators
-		return "", false
-	case a == b:
-		return a, true
-	case a == "" || b == "":
-		return "", true
-	case isUntyped(a) && isUntyped(b): // different untyped constants: numbers only
-		if !isNumberType(defaultType(a)) || !isNumberType(defaultType(b)) {
-			return "", false
-		}
-		if a == "untyped float" || b == "untyped float" {
-			return "untyped float", true
-		}
-		return a, true
-	case isUntyped(b):
-		return a, untypedFits(b, a)
-	case isUntyped(a):
-		return b, untypedFits(a, b)
-	}
-	return "", false
-}
-
-// isCompositeType returns whether the given type is that of a slice, array,
-// map or function, as returned by typeString.
-func isCompositeType(typ string) bool {
-	return strings.HasPrefix(typ, "[") || strings.HasPrefix(typ, "map[") || typ == funcType
-}
-
-// typeString returns the name of the given type expression, if it is that of
-// a basic type, or a slice, array or map of them, with "" for others.
-func typeString(ex ast.Expr) string {
-	switch x := ex.(type) {
-	case *ast.Ident:
-		if basicTypes[x.Name] {
-			return x.Name
-		}
-	case *ast.ArrayType:
-		return "[]" + typeString(x.Elt)
-	case *ast.MapType:
-		return "map[" + typeString(x.Key) + "]" + typeString(x.Value)
-	case *ast.FuncType:
-		return funcType
-	}
-	return ""
-}
-
-// elemType returns the type of the elements of a value of the given type of
-// typeString, or "" if not known.
-func elemType(typ string) string {
-	if typ == "string" {
-		return "uint8"
-	}
-	if !isCompositeType(typ) {
-		return ""
-	}
-	_, el, _ := strings.Cut(typ, "]")
-	return el
-}
-
-// keyType returns the type of the key of a range over a value of the given
-// type of typeString, or "" if not known.
-func keyType(typ string) string {
-	if m, ok := strings.CutPrefix(typ, "map["); ok {
-		k, _, _ := strings.Cut(m, "]")
-		return k
-	}
-	if typ == "string" || strings.HasPrefix(typ, "[") || strings.HasSuffix(typ, "int") {
-		return "int"
-	}
-	return ""
-}
-
-// mentionsTensor returns whether the given type expression has a type of the
-// packages of tensors in it.
-func mentionsTensor(ex ast.Expr) bool {
-	found := false
-	ast.Inspect(ex, func(n ast.Node) bool {
-		if id, ok := n.(*ast.Ident); ok && (id.Name == "tensor" || id.Name == "table" || id.Name == "tensorfs") {
-			found = true
-		}
-		return !found
-	})
-	return found
-}
-
-// untypedFits returns whether a constant of the given untyped type can be
-// converted to the given type.
-func untypedFits(untyped, typ string) bool {
-	switch untyped {
-	case "untyped int", "untyped rune":
-		return isNumberType(typ)
-	case "untyped float":
-		return isFloatType(typ)
-	case "untyped string":
-		return typ == "string"
-	case "untyped bool":
-		return typ == "bool"
-	}
-	return false
-}
-
 // mathFunc is a function whose body is open.
 type mathFunc struct {
 	depth int
@@ -410,104 +232,6 @@ func (mn *mathNames) declareParams(fl *ast.FieldList, depth int) {
 			}
 		}
 	}
-}
-
-// tensorNames returns the names of the methods of tensors, and of the
-// properties and methods that math mode adds: a selector of another name
-// is that of a Go value that is not a tensor.
-var tensorNames = sync.OnceValue(func() map[string]bool {
-	names := map[string]bool{}
-	for _, t := range []reflect.Type{
-		reflect.TypeFor[tensor.Tensor](), reflect.TypeFor[tensor.Values](), reflect.TypeFor[*tensor.Float64](),
-		reflect.TypeFor[*tensor.String](), reflect.TypeFor[*tensor.Bool](), reflect.TypeFor[*tensor.Sliced](),
-		reflect.TypeFor[*tensor.Rows](), reflect.TypeFor[*tensor.Masked](), reflect.TypeFor[*tensor.Indexed](), reflect.TypeFor[*tensor.Reshaped](),
-	} {
-		for i := range t.NumMethod() {
-			names[t.Method(i).Name] = true
-		}
-		if t.Kind() == reflect.Pointer && t.Elem().Kind() == reflect.Struct {
-			for _, f := range reflect.VisibleFields(t.Elem()) {
-				names[f.Name] = true
-			}
-		}
-	}
-	for nm := range numpyProps {
-		names[nm] = true
-	}
-	for nm := range numpyFuncs {
-		names[nm] = true
-	}
-	for nm := range reductions {
-		names[nm] = true
-	}
-	return names
-})
-
-// usesMath returns whether the given expression has something that only math
-// mode has: an array literal, slicing, a matrix product or power, a function
-// of math mode, or a tensor variable.
-func (gn *generator) usesMath(ex ast.Expr) bool {
-	uses := false
-	var visit func(ex ast.Expr)
-	visit = func(ex ast.Expr) {
-		switch x := ex.(type) {
-		case *ast.Ident:
-			uses = uses || gn.isConst(x.Name) || gn.names.isTensor(x.Name)
-		case *ast.ParenExpr:
-			visit(x.X)
-		case *ast.UnaryExpr:
-			visit(x.X)
-		case *ast.StarExpr:
-			visit(x.X)
-		case *ast.BinaryExpr:
-			uses = uses || x.Op == goalparser.MatMul || x.Op == goalparser.Pow
-			visit(x.X)
-			visit(x.Y)
-		case *ast.SelectorExpr:
-			visit(x.X)
-		case *goalparser.RangeExpr, *goalparser.ArrayLit, *ast.IndexListExpr:
-			uses = true
-		case *ast.IndexExpr:
-			visit(x.X)
-			visit(x.Index)
-		case *ast.CallExpr:
-			if id, ok := x.Fun.(*ast.Ident); ok {
-				uses = uses || gn.callIsTensor(x) && id.Name != "len" && id.Name != "copy" && !gn.names.isGo(id.Name)
-			} else {
-				visit(x.Fun)
-			}
-			for _, a := range x.Args {
-				visit(a)
-			}
-		}
-	}
-	visit(ex)
-	return uses
-}
-
-// isGoElement returns whether the given expression is an element of a slice
-// or map of Go values that are not numbers, as objs[i] of objs[i].Name,
-// given that the given name is selected from it.
-func (gn *generator) isGoElement(ex ast.Expr, sel string) bool {
-	return !tensorNames()[sel] && gn.isGoIndex(ex)
-}
-
-// isGoIndex returns whether the given expression is an index expression that
-// can be one of Go ([ast.IndexExpr]): of a variable or field that is not
-// known to be a tensor, with one index.
-func (gn *generator) isGoIndex(ex ast.Expr) bool {
-	x, ok := ex.(*ast.IndexExpr)
-	if !ok {
-		return false
-	}
-	switch x.Index.(type) {
-	case *goalparser.RangeExpr, *ast.Ellipsis, *goalparser.ArrayLit:
-		return false
-	}
-	if _, ok := x.X.(*ast.IndexExpr); ok {
-		return gn.isGoIndex(x.X)
-	}
-	return !gn.isTensorExpr(x.X)
 }
 
 // usedAsGo returns whether the given variable is used as a Go value that is
@@ -576,38 +300,6 @@ func (gn *generator) isGoOnlyArg(call *ast.CallExpr, arg int) bool {
 	}
 	pr, ok := gn.names.param(fun.Name, arg)
 	return ok && pr.goOnly
-}
-
-// goIterFuncs are the packages with functions that return Go iterators or
-// slices to range over, as in range maps.All(m).
-var goIterFuncs = map[string]bool{"maps": true, "slices": true}
-
-// isGoRange returns whether the given range loop, over a value that is not
-// known to be a Go value, is over Go values that are not numbers or strings.
-func (gn *generator) isGoRange(x *ast.RangeStmt) bool {
-	if _, _, _, _, ok := goalparser.Index(x.X); ok {
-		if !gn.isGoIndex(x.X) {
-			return false
-		}
-	} else if gn.isTensorExpr(x.X) {
-		return false
-	}
-	switch r := x.X.(type) {
-	case *ast.CallExpr:
-		if sel, ok := r.Fun.(*ast.SelectorExpr); ok {
-			if pkg, ok := sel.X.(*ast.Ident); ok && (goIterFuncs[pkg.Name] || strings.HasSuffix(sel.Sel.Name, "Seq")) {
-				return true
-			}
-		}
-	case *ast.UnaryExpr, *ast.BinaryExpr, *goalparser.ArrayLit:
-		return false
-	}
-	for _, v := range []ast.Expr{x.Key, x.Value} {
-		if id, ok := v.(*ast.Ident); ok && id.Name != "_" && gn.usedAsGo(id.Name, x.Body.List) {
-			return true
-		}
-	}
-	return false
 }
 
 // clone returns a copy of the names.
