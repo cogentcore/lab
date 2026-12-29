@@ -60,8 +60,8 @@ One function, `generator.node`, goes through the statements of both modes. It co
 
 Math mode needs to know which values are tensors. It has two sources for that:
 
-* The types of Go, from `go/types`, if `State.Types` is set, as `goal build` and `goalls` do. It is used as it is, without changes to it.
-* What is known from the code only, in `mathnames.go` and `mathtypes.go`: whether a variable is a tensor or a Go value, and its type if it is a basic one. This is for what has no known type, and for all code without `State.Types`, as in the interpreter. A variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
+* The types of Go, from `go/types`, if `State.Types` is set, as `goal build`, `goalls` and the interpreter do. It is used as it is, without changes to it.
+* What is known from the code only, in `mathnames.go` and `mathtypes.go`: whether a variable is a tensor or a Go value, and its type if it is a basic one. This is for what has no known type, and for all code without `State.Types`. A variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
 
 `typescope.go` finds the types:
 
@@ -74,16 +74,26 @@ Math mode needs to know which values are tensors. It has two sources for that:
 * An expression that Go allows as it is (`isGoCode`) is copied. So an operator on two values of Go is that of Go, as `a / b` of two ints, and a range over a slice has the values of Go. The exceptions are `==` of tensors, and expressions of only literals, which are tensors.
 * An operator that Go does not have for the types, as for an int and a float64, or a slice and a number, is that of tensors.
 * `len(x)` is an int, for a tensor too.
-* A value is converted to the type of the variable or param that it is for, if that is a basic type or `tensor.Tensor`.
+* An index that Go does not have for the type, as the name of a column of a table, is that of math mode.
+* A value is converted to the type of the variable or param that it is for, if that is a basic type or `tensor.Tensor`. A tensor that is assigned to a variable of a basic type has to have one value, which `tensor.SetVar` checks.
 
 `State.TypeLog` gets the type of each expression, for `TestTypes` in `typeload`, which checks that those of variables are those of the compiler, for the `.goal` files here and in the directories of `GOAL_TYPE_DIRS`.
+
+### Types in the interpreter
+
+An interpreter gets the code in parts, which can use what those before them declared, and can declare it again with another type. So there is no package to check:
+
+* `State` keeps the declarations of the code so far, with their types.
+* `typedecls.go` declares the imports, types, methods and generic functions of each part before its other code, by checking those of the part together, as they can use each other. A method of a type of an earlier part is added to it. If a method is declared again with another type, what has its type is not known anymore, as a type of `go/types` can not change.
+* The packages that code can use without an import are those of the symbols of the interpreter (`setTypes` in the interpreter).
+* A package without types, as those of the GUI, is the one that the type checker makes for an import with an error. What is in it is not known, but is not an error, so the other fields of a struct with a field of one of its types are known. Its values are converted at run time.
 
 ### Types on the web
 
 Edited code of the docs runs in the browser, where goscript has compiled the transpiler to JavaScript. `go/types` works there, with the same results. The types of the packages have to come from somewhere else than the go command:
 
 * Not from the symbols of the interpreter with `reflect`: in goscript, the methods of generic types have the wrong types, such as `any` for the result of `Float64.Value`, and it does not have generic functions and untyped constants anywhere.
-* The export data of the packages (`gcexportdata`), which is embedded in `mvmlab/tensortypes`, has the same types on all platforms. It is 57 KB compressed for the packages of `tensorsymbols` and the main ones of the standard library. `go generate` there makes it again, which its test asks for when the exported declarations of the packages change. The types of other packages, such as those of the GUI, are not known, so their values are converted at run time. The interpreter does not use it yet.
+* The export data of the packages (`gcexportdata`), which is embedded in `mvmlab/tensortypes`, has the same types on all platforms. It is 70 KB compressed for the packages of `tensorsymbols`, the main ones of the standard library, and the base packages of Cogent Core. The interpreter uses it on all platforms. `go generate` there makes it again, which its test asks for when the exported declarations of the packages change. The types of other packages, such as those of the GUI, are not known, so their values are converted at run time.
 
 So `NewTypes` takes an importer. `typeload` has that of the go command, in its own package, as it is not for the web.
 

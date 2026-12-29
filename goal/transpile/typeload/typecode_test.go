@@ -28,6 +28,7 @@ import (
 	"strings"
 	"time"
 
+	"cogentcore.org/lab/table"
 	"cogentcore.org/lab/tensor"
 )
 
@@ -41,6 +42,7 @@ type item struct {
 	Vals  []float64
 	Kids  []*item
 	Opts  map[string]int
+	Data  *table.Table
 }
 
 func (it *item) Total(scale float64) float64 { return scale }
@@ -58,7 +60,7 @@ func TestTypeCode(t *testing.T) {
 	fset := token.NewFileSet()
 	f, err := parser.ParseFile(fset, "", typeCodeDecls, 0)
 	require.NoError(t, err)
-	imp, err := NewImporter(".", fset, []string{"errors", "fmt", "io", "math", "strings", "time", "cogentcore.org/lab/tensor"})
+	imp, err := NewImporter(".", fset, []string{"errors", "fmt", "io", "math", "strings", "time", "cogentcore.org/lab/table", "cogentcore.org/lab/tensor"})
 	require.NoError(t, err)
 	tps := transpile.NewTypes("main", fset, []*ast.File{f}, f, imp)
 
@@ -73,6 +75,13 @@ func TestTypeCode(t *testing.T) {
 		{"it.Opts[it.Name] = i + 1", "it.Opts[it.Name] = i + 1"},
 		{"it.Kids = append(it.Kids, it)", "it.Kids = append(it.Kids, it)"},
 		{"x := 2 * time.Second", "x := 2 * time.Second"},
+		{`x := it.Opts["a"] / 2`, `x := it.Opts["a"] / 2`},
+
+		// an index that Go does not have is one of math mode
+		{`x := it.Data["a"]`, `x := tensor.Tensor(tensor.ColumnByName(it.Data, "a"))`},
+		{`take(it.Data["a"])`, `take(tensor.ColumnByName(it.Data, "a"))`},
+		{`it.Rate = it.Data["a"].sum()`, `tensor.SetVar(&it.Rate, stats.Reduce(tensor.ColumnByName(it.Data, "a"), stats.StatSum))`},
+		{`it.Data["a"] = it.Data["b"]`, `tensor.SetColumnByName(it.Data, "a", tensor.ColumnByName(it.Data, "b"))`},
 		{"if it.Name == \"a\" && it.Count > 2 {\n}", "if it.Name == \"a\" && it.Count > 2 {\n}"},
 		{"if err == io.EOF {\n}", "if err == io.EOF {\n}"},
 		{"for i, v := range it.Vals {\n}", "for i, v := range it.Vals {\n}"},
@@ -98,7 +107,7 @@ func TestTypeCode(t *testing.T) {
 		{"x := (it.Act * 2).Len()", "x := (tmath.Mul(it.Act, tensor.NewIntScalar(2))).Len()"},
 
 		// conversions to the types of variables and params
-		{"it.Rate = it.Act.sum()", "it.Rate = tensor.ToFloat64(stats.Reduce(it.Act, stats.StatSum))"},
+		{"it.Rate = it.Act.sum()", "tensor.SetVar(&it.Rate, stats.Reduce(it.Act, stats.StatSum))"},
 		{"it.Rate = it.Count", "it.Rate = tensor.ToFloat64(it.Count)"},
 		{"it.Rate = 2", "it.Rate = 2"},
 		{"it.Count = 2.5", "it.Count = 2.5"}, // an error of Go

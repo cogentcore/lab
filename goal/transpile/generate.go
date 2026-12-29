@@ -97,12 +97,16 @@ func newGenerator(st *State, src string, math bool) *generator {
 	gn.caseExpr = gn.goArg
 	if st.Types != nil {
 		gn.scopes = &typeScope{Types: st.Types, objs: slices.Clone(st.scopeObjects)}
+		for i := range gn.scopes.objs {
+			gn.scopes.objs[i].isPrevious = true
+		}
 	}
 	return gn
 }
 
 // generate generates the code of the source.
 func (gn *generator) generate() {
+	gn.declareDecls()
 	for i, st := range gn.file.Stmts {
 		gn.scope = gn.file.Stmts[i+1:]
 		gn.copyTo(st.Pos())
@@ -187,11 +191,23 @@ func (gn *generator) stmt(st ast.Stmt) {
 				gn.declareTypes("")
 			}
 		case *ast.DeclStmt:
-			if _, ok := x.Decl.(*ast.GenDecl); ok {
+			if gd, ok := x.Decl.(*ast.GenDecl); ok && !gn.isDeclared(gd) {
 				gn.declareTypes("")
 			}
 		}
 	}
+}
+
+// isDeclared returns whether [generator.declareDecls] declared what the given
+// declaration does.
+func (gn *generator) isDeclared(gd *ast.GenDecl) bool {
+	if gn.scopes == nil || gn.depth > 0 {
+		return false
+	}
+	return gd.Tok == token.IMPORT || gd.Tok == token.TYPE && slices.ContainsFunc(gd.Specs, func(sp ast.Spec) bool {
+		ts, ok := sp.(*ast.TypeSpec)
+		return ok && gn.scopes.declared[ts.Name.Name]
+	})
 }
 
 // declareTypes declares the types of the variables that the current statement
@@ -264,7 +280,7 @@ func (gn *generator) endScope() {
 func (gn *generator) funcName(fd *ast.FuncDecl) {
 	if fd.Recv == nil {
 		gn.names.declareFunc(fd.Name.Name, gn.depth, fd.Type)
-		if gn.scopes != nil && gn.state.FuncToVar {
+		if gn.scopes != nil && gn.state.FuncToVar && !gn.scopes.declared[fd.Name.Name] {
 			gn.scopes.declareStmts(fd.Name.Name+" := "+gn.text(fd.Type.Pos(), fd.Type.Pos()+4)+gn.text(fd.Type.Params.Pos(), fd.Type.End())+"{}", gn.depth)
 		}
 		if gn.state.FuncToVar && fd.Type.TypeParams == nil {
@@ -295,7 +311,7 @@ func (gn *generator) node(n ast.Node) {
 
 		case *ast.FuncDecl:
 			gn.funcName(x)
-			if gn.scopes != nil && !gn.state.FuncToVar {
+			if gn.scopes != nil {
 				gn.scopes.funcDecl = gn.scopes.declaredFunc(x)
 			}
 			gn.function(x.Recv, x.Type, x.Body)

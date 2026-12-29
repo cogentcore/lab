@@ -318,7 +318,7 @@ func (gn *generator) constType(ex ast.Expr) (mathType, bool) {
 // goAssign generates an assignment of a value to a Go variable, field or
 // element whose type is known, and returns whether it did: as such if Go allows
 // it, and with a conversion to its type for = if that is a basic type or
-// tensor.Tensor.
+// tensor.Tensor, except for a tensor that is assigned to a basic type.
 func (gn *generator) goAssign(as *ast.AssignStmt) bool {
 	if gn.scopes == nil || len(as.Lhs) != len(as.Rhs) || as.Tok == token.DEFINE {
 		return false
@@ -361,7 +361,12 @@ func (gn *generator) goAssign(as *ast.AssignStmt) bool {
 			return false
 		}
 		if len(as.Lhs) == 1 {
-			if kind, _ := gn.typeKindOf(typs[0]); kind == mathUnknown {
+			kind, _ := gn.typeKindOf(typs[0])
+			if kind == mathUnknown {
+				return false
+			}
+			// A tensor has to have only one value, which tensor.SetVar checks.
+			if rt, ok := gn.constType(as.Rhs[0]); kind == mathGo && (!ok || rt.tensor) {
 				return false
 			}
 		}
@@ -416,6 +421,24 @@ func (gn *generator) typeParam(call *ast.CallExpr, arg int) (mathParam, bool) {
 	pr.kind, pr.typ = gn.typeKindOf(typ)
 	pr.goOnly = pr.kind == mathUnknown && !gn.scopes.isTensor(typ) && !types.IsInterface(typ)
 	return pr, true
+}
+
+// canIndex returns whether Go can index values of the given type. Others are
+// those of math mode, as a column of a table.
+func canIndex(typ types.Type) bool {
+	switch t := typ.Underlying().(type) {
+	case *types.Basic:
+		return t.Info()&types.IsString != 0 || t.Kind() == types.Invalid
+	case *types.Pointer:
+		_, ok := t.Elem().Underlying().(*types.Array)
+		return ok
+	case *types.Interface:
+		_, ok := types.Unalias(typ).(*types.TypeParam)
+		return ok
+	case *types.Slice, *types.Array, *types.Map, *types.Signature:
+		return true
+	}
+	return false
 }
 
 // canRange returns whether Go can range over values of the given type.

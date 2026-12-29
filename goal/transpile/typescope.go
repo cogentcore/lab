@@ -5,6 +5,7 @@
 package transpile
 
 import (
+	"cmp"
 	"errors"
 	"go/ast"
 	"go/parser"
@@ -31,6 +32,9 @@ type Types struct {
 
 	// tensor is the type of the tensor.Tensor interface.
 	tensor *types.Interface
+
+	// importer is for the packages that the code imports.
+	importer types.Importer
 }
 
 // NewTypes returns the types of the declarations of the package of the given
@@ -41,23 +45,17 @@ type Types struct {
 func NewTypes(path string, fset *token.FileSet, files []*ast.File, file *ast.File, imp types.Importer) *Types {
 	conf := types.Config{Importer: imp, IgnoreFuncBodies: true, FakeImportC: true, Error: func(error) {}}
 	pkg, _ := conf.Check(path, fset, files, nil)
-	ts := &Types{Package: pkg, Imports: map[string]*types.Package{}}
+	ts := &Types{Package: pkg, Imports: map[string]*types.Package{}, importer: imp}
 	for _, is := range file.Imports {
 		p, err := strconv.Unquote(is.Path.Value)
 		if err != nil {
 			continue
 		}
-		ip, err := imp.Import(p)
-		if err != nil || ip == nil {
-			continue
-		}
-		name := ip.Name()
+		name := ""
 		if is.Name != nil {
 			name = is.Name.Name
 		}
-		if name != "_" && name != "." {
-			ts.Imports[name] = ip
-		}
+		ts.Import(name, p)
 	}
 	if tp, err := imp.Import("cogentcore.org/lab/tensor"); err == nil && tp != nil {
 		if tn := tp.Scope().Lookup("Tensor"); tn != nil {
@@ -65,6 +63,44 @@ func NewTypes(path string, fset *token.FileSet, files []*ast.File, file *ast.Fil
 		}
 	}
 	return ts
+}
+
+// Import makes the package of the given path known by the given name, or by its
+// own if that is empty. What is in a package that has no types has no type.
+func (ts *Types) Import(name, path string) {
+	if name == "_" || name == "." {
+		return
+	}
+	p := ts.importPackage(path)
+	if p == nil {
+		return
+	}
+	if name == "" {
+		name = p.Name()
+	}
+	ts.Imports[name] = p
+}
+
+// importPackage returns the package of the given path. If it has no types, that
+// is the one that the type checker makes for an import with an error, for which
+// what is in it is not an error, so that a struct with a field of a type of it
+// has the types of its other fields.
+func (ts *Types) importPackage(path string) *types.Package {
+	if p, err := ts.importer.Import(path); err == nil && p != nil {
+		return p
+	}
+	fset := token.NewFileSet()
+	f, err := parser.ParseFile(fset, "", "package p; import "+strconv.Quote(path), 0)
+	if err != nil {
+		return nil
+	}
+	info := &types.Info{Implicits: map[ast.Node]types.Object{}}
+	conf := types.Config{Error: func(error) {}} // without an importer, there is always an error
+	conf.Check("p", fset, []*ast.File{f}, info)
+	if pn, ok := info.Implicits[f.Imports[0]].(*types.PkgName); ok {
+		return pn.Imported()
+	}
+	return nil
 }
 
 // isTensor returns whether the given type is one of a tensor.
@@ -85,12 +121,19 @@ type typeScope struct {
 	// funcDecl is the type of the function declaration whose body is next, if
 	// known.
 	funcDecl *types.Signature
+
+	// declared are the names that [typeScope.declareDecls] declared.
+	declared map[string]bool
 }
 
 // scopeObject is an object that is declared in the block of the given depth.
 type scopeObject struct {
 	types.Object
 	depth int
+
+	// isPrevious is whether it is of code before the current one, of which an
+	// interpreter can declare the names again.
+	isPrevious bool
 }
 
 // lookup returns the innermost declaration of the given name, or nil.
@@ -121,7 +164,10 @@ func (sc *typeScope) declare(o types.Object, depth int) {
 	if o.Type() == nil {
 		o = types.NewVar(o.Pos(), o.Pkg(), o.Name(), types.Typ[types.Invalid])
 	}
-	sc.objs = append(sc.objs, scopeObject{o, depth})
+	if depth == 0 { // the previous one is not used anymore
+		sc.objs = slices.DeleteFunc(sc.objs, func(so scopeObject) bool { return so.depth == 0 && so.Name() == o.Name() })
+	}
+	sc.objs = append(sc.objs, scopeObject{Object: o, depth: depth})
 }
 
 // endBlocks forgets the objects of the blocks that are deeper than the
@@ -137,16 +183,36 @@ func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
 	return info
 }
 
+// newPackage returns a new package for checking code of the current one.
+func (sc *typeScope) newPackage() *types.Package {
+	path, name := "main", "main"
+	if sc.Package != nil { // for its unexported fields
+		path, name = sc.Package.Path(), cmp.Or(sc.Package.Name(), name)
+	}
+	return types.NewPackage(path, name)
+}
+
+// addTo adds what the given name is declared as, if anything, to the given package.
+func (sc *typeScope) addTo(env *types.Package, name string) {
+	if env.Scope().Lookup(name) != nil {
+		return
+	}
+	o := sc.lookup(name)
+	if o == nil {
+		return
+	}
+	if pn, ok := o.(*types.PkgName); ok { // has to be one of env
+		o = types.NewPkgName(token.NoPos, env, pn.Name(), pn.Imported())
+	}
+	env.Scope().Insert(o)
+}
+
 // errNotGo is the error of [typeScope.checkErr] for what only math mode has.
 var errNotGo = errors.New("not a Go expression")
 
 // checkErr is [typeScope.check], also returning the error of the type checker.
 func (sc *typeScope) checkErr(ex ast.Expr, extra ...types.Object) (*types.Info, error) {
-	path, name := "main", "main"
-	if sc.Package != nil {
-		path, name = sc.Package.Path(), sc.Package.Name() // for its unexported fields
-	}
-	env := types.NewPackage(path, name)
+	env := sc.newPackage()
 	info := &types.Info{Types: map[ast.Expr]types.TypeAndValue{}, Defs: map[*ast.Ident]types.Object{}, Implicits: map[ast.Node]types.Object{}}
 	isGo := true
 	for _, o := range extra {
@@ -156,13 +222,8 @@ func (sc *typeScope) checkErr(ex ast.Expr, extra ...types.Object) (*types.Info, 
 		if goalparser.IsGoal(n) {
 			isGo = false
 		}
-		if id, ok := n.(*ast.Ident); ok && env.Scope().Lookup(id.Name) == nil {
-			if o := sc.lookup(id.Name); o != nil {
-				if pn, ok := o.(*types.PkgName); ok { // has to be one of env
-					o = types.NewPkgName(token.NoPos, env, pn.Name(), pn.Imported())
-				}
-				env.Scope().Insert(o)
-			}
+		if id, ok := n.(*ast.Ident); ok {
+			sc.addTo(env, id.Name)
 		}
 		return true
 	})
@@ -224,7 +285,7 @@ func (sc *typeScope) declareStmts(code string, depth int) {
 
 // isDeclaredAt returns whether the given name is declared at the given depth.
 func (sc *typeScope) isDeclaredAt(name string, depth int) bool {
-	return slices.ContainsFunc(sc.objs, func(o scopeObject) bool { return o.depth == depth && o.Name() == name })
+	return slices.ContainsFunc(sc.objs, func(o scopeObject) bool { return o.depth == depth && o.Name() == name && !o.isPrevious })
 }
 
 // declareFunc declares the params and results of a function at the given depth.
@@ -255,32 +316,39 @@ func (sc *typeScope) declareFunc(recv *ast.FieldList, ft *ast.FuncType, depth in
 	}
 }
 
+// receiverType returns the name of the type of the receiver of the given method.
+func receiverType(fd *ast.FuncDecl) string {
+	if fd.Recv == nil || len(fd.Recv.List) != 1 {
+		return ""
+	}
+	typ := ast.Unparen(fd.Recv.List[0].Type)
+	if st, ok := typ.(*ast.StarExpr); ok {
+		typ = ast.Unparen(st.X)
+	}
+	if x, _, _, _, ok := goalparser.Index(typ); ok {
+		typ = x
+	}
+	if id, ok := typ.(*ast.Ident); ok {
+		return id.Name
+	}
+	return ""
+}
+
 // declaredFunc returns the type of the given function or method of the package, or
 // nil if it is not known. Its type parameters are only in that.
 func (sc *typeScope) declaredFunc(fd *ast.FuncDecl) *types.Signature {
-	if sc.Package == nil || fd.Body == nil {
+	if fd.Body == nil {
 		return nil
 	}
 	var fun types.Object
 	if fd.Recv == nil {
-		fun = sc.Package.Scope().Lookup(fd.Name.Name)
-	} else if len(fd.Recv.List) == 1 {
-		typ := ast.Unparen(fd.Recv.List[0].Type)
-		if st, ok := typ.(*ast.StarExpr); ok {
-			typ = ast.Unparen(st.X)
-		}
-		if x, _, _, _, ok := goalparser.Index(typ); ok {
-			typ = x
-		}
-		id, ok := typ.(*ast.Ident)
-		if !ok {
-			return nil
-		}
-		tn, ok := sc.Package.Scope().Lookup(id.Name).(*types.TypeName)
+		fun = sc.lookup(fd.Name.Name)
+	} else {
+		tn, ok := sc.lookup(receiverType(fd)).(*types.TypeName)
 		if !ok || tn.Type() == nil {
 			return nil
 		}
-		fun, _, _ = types.LookupFieldOrMethod(tn.Type(), true, sc.Package, fd.Name.Name)
+		fun, _, _ = types.LookupFieldOrMethod(tn.Type(), true, tn.Pkg(), fd.Name.Name)
 	}
 	fn, ok := fun.(*types.Func)
 	if !ok {
@@ -382,7 +450,7 @@ func (gn *generator) typeOf(ex ast.Expr) mathType {
 		return mathType{}
 	case *ast.IndexExpr:
 		xt := gn.typeOf(x.X)
-		if xt.tensor || xt.IsValue() && gn.isMathIndex(x.Index) {
+		if xt.tensor || xt.IsValue() && (gn.isMathIndex(x.Index) || !canIndex(xt.Type)) {
 			return tensorType
 		}
 		toInt := func(ex ast.Expr) ast.Expr { return ex }

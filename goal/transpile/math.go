@@ -9,6 +9,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"go/types"
 	"strings"
 
 	"cogentcore.org/lab/goal/transpile/goalparser"
@@ -165,7 +166,8 @@ func (gn *generator) rangeHeader(x *ast.RangeStmt) {
 	}
 	xtyp, _, _ := gn.goType(x.X)
 	if mt, ok := gn.valueType(x.X); ok {
-		goRange = !mt.tensor && canRange(mt.Type)
+		_, isBasic := mt.Type.(*types.Basic) // for which Go has the error, if any
+		goRange = !mt.tensor && (isBasic || canRange(mt.Type))
 	}
 	if goRange {
 		gn.node(x.X)

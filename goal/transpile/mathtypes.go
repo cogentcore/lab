@@ -979,6 +979,9 @@ func (gn *generator) isGoIndex(ex ast.Expr) bool {
 	if _, ok := x.X.(*ast.IndexExpr); ok {
 		return gn.isGoIndex(x.X)
 	}
+	if xt, ok := gn.valueType(x.X); ok && !xt.tensor && !canIndex(xt.Type) {
+		return false
+	}
 	return !gn.isTensorExpr(x.X)
 }
 

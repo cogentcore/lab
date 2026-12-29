@@ -4,7 +4,7 @@
 
 // Package tensortypes has the types of the packages of
 // [cogentcore.org/lab/mvmlab/tensorsymbols], and of the main ones of the
-// standard library, for transpiling Goal code where there is no go command to
+// standard library and of the base packages of Cogent Core, for transpiling Goal code where there is no go command to
 // get them from, such as on the web (see [transpile.NewTypes]). They are not
 // made from the symbols with reflect, which has other types on the web: see
 // DESIGN.md of the transpile package.
