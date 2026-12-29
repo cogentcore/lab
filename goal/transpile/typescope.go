@@ -102,11 +102,17 @@ func (sc *typeScope) lookup(name string) types.Object {
 	return nil
 }
 
-// declare records the given object as declared at the given depth.
+// declare records the given object as declared at the given depth. One without a
+// type, as its value has an error, has the invalid type, which hides an outer
+// one of its name.
 func (sc *typeScope) declare(o types.Object, depth int) {
-	if o != nil && o.Name() != "_" {
-		sc.objs = append(sc.objs, scopeObject{o, depth})
+	if o == nil || o.Name() == "_" {
+		return
 	}
+	if o.Type() == nil {
+		o = types.NewVar(o.Pos(), o.Pkg(), o.Name(), types.Typ[types.Invalid])
+	}
+	sc.objs = append(sc.objs, scopeObject{o, depth})
 }
 
 // endBlocks forgets the objects of the blocks that are deeper than the
@@ -123,10 +129,15 @@ func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
 		path, name = sc.Package.Path(), sc.Package.Name() // for its unexported fields
 	}
 	env := types.NewPackage(path, name)
+	info := &types.Info{Types: map[ast.Expr]types.TypeAndValue{}, Defs: map[*ast.Ident]types.Object{}, Implicits: map[ast.Node]types.Object{}}
+	isGo := true
 	for _, o := range extra {
 		env.Scope().Insert(o)
 	}
-	ast.Inspect(ex, func(n ast.Node) bool {
+	goalparser.Inspect(ex, func(n ast.Node) bool {
+		if goalparser.IsGoal(n) {
+			isGo = false
+		}
 		if id, ok := n.(*ast.Ident); ok && env.Scope().Lookup(id.Name) == nil {
 			if o := sc.lookup(id.Name); o != nil {
 				if pn, ok := o.(*types.PkgName); ok { // has to be one of env
@@ -137,10 +148,19 @@ func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
 		}
 		return true
 	})
-	info := &types.Info{Types: map[ast.Expr]types.TypeAndValue{}, Defs: map[*ast.Ident]types.Object{}, Implicits: map[ast.Node]types.Object{}}
+	if !isGo { // which has no type in Go
+		return info
+	}
 	// An error, as for a variable that is not used, stops the checker, but what
 	// is before it has its types.
-	types.CheckExpr(token.NewFileSet(), env, token.NoPos, ex, info)
+	err := types.CheckExpr(token.NewFileSet(), env, token.NoPos, ex, info)
+	if te, ok := err.(types.Error); ok && !te.Soft {
+		for id, o := range info.Defs {
+			if _, ok := o.(*types.TypeName); ok { // it may not be complete, which types panics for
+				info.Defs[id] = types.NewTypeName(o.Pos(), o.Pkg(), o.Name(), types.Typ[types.Invalid])
+			}
+		}
+	}
 	return info
 }
 

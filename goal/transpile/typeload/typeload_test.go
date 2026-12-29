@@ -150,3 +150,42 @@ func goVars(pk *Package, fn string) map[varLine][]string {
 	}
 	return vars
 }
+
+// noImporter has no packages.
+type noImporter struct{}
+
+func (noImporter) Import(path string) (*types.Package, error) {
+	return nil, fmt.Errorf("no types for %q", path)
+}
+
+// TestTypesMissing checks that the .goal files are transpiled with no types of
+// the packages that they import, and with a part of their code, as while it is
+// edited, when many types are not known.
+func TestTypesMissing(t *testing.T) {
+	for _, dir := range goalDirs(t, "../testdata", "../../../physics") {
+		pk, err := load(dir, transpile.GoOptions{Imports: scriptImports})
+		require.NoError(t, err)
+		files, err := filepath.Glob(filepath.Join(dir, "*.goal"))
+		require.NoError(t, err)
+		full := pk.Importer
+		for _, imp := range []types.Importer{full, noImporter{}} {
+			pk.Importer = imp
+			for _, fn := range files {
+				b, err := os.ReadFile(fn)
+				require.NoError(t, err)
+				tps, err := pk.Types(fn)
+				require.NoError(t, err)
+				for i := range 40 {
+					src := string(b[:len(b)*(i+1)/40])
+					want := transpile.NewState()
+					want.TranspileCode(src)
+					st := transpile.NewState()
+					st.Types = tps
+					st.TypeLog = func(g transpile.TypeGuess) {}
+					st.TranspileCode(src)
+					assert.Equal(t, want.Lines, st.Lines, fn)
+				}
+			}
+		}
+	}
+}

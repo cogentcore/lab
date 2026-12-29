@@ -211,3 +211,13 @@ func Inspect(n ast.Node, fun func(n ast.Node) bool) {
 		return false
 	})
 }
+
+// IsGoal returns whether the given node is one of Goal, which Go does not have.
+func IsGoal(n ast.Node) bool {
+	switch n.(type) {
+	case *ShellStmt, *ShellExpr, *CommandDef, *GoLine, *MathCommand, *MathExpr, *ArrayLit, *RangeExpr,
+		*PackageClause, *StrayToken, *BadStmt:
+		return true
+	}
+	return false
+}
