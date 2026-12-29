@@ -10,7 +10,6 @@ import (
 	"go/parser"
 	"go/token"
 	"reflect"
-	"slices"
 	"strconv"
 	"strings"
 
@@ -1234,7 +1233,7 @@ func (gn *generator) defineStmt(as *ast.AssignStmt) {
 // where a tensor is needed.
 func (gn *generator) defineValue(lhs, rhs ast.Expr) mathKind {
 	if gn.isGoIndex(rhs) {
-		if id, ok := lhs.(*ast.Ident); ok && gn.usedAsGo(id.Name, false) { // an element that is not a number
+		if id, ok := lhs.(*ast.Ident); ok && gn.usedAsGo(id.Name, gn.scope) { // an element that is not a number
 			gn.goIndex(rhs.(*ast.IndexExpr))
 			return mathUnknown
 		}
@@ -2193,14 +2192,6 @@ func (gn *generator) ident(id *ast.Ident) {
 	gn.copyNode(id)
 }
 
-// mathTokens returns the given source tokens of math mode without the
-// comments, and the # of math mode, which has no effect in math mode.
-func mathTokens(toks Tokens) Tokens {
-	return slices.DeleteFunc(slices.Clone(toks), func(t *Token) bool {
-		return t.Tok == token.COMMENT || (t.Tok == token.ILLEGAL && t.Str == "#")
-	})
-}
-
 // isGoStmts returns whether the given code is valid Go statements.
 func isGoStmts(code string) bool {
 	_, err := parser.ParseFile(token.NewFileSet(), "", "package p; func _() {"+code+"\n}", parser.SkipObjectResolution)
@@ -2405,7 +2396,9 @@ func (gn *generator) mathStmt(st ast.Stmt) {
 
 	case *ast.IfStmt:
 		gn.depth++
-		gn.initStmt(x.Init)
+		rest := *x
+		rest.Init = nil
+		gn.initStmt(x.Init, &rest)
 		gn.copyTo(x.Cond.Pos())
 		gn.cond(x.Cond)
 		gn.block(x.Body)
@@ -2423,7 +2416,9 @@ func (gn *generator) mathStmt(st ast.Stmt) {
 
 	case *ast.SwitchStmt:
 		gn.depth++
-		gn.initStmt(x.Init)
+		rest := *x
+		rest.Init = nil
+		gn.initStmt(x.Init, &rest)
 		if x.Tag != nil {
 			if gn.isTensorExpr(x.Tag) {
 				gn.addError(x.Tag.Pos(), "the cases of a switch are Go values, so a tensor must be converted to one, as in switch int(x)")
@@ -2442,7 +2437,9 @@ func (gn *generator) mathStmt(st ast.Stmt) {
 
 	case *ast.TypeSwitchStmt:
 		gn.depth++
-		gn.initStmt(x.Init)
+		rest := *x
+		rest.Init = nil
+		gn.initStmt(x.Init, &rest)
 		if as, ok := x.Assign.(*ast.AssignStmt); ok {
 			gn.names.declare(as.Lhs[0].(*ast.Ident).Name, gn.depth, mathUnknown, "")
 		}
@@ -2460,11 +2457,13 @@ func (gn *generator) mathStmt(st ast.Stmt) {
 	}
 }
 
-// initStmt generates the first statement of the header of a statement, if any.
-func (gn *generator) initStmt(st ast.Stmt) {
-	if st != nil {
-		gn.copyTo(st.Pos())
-		gn.mathStmt(st)
+// initStmt generates the first statement of the header of a statement, if any,
+// given the rest of that statement.
+func (gn *generator) initStmt(init, rest ast.Stmt) {
+	if init != nil {
+		gn.scope = []ast.Stmt{rest}
+		gn.copyTo(init.Pos())
+		gn.mathStmt(init)
 	}
 }
 

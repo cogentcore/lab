@@ -45,8 +45,10 @@ type generator struct {
 	// breaks are the lines after which a chunk ends.
 	breaks []int
 
-	// lineTokens has the tokens of the source lines (see [generator.tokensFrom]).
-	lineTokens map[int]Tokens
+	// scope are the statements that the names that the current statement
+	// defines are for: those after it in its block, or the rest of the
+	// statement that it is the first part of.
+	scope []ast.Stmt
 
 	// commandText has the parts of the source that are the text of commands,
 	// not Go tokens, as start and end offsets.
@@ -73,13 +75,14 @@ func newGenerator(st *State, src string, math bool) *generator {
 	f := goalparser.Parse(src, parserConfig(math))
 	return &generator{
 		output: newOutput(src, f.Removed()), state: st, file: f, names: &st.math,
-		types: map[ast.Expr]bool{}, lineTokens: map[int]Tokens{},
+		types: map[ast.Expr]bool{},
 	}
 }
 
 // generate generates the code of the source.
 func (gn *generator) generate() {
-	for _, st := range gn.file.Stmts {
+	for i, st := range gn.file.Stmts {
+		gn.scope = gn.file.Stmts[i+1:]
 		gn.copyTo(st.Pos())
 		gn.stmt(st)
 		if ds, ok := st.(*ast.DeclStmt); ok && !gn.file.IsMath(st) {
@@ -110,7 +113,8 @@ func (gn *generator) copyNode(n ast.Node) { gn.copyTo(n.End()) }
 
 // stmtList generates the given statements.
 func (gn *generator) stmtList(sts []ast.Stmt) {
-	for _, st := range sts {
+	for i, st := range sts {
+		gn.scope = sts[i+1:]
 		gn.copyTo(st.Pos())
 		gn.stmt(st)
 	}
@@ -491,32 +495,6 @@ func (gn *generator) tensorIndex(x *ast.IndexListExpr, fun string, value ast.Exp
 	if value != nil {
 		gn.skipTo(value.Pos())
 		gn.moveTo(value.End())
-	}
-}
-
-// tokensFrom calls the given function with the tokens of each source line from
-// the current position, without those that math mode ignores, until it
-// returns false.
-func (gn *generator) tokensFrom(fun func(toks Tokens) bool) {
-	ln := gn.lineOf(gn.at)
-	end := func(ln int) int {
-		if ln+1 < len(gn.starts) {
-			return gn.starts[ln+1] - 1
-		}
-		return len(gn.src)
-	}
-	if !fun(mathTokens(TokensFromString(gn.src[gn.at:max(gn.at, end(ln))]))) {
-		return
-	}
-	for ln++; ln < len(gn.starts); ln++ {
-		toks, ok := gn.lineTokens[ln]
-		if !ok {
-			toks = mathTokens(TokensFromString(gn.src[gn.starts[ln]:end(ln)]))
-			gn.lineTokens[ln] = toks
-		}
-		if !fun(toks) {
-			return
-		}
 	}
 }
 

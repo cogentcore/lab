@@ -510,83 +510,71 @@ func (gn *generator) isGoIndex(ex ast.Expr) bool {
 	return !gn.isTensorExpr(x.X)
 }
 
-// usedAsGo returns whether the variable of the given name that the current
-// statement defines is used as a Go value that is not a tensor in the rest of
-// its block, as in p.Name (see [tensorNames]). For a range loop, whose
-// variables are in its body, inBody is true.
-func (gn *generator) usedAsGo(name string, inBody bool) bool {
-	depth := 0
-	used := false
-	gn.tokensFrom(func(toks Tokens) bool {
-		for i, t := range toks {
-			switch t.Tok {
-			case token.LBRACE:
-				depth++
-			case token.RBRACE:
-				depth--
-				if depth < 0 || (inBody && depth == 0) {
-					return false
-				}
-			case token.IDENT:
-				if t.Str != name || (i > 0 && toks[i-1].Tok == token.PERIOD) || i+2 >= len(toks) {
-					continue
-				}
-				n1, n2 := toks[i+1], toks[i+2]
-				if n1.Tok == token.DEFINE && depth == 0 { // another variable
-					return false
-				}
-				switch {
-				case gn.isGoOnlyArg(toks, i),
-					n1.Tok == token.LPAREN && t.Pos+token.Pos(len(t.Str)) == n1.Pos, // a call
-					n1.Tok == token.PERIOD && (n2.Tok == token.LPAREN || n2.Tok == token.IDENT && !tensorNames()[n2.Str]):
-					used = true
-					return false
-				}
-			}
-		}
-		return true
-	})
-	return used
-}
-
-// isGoOnlyArg returns whether the token of the given index, of a variable,
-// is an arg of a function of the code whose parameter is not a tensor or
-// a basic value, or is appended to a slice that is not known to be one
-// of basic values.
-func (gn *generator) isGoOnlyArg(toks Tokens, i int) bool {
-	if i < 2 || i+1 >= len(toks) || (toks[i+1].Tok != token.COMMA && toks[i+1].Tok != token.RPAREN) ||
-		(toks[i-1].Tok != token.COMMA && toks[i-1].Tok != token.LPAREN) {
-		return false
+// usedAsGo returns whether the given variable is used as a Go value that is
+// not a tensor in the given statements, as in p.Name (see [tensorNames]),
+// up to where another variable of that name is defined.
+func (gn *generator) usedAsGo(name string, sts []ast.Stmt) bool {
+	isName := func(ex ast.Expr) bool {
+		id, ok := ex.(*ast.Ident)
+		return ok && id.Name == name
 	}
-	arg, depth := 0, 0
-	open := i - 1
-	for ; open > 0; open-- {
-		switch toks[open].Tok {
-		case token.RPAREN, token.RBRACK, token.RBRACE:
-			depth++
-		case token.LPAREN, token.LBRACK, token.LBRACE:
-			depth--
-		case token.COMMA:
-			if depth == 0 {
-				arg++
+	used := false
+	for _, st := range sts {
+		goalparser.Inspect(st, func(n ast.Node) bool {
+			switch x := n.(type) {
+			case *ast.TypeAssertExpr:
+				used = used || isName(x.X)
+			case *ast.SelectorExpr:
+				used = used || isName(x.X) && !tensorNames()[x.Sel.Name]
+			case *ast.CallExpr:
+				used = used || isName(x.Fun)
+				for i, a := range x.Args {
+					used = used || isName(a) && gn.isGoOnlyArg(x, i)
+				}
+			case *goalparser.ShellStmt, *goalparser.ShellExpr, *goalparser.MathCommand, *goalparser.BadStmt:
+				used = used || usedInText(name, gn.text(n.Pos(), n.End()))
 			}
-		}
-		if depth < 0 {
+			return !used
+		})
+		if as, ok := st.(*ast.AssignStmt); used || ok && as.Tok == token.DEFINE && slices.ContainsFunc(as.Lhs, isName) {
 			break
 		}
 	}
-	if open < 1 || toks[open].Tok != token.LPAREN || toks[open-1].Tok != token.IDENT || (open > 1 && toks[open-2].Tok == token.PERIOD) {
-		return false
-	}
-	fun := toks[open-1].Str
-	if fun == "append" && arg > 0 {
-		if toks[open+2].Tok != token.COMMA { // not one variable
+	return used
+}
+
+// usedInText is [generator.usedAsGo] for the text of a command, or of a
+// statement with a syntax error, which have no syntax tree.
+func usedInText(name, text string) bool {
+	toks := TokensFromString(text)
+	for i, t := range toks {
+		if t.Tok != token.IDENT || t.Str != name || i+2 >= len(toks) || toks[i+1].Tok != token.PERIOD {
+			continue
+		}
+		if sel := toks[i+2]; sel.Tok == token.LPAREN || sel.Tok == token.IDENT && !tensorNames()[sel.Str] {
 			return true
 		}
-		nm := gn.names.lookup(toks[open+1].Str)
+	}
+	return false
+}
+
+// isGoOnlyArg returns whether the given arg of the given call is for a
+// parameter of a function of the code that is not a tensor or a basic value,
+// or is appended to a slice that is not known to be one of basic values.
+func (gn *generator) isGoOnlyArg(call *ast.CallExpr, arg int) bool {
+	fun, ok := call.Fun.(*ast.Ident)
+	if !ok || call.Ellipsis.IsValid() && arg == len(call.Args)-1 {
+		return false
+	}
+	if fun.Name == "append" && arg > 0 {
+		id, ok := call.Args[0].(*ast.Ident)
+		if !ok {
+			return true
+		}
+		nm := gn.names.lookup(id.Name)
 		return nm.kind != mathTensor && !basicTypes[elemType(nm.typ)]
 	}
-	pr, ok := gn.names.param(fun, arg)
+	pr, ok := gn.names.param(fun.Name, arg)
 	return ok && pr.goOnly
 }
 
@@ -615,7 +603,7 @@ func (gn *generator) isGoRange(x *ast.RangeStmt) bool {
 		return false
 	}
 	for _, v := range []ast.Expr{x.Key, x.Value} {
-		if id, ok := v.(*ast.Ident); ok && id.Name != "_" && gn.usedAsGo(id.Name, true) {
+		if id, ok := v.(*ast.Ident); ok && id.Name != "_" && gn.usedAsGo(id.Name, x.Body.List) {
 			return true
 		}
 	}

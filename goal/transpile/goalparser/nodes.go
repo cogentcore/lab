@@ -171,3 +171,43 @@ func Index(ex ast.Expr) (x ast.Expr, lbrack token.Pos, indexes []ast.Expr, rbrac
 	}
 	return nil, 0, nil, 0, false
 }
+
+// Inspect calls the given function with the given node and those in it, in
+// the order of the source, except for those in a node for which it returns
+// false, as [ast.Inspect] for a syntax tree that has the nodes of Goal.
+func Inspect(n ast.Node, fun func(n ast.Node) bool) {
+	ast.Inspect(n, func(n ast.Node) bool {
+		if n == nil || !fun(n) {
+			return false
+		}
+		each := func(exs ...ast.Expr) {
+			for _, ex := range exs {
+				if ex != nil {
+					Inspect(ex, fun)
+				}
+			}
+		}
+		switch x := n.(type) {
+		case *ArrayLit:
+			each(x.Elts...)
+		case *RangeExpr:
+			each(x.Low, x.High, x.Step)
+		case *MathExpr:
+			each(x.List...)
+		case *CommandDef:
+			Inspect(x.Body, fun)
+		case *GoLine:
+			for _, st := range x.List {
+				Inspect(st, fun)
+			}
+		case *BadStmt:
+			for _, b := range x.Blocks {
+				Inspect(b, fun)
+			}
+		case *ShellStmt, *ShellExpr, *MathCommand, *PackageClause, *StrayToken:
+		default:
+			return true
+		}
+		return false
+	})
+}
