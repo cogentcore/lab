@@ -7,6 +7,7 @@ package transpile
 import (
 	"go/parser"
 	"go/token"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -64,8 +65,13 @@ type GoOptions struct {
 
 	// Imports are the imports of a script that are used if FindImports
 	// is not set, or if goimports fails, which it can for code with
-	// errors. The default is [ScriptImports].
+	// errors. The default is [ScriptImports]. With FindImports, those that
+	// were found before make it fast, as it is slow to find others.
 	Imports []string
+
+	// Types has the types of the package of the code, if known (see
+	// [State.Types]).
+	Types *Types
 }
 
 // ScriptImports are the imports of the Go code of a Goal script, before
@@ -78,6 +84,17 @@ var ScriptImports = []string{
 	`_ "cogentcore.org/lab/tensor/tmath"`,
 	`_ "cogentcore.org/lab/stats/stats"`,
 	`_ "cogentcore.org/lab/stats/metric"`,
+}
+
+// addImports returns the given imports with those of others that they do not have.
+func addImports(imps, others []string) []string {
+	imps = slices.Clone(imps)
+	for _, imp := range others {
+		if !slices.Contains(imps, imp) {
+			imps = append(imps, imp)
+		}
+	}
+	return imps
 }
 
 // scriptHeader returns the lines of the Go code of a Goal script before
@@ -103,6 +120,7 @@ func TranspileGo(src, gofile string, opts GoOptions) *GoCode {
 	}
 	st := NewState()
 	st.FuncToVar = !gc.HasPackage
+	st.Types = opts.Types
 	st.TranspileCode(src)
 	st.AddChunk()
 	for _, err := range st.Errors {
@@ -143,7 +161,7 @@ func TranspileGo(src, gofile string, opts GoOptions) *GoCode {
 		imps = ScriptImports
 	}
 	if opts.FindImports {
-		full := append(append([]string{hdr}, scriptHeader(ScriptImports)...), body...)
+		full := append(append([]string{hdr}, scriptHeader(addImports(ScriptImports, opts.Imports))...), body...)
 		full = append(full, "}", "")
 		if found := goImports(gofile, strings.Join(full, "\n")); found != nil {
 			imps = found

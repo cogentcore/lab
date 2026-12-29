@@ -6,8 +6,8 @@ package transpile
 
 // This file has what math mode knows about the types of expressions, from the
 // code only: whether a value is a tensor or one of Go, as [mathNames] has for
-// the variables. It does not generate any code. Real type checking would
-// replace it.
+// the variables. It does not generate any code. The types of Go, if there are
+// any (see typecode.go), are used first.
 
 import (
 	"go/ast"
@@ -78,7 +78,7 @@ func (gn *generator) isGoStmt(s ast.Stmt) bool {
 		id, ok := x.X.(*ast.Ident)
 		return ok && gn.names.isGo(id.Name)
 	case *ast.AssignStmt:
-		if x.Tok == token.DEFINE {
+		if x.Tok == token.DEFINE || gn.isTypedAssign(x) { // see goAssign
 			return false
 		}
 		for i, l := range x.Lhs {
@@ -123,6 +123,9 @@ func (gn *generator) canBeAny(ex ast.Expr) bool {
 // tensor: a tensor variable, an index of math mode, a call of a tensor
 // function, or an operator of math mode.
 func (gn *generator) isTensorExpr(ex ast.Expr) bool {
+	if mt, ok := gn.valueType(ex); ok {
+		return mt.tensor
+	}
 	switch x := ex.(type) {
 	case *ast.Ident:
 		return gn.names.isTensor(x.Name)
@@ -159,6 +162,17 @@ func isTensorUnary(op token.Token) bool {
 // needed, is not known to be one, and needs [tensor.ToTensor].
 func (gn *generator) needsToTensor(ex ast.Expr) bool {
 	gn.logType(ex)
+	if _, isFunc := ex.(*ast.FuncLit); !isFunc {
+		if mt, ok := gn.valueType(ex); ok {
+			return !mt.tensor
+		}
+	}
+	return gn.notMathTensor(ex)
+}
+
+// notMathTensor returns whether the given expression is not known to be a tensor
+// from the code only: one that math mode makes, or a function of tensors returns.
+func (gn *generator) notMathTensor(ex ast.Expr) bool {
 	switch x := ex.(type) {
 	case *ast.Ident:
 		if gn.isConst(x.Name) {
@@ -166,7 +180,7 @@ func (gn *generator) needsToTensor(ex ast.Expr) bool {
 		}
 		return !gn.names.isTensor(x.Name)
 	case *ast.ParenExpr:
-		return gn.needsToTensor(x.X)
+		return gn.notMathTensor(x.X)
 	case *ast.SelectorExpr:
 		_, isProp := numpyProps[x.Sel.Name]
 		return !isProp
@@ -199,7 +213,7 @@ func (gn *generator) needsInts(ex ast.Expr) bool {
 			return false
 		}
 	}
-	return !gn.isGoExpr(ex)
+	return !gn.isGoExpr(ex) || !gn.fits(ex, "int")
 }
 
 // goType returns the Go type of the given expression, and whether it is a
@@ -209,6 +223,15 @@ func (gn *generator) needsInts(ex ast.Expr) bool {
 // "untyped int". An operator on values of types that Go does not allow it
 // on, such as an int and a float64, is not a Go value.
 func (gn *generator) goType(ex ast.Expr) (typ string, isGo, hasName bool) {
+	if mt, ok := gn.valueType(ex); ok {
+		if mt.tensor {
+			return "", false, false
+		}
+		return typeName(mt.Type), true, true
+	}
+	if call, ok := ex.(*ast.CallExpr); ok && gn.isResultsCall(call) {
+		return "", gn.isGoCode(ex), true
+	}
 	switch x := ex.(type) {
 	case *ast.Ident:
 		if n := gn.names.lookup(x.Name); n.kind == mathGo {
@@ -509,7 +532,7 @@ func (gn *generator) isConcat(ex ast.Expr) (isStr, ok bool) {
 			return false, nm.typ == scalarTensor
 		}
 	}
-	return false, gn.needsToTensor(ex) || gn.isGoExpr(ex)
+	return false, gn.notMathTensor(ex) || gn.isGoExpr(ex)
 }
 
 // isTensorsDefineList returns whether the given := definition defines

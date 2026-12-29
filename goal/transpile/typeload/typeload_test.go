@@ -44,8 +44,7 @@ func goalDirs(t *testing.T, roots ...string) []string {
 
 // TestTypes checks that the types of the variables of math mode are those that
 // they have in the Go code of the .goal files of this module, and of the
-// directories of GOAL_TYPE_DIRS, a list as PATH. With -v, it logs where what
-// math mode takes an expression to be is not its type.
+// directories of GOAL_TYPE_DIRS, a list as PATH.
 func TestTypes(t *testing.T) {
 	roots := []string{"../../.."}
 	if dirs := os.Getenv("GOAL_TYPE_DIRS"); dirs != "" {
@@ -78,7 +77,7 @@ var scriptImports = []string{
 func qualifier(p *types.Package) string { return p.Name() }
 
 func testTypes(t *testing.T, dir string, total map[string]int) {
-	pk, err := load(dir, transpile.GoOptions{Imports: scriptImports})
+	pk, err := Load(dir, transpile.GoOptions{Imports: scriptImports})
 	require.NoError(t, err)
 	files, err := filepath.Glob(filepath.Join(dir, "*.goal"))
 	require.NoError(t, err)
@@ -87,12 +86,13 @@ func testTypes(t *testing.T, dir string, total map[string]int) {
 		require.NoError(t, err)
 		tps, err := pk.Types(fn)
 		require.NoError(t, err)
-		vars := goVars(pk, fn)
+		opts := transpile.GoOptions{Imports: scriptImports, Types: tps}
+		vars := goVars(pk, fn, transpile.TranspileGo(string(src), goFile(fn), opts))
 
 		st := transpile.NewState()
 		st.Types = tps
 		seen := map[string]bool{}
-		st.TypeLog = func(g transpile.TypeGuess) {
+		st.TypeLog = func(g transpile.ExprType) {
 			key := fmt.Sprintf("%s:%d: %s", filepath.Base(fn), g.Line, g.Text)
 			if seen[key] {
 				return
@@ -102,22 +102,8 @@ func testTypes(t *testing.T, dir string, total map[string]int) {
 				total["variables checked"]++
 				assert.Contains(t, want, g.Type, key)
 			}
-			typ := "go"
-			switch {
-			case g.Type == "":
-				typ = "unknown"
-			case g.Tensor:
-				typ = "tensor"
-			}
-			guess := g.Guess
-			if guess == "" {
-				guess = "either"
-			}
-			assert.NotEqual(t, "unknown", typ, key)
-			total["taken to be "+guess+", is "+typ]++
-			if guess != typ && guess != "either" {
-				t.Logf("%s: taken to be %s %s, is %s %s", key, guess, g.GoType, typ, g.Type)
-			}
+			assert.NotEmpty(t, g.Type, key)
+			total["expressions"]++
 		}
 		st.FuncToVar = !strings.Contains("\n"+string(src), "\npackage ")
 		st.TranspileCode(string(src))
@@ -130,11 +116,10 @@ type varLine struct {
 	line int
 }
 
-// goVars returns the types of the variables in the Go code of the given Goal
-// file, for each line of the source that they are used on.
-func goVars(pk *Package, fn string) map[varLine][]string {
+// goVars returns the types of the variables in the given Go code of the given
+// Goal file, for each line of the source that they are used on.
+func goVars(pk *Package, fn string, gc *transpile.GoCode) map[varLine][]string {
 	gofile := filepath.Base(goFile(fn))
-	gc := pk.goCode[gofile]
 	fset := pk.Fset
 	f, _ := parser.ParseFile(fset, "", gc.Code, parser.SkipObjectResolution)
 	files := append(pk.others(gofile), f)
@@ -163,7 +148,7 @@ func (noImporter) Import(path string) (*types.Package, error) {
 // edited, when many types are not known.
 func TestTypesMissing(t *testing.T) {
 	for _, dir := range goalDirs(t, "../testdata", "../../../physics") {
-		pk, err := load(dir, transpile.GoOptions{Imports: scriptImports})
+		pk, err := Load(dir, transpile.GoOptions{Imports: scriptImports})
 		require.NoError(t, err)
 		files, err := filepath.Glob(filepath.Join(dir, "*.goal"))
 		require.NoError(t, err)
@@ -177,13 +162,11 @@ func TestTypesMissing(t *testing.T) {
 				require.NoError(t, err)
 				for i := range 40 {
 					src := string(b[:len(b)*(i+1)/40])
-					want := transpile.NewState()
-					want.TranspileCode(src)
 					st := transpile.NewState()
 					st.Types = tps
-					st.TypeLog = func(g transpile.TypeGuess) {}
+					st.TypeLog = func(g transpile.ExprType) {}
 					st.TranspileCode(src)
-					assert.Equal(t, want.Lines, st.Lines, fn)
+					st.AddChunk() // it does not panic
 				}
 			}
 		}

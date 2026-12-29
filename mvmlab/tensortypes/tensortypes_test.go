@@ -90,11 +90,11 @@ func TestTranspile(t *testing.T) {
 	for _, fn := range files {
 		code, err := os.ReadFile(fn)
 		require.NoError(t, err)
-		guesses := func(imp types.Importer) []transpile.TypeGuess {
-			var res []transpile.TypeGuess
+		guesses := func(imp types.Importer) []transpile.ExprType {
+			var res []transpile.ExprType
 			st := transpile.NewState()
 			st.Types = transpile.NewTypes("main", fset, []*ast.File{f}, f, imp)
-			st.TypeLog = func(g transpile.TypeGuess) { res = append(res, g) }
+			st.TypeLog = func(g transpile.ExprType) { res = append(res, g) }
 			st.TranspileCode(string(code))
 			return res
 		}

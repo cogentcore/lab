@@ -120,13 +120,24 @@ func Build(c *Config) error {
 	}
 	curpkg, _ := exec.Minor().Output("go", "list", "./")
 	var errs []error
+	typesOf, err := loadTypes(fns)
+	if err != nil {
+		errs = append(errs, fmt.Errorf("loading the types of the package: %w", err))
+	}
 	for _, fn := range fns {
 		fpath := filepath.Join(curpkg, fn)
 		if verbose {
 			fmt.Println(fpath)
 		}
 		ofn := strings.TrimSuffix(fn, filepath.Ext(fn)) + ".go"
-		err := goal.NewGoal().TranspileFile(fn, ofn)
+		gl := goal.NewGoal()
+		if typesOf != nil {
+			gl.TrState.Types, err = typesOf(fn)
+			if err != nil {
+				errs = append(errs, err)
+			}
+		}
+		err := gl.TranspileFile(fn, ofn)
 		if err != nil {
 			errs = append(errs, err)
 		}
@@ -146,7 +157,7 @@ func Build(c *Config) error {
 		os.Chdir("cmd")
 	}
 
-	err := exec.Verbose().Run("go", args...)
+	err = exec.Verbose().Run("go", args...)
 	if err != nil {
 		errs = append(errs, err)
 	}

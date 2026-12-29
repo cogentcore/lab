@@ -50,14 +50,10 @@ type Package struct {
 	goCode map[string]*transpile.GoCode
 }
 
-// Load loads the package of the given directory.
-func Load(dir string) (*Package, error) {
-	return load(dir, transpile.GoOptions{FindImports: true})
-}
-
-// load loads the package of the given directory, with the given options for
-// the imports of its scripts.
-func load(dir string, opts transpile.GoOptions) (*Package, error) {
+// Load loads the package of the given directory, for transpiling the given
+// Goal files in it, or all of them if there are none, with the given options for
+// the imports of scripts.
+func Load(dir string, opts transpile.GoOptions, goalfiles ...string) (*Package, error) {
 	out, err := goList(dir, "-e", "-f", "{{.ImportPath}}\n{{range .GoFiles}}{{.}}\n{{end}}", ".")
 	if err != nil {
 		return nil, err
@@ -88,6 +84,10 @@ func load(dir string, opts transpile.GoOptions) (*Package, error) {
 			if err != nil {
 				return err
 			}
+			isUsed := len(goalfiles) == 0 || slices.ContainsFunc(goalfiles, func(gf string) bool { return filepath.Base(gf) == filepath.Base(fn) })
+			if !isUsed && !strings.Contains("\n"+string(b), "\npackage ") {
+				return nil // another script, which is a program of its own
+			}
 			codes[i] = transpile.TranspileGo(string(b), goFile(fn), opts)
 			return nil
 		})
@@ -97,6 +97,10 @@ func load(dir string, opts transpile.GoOptions) (*Package, error) {
 	}
 	for i, fn := range goals { // instead of its Go file, if any, which can be old
 		gofile := filepath.Base(goFile(fn))
+		if codes[i] == nil {
+			delete(srcs, gofile)
+			continue
+		}
 		pk.goCode[gofile] = codes[i]
 		srcs[gofile] = []byte(codes[i].Code)
 	}
@@ -130,7 +134,32 @@ func (pk *Package) Types(goalfile string) (*transpile.Types, error) {
 	if file == nil {
 		return nil, fmt.Errorf("%q is not in the package %s", goalfile, pk.Path)
 	}
-	return transpile.NewTypes(pk.Path, pk.Fset, append(pk.others(fn), file), file, pk.Importer), nil
+	tps := transpile.NewTypes(pk.Path, pk.Fset, append(pk.others(fn), file), file, pk.Importer)
+	if gc := pk.goCode[fn]; gc != nil && !gc.HasPackage {
+		tps.ScriptImports = gc.Imports
+	}
+	return tps, nil
+}
+
+// Transpile returns the Go code of the given source of the given Goal file of the
+// package, as [transpile.TranspileGo] does, with the types of the package, in
+// which it replaces that of the file. An import that the package did not have
+// when it was loaded has no types.
+func (pk *Package) Transpile(src, goalfile string, opts transpile.GoOptions) *transpile.GoCode {
+	gofile := goFile(goalfile)
+	gc := transpile.TranspileGo(src, gofile, opts)
+	fn := filepath.Base(gofile)
+	f, _ := parser.ParseFile(pk.Fset, gofile, gc.Code, parser.SkipObjectResolution)
+	if f == nil {
+		return gc
+	}
+	pk.files[fn], pk.goCode[fn] = f, gc
+	tps, err := pk.Types(goalfile)
+	if err != nil {
+		return gc
+	}
+	opts.Types, opts.Imports = tps, gc.Imports
+	return transpile.TranspileGo(src, gofile, opts)
 }
 
 // others returns the other files of the package of the Go file of the given

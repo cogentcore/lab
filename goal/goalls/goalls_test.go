@@ -16,6 +16,8 @@ import (
 	"testing"
 	"time"
 
+	"cogentcore.org/lab/goal/transpile"
+	"cogentcore.org/lab/goal/transpile/typeload"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -301,6 +303,23 @@ func TestServer(t *testing.T) {
 	c.waitDiags(uri, func(ds []diagnostic) bool {
 		return hasDiag(ds, "undefined: y") == nil && hasDiag(ds, "goalrun") != nil
 	})
+}
+
+// TestDocTypes tests that the Go code of a file uses the types of its package, as
+// that of goal build does, also after it changes.
+func TestDocTypes(t *testing.T) {
+	fn, err := filepath.Abs("../transpile/testdata/goblocks.goal")
+	require.NoError(t, err)
+	b, err := os.ReadFile(fn)
+	require.NoError(t, err)
+	d := newDoc(filenameURI(fn), 1, string(b))
+	assert.NotContains(t, d.code.Code, "it.kids = append(it.kids, k)")
+	d.pkg, err = typeload.Load(filepath.Dir(fn), transpile.GoOptions{FindImports: true}, fn)
+	require.NoError(t, err)
+	d.setText(string(b))
+	assert.Contains(t, d.code.Code, "it.kids = append(it.kids, k)")
+	d.setText(strings.ReplaceAll(string(b), "kids", "kinds"))
+	assert.Contains(t, d.code.Code, "it.kinds = append(it.kinds, k)")
 }
 
 func TestApplyChange(t *testing.T) {

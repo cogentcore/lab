@@ -5,6 +5,7 @@
 package transpile
 
 import (
+	"errors"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -23,6 +24,10 @@ type Types struct {
 
 	// Imports are the packages that the file imports, by their names in it.
 	Imports map[string]*types.Package
+
+	// ScriptImports are the imports that were found for the file, if it is a
+	// script, which [State.GoFile] then does not have to find again.
+	ScriptImports []string
 
 	// tensor is the type of the tensor.Tensor interface.
 	tensor *types.Interface
@@ -76,6 +81,10 @@ type typeScope struct {
 
 	// objs are the local variables, types and constants, in order.
 	objs []scopeObject
+
+	// funcDecl is the type of the function declaration whose body is next, if
+	// known.
+	funcDecl *types.Signature
 }
 
 // scopeObject is an object that is declared in the block of the given depth.
@@ -124,6 +133,15 @@ func (sc *typeScope) endBlocks(depth int) {
 // check checks the given Go expression, with the types of the names in it,
 // and those of the given extra objects.
 func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
+	info, _ := sc.checkErr(ex, extra...)
+	return info
+}
+
+// errNotGo is the error of [typeScope.checkErr] for what only math mode has.
+var errNotGo = errors.New("not a Go expression")
+
+// checkErr is [typeScope.check], also returning the error of the type checker.
+func (sc *typeScope) checkErr(ex ast.Expr, extra ...types.Object) (*types.Info, error) {
 	path, name := "main", "main"
 	if sc.Package != nil {
 		path, name = sc.Package.Path(), sc.Package.Name() // for its unexported fields
@@ -149,7 +167,7 @@ func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
 		return true
 	})
 	if !isGo { // which has no type in Go
-		return info
+		return info, errNotGo
 	}
 	// An error, as for a variable that is not used, stops the checker, but what
 	// is before it has its types.
@@ -161,7 +179,7 @@ func (sc *typeScope) check(ex ast.Expr, extra ...types.Object) *types.Info {
 			}
 		}
 	}
-	return info
+	return info, err
 }
 
 // declareStmts declares the variables of the given generated Go statements at
@@ -232,6 +250,64 @@ func (sc *typeScope) declareFunc(recv *ast.FieldList, ft *ast.FuncType, depth in
 		for _, fd := range fl.List {
 			for _, id := range fd.Names {
 				sc.declare(info.Defs[id], depth)
+			}
+		}
+	}
+}
+
+// declaredFunc returns the type of the given function or method of the package, or
+// nil if it is not known. Its type parameters are only in that.
+func (sc *typeScope) declaredFunc(fd *ast.FuncDecl) *types.Signature {
+	if sc.Package == nil || fd.Body == nil {
+		return nil
+	}
+	var fun types.Object
+	if fd.Recv == nil {
+		fun = sc.Package.Scope().Lookup(fd.Name.Name)
+	} else if len(fd.Recv.List) == 1 {
+		typ := ast.Unparen(fd.Recv.List[0].Type)
+		if st, ok := typ.(*ast.StarExpr); ok {
+			typ = ast.Unparen(st.X)
+		}
+		if x, _, _, _, ok := goalparser.Index(typ); ok {
+			typ = x
+		}
+		id, ok := typ.(*ast.Ident)
+		if !ok {
+			return nil
+		}
+		tn, ok := sc.Package.Scope().Lookup(id.Name).(*types.TypeName)
+		if !ok || tn.Type() == nil {
+			return nil
+		}
+		fun, _, _ = types.LookupFieldOrMethod(tn.Type(), true, sc.Package, fd.Name.Name)
+	}
+	fn, ok := fun.(*types.Func)
+	if !ok {
+		return nil
+	}
+	sig := fn.Signature()
+	if sig.Recv() != nil { // that of the declaration, with the names of its type params
+		sig = fn.Origin().Signature()
+	}
+	return sig
+}
+
+// declareSignature declares the receiver, params, results and type parameters of
+// a function of the given type at the given depth.
+func (sc *typeScope) declareSignature(sig *types.Signature, depth int) {
+	for _, tps := range []*types.TypeParamList{sig.RecvTypeParams(), sig.TypeParams()} {
+		for tp := range tps.TypeParams() {
+			sc.declare(tp.Obj(), depth)
+		}
+	}
+	if rv := sig.Recv(); rv != nil && rv.Name() != "" {
+		sc.declare(rv, depth)
+	}
+	for _, tup := range []*types.Tuple{sig.Params(), sig.Results()} {
+		for v := range tup.Variables() {
+			if v.Name() != "" {
+				sc.declare(v, depth)
 			}
 		}
 	}
@@ -309,11 +385,21 @@ func (gn *generator) typeOf(ex ast.Expr) mathType {
 		if xt.tensor || xt.IsValue() && gn.isMathIndex(x.Index) {
 			return tensorType
 		}
+		toInt := func(ex ast.Expr) ast.Expr { return ex }
+		if isIntIndexed(xt.Type) { // see goIntIndex
+			toInt = func(ex ast.Expr) ast.Expr {
+				if ex != nil && gn.typeOf(ex).tensor {
+					return &ast.BasicLit{Kind: token.INT, Value: "0"}
+				}
+				return ex
+			}
+		}
 		if rng, ok := x.Index.(*goalparser.RangeExpr); ok {
-			sl := &ast.SliceExpr{X: x.X, Low: rng.Low, High: rng.High}
+			sl := &ast.SliceExpr{X: x.X, Low: toInt(rng.Low), High: toInt(rng.High)}
 			return gn.typeOfParts(sl, &sl.X, &sl.Low, &sl.High)
 		}
 		cp := *x
+		cp.Index = toInt(x.Index)
 		return gn.typeOfParts(&cp, &cp.X, &cp.Index)
 	case *ast.IndexListExpr:
 		if gn.typeOf(x.X).IsValue() || gn.typeOf(x.X).tensor {
@@ -344,8 +430,11 @@ func (gn *generator) typeOf(ex ast.Expr) mathType {
 			if x.Fun.(*ast.Ident).Name == "len" {
 				return mathType{TypeAndValue: types.TypeAndValue{Type: types.Typ[types.Int]}}
 			}
+			if nm := x.Fun.(*ast.Ident).Name; nm == "max" || nm == "min" { // those of math mode
+				return tensorType
+			}
 			for _, a := range x.Args {
-				if gn.typeOf(a).tensor { // a function of math mode of the same name, as max
+				if gn.typeOf(a).tensor { // a function of math mode of the same name, as copy
 					return tensorType
 				}
 			}
@@ -459,22 +548,15 @@ func (gn *generator) goTypeOf(ex ast.Expr, extra ...types.Object) mathType {
 	return mathType{tv, tv.IsValue() && gn.scopes.isTensor(tv.Type)}
 }
 
-// TypeGuess is what math mode takes an expression to be, and its type.
-type TypeGuess struct {
+// ExprType is an expression of math mode with its type.
+type ExprType struct {
 	// Line is the line of the expression in the code, from 1.
 	Line int
 
 	// Text is the source of the expression.
 	Text string
 
-	// Guess is "tensor", "go", or "" if it can be either, which is converted at
-	// run time.
-	Guess string
-
-	// GoType is the type that a value of Go is taken to be, if known.
-	GoType string
-
-	// Tensor is whether the type is that of a tensor.
+	// Tensor is whether it is a tensor.
 	Tensor bool
 
 	// Type is the type of the expression, or "" if it is not known.
@@ -484,11 +566,9 @@ type TypeGuess struct {
 // logType calls [State.TypeLog] for the given expression.
 func (gn *generator) logType(ex ast.Expr) {
 	log := gn.state.TypeLog
-	if gn.scopes == nil || log == nil || !gn.math || ex.Pos() == token.NoPos {
+	if gn.scopes == nil || log == nil || !gn.math || ex.Pos() == token.NoPos || isLiterals(ex) {
 		return
 	}
-	gn.state.TypeLog = nil // for the calls here
-	defer func() { gn.state.TypeLog = log }()
 	switch x := ex.(type) {
 	case *goalparser.RangeExpr: // not a value
 		return
@@ -497,26 +577,16 @@ func (gn *generator) logType(ex ast.Expr) {
 			return
 		}
 	}
-	tg := TypeGuess{Line: gn.lineOf(offset(ex.Pos())) + 1, Text: gn.text(ex.Pos(), ex.End())}
-	typ, isGo, hasName := gn.goType(ex)
-	switch {
-	case isGo && !hasName:
-		return // a constant is what it is used as
-	case isGo:
-		tg.Guess, tg.GoType = "go", typ
-	case !gn.needsToTensor(ex):
-		tg.Guess = "tensor"
-	}
 	mt := gn.typeOf(ex)
 	if tp, ok := mt.Type.(*types.Tuple); ok && tp.Len() == 0 || mt.IsType() || mt.IsBuiltin() { // not a value
 		return
 	}
+	et := ExprType{Line: gn.lineOf(offset(ex.Pos())) + 1, Text: gn.text(ex.Pos(), ex.End())}
 	if mt.known() {
-		tg.Tensor = mt.tensor
-		tg.Type = "tensor"
+		et.Tensor, et.Type = mt.tensor, "tensor"
 		if mt.Type != nil {
-			tg.Type = types.TypeString(mt.Type, func(p *types.Package) string { return p.Name() })
+			et.Type = types.TypeString(mt.Type, func(p *types.Package) string { return p.Name() })
 		}
 	}
-	log(tg)
+	log(et)
 }

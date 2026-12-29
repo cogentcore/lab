@@ -295,6 +295,9 @@ func (gn *generator) node(n ast.Node) {
 
 		case *ast.FuncDecl:
 			gn.funcName(x)
+			if gn.scopes != nil && !gn.state.FuncToVar {
+				gn.scopes.funcDecl = gn.scopes.declaredFunc(x)
+			}
 			gn.function(x.Recv, x.Type, x.Body)
 		case *ast.FuncLit:
 			gn.function(nil, x.Type, x.Body)
@@ -489,7 +492,12 @@ func (gn *generator) function(recv *ast.FieldList, ft *ast.FuncType, body *ast.B
 	}
 	gn.names.addFunc(ft, gn.depth)
 	if gn.scopes != nil {
-		gn.scopes.declareFunc(recv, ft, gn.depth)
+		if sig := gn.scopes.funcDecl; sig != nil {
+			gn.scopes.funcDecl = nil
+			gn.scopes.declareSignature(sig, gn.depth)
+		} else {
+			gn.scopes.declareFunc(recv, ft, gn.depth)
+		}
 	}
 	inArray := gn.inArray
 	gn.inArray = false

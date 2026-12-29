@@ -58,17 +58,25 @@ One function, `generator.node`, goes through the statements of both modes. It co
 
 ### Types
 
-Math mode does not know the types of all variables, as there is no type checking. `mathnames.go` and `mathtypes.go` have what is known from the code: whether a variable is a tensor or a Go value, and its type if it is a basic one. In math mode, a variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
+Math mode needs to know which values are tensors. It has two sources for that:
 
-A real type checker (`go/types`) is to replace this. It is used as it is, without changes to it, in `typescope.go`:
+* The types of Go, from `go/types`, if `State.Types` is set, as `goal build` and `goalls` do. It is used as it is, without changes to it.
+* What is known from the code only, in `mathnames.go` and `mathtypes.go`: whether a variable is a tensor or a Go value, and its type if it is a basic one. This is for what has no known type, and for all code without `State.Types`, as in the interpreter. A variable that is not known is taken to be a tensor in `a * b`, with `tensor.ToTensor`, which also takes Go values.
+
+`typescope.go` finds the types:
 
 * The types of the declarations of the package, without the bodies of its functions, are those of Go (`NewTypes`).
 * `typeScope` has the variables at the current position. Their types are from checking the Go code that is generated for the statement that declares them, so they are right in math mode too.
 * `generator.typeOf` has the type of an expression: the parts that only math mode has, such as an operator with a tensor, have rules there, and `types.CheckExpr` has the types of all others.
 
-It does not change the code yet: `State.TypeLog` gets what math mode takes each expression to be, with its type. `go test -v ./typeload` logs those that differ, for the `.goal` files here and in the directories of `GOAL_TYPE_DIRS`, and tests that the types of variables are those of the compiler.
+`typecode.go` has what they decide:
 
-In math mode, an operator on two values of Go is that of Go, as `a / b` of two ints.
+* An expression that Go allows as it is (`isGoCode`) is copied. So an operator on two values of Go is that of Go, as `a / b` of two ints, and a range over a slice has the values of Go. The exceptions are `==` of tensors, and expressions of only literals, which are tensors.
+* An operator that Go does not have for the types, as for an int and a float64, or a slice and a number, is that of tensors.
+* `len(x)` is an int, for a tensor too.
+* A value is converted to the type of the variable or param that it is for, if that is a basic type or `tensor.Tensor`.
+
+`State.TypeLog` gets the type of each expression, for `TestTypes` in `typeload`, which checks that those of variables are those of the compiler, for the `.goal` files here and in the directories of `GOAL_TYPE_DIRS`.
 
 ### Types on the web
 

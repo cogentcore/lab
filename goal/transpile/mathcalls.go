@@ -31,6 +31,10 @@ type funcInfo struct {
 	// argOffset is the number of args of the function that are not in the
 	// args list of the call, such as the receiver of a.reshape(3, 2).
 	argOffset int
+
+	// call is the call of a Go function, whose args are converted to the types
+	// of its params if they are known (see [generator.typeParam]).
+	call *ast.CallExpr
 }
 
 // curArg returns the current param of the current function, or nil if not known.
@@ -122,7 +126,7 @@ func (gn *generator) endFunc() {
 func (gn *generator) conversion(x *ast.CallExpr) {
 	typ := x.Fun.(*ast.Ident).Name
 	arg := x.Args[0]
-	if g, _ := gn.goExpr(arg); g {
+	if gn.canConvert(arg, typ) {
 		gn.nodes(arg)
 		gn.copyNode(x)
 		return
@@ -153,6 +157,12 @@ func (gn *generator) argsList(ex []ast.Expr) {
 			gn.nextArg()
 		}
 		gn.copyTo(x.Pos())
+		if cfun := gn.funcs.Peek(); cfun != nil && cfun.Fun == nil && cfun.call != nil {
+			if pr, ok := gn.typeParam(cfun.call, i); ok && pr.kind != mathUnknown {
+				gn.paramArg(pr, x)
+				continue
+			}
+		}
 		gn.argExpr(x)
 	}
 }
@@ -202,6 +212,13 @@ func (gn *generator) lenInt(ex ast.Expr) bool {
 	}
 	if id, ok := call.Fun.(*ast.Ident); !ok || id.Name != "len" {
 		return false
+	}
+	if gn.isTensorExpr(call.Args[0]) && gn.scopes != nil {
+		gn.skipTo(call.Args[0].Pos())
+		gn.anyExpr(call.Args[0])
+		gn.emit(".Len()")
+		gn.skipTo(call.End())
+		return true
 	}
 	gn.emit("tensor.AnyLen")
 	gn.skipTo(call.Lparen)
@@ -265,13 +282,28 @@ func (gn *generator) callExpr(ex *ast.CallExpr) {
 		gn.conversion(ex)
 		return
 	}
-	if gn.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
+	if _, ok := gn.valueType(ex); ok || gn.isResultsCall(ex) {
+		if gn.isGoCode(ex) {
+			gn.node(ex)
+			return
+		}
+		if gn.typeOf(ex.Fun).IsBuiltin() && !gn.typeOf(ex).tensor {
+			if !gn.lenInt(ex) {
+				gn.callGoFunc(ex)
+			}
+			return
+		}
+		if gn.isGoFunc(ex.Fun) {
+			gn.callOther(ex)
+			return
+		}
+	} else if gn.isGoExpr(ex) { // a call of a Go function or method, as v.Len()
 		gn.node(ex)
 		return
 	}
 	switch x := ex.Fun.(type) {
 	case *ast.Ident:
-		if gn.names.canCall(x.Name) || (x.Name == "copy" && len(ex.Args) == 2) || x.Name == "append" || x.Name == "make" || x.Name == "new" || x.Name == "cap" {
+		if gn.canCall(x) || (x.Name == "copy" && len(ex.Args) == 2) || x.Name == "append" || x.Name == "make" || x.Name == "new" || x.Name == "cap" {
 			gn.callGoFunc(ex)
 			return
 		}
@@ -378,10 +410,13 @@ func (gn *generator) callGoFunc(ex *ast.CallExpr) {
 			} else {
 				gn.anyExpr(a)
 			}
-		case i > 0 && basicTypes[elem] && !gn.isGoOrConst(a):
+		case i > 0 && basicTypes[elem] && !gn.fits(a, elem):
 			gn.convertTo(elem, a)
 		default:
-			pr, ok := gn.names.param(name, i)
+			pr, ok := gn.typeParam(ex, i)
+			if !ok {
+				pr, ok = gn.names.param(name, i)
+			}
 			if ok && !ex.Ellipsis.IsValid() {
 				gn.paramArg(pr, a)
 			} else {
@@ -395,11 +430,14 @@ func (gn *generator) callGoFunc(ex *ast.CallExpr) {
 // paramArg generates the given arg for the given parameter of a function of
 // the code, converting it to its type if that is a tensor or a basic type.
 func (gn *generator) paramArg(pr mathParam, a ast.Expr) {
-	isGo := gn.isGoOrConst(a)
+	isGo := gn.fits(a, pr.typ)
+	isStr, isSingle := gn.isConcat(a)
 	switch {
+	case gn.scopes != nil && (isNil(a) || pr.typ == "string" && !isGo && isStr && isSingle): // see argExpr
+		gn.goArg(a)
 	case pr.kind == mathTensor && (isGo || gn.needsToTensor(a)):
 		gn.toTensor(a)
-	case isGo || gn.canBeAny(a):
+	case isGo || !gn.isTyped(a) && gn.canBeAny(a):
 		gn.goArg(a)
 	case pr.typ == "bool":
 		gn.cond(a)
@@ -424,7 +462,7 @@ func (gn *generator) goArg(ex ast.Expr) {
 // a method of an expression or a function value, whose args can be any
 // values.
 func (gn *generator) callOther(ex *ast.CallExpr) {
-	gn.startFunc("", true)
+	gn.startFunc("", true).call = ex
 	if _, _, _, _, ok := goalparser.Index(ex.Fun); ok { // a generic function, or an element that is a function
 		gn.copyNode(ex.Fun)
 	} else {
@@ -505,6 +543,7 @@ func (gn *generator) callName(ex *ast.CallExpr, funName, pkgName string) {
 	fi := gn.callFunc(ex, name)
 	if err != nil { // not a registered tensor function: no arg conversions
 		fi.Args = nil
+		fi.call = ex
 	}
 }
 

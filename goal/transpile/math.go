@@ -41,6 +41,9 @@ func (gn *generator) mathNode(n ast.Node) bool {
 		gn.returnStmt(x)
 
 	case *ast.TypeAssertExpr:
+		if gn.isTyped(x) || gn.isGoCode(x) {
+			return gn.goPart(x)
+		}
 		gn.copyTo(x.Pos())
 		gn.expr(x)
 	case *ast.CompositeLit:
@@ -48,10 +51,12 @@ func (gn *generator) mathNode(n ast.Node) bool {
 		gn.compositeLit(x)
 	case *ast.CallExpr:
 		if !isConversion(x) {
-			return true
+			return gn.goPart(x)
 		}
 		gn.copyTo(x.Pos())
 		gn.conversion(x)
+	case ast.Expr:
+		return gn.goPart(x)
 	default:
 		return true
 	}
@@ -159,9 +164,12 @@ func (gn *generator) rangeHeader(x *ast.RangeStmt) {
 		goRange = true
 	}
 	xtyp, _, _ := gn.goType(x.X)
+	if mt, ok := gn.valueType(x.X); ok {
+		goRange = !mt.tensor && canRange(mt.Type)
+	}
 	if goRange {
 		gn.node(x.X)
-	} else if gn.isGoRange(x) {
+	} else if _, ok := gn.valueType(x.X); !ok && gn.isGoRange(x) {
 		goRange = true
 		if gn.isGoIndex(x.X) {
 			gn.goIndex(x.X.(*ast.IndexExpr))
@@ -206,7 +214,7 @@ func (gn *generator) switchTag(tag ast.Expr) {
 // those of Go, so that the second condition is only evaluated if it is
 // needed, as in x != nil && x.max() > 0.
 func (gn *generator) cond(ex ast.Expr) {
-	if g, _ := gn.goExpr(ex); g {
+	if gn.fits(ex, "bool") {
 		gn.node(ex)
 		return
 	}
@@ -269,7 +277,7 @@ func (gn *generator) returnStmt(x *ast.ReturnStmt) {
 // value generates a value for a variable or result of the given kind and type,
 // converted to it if it is a tensor or a basic Go type.
 func (gn *generator) value(kind mathKind, typ string, ex ast.Expr) {
-	isGo, _ := gn.goExpr(ex)
+	isGo := gn.fits(ex, typ)
 	switch {
 	case isNil(ex):
 		gn.copyNode(ex)
@@ -315,7 +323,7 @@ func (gn *generator) anyExpr(ex ast.Expr) {
 // bound of a slice: a literal or Go value as such, and others with
 // [tensor.ToInt].
 func (gn *generator) intExpr(ex ast.Expr) {
-	if g, _ := gn.goExpr(ex); g {
+	if gn.fits(ex, "int") {
 		gn.anyExpr(ex)
 		return
 	}
@@ -407,7 +415,7 @@ func (gn *generator) defineValue(lhs, rhs ast.Expr) mathKind {
 			return mathUnknown
 		}
 	}
-	if !gn.needsToTensor(rhs) {
+	if !gn.notMathTensor(rhs) {
 		gn.startCall("tensor.Tensor")
 		gn.expr(rhs)
 		gn.emit(")")
@@ -433,6 +441,9 @@ func (gn *generator) multiCall(as *ast.AssignStmt) {
 // variable or element as a tensor, and to other variables, which can be of
 // any kind, with [tensor.SetVar] or [tmath.AddAssignVar] etc.
 func (gn *generator) assignStmt(as *ast.AssignStmt) {
+	if gn.goAssign(as) {
+		return
+	}
 	fn := assignFuncs[as.Tok]
 	switch {
 	case gn.isGoStmt(as):
@@ -466,7 +477,7 @@ func (gn *generator) assignStmt(as *ast.AssignStmt) {
 		}
 	}
 	if _, isIdent := lhs.(*ast.Ident); !isIdent && gn.isGoExpr(lhs) { // an element or field of a Go value
-		if g, _ := gn.goExpr(rhs); g {
+		if g, _ := gn.goExpr(rhs); g && !gn.isTypedAssign(as) {
 			gn.goStmt(as)
 		} else {
 			gn.varAssign(lhs, as.Tok, as.TokPos, rhs)
@@ -583,6 +594,10 @@ func (gn *generator) incDecStmt(x *ast.IncDecStmt) {
 	}
 	switch lx := x.X.(type) {
 	case *ast.Ident:
+		if gn.isGoExpr(lx) {
+			gn.copyNode(x)
+			return
+		}
 		switch gn.names.kind(lx.Name) {
 		case mathGo:
 			gn.copyNode(x)
@@ -639,7 +654,7 @@ func (gn *generator) expr(ex ast.Expr) {
 		}
 		return
 	}
-	if gn.isGoExpr(ex) {
+	if gn.isGoExpr(ex) || gn.isGoCode(ex) {
 		gn.node(ex)
 		return
 	}
@@ -960,7 +975,7 @@ func (gn *generator) compositeLit(cl *ast.CompositeLit) {
 			continue
 		}
 		switch {
-		case !gn.usesMath(e):
+		case gn.isElem(e, kind, typ):
 			gn.node(e)
 		case kind == mathGo && basicTypes[typ]:
 			gn.convertTo(typ, e)
