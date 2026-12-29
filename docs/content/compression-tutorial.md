@@ -32,8 +32,9 @@ fr.Styler(func(s *styles.Style) {
     s.Direction = styles.Column
     s.Gap.Y.Dp(2)
 })
-# for i := range x {
-    # v := U[:, i]
+##
+for i := range x {
+    v := U[:, i]
     fig2 := plot.New()
     pw := plotcore.NewPlot(fr).SetPlot(fig2)
     pw.Styler(func(s *styles.Style) {
@@ -46,6 +47,7 @@ fr.Styler(func(s *styles.Style) {
     plots.NewPointLine(fig2, v)
     plots.NewLine(fig2, #zeros(len(x))#)
 }
+##
 ```
 
 Next, we can compute the vector **a**, which represents **x** in terms of the **U** basis (such that _x = Ua_). This is just _a = U^{-1}x_, as computed below:
