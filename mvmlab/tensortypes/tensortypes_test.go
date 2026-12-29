@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package tensortypes
+package tensortypes_test
 
 import (
 	"go/ast"
@@ -20,6 +20,7 @@ import (
 	"cogentcore.org/lab/goal/transpile"
 	"cogentcore.org/lab/goal/transpile/typeload"
 	"cogentcore.org/lab/mvmlab/tensorsymbols"
+	. "cogentcore.org/lab/mvmlab/tensortypes"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

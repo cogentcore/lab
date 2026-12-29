@@ -14,7 +14,23 @@ import (
 	"go/types"
 	"strconv"
 	"strings"
+
+	"cogentcore.org/lab/mvmlab/tensortypes"
 )
+
+// UseTypes sets the [State.Types] for code that is not a package, and that can
+// use the given packages, by name with their import paths, without an import.
+// Those that are not in [tensortypes], as those of the GUI, have no types, so
+// math mode converts their values at run time.
+//
+// It is also called by the contentcode command of Cogent Core, which finds it by
+// its name and type, as that works with versions of this package without it too.
+func (st *State) UseTypes(pkgs map[string]string) {
+	st.Types = NewTypes("main", token.NewFileSet(), nil, &ast.File{}, tensortypes.Importer{})
+	for name, path := range pkgs {
+		st.Types.Import(name, path)
+	}
+}
 
 // declareDecls declares the imports, types, methods and generic functions of the
 // code, which can use those after them, before the code that uses them.

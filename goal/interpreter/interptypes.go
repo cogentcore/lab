@@ -5,24 +5,19 @@
 package interpreter
 
 import (
-	"go/ast"
 	"go/token"
 
-	"cogentcore.org/lab/goal/transpile"
-	"cogentcore.org/lab/mvmlab/tensortypes"
 	"github.com/cogentcore/mvm/symbol"
 )
 
 // setTypes sets the types of the packages that the code can use without an
-// import, for transpiling math mode as `goal build` does. Those that are not
-// in [tensortypes], as those of the GUI, have no types, so math mode converts
-// their values at run time.
+// import, for transpiling math mode as `goal build` does.
 func (in *Interpreter) setTypes() {
-	tps := transpile.NewTypes("main", token.NewFileSet(), nil, &ast.File{}, tensortypes.Importer{})
+	pkgs := map[string]string{}
 	for name, sym := range in.Interp.Symbols {
 		if sym.Kind == symbol.Pkg && token.IsIdentifier(name) {
-			tps.Import(name, sym.PkgPath)
+			pkgs[name] = sym.PkgPath
 		}
 	}
-	in.Goal.TrState.Types = tps
+	in.Goal.TrState.UseTypes(pkgs)
 }

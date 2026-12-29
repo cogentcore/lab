@@ -85,7 +85,7 @@ An interpreter gets the code in parts, which can use what those before them decl
 
 * `State` keeps the declarations of the code so far, with their types.
 * `typedecls.go` declares the imports, types, methods and generic functions of each part before its other code, by checking those of the part together, as they can use each other. A method of a type of an earlier part is added to it. If a method is declared again with another type, what has its type is not known anymore, as a type of `go/types` can not change.
-* The packages that code can use without an import are those of the symbols of the interpreter (`setTypes` in the interpreter).
+* The packages that code can use without an import are given to `State.UseTypes`: those of the symbols of the interpreter. The command that compiles the code blocks of the docs, `contentcode` of Cogent Core, also calls it.
 * A package without types, as those of the GUI, is the one that the type checker makes for an import with an error. What is in it is not known, but is not an error, so the other fields of a struct with a field of one of its types are known. Its values are converted at run time.
 
 ### Types on the web
