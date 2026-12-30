@@ -20,6 +20,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
@@ -27,6 +28,7 @@ import (
 	cexec "cogentcore.org/core/base/exec"
 	"cogentcore.org/lab/goal/goalfmt"
 	"cogentcore.org/lab/goal/transpile"
+	"cogentcore.org/lab/goal/transpile/typeload"
 	"github.com/pmezard/go-difflib/difflib"
 )
 
@@ -50,6 +52,10 @@ type Server struct {
 	// client is the connection to the client (the editor),
 	// and gopls the connection to gopls.
 	client, gopls *conn
+
+	// sendMu is held while the Go code of a Goal file is made and sent to
+	// gopls, so that it gets the last one last.
+	sendMu sync.Mutex
 
 	// mu protects the fields below.
 	mu sync.Mutex
@@ -186,10 +192,15 @@ func (s *Server) clientMessage(m *message) error {
 		}
 	case "textDocument/didSave":
 		if d != nil {
+			pkg := s.loadPackage(d) // other files, and the imports, can have changed
 			if !s.NoWrite {
-				s.writeGo(d)
+				s.writeGo(d, pkg)
 			}
-			return s.notify(s.gopls, m.Method, map[string]any{"textDocument": map[string]any{"uri": d.goURI}})
+			err := s.notify(s.gopls, m.Method, map[string]any{"textDocument": map[string]any{"uri": d.goURI}})
+			if err != nil {
+				return err
+			}
+			return s.setPackage(d, pkg)
 		}
 	case "textDocument/formatting", "textDocument/rangeFormatting":
 		if d != nil {
@@ -233,6 +244,8 @@ func (s *Server) notify(c *conn, method string, params any) error {
 // didOpen opens the given Goal file, opening its Go code with gopls.
 func (s *Server) didOpen(uri string, version int, text string) error {
 	d := newDoc(uri, version, text)
+	s.sendMu.Lock()
+	defer s.sendMu.Unlock()
 	s.mu.Lock()
 	s.docs[uri] = d
 	code := d.code.Code
@@ -242,7 +255,74 @@ func (s *Server) didOpen(uri string, version int, text string) error {
 	if err != nil {
 		return err
 	}
+	go func() { // it can take a while
+		if err := s.setPackage(d, s.loadPackage(d)); err != nil {
+			s.printError("sending", d.filename, err)
+		}
+	}()
 	return s.publish(d)
+}
+
+// loadPackage loads the package of the given Goal file, for its types, or
+// returns nil if there is an error, which it prints.
+func (s *Server) loadPackage(d *doc) *typeload.Package {
+	s.mu.Lock()
+	opts := transpile.GoOptions{Imports: d.code.Imports} // already found
+	s.mu.Unlock()
+	pkg, err := typeload.Load(filepath.Dir(d.filename), opts, d.filename)
+	if err != nil {
+		s.printError("loading the types of", d.filename, err)
+		return nil
+	}
+	return pkg
+}
+
+// setPackage sets the package of the given Goal file, if it is not nil, and
+// transpiles it again with its types, as `goal build` does.
+func (s *Server) setPackage(d *doc, pkg *typeload.Package) error {
+	if pkg == nil {
+		return nil
+	}
+	s.sendMu.Lock()
+	defer s.sendMu.Unlock()
+	s.mu.Lock()
+	if s.docs[d.uri] != d { // closed
+		s.mu.Unlock()
+		return nil
+	}
+	prev := d.code.Code
+	d.pkg = pkg
+	d.setText(d.text)
+	isSame := d.code.Code == prev
+	s.mu.Unlock()
+	if isSame {
+		return nil
+	}
+	return s.sendCode(d)
+}
+
+// sendCode sends the current Go code of the given Goal file to gopls, and
+// publishes its diagnostics.
+func (s *Server) sendCode(d *doc) error {
+	s.mu.Lock()
+	code, version := d.code.Code, d.version
+	s.mu.Unlock()
+	err := s.notify(s.gopls, "textDocument/didChange", map[string]any{
+		"textDocument":   map[string]any{"uri": d.goURI, "version": version},
+		"contentChanges": []any{map[string]any{"text": code}}})
+	if err != nil {
+		return err
+	}
+	return s.publish(d)
+}
+
+// printError prints the given error, of doing something with the given file.
+func (s *Server) printError(doing, filename string, err error) {
+	w := s.Stderr
+	if w == nil {
+		w = os.Stderr
+	}
+	fmt.Fprintln(w, "goalls:", doing, filename+":", err)
 }
 
 // didChange applies the given changes to the given Goal file, and sends
@@ -263,6 +343,8 @@ func (s *Server) didChange(d *doc, params json.RawMessage) error {
 	if err := json.Unmarshal(params, &ch); err != nil {
 		return nil
 	}
+	s.sendMu.Lock()
+	defer s.sendMu.Unlock()
 	s.mu.Lock()
 	text := d.text
 	for _, c := range ch.ContentChanges {
@@ -275,15 +357,8 @@ func (s *Server) didChange(d *doc, params json.RawMessage) error {
 	}
 	d.version = ch.TextDocument.Version
 	d.setText(text)
-	code := d.code.Code
 	s.mu.Unlock()
-	err := s.notify(s.gopls, "textDocument/didChange", map[string]any{
-		"textDocument":   map[string]any{"uri": d.goURI, "version": d.version},
-		"contentChanges": []any{map[string]any{"text": code}}})
-	if err != nil {
-		return err
-	}
-	return s.publish(d)
+	return s.sendCode(d)
 }
 
 // didClose closes the given Goal file, and its Go code with gopls.
@@ -298,20 +373,25 @@ func (s *Server) didClose(d *doc) error {
 	return s.notify(s.client, "textDocument/publishDiagnostics", map[string]any{"uri": d.uri, "diagnostics": []any{}})
 }
 
-// writeGo writes the Go file of the given Goal file, as `goal build` does.
-func (s *Server) writeGo(d *doc) {
+// writeGo writes the Go file of the given Goal file, as `goal build` does, with
+// the types of the given package if it is not nil.
+func (s *Server) writeGo(d *doc, pkg *typeload.Package) {
 	s.mu.Lock()
 	filename, text := d.filename, d.text
 	s.mu.Unlock()
 	gofile := goalfmt.GoFilename(filename)
-	res, err := transpile.NewState().GoFile(filename, gofile, text)
+	st := transpile.NewState()
+	if pkg != nil {
+		tps, err := pkg.Types(filename)
+		if err != nil {
+			s.printError("loading the types of", filename, err)
+		}
+		st.Types = tps
+	}
+	res, err := st.GoFile(filename, gofile, text)
 	err = errors.Join(err, os.WriteFile(gofile, res, 0666))
 	if err != nil {
-		w := s.Stderr
-		if w == nil {
-			w = os.Stderr
-		}
-		fmt.Fprintln(w, "goalls: writing", gofile+":", err)
+		s.printError("writing", gofile, err)
 	}
 }
 

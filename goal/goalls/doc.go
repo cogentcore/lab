@@ -14,6 +14,7 @@ import (
 	"cogentcore.org/core/text/textpos"
 	"cogentcore.org/lab/goal/goalfmt"
 	"cogentcore.org/lab/goal/transpile"
+	"cogentcore.org/lab/goal/transpile/typeload"
 )
 
 // doc is an open Goal file, with its Go code, which gopls has open as
@@ -35,6 +36,9 @@ type doc struct {
 
 	// code is the Go code of the text.
 	code *transpile.GoCode
+
+	// pkg has the types of the package of the file, if they are loaded.
+	pkg *typeload.Package
 
 	// diags are the last diagnostics of gopls for the Go code,
 	// in the Goal file, which are published with the errors of
@@ -63,7 +67,12 @@ func (d *doc) setText(text string) {
 	if d.code != nil {
 		prev = d.code.Imports
 	}
-	d.code = transpile.TranspileGo(text, goalfmt.GoFilename(d.filename), transpile.GoOptions{FindImports: true, Imports: prev})
+	opts := transpile.GoOptions{FindImports: true, Imports: prev}
+	if d.pkg != nil {
+		d.code = d.pkg.Transpile(text, d.filename, opts)
+	} else {
+		d.code = transpile.TranspileGo(text, goalfmt.GoFilename(d.filename), opts)
+	}
 }
 
 // isGoal returns whether the given file is a Goal file.

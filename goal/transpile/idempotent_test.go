@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"testing"
 )
@@ -103,7 +104,7 @@ func transpileFile(src string) (code string, err error) {
 	st := NewState()
 	defer func() {
 		if r := recover(); r != nil {
-			err = fmt.Errorf("panic at line %d: %q: %v", st.lineNumber(), strings.TrimSpace(st.curSrc), r)
+			err = fmt.Errorf("panic: %v\n%s", r, debug.Stack())
 		}
 	}()
 	st.FuncToVar = false

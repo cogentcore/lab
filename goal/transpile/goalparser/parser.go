@@ -1,112 +1,29 @@
-// Copyright (c) 2024, Cogent Core. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-
-// Package mparser is a hacked version of go/parser, for the math mode of
-// goal (as array lists and slices in index expressions).
-//
-// It is a hacked version of go/parser:
 // Copyright 2009 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-package mparser
+// license that can be found in the LICENSE-GO file.
+
+// This is go/parser/parser.go of Go 1.27.2, with the changes for Goal, each
+// of which is marked with a comment that starts with "goal:". See DESIGN.md
+// for how to update it to a later version of Go.
+
+package goalparser
 
 import (
 	"fmt"
 	"go/ast"
 	"go/build/constraint"
-	"go/scanner"
 	"go/token"
 	"strings"
-)
-
-// ParseLine parses a line of code that could contain one or more statements
-func ParseLine(code string, mode Mode) (stmts []ast.Stmt, err error) {
-	fset := token.NewFileSet()
-	var p parser
-	defer func() {
-		if e := recover(); e != nil {
-			// resume same panic if it's not a bailout
-			bail, ok := e.(bailout)
-			if !ok {
-				panic(e)
-			} else if bail.msg != "" {
-				p.errors.Add(p.file.Position(bail.pos), bail.msg)
-			}
-		}
-		p.errors.Sort()
-		err = p.errors.Err()
-	}()
-	p.init(fset, "", []byte(code), mode)
-
-	stmts = p.parseStmtList()
-
-	// If a semicolon was inserted, consume it;
-	// report an error if there's more tokens.
-	if p.tok == token.SEMICOLON && p.lit == "\n" {
-		p.next()
-	}
-	if p.tok == token.RBRACE {
-		return
-	}
-	p.expect(token.EOF)
-
-	return
-}
-
-// ParseExpr parses an expression
-func ParseExpr(code string, mode Mode) (expr ast.Expr, err error) {
-	fset := token.NewFileSet()
-	var p parser
-	defer func() {
-		if e := recover(); e != nil {
-			// resume same panic if it's not a bailout
-			bail, ok := e.(bailout)
-			if !ok {
-				panic(e)
-			} else if bail.msg != "" {
-				p.errors.Add(p.file.Position(bail.pos), bail.msg)
-			}
-		}
-		p.errors.Sort()
-		err = p.errors.Err()
-	}()
-	p.init(fset, "", []byte(code), mode)
-
-	expr = p.parseRhs()
-
-	// If a semicolon was inserted, consume it;
-	// report an error if there's more tokens.
-	if p.tok == token.SEMICOLON && p.lit == "\n" {
-		p.next()
-	}
-	p.expect(token.EOF)
-
-	return
-}
-
-// A Mode value is a set of flags (or 0).
-// They control the amount of source code parsed and other optional
-// parser functionality.
-type Mode uint
-
-const (
-	ParseComments     Mode             = 1 << iota // parse comments and add them to AST
-	Trace                                          // print a trace of parsed productions
-	DeclarationErrors                              // report declaration errors
-	SpuriousErrors                                 // same as AllErrors, for backward-compatibility
-	AllErrors         = SpuriousErrors             // report all errors (not just the first 10 on different lines)
 )
 
 // The parser structure holds the parser's internal state.
 type parser struct {
 	file    *token.File
-	errors  scanner.ErrorList
-	scanner scanner.Scanner
+	scanner goalScanner // goal: a scanner that can move
 
 	// Tracing/debugging
-	mode   Mode // parsing mode
-	trace  bool // == (mode&Trace != 0)
+	mode   mode // parsing mode
+	trace  bool // == (mode&traceMode != 0)
 	indent int  // indentation used for tracing output
 
 	// Comments
@@ -129,30 +46,31 @@ type parser struct {
 	syncCnt int       // number of parser.advance calls without progress
 
 	// Non-syntactic parser control
-	exprLev  int  // < 0: in control clause, >= 0: in expression
-	indexLev int  // > 0: in an index or array list (math)
-	inRhs    bool // if set, the parser is parsing a rhs expression
+	exprLev int  // < 0: in control clause, >= 0: in expression
+	inRhs   bool // if set, the parser is parsing a rhs expression
 
 	imports []*ast.ImportSpec // list of imports
 
 	// nestLev is used to track and limit the recursion depth
 	// during parsing.
 	nestLev int
+
+	goalState // goal: the state of the Goal syntax
 }
 
-func (p *parser) init(fset *token.FileSet, filename string, src []byte, mode Mode) {
-	p.file = fset.AddFile(filename, -1, len(src))
-	eh := func(pos token.Position, msg string) {
-		if !strings.Contains(msg, "@") {
-			p.errors.Add(pos, msg)
-		}
-	}
-	p.scanner.Init(p.file, src, eh, scanner.ScanComments)
+func (p *parser) init(file *token.File, src []byte, mode mode) {
+	p.file = file
+	p.scanner.init(p.file, src) // goal: it keeps the errors
 
 	p.top = true
 	p.mode = mode
-	p.trace = mode&Trace != 0 // for convenience (p.trace is used frequently)
+	p.trace = mode&traceMode != 0 // for convenience (p.trace is used frequently)
 	p.next()
+}
+
+// end returns the end position of the current token
+func (p *parser) end() token.Pos {
+	return p.scanner.End()
 }
 
 // ----------------------------------------------------------------------------
@@ -223,13 +141,16 @@ func (p *parser) next0() {
 
 	for {
 		p.pos, p.tok, p.lit = p.scanner.Scan()
+		if p.skipHash() { // goal: a # in math mode has no effect
+			continue
+		}
 		if p.tok == token.COMMENT {
 			if p.top && strings.HasPrefix(p.lit, "//go:build") {
 				if x, err := constraint.Parse(p.lit); err == nil {
 					p.goVersion = constraint.GoVersion(x)
 				}
 			}
-			if p.mode&ParseComments == 0 {
+			if p.mode&parseComments == 0 {
 				continue
 			}
 		} else {
@@ -240,11 +161,16 @@ func (p *parser) next0() {
 	}
 }
 
+// lineFor returns the line of pos, ignoring line directive adjustments.
+func (p *parser) lineFor(pos token.Pos) int {
+	return p.file.PositionFor(pos, false).Line
+}
+
 // Consume a comment and return it and the line on which it ends.
 func (p *parser) consumeComment() (comment *ast.Comment, endline int) {
 	// /*-style comments may end on a different line than where they start.
 	// Scan the comment for '\n' chars and adjust endline accordingly.
-	endline = p.file.Line(p.pos)
+	endline = p.lineFor(p.pos)
 	if p.lit[1] == '*' {
 		// don't use range here - no need to decode Unicode code points
 		for i := 0; i < len(p.lit); i++ {
@@ -266,8 +192,8 @@ func (p *parser) consumeComment() (comment *ast.Comment, endline int) {
 // empty lines terminate a comment group.
 func (p *parser) consumeCommentGroup(n int) (comments *ast.CommentGroup, endline int) {
 	var list []*ast.Comment
-	endline = p.file.Line(p.pos)
-	for p.tok == token.COMMENT && p.file.Line(p.pos) <= endline+n {
+	endline = p.lineFor(p.pos)
+	for p.tok == token.COMMENT && p.lineFor(p.pos) <= endline+n {
 		var comment *ast.Comment
 		comment, endline = p.consumeComment()
 		list = append(list, comment)
@@ -297,6 +223,7 @@ func (p *parser) consumeCommentGroup(n int) (comments *ast.CommentGroup, endline
 func (p *parser) next() {
 	p.leadComment = nil
 	p.lineComment = nil
+	p.setPrevEnd() // goal: for the position of errors
 	prev := p.pos
 	p.next0()
 
@@ -304,11 +231,11 @@ func (p *parser) next() {
 		var comment *ast.CommentGroup
 		var endline int
 
-		if p.file.Line(p.pos) == p.file.Line(prev) {
+		if p.lineFor(p.pos) == p.lineFor(prev) {
 			// The comment is on same line as the previous token; it
 			// cannot be a lead comment but may be a line comment.
 			comment, endline = p.consumeCommentGroup(0)
-			if p.file.Line(p.pos) != endline || p.tok == token.SEMICOLON || p.tok == token.EOF {
+			if p.lineFor(p.pos) != endline || p.tok == token.SEMICOLON || p.tok == token.EOF {
 				// The next token is on a different line, thus
 				// the last comment group is a line comment.
 				p.lineComment = comment
@@ -321,7 +248,7 @@ func (p *parser) next() {
 			comment, endline = p.consumeCommentGroup(1)
 		}
 
-		if endline+1 == p.file.Line(p.pos) {
+		if endline+1 == p.lineFor(p.pos) {
 			// The next token is following on the line immediately after the
 			// comment group, thus the last comment group is a lead comment.
 			p.leadComment = comment
@@ -336,27 +263,12 @@ type bailout struct {
 	msg string
 }
 
+// goal: an error ends the statement that it is in: see [parser.parseGoalStmt].
 func (p *parser) error(pos token.Pos, msg string) {
 	if p.trace {
 		defer un(trace(p, "error: "+msg))
 	}
-
-	epos := p.file.Position(pos)
-
-	// If AllErrors is not set, discard errors reported on the same line
-	// as the last recorded error and stop parsing if there are more than
-	// 10 errors.
-	if p.mode&AllErrors == 0 {
-		n := len(p.errors)
-		if n > 0 && p.errors[n-1].Pos.Line == epos.Line {
-			return // discard - likely a spurious error
-		}
-		if n > 10 {
-			panic(bailout{})
-		}
-	}
-
-	p.errors.Add(epos, msg)
+	panic(p.stmtError(pos, msg))
 }
 
 func (p *parser) errorExpected(pos token.Pos, msg string) {
@@ -367,7 +279,7 @@ func (p *parser) errorExpected(pos token.Pos, msg string) {
 		switch {
 		case p.tok == token.SEMICOLON && p.lit == "\n":
 			msg += ", found newline"
-		case p.tok.IsLiteral():
+		case p.tok.IsLiteral() || p.tok == token.ILLEGAL: // goal: or #, $, @
 			// print 123 rather than 'INT', etc.
 			msg += ", found " + p.lit
 		default:
@@ -410,31 +322,31 @@ func (p *parser) expectClosing(tok token.Token, context string) token.Pos {
 
 // expectSemi consumes a semicolon and returns the applicable line comment.
 func (p *parser) expectSemi() (comment *ast.CommentGroup) {
-	// semicolon is optional before a closing ')' or '}'
-	if p.tok != token.RPAREN && p.tok != token.RBRACE {
-		switch p.tok {
-		case token.COMMA:
-			// permit a ',' instead of a ';' but complain
-			p.errorExpected(p.pos, "';'")
-			fallthrough
-		case token.SEMICOLON:
-			if p.lit == ";" {
-				// explicit semicolon
-				p.next()
-				comment = p.lineComment // use following comments
-			} else {
-				// artificial semicolon
-				comment = p.lineComment // use preceding comments
-				p.next()
-			}
-			return comment
-		default:
-			// math: allow unexpected endings..
-			// p.errorExpected(p.pos, "';'")
-			// p.advance(stmtStart)
+	switch p.tok {
+	case token.EOF: // goal: after a block that is not complete
+		return nil
+	case token.RPAREN, token.RBRACE:
+		return nil // semicolon is optional before a closing ')' or '}'
+	case token.COMMA:
+		// permit a ',' instead of a ';' but complain
+		p.errorExpected(p.pos, "';'")
+		fallthrough
+	case token.SEMICOLON:
+		if p.lit == ";" {
+			// explicit semicolon
+			p.next()
+			comment = p.lineComment // use following comments
+		} else {
+			// artificial semicolon
+			comment = p.lineComment // use preceding comments
+			p.next()
 		}
+		return comment
+	default:
+		p.errorExpected(p.pos, "';'")
+		p.advance(stmtStart)
+		return nil
 	}
-	return nil
 }
 
 func (p *parser) atComma(context string, follow token.Token) bool {
@@ -452,7 +364,7 @@ func (p *parser) atComma(context string, follow token.Token) bool {
 	return false
 }
 
-func passert(cond bool, msg string) {
+func assert(cond bool, msg string) {
 	if !cond {
 		panic("go/parser internal error: " + msg)
 	}
@@ -505,6 +417,13 @@ var stmtStart = map[token.Token]bool{
 	token.VAR:         true,
 }
 
+var declStart = map[token.Token]bool{
+	token.IMPORT: true,
+	token.CONST:  true,
+	token.TYPE:   true,
+	token.VAR:    true,
+}
+
 var exprEnd = map[token.Token]bool{
 	token.COMMA:     true,
 	token.COLON:     true,
@@ -512,25 +431,6 @@ var exprEnd = map[token.Token]bool{
 	token.RPAREN:    true,
 	token.RBRACK:    true,
 	token.RBRACE:    true,
-}
-
-// safePos returns a valid file position for a given position: If pos
-// is valid to begin with, safePos returns pos. If pos is out-of-range,
-// safePos returns the EOF position.
-//
-// This is hack to work around "artificial" end positions in the AST which
-// are computed by adding 1 to (presumably valid) token positions. If the
-// token positions are invalid due to parse errors, the resulting end position
-// may be past the file's EOF position, which would lead to panics if used
-// later on.
-func (p *parser) safePos(pos token.Pos) (res token.Pos) {
-	defer func() {
-		if recover() != nil {
-			res = token.Pos(p.file.Base() + p.file.Size()) // EOF position
-		}
-	}()
-	_ = p.file.Offset(pos) // trigger a panic if position is out-of-range
-	return pos
 }
 
 // ----------------------------------------------------------------------------
@@ -586,48 +486,6 @@ func (p *parser) parseList(inRhs bool) []ast.Expr {
 	list := p.parseExprList()
 	p.inRhs = old
 	return list
-}
-
-// math: an element of an index or array list: an expression, or a slice
-// (range) that starts with one, as in i:n+1.
-func (p *parser) parseArrayElem() ast.Expr {
-	x := p.parseExpr()
-	if p.tok == token.COLON {
-		return p.parseSliceExpr(x)
-	}
-	return x
-}
-
-// math: a list of elements, which can be over several lines, with or
-// without a comma after the last one.
-func (p *parser) parseArrayElems() (list []ast.Expr) {
-	list = append(list, p.parseArrayElem())
-	for p.tok == token.COMMA {
-		p.next()
-		if p.tok == token.RBRACK {
-			break
-		}
-		list = append(list, p.parseArrayElem())
-	}
-	if p.tok == token.SEMICOLON && p.lit == "\n" {
-		p.next()
-	}
-	return list
-}
-
-// math: allow full array list expressions
-func (p *parser) parseArrayList(lbrack token.Pos) *ast.IndexListExpr {
-	if p.trace {
-		defer un(trace(p, "ArrayList"))
-	}
-	p.exprLev++
-	p.indexLev++
-	// x := p.parseRhs()
-	x := p.parseArrayElems()
-	p.indexLev--
-	p.exprLev--
-	rbrack := p.expect(token.RBRACK)
-	return &ast.IndexListExpr{Lbrack: lbrack, Indices: x, Rbrack: rbrack}
 }
 
 // ----------------------------------------------------------------------------
@@ -736,7 +594,6 @@ func (p *parser) parseArrayFieldOrTypeInstance(x *ast.Ident) (*ast.Ident, ast.Ex
 		p.exprLev--
 	}
 	rbrack := p.expect(token.RBRACK)
-	_ = rbrack
 
 	if len(args) == 0 {
 		// x []E
@@ -758,7 +615,7 @@ func (p *parser) parseArrayFieldOrTypeInstance(x *ast.Ident) (*ast.Ident, ast.Ex
 	}
 
 	// x[P], x[P1, P2], ...
-	return nil, nil // typeparams.PackIndexExpr(x, lbrack, args, rbrack)
+	return nil, packIndexExpr(x, lbrack, args, rbrack)
 }
 
 func (p *parser) parseFieldDecl() *ast.Field {
@@ -842,7 +699,7 @@ func (p *parser) parseFieldDecl() *ast.Field {
 
 	var tag *ast.BasicLit
 	if p.tok == token.STRING {
-		tag = &ast.BasicLit{ValuePos: p.pos, Kind: p.tok, Value: p.lit}
+		tag = &ast.BasicLit{ValuePos: p.pos, ValueEnd: p.end(), Kind: p.tok, Value: p.lit}
 		p.next()
 	}
 
@@ -909,7 +766,7 @@ func (p *parser) parseParamDecl(name *ast.Ident, typeSetsOK bool) (f field) {
 	// TODO(rFindley) refactor to be more similar to paramDeclOrNil in the syntax
 	// package
 	if p.trace {
-		defer un(trace(p, "ParamDeclOrNil"))
+		defer un(trace(p, "ParamDecl"))
 	}
 
 	ptok := p.tok
@@ -988,7 +845,7 @@ func (p *parser) parseParamDecl(name *ast.Ident, typeSetsOK bool) (f field) {
 	return
 }
 
-func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing token.Token) (params []*ast.Field) {
+func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing token.Token, dddok bool) (params []*ast.Field) {
 	if p.trace {
 		defer un(trace(p, "ParameterList"))
 	}
@@ -1047,7 +904,7 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 	// distribute parameter types (len(list) > 0)
 	if named == 0 {
 		// all unnamed => found names are type names
-		for i := 0; i < len(list); i++ {
+		for i := range list {
 			par := &list[i]
 			if typ := par.name; typ != nil {
 				par.typ = typ
@@ -1075,8 +932,8 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 		// some named or we're in a type parameter list => all must be named
 		var errPos token.Pos // left-most error position (or invalid)
 		var typ ast.Expr     // current type (from right to left)
-		for i := len(list) - 1; i >= 0; i-- {
-			if par := &list[i]; par.typ != nil {
+		for i := range list {
+			if par := &list[len(list)-i-1]; par.typ != nil {
 				typ = par.typ
 				if par.name == nil {
 					errPos = typ.Pos()
@@ -1093,28 +950,52 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 			}
 		}
 		if errPos.IsValid() {
+			// Not all parameters are named because named != len(list).
+			// If named == typed, there must be parameters that have no types.
+			// They must be at the end of the parameter list, otherwise types
+			// would have been filled in by the right-to-left sweep above and
+			// there would be no error.
+			// If tparams is set, the parameter list is a type parameter list.
 			var msg string
-			if tparams {
-				// Not all parameters are named because named != len(list).
-				// If named == typed we must have parameters that have no types,
-				// and they must be at the end of the parameter list, otherwise
-				// the types would have been filled in by the right-to-left sweep
-				// above and we wouldn't have an error. Since we are in a type
-				// parameter list, the missing types are constraints.
-				if named == typed {
-					errPos = p.pos // position error at closing ]
+			if named == typed {
+				errPos = p.pos // position error at closing token ) or ]
+				if tparams {
 					msg = "missing type constraint"
 				} else {
+					msg = "missing parameter type"
+				}
+			} else {
+				if tparams {
 					msg = "missing type parameter name"
 					// go.dev/issue/60812
 					if len(list) == 1 {
 						msg += " or invalid array length"
 					}
+				} else {
+					msg = "missing parameter name"
 				}
-			} else {
-				msg = "mixed named and unnamed parameters"
 			}
 			p.error(errPos, msg)
+		}
+	}
+
+	// check use of ...
+	first := true // only report first occurrence
+	for i, _ := range list {
+		f := &list[i]
+		if t, _ := f.typ.(*ast.Ellipsis); t != nil && (!dddok || i+1 < len(list)) {
+			if first {
+				first = false
+				if dddok {
+					p.error(t.Ellipsis, "can only use ... with final parameter")
+				} else {
+					p.error(t.Ellipsis, "invalid use of ...")
+				}
+			}
+			// use T instead of invalid ...T
+			// TODO(gri) would like to use `f.typ = t.Elt` but that causes problems
+			//           with the resolver in cases of reuse of the same identifier
+			f.typ = &ast.BadExpr{From: t.Pos(), To: t.End()}
 		}
 	}
 
@@ -1123,7 +1004,7 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 	if named == 0 {
 		// parameter list consists of types only
 		for _, par := range list {
-			passert(par.typ != nil, "nil type in unnamed parameter list")
+			assert(par.typ != nil, "nil type in unnamed parameter list")
 			params = append(params, &ast.Field{Type: par.typ})
 		}
 		return
@@ -1134,7 +1015,7 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 	var names []*ast.Ident
 	var typ ast.Expr
 	addParams := func() {
-		passert(typ != nil, "nil type in named parameter list")
+		assert(typ != nil, "nil type in named parameter list")
 		field := &ast.Field{Names: names, Type: typ}
 		params = append(params, field)
 		names = nil
@@ -1154,50 +1035,42 @@ func (p *parser) parseParameterList(name0 *ast.Ident, typ0 ast.Expr, closing tok
 	return
 }
 
-func (p *parser) parseParameters(acceptTParams bool) (tparams, params *ast.FieldList) {
+func (p *parser) parseTypeParameters() *ast.FieldList {
+	if p.trace {
+		defer un(trace(p, "TypeParameters"))
+	}
+
+	lbrack := p.expect(token.LBRACK)
+	var list []*ast.Field
+	if p.tok != token.RBRACK {
+		list = p.parseParameterList(nil, nil, token.RBRACK, false)
+	}
+	rbrack := p.expect(token.RBRACK)
+
+	if len(list) == 0 {
+		p.error(rbrack, "empty type parameter list")
+		return nil // avoid follow-on errors
+	}
+
+	return &ast.FieldList{Opening: lbrack, List: list, Closing: rbrack}
+}
+
+func (p *parser) parseParameters(result bool) *ast.FieldList {
 	if p.trace {
 		defer un(trace(p, "Parameters"))
 	}
 
-	if acceptTParams && p.tok == token.LBRACK {
-		opening := p.pos
-		p.next()
-		// [T any](params) syntax
-		list := p.parseParameterList(nil, nil, token.RBRACK)
-		rbrack := p.expect(token.RBRACK)
-		tparams = &ast.FieldList{Opening: opening, List: list, Closing: rbrack}
-		// Type parameter lists must not be empty.
-		if tparams.NumFields() == 0 {
-			p.error(tparams.Closing, "empty type parameter list")
-			tparams = nil // avoid follow-on errors
+	if !result || p.tok == token.LPAREN {
+		lparen := p.expect(token.LPAREN)
+		var list []*ast.Field
+		if p.tok != token.RPAREN {
+			list = p.parseParameterList(nil, nil, token.RPAREN, !result)
 		}
+		rparen := p.expect(token.RPAREN)
+		return &ast.FieldList{Opening: lparen, List: list, Closing: rparen}
 	}
 
-	opening := p.expect(token.LPAREN)
-
-	var fields []*ast.Field
-	if p.tok != token.RPAREN {
-		fields = p.parseParameterList(nil, nil, token.RPAREN)
-	}
-
-	rparen := p.expect(token.RPAREN)
-	params = &ast.FieldList{Opening: opening, List: fields, Closing: rparen}
-
-	return
-}
-
-func (p *parser) parseResult() *ast.FieldList {
-	if p.trace {
-		defer un(trace(p, "Result"))
-	}
-
-	if p.tok == token.LPAREN {
-		_, results := p.parseParameters(false)
-		return results
-	}
-
-	typ := p.tryIdentOrType()
-	if typ != nil {
+	if typ := p.tryIdentOrType(); typ != nil {
 		list := make([]*ast.Field, 1)
 		list[0] = &ast.Field{Type: typ}
 		return &ast.FieldList{List: list}
@@ -1212,11 +1085,15 @@ func (p *parser) parseFuncType() *ast.FuncType {
 	}
 
 	pos := p.expect(token.FUNC)
-	tparams, params := p.parseParameters(true)
-	if tparams != nil {
-		p.error(tparams.Pos(), "function type must have no type parameters")
+	// accept type parameters for more tolerant parsing but complain
+	if p.tok == token.LBRACK {
+		tparams := p.parseTypeParameters()
+		if tparams != nil {
+			p.error(tparams.Opening, "function type must have no type parameters")
+		}
 	}
-	results := p.parseResult()
+	params := p.parseParameters(false)
+	results := p.parseParameters(true)
 
 	return &ast.FuncType{Func: pos, Params: params, Results: results}
 }
@@ -1231,8 +1108,8 @@ func (p *parser) parseMethodSpec() *ast.Field {
 	var typ ast.Expr
 	x := p.parseTypeName(nil)
 	if ident, _ := x.(*ast.Ident); ident != nil {
-		switch p.tok {
-		case token.LBRACK:
+		switch {
+		case p.tok == token.LBRACK:
 			// generic method or embedded instantiated type
 			lbrack := p.pos
 			p.next()
@@ -1244,13 +1121,13 @@ func (p *parser) parseMethodSpec() *ast.Field {
 				//
 				// Interface methods do not have type parameters. We parse them for a
 				// better error message and improved error recovery.
-				_ = p.parseParameterList(name0, nil, token.RBRACK)
+				_ = p.parseParameterList(name0, nil, token.RBRACK, false)
 				_ = p.expect(token.RBRACK)
 				p.error(lbrack, "interface method must have no type parameters")
 
 				// TODO(rfindley) refactor to share code with parseFuncType.
-				_, params := p.parseParameters(false)
-				results := p.parseResult()
+				params := p.parseParameters(false)
+				results := p.parseParameters(true)
 				idents = []*ast.Ident{ident}
 				typ = &ast.FuncType{
 					Func:    token.NoPos,
@@ -1273,14 +1150,14 @@ func (p *parser) parseMethodSpec() *ast.Field {
 					}
 					p.exprLev--
 				}
-				// rbrack := p.expectClosing(token.RBRACK, "type argument list")
-				// typ = typeparams.PackIndexExpr(ident, lbrack, list, rbrack)
+				rbrack := p.expectClosing(token.RBRACK, "type argument list")
+				typ = packIndexExpr(ident, lbrack, list, rbrack)
 			}
-		case token.LPAREN:
+		case p.tok == token.LPAREN:
 			// ordinary method
 			// TODO(rfindley) refactor to share code with parseFuncType.
-			_, params := p.parseParameters(false)
-			results := p.parseResult()
+			params := p.parseParameters(false)
+			results := p.parseParameters(true)
 			idents = []*ast.Ident{ident}
 			typ = &ast.FuncType{Func: token.NoPos, Params: params, Results: results}
 		default:
@@ -1358,15 +1235,15 @@ func (p *parser) parseInterfaceType() *ast.InterfaceType {
 
 parseElements:
 	for {
-		switch p.tok {
-		case token.IDENT:
+		switch {
+		case p.tok == token.IDENT:
 			f := p.parseMethodSpec()
 			if f.Names == nil {
 				f.Type = p.embeddedElem(f.Type)
 			}
 			f.Comment = p.expectSemi()
 			list = append(list, f)
-		case token.TILDE:
+		case p.tok == token.TILDE:
 			typ := p.embeddedElem(nil)
 			comment := p.expectSemi()
 			list = append(list, &ast.Field{Type: typ, Comment: comment})
@@ -1463,7 +1340,7 @@ func (p *parser) parseTypeInstance(typ ast.Expr) ast.Expr {
 		}
 	}
 
-	return nil // typeparams.PackIndexExpr(typ, opening, list, closing)
+	return packIndexExpr(typ, opening, list, closing)
 }
 
 func (p *parser) tryIdentOrType() ast.Expr {
@@ -1478,18 +1355,7 @@ func (p *parser) tryIdentOrType() ast.Expr {
 		return typ
 	case token.LBRACK:
 		lbrack := p.expect(token.LBRACK)
-		if p.tok == token.RBRACK || p.tok == token.ELLIPSIS { // math: Go []T or [...]T type
-			return p.parseArrayType(lbrack, nil)
-		}
-		list := p.parseArrayList(lbrack) // math: full array exprs
-		if len(list.Indices) == 1 {
-			switch p.tok { // math: a Go array type, as [2]float32
-			case token.IDENT, token.MAP, token.STRUCT, token.INTERFACE, token.CHAN, token.FUNC:
-				return &ast.ArrayType{Lbrack: lbrack, Len: list.Indices[0], Elt: p.parseType()}
-			}
-		}
-		return list
-		//		return p.parseArrayType(lbrack, nil)
+		return p.parseArrayType(lbrack, nil)
 	case token.STRUCT:
 		return p.parseStructType()
 	case token.MUL:
@@ -1522,8 +1388,8 @@ func (p *parser) parseStmtList() (list []ast.Stmt) {
 		defer un(trace(p, "StatementList"))
 	}
 
-	for p.tok != token.CASE && p.tok != token.DEFAULT && p.tok != token.RBRACE && p.tok != token.EOF {
-		list = append(list, p.parseStmt())
+	for p.startStmt() && p.tok != token.CASE && p.tok != token.DEFAULT && p.tok != token.RBRACE && p.tok != token.EOF { // goal: startStmt
+		list = append(list, p.parseGoalStmt()) // goal: was parseStmt
 	}
 
 	return
@@ -1535,11 +1401,10 @@ func (p *parser) parseBody() *ast.BlockStmt {
 	}
 
 	lbrace := p.expect(token.LBRACE)
-	if p.tok == token.EOF { // math: allow start only
-		return &ast.BlockStmt{Lbrace: lbrace}
-	}
+	hash := p.hash // goal: the rest of the statement after the body is in the mode before it
 	list := p.parseStmtList()
-	rbrace := p.expect2(token.RBRACE)
+	p.hash = hash
+	rbrace := p.closeBlock() // goal: was expect2
 
 	return &ast.BlockStmt{Lbrace: lbrace, List: list, Rbrace: rbrace}
 }
@@ -1550,11 +1415,8 @@ func (p *parser) parseBlockStmt() *ast.BlockStmt {
 	}
 
 	lbrace := p.expect(token.LBRACE)
-	if p.tok == token.EOF { // math: allow start only
-		return &ast.BlockStmt{Lbrace: lbrace}
-	}
 	list := p.parseStmtList()
-	rbrace := p.expect2(token.RBRACE)
+	rbrace := p.closeBlock() // goal: was expect2
 
 	return &ast.BlockStmt{Lbrace: lbrace, List: list, Rbrace: rbrace}
 }
@@ -1587,14 +1449,17 @@ func (p *parser) parseOperand() ast.Expr {
 		defer un(trace(p, "Operand"))
 	}
 
+	if x := p.parseGoalOperand(); x != nil { // goal: [1, 2], $ls$, #a * b#
+		return x
+	}
+
 	switch p.tok {
 	case token.IDENT:
 		x := p.parseIdent()
 		return x
 
 	case token.INT, token.FLOAT, token.IMAG, token.CHAR, token.STRING:
-		x := &ast.BasicLit{ValuePos: p.pos, Kind: p.tok, Value: p.lit}
-		// fmt.Println("operand lit:", p.lit)
+		x := &ast.BasicLit{ValuePos: p.pos, ValueEnd: p.end(), Kind: p.tok, Value: p.lit}
 		p.next()
 		return x
 
@@ -1609,16 +1474,12 @@ func (p *parser) parseOperand() ast.Expr {
 
 	case token.FUNC:
 		return p.parseFuncTypeOrLit()
-
-	case token.COLON:
-		p.expect(token.COLON)
-		return p.parseSliceExpr(nil)
 	}
 
 	if typ := p.tryIdentOrType(); typ != nil { // do not consume trailing type parameters
 		// could be type for composite literal or conversion
 		_, isIdent := typ.(*ast.Ident)
-		passert(!isIdent, "type cannot be identifier")
+		assert(!isIdent, "type cannot be identifier")
 		return typ
 	}
 
@@ -1676,93 +1537,74 @@ func (p *parser) parseIndexOrSliceOrInstance(x ast.Expr) ast.Expr {
 			Rbrack: rbrack,
 		}
 	}
-
-	ix := p.parseArrayList(lbrack)
-	return &ast.IndexExpr{
-		X:      x,
-		Lbrack: lbrack,
-		Index:  ix,
-		Rbrack: ix.Rbrack,
-	}
-}
-
-func (p *parser) parseSliceExpr(ex ast.Expr) *ast.SliceExpr {
-	if p.trace {
-		defer un(trace(p, "parseSliceExpr"))
-	}
-	lbrack := p.pos
 	p.exprLev++
+	if p.inMath() { // goal: an index of math mode, as in a[1:3, :]
+		args := p.parseArrayElems()
+		p.exprLev--
+		return packIndexExpr(x, lbrack, args, p.expect(token.RBRACK))
+	}
 
 	const N = 3 // change the 3 to 2 to disable 3-index slices
+	var args []ast.Expr
 	var index [N]ast.Expr
-	index[0] = ex
-	ncolons := 0
-	if ex == nil {
-		ncolons++
+	var colons [N - 1]token.Pos
+	if p.tok != token.COLON {
+		// We can't know if we have an index expression or a type instantiation;
+		// so even if we see a (named) type we are not going to be in type context.
+		index[0] = p.parseRhs()
 	}
-	var rpos token.Pos
-	// fmt.Println(ncolons, p.tok)
+	ncolons := 0
 	switch p.tok {
 	case token.COLON:
 		// slice expression
-		for p.tok == token.COLON && ncolons < N-1 {
+		for p.tok == token.COLON && ncolons < len(colons) {
+			colons[ncolons] = p.pos
 			ncolons++
 			p.next()
-			if p.tok != token.COMMA && p.tok != token.COLON && p.tok != token.RBRACK && p.tok != token.EOF {
-				ix := p.parseRhs()
-				if se, ok := ix.(*ast.SliceExpr); ok {
-					index[ncolons] = se.Low
-					if ncolons == 1 && se.High != nil {
-						ncolons++
-						index[ncolons] = se.High
-					}
-					// fmt.Printf("nc: %d low: %#v hi: %#v max: %#v\n", ncolons, se.Low, se.High, se.Max)
-				} else {
-					// fmt.Printf("nc: %d low: %#v\n", ncolons, ix)
-					if _, ok := ix.(*ast.BadExpr); !ok {
-						index[ncolons] = ix
-					}
-				}
-				// } else {
-				// 	fmt.Println(ncolons, "else")
+			if p.tok != token.COLON && p.tok != token.RBRACK && p.tok != token.EOF {
+				index[ncolons] = p.parseRhs()
 			}
 		}
 	case token.COMMA:
-		rpos = p.pos // expect(token.COMMA)
-	case token.RBRACK:
-		rpos = p.pos // expect(token.RBRACK)
 		// instance expression
-		// args = append(args, index[0])
-		// for p.tok == token.COMMA {
-		// 	p.next()
-		// if p.tok != token.RBRACK && p.tok != token.EOF {
-		// 	args = append(args, p.parseType())
-		// }
-		// }
-	default:
-		ix := p.parseRhs()
-		// fmt.Printf("nc: %d ix: %#v\n", ncolons, ix)
-		index[ncolons] = ix
+		args = append(args, index[0])
+		for p.tok == token.COMMA {
+			p.next()
+			if p.tok != token.RBRACK && p.tok != token.EOF {
+				args = append(args, p.parseRhs()) // goal: was parseType: it can be an index of a tensor
+			}
+		}
 	}
 
 	p.exprLev--
-	// rbrack := p.expect(token.RBRACK)
+	rbrack := p.expect(token.RBRACK)
 
-	// slice expression
-	slice3 := ncolons == 2
-	// When slice3, check presence of middle and final index here rather than during type-checking
-	// to prevent erroneous programs from passing through gofmt (was go.dev/issue/7305).
-	// if index[1] == nil {
-	// 	p.error(colons[0], "middle index required in 3-index slice")
-	// 	index[1] = &ast.BadExpr{From: colons[0] + 1, To: colons[1]}
-	// }
-	// if index[2] == nil {
-	// 	p.error(colons[1], "final index required in 3-index slice")
-	// 	index[2] = &ast.BadExpr{From: colons[1] + 1} // , To: rbrack
-	// }
-	se := &ast.SliceExpr{Lbrack: lbrack, Low: index[0], High: index[1], Max: index[2], Slice3: slice3, Rbrack: rpos}
-	// fmt.Printf("final: %#v\n", se)
-	return se
+	if ncolons > 0 {
+		// slice expression
+		slice3 := false
+		if ncolons == 2 {
+			slice3 = true
+			// Check presence of middle and final index here rather than during type-checking
+			// to prevent erroneous programs from passing through gofmt (was go.dev/issue/7305).
+			if index[1] == nil {
+				p.error(colons[0], "middle index required in 3-index slice")
+				index[1] = &ast.BadExpr{From: colons[0] + 1, To: colons[1]}
+			}
+			if index[2] == nil {
+				p.error(colons[1], "final index required in 3-index slice")
+				index[2] = &ast.BadExpr{From: colons[1] + 1, To: rbrack}
+			}
+		}
+		return &ast.SliceExpr{X: x, Lbrack: lbrack, Low: index[0], High: index[1], Max: index[2], Slice3: slice3, Rbrack: rbrack}
+	}
+
+	if len(args) == 0 {
+		// index expression
+		return &ast.IndexExpr{X: x, Lbrack: lbrack, Index: index[0], Rbrack: rbrack}
+	}
+
+	// instance expression
+	return p.markIndex(packIndexExpr(x, lbrack, args, rbrack)) // goal: markIndex
 }
 
 func (p *parser) parseCallOrConversion(fun ast.Expr) *ast.CallExpr {
@@ -1857,12 +1699,6 @@ func (p *parser) parseLiteralValue(typ ast.Expr) ast.Expr {
 func (p *parser) parsePrimaryExpr(x ast.Expr) ast.Expr {
 	if p.trace {
 		defer un(trace(p, "PrimaryExpr"))
-	}
-
-	// math: ellipses can show up in index expression.
-	if p.tok == token.ELLIPSIS {
-		p.next()
-		return &ast.Ellipsis{Ellipsis: p.pos}
 	}
 
 	if x == nil {
@@ -2009,9 +1845,8 @@ func (p *parser) tokPrec() (token.Token, int) {
 	if p.inRhs && tok == token.ASSIGN {
 		tok = token.EQL
 	}
-	if p.tok == token.ILLEGAL && p.lit == "@" {
-		// fmt.Println("@ token")
-		return token.ILLEGAL, 5
+	if op := p.mathOp(); op != 0 { // goal: @ and **
+		return op, token.MUL.Precedence()
 	}
 	return tok, tok.Precedence()
 }
@@ -2039,12 +1874,7 @@ func (p *parser) parseBinaryExpr(x ast.Expr, prec1 int) ast.Expr {
 		if oprec < prec1 {
 			return x
 		}
-		pos := p.pos
-		if op == token.ILLEGAL {
-			p.next()
-		} else {
-			pos = p.expect(op)
-		}
+		pos := p.expectOp(op) // goal: was expect
 		y := p.parseBinaryExpr(nil, oprec+1)
 		x = &ast.BinaryExpr{X: x, OpPos: pos, Op: op, Y: y}
 	}
@@ -2124,7 +1954,7 @@ func (p *parser) parseSimpleStmt(mode int) (ast.Stmt, bool) {
 			// Go spec: The scope of a label is the body of the function
 			// in which it is declared and excludes the body of any nested
 			// function.
-			stmt := &ast.LabeledStmt{Label: label, Colon: colon, Stmt: p.parseStmt()}
+			stmt := &ast.LabeledStmt{Label: label, Colon: colon, Stmt: p.parseLabeled()} // goal: was parseStmt
 			return stmt, false
 		}
 		// The label declaration typically starts at x[0].Pos(), but the label
@@ -2165,7 +1995,7 @@ func (p *parser) parseCallExpr(callType string) *ast.CallExpr {
 	}
 	if _, isBad := x.(*ast.BadExpr); !isBad {
 		// only report error if it's a new one
-		p.error(p.safePos(x.End()), fmt.Sprintf("expression in %s must be function call", callType))
+		p.error(x.End(), fmt.Sprintf("expression in %s must be function call", callType))
 	}
 	return nil
 }
@@ -2223,7 +2053,7 @@ func (p *parser) parseBranchStmt(tok token.Token) *ast.BranchStmt {
 
 	pos := p.expect(tok)
 	var label *ast.Ident
-	if tok != token.FALLTHROUGH && p.tok == token.IDENT {
+	if tok == token.GOTO || ((tok == token.CONTINUE || tok == token.BREAK) && p.tok == token.IDENT) {
 		label = p.parseIdent()
 	}
 	p.expectSemi()
@@ -2243,7 +2073,7 @@ func (p *parser) makeExpr(s ast.Stmt, want string) ast.Expr {
 		found = "assignment"
 	}
 	p.error(s.Pos(), fmt.Sprintf("expected %s, found %s (missing parentheses around composite literal?)", want, found))
-	return &ast.BadExpr{From: s.Pos(), To: p.safePos(s.End())}
+	return &ast.BadExpr{From: s.Pos(), To: s.End()}
 }
 
 // parseIfHeader is an adjusted version of parser.header
@@ -2316,6 +2146,7 @@ func (p *parser) parseIfStmt() *ast.IfStmt {
 		defer un(trace(p, "IfStmt"))
 	}
 
+	math := p.inMath() // goal
 	pos := p.expect(token.IF)
 
 	init, cond := p.parseIfHeader()
@@ -2338,7 +2169,7 @@ func (p *parser) parseIfStmt() *ast.IfStmt {
 		p.expectSemi()
 	}
 
-	return &ast.IfStmt{If: pos, Init: init, Cond: cond, Body: body, Else: else_}
+	return mark(p, &ast.IfStmt{If: pos, Init: init, Cond: cond, Body: body, Else: else_}, math) // goal: mark
 }
 
 func (p *parser) parseCaseClause() *ast.CaseClause {
@@ -2346,6 +2177,7 @@ func (p *parser) parseCaseClause() *ast.CaseClause {
 		defer un(trace(p, "CaseClause"))
 	}
 
+	math := p.inMath() // goal
 	pos := p.pos
 	var list []ast.Expr
 	if p.tok == token.CASE {
@@ -2356,9 +2188,10 @@ func (p *parser) parseCaseClause() *ast.CaseClause {
 	}
 
 	colon := p.expect(token.COLON)
+	p.afterCase = true // goal: a command can follow it
 	body := p.parseStmtList()
 
-	return &ast.CaseClause{Case: pos, List: list, Colon: colon, Body: body}
+	return mark(p, &ast.CaseClause{Case: pos, List: list, Colon: colon, Body: body}, math) // goal: mark
 }
 
 func isTypeSwitchAssert(x ast.Expr) bool {
@@ -2426,18 +2259,11 @@ func (p *parser) parseSwitchStmt() ast.Stmt {
 
 	typeSwitch := p.isTypeSwitchGuard(s2)
 	lbrace := p.expect(token.LBRACE)
-	if p.tok == token.EOF { // math: allow start only
-		body := &ast.BlockStmt{Lbrace: lbrace}
-		if typeSwitch {
-			return &ast.TypeSwitchStmt{Switch: pos, Init: s1, Assign: s2, Body: body}
-		}
-		return &ast.SwitchStmt{Switch: pos, Init: s1, Tag: p.makeExpr(s2, "switch expression"), Body: body}
-	}
 	var list []ast.Stmt
-	for p.tok == token.CASE || p.tok == token.DEFAULT {
+	for p.startStmt() && (p.tok == token.CASE || p.tok == token.DEFAULT) { // goal: startStmt
 		list = append(list, p.parseCaseClause())
 	}
-	rbrace := p.expect(token.RBRACE)
+	rbrace := p.closeBlock() // goal: was expect
 	p.expectSemi()
 	body := &ast.BlockStmt{Lbrace: lbrace, List: list, Rbrace: rbrace}
 
@@ -2453,6 +2279,7 @@ func (p *parser) parseCommClause() *ast.CommClause {
 		defer un(trace(p, "CommClause"))
 	}
 
+	math := p.inMath() // goal
 	pos := p.pos
 	var comm ast.Stmt
 	if p.tok == token.CASE {
@@ -2495,9 +2322,10 @@ func (p *parser) parseCommClause() *ast.CommClause {
 	}
 
 	colon := p.expect(token.COLON)
+	p.afterCase = true // goal: a command can follow it
 	body := p.parseStmtList()
 
-	return &ast.CommClause{Case: pos, Comm: comm, Colon: colon, Body: body}
+	return mark(p, &ast.CommClause{Case: pos, Comm: comm, Colon: colon, Body: body}, math) // goal: mark
 }
 
 func (p *parser) parseSelectStmt() *ast.SelectStmt {
@@ -2508,13 +2336,10 @@ func (p *parser) parseSelectStmt() *ast.SelectStmt {
 	pos := p.expect(token.SELECT)
 	lbrace := p.expect(token.LBRACE)
 	var list []ast.Stmt
-	for p.tok == token.CASE || p.tok == token.DEFAULT {
+	for p.startStmt() && (p.tok == token.CASE || p.tok == token.DEFAULT) { // goal: startStmt
 		list = append(list, p.parseCommClause())
 	}
-	if p.tok == token.EOF { // math: allow start only
-		return &ast.SelectStmt{Select: pos, Body: &ast.BlockStmt{Lbrace: lbrace}}
-	}
-	rbrace := p.expect(token.RBRACE)
+	rbrace := p.closeBlock() // goal: was expect
 	p.expectSemi()
 	body := &ast.BlockStmt{Lbrace: lbrace, List: list, Rbrace: rbrace}
 
@@ -2576,7 +2401,7 @@ func (p *parser) parseForStmt() ast.Stmt {
 			key, value = as.Lhs[0], as.Lhs[1]
 		default:
 			p.errorExpected(as.Lhs[len(as.Lhs)-1].Pos(), "at most 2 expressions")
-			return &ast.BadStmt{From: pos, To: p.safePos(body.End())}
+			return &ast.BadStmt{From: pos, To: body.End()}
 		}
 		// parseSimpleStmt returned a right-hand side that
 		// is a single unary expression of the form "range x"
@@ -2684,9 +2509,11 @@ func (p *parser) parseImportSpec(doc *ast.CommentGroup, _ token.Token, _ int) as
 	}
 
 	pos := p.pos
+	end := p.pos
 	var path string
 	if p.tok == token.STRING {
 		path = p.lit
+		end = p.end()
 		p.next()
 	} else if p.tok.IsLiteral() {
 		p.error(pos, "import path must be a string")
@@ -2701,7 +2528,7 @@ func (p *parser) parseImportSpec(doc *ast.CommentGroup, _ token.Token, _ int) as
 	spec := &ast.ImportSpec{
 		Doc:     doc,
 		Name:    ident,
-		Path:    &ast.BasicLit{ValuePos: pos, Kind: token.STRING, Value: path},
+		Path:    &ast.BasicLit{ValuePos: pos, ValueEnd: end, Kind: token.STRING, Value: path},
 		Comment: comment,
 	}
 	p.imports = append(p.imports, spec)
@@ -2755,11 +2582,9 @@ func (p *parser) parseGenericType(spec *ast.TypeSpec, openPos token.Pos, name0 *
 		defer un(trace(p, "parseGenericType"))
 	}
 
-	list := p.parseParameterList(name0, typ0, token.RBRACK)
+	list := p.parseParameterList(name0, typ0, token.RBRACK, false)
 	closePos := p.expect(token.RBRACK)
 	spec.TypeParams = &ast.FieldList{Opening: openPos, List: list, Closing: closePos}
-	// Let the type checker decide whether to accept type parameters on aliases:
-	// see go.dev/issue/46477.
 	if p.tok == token.ASSIGN {
 		// type alias
 		spec.Assign = p.pos
@@ -2855,8 +2680,8 @@ func (p *parser) parseTypeSpec(doc *ast.CommentGroup, _ token.Token, _ int) ast.
 //	P*[]int     T/F      P       *[]int
 //	P*E         T        P       *E
 //	P*E         F        nil     P*E
-//	P([]int)    T/F      P       []int
-//	P(E)        T        P       E
+//	P([]int)    T/F      P       ([]int)
+//	P(E)        T        P       (E)
 //	P(E)        F        nil     P(E)
 //	P*E|F|~G    T/F      P       *E|F|~G
 //	P*E|F|G     T        P       *E|F|G
@@ -2883,8 +2708,14 @@ func extractName(x ast.Expr, force bool) (*ast.Ident, ast.Expr) {
 	case *ast.CallExpr:
 		if name, _ := x.Fun.(*ast.Ident); name != nil {
 			if len(x.Args) == 1 && x.Ellipsis == token.NoPos && (force || isTypeElem(x.Args[0])) {
-				// x = name "(" x.ArgList[0] ")"
-				return name, x.Args[0]
+				// x = name (x.Args[0])
+				// (Note that the cmd/compile/internal/syntax parser does not care
+				// about syntax tree fidelity and does not preserve parentheses here.)
+				return name, &ast.ParenExpr{
+					Lparen: x.Lparen,
+					X:      x.Args[0],
+					Rparen: x.Rparen,
+				}
 			}
 		}
 	}
@@ -2948,19 +2779,17 @@ func (p *parser) parseFuncDecl() *ast.FuncDecl {
 
 	var recv *ast.FieldList
 	if p.tok == token.LPAREN {
-		_, recv = p.parseParameters(false)
+		recv = p.parseParameters(false)
 	}
 
 	ident := p.parseIdent()
 
-	tparams, params := p.parseParameters(true)
-	if recv != nil && tparams != nil {
-		// Method declarations do not have type parameters. We parse them for a
-		// better error message and improved error recovery.
-		p.error(tparams.Opening, "method must have no type parameters")
-		tparams = nil
+	var tparams *ast.FieldList
+	if p.tok == token.LBRACK {
+		tparams = p.parseTypeParameters()
 	}
-	results := p.parseResult()
+	params := p.parseParameters(false)
+	results := p.parseParameters(true)
 
 	var body *ast.BlockStmt
 	switch p.tok {
@@ -3021,4 +2850,26 @@ func (p *parser) parseDecl(sync map[token.Token]bool) ast.Decl {
 	}
 
 	return p.parseGenDecl(p.tok, f)
+}
+
+// packIndexExpr returns an IndexExpr x[expr0] or IndexListExpr x[expr0, ...].
+func packIndexExpr(x ast.Expr, lbrack token.Pos, exprs []ast.Expr, rbrack token.Pos) ast.Expr {
+	switch len(exprs) {
+	case 0:
+		panic("internal error: packIndexExpr with empty expr slice")
+	case 1:
+		return &ast.IndexExpr{
+			X:      x,
+			Lbrack: lbrack,
+			Index:  exprs[0],
+			Rbrack: rbrack,
+		}
+	default:
+		return &ast.IndexListExpr{
+			X:       x,
+			Lbrack:  lbrack,
+			Indices: exprs,
+			Rbrack:  rbrack,
+		}
+	}
 }

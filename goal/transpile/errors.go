@@ -19,7 +19,7 @@ type SourceLine struct {
 	Src string
 
 	// Cols is the 1-based column in Src of each byte of the Go code,
-	// 0 if not known (see [Tokens.CodeMap]).
+	// 0 if not known.
 	Cols []token.Pos
 }
 
@@ -64,25 +64,6 @@ func (e *Error) Error() string {
 	}
 	src := strings.ReplaceAll(e.Src, "\t", " ")
 	return s + "\n    " + src + "\n    " + strings.Repeat(" ", max(e.Col-1, 0)) + "^"
-}
-
-// newSourceError returns an [Error] at the given 1-based column (in bytes) of
-// the given source, which starts at the given line, and can have several.
-func newSourceError(line, col int, src, msg string) *Error {
-	for {
-		i := strings.IndexByte(src, '\n')
-		if i < 0 {
-			break
-		}
-		if col <= i+1 {
-			src = src[:i]
-			break
-		}
-		line++
-		col -= i + 1
-		src = src[i+1:]
-	}
-	return &Error{Line: line, Col: col, Src: src, Msg: msg}
 }
 
 func (e *Error) Unwrap() error { return e.Err }

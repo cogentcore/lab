@@ -45,12 +45,33 @@ type WordsError struct {
 
 func (e *WordsError) Error() string { return e.Msg }
 
+// ExecWords returns the words of the given line of a command, as a shell
+// reads them. Go code in braces is one word, after a word for the opening
+// brace, and before one for the closing brace.
 func ExecWords(ln string) ([]string, error) {
+	ews, _, err := execWords(ln)
+	var words []string
+	for _, w := range ews {
+		words = append(words, w.text)
+	}
+	return words, err
+}
+
+// execWord is a word of a command, with its byte offsets in the line.
+type execWord struct {
+	text       string
+	start, end int
+}
+
+// execWords returns the words of the given line, as [ExecWords], and the offset
+// of the end of the command, before a comment.
+func execWords(ln string) ([]execWord, int, error) {
 	base := len(ln) - len(strings.TrimLeftFunc(ln, unicode.IsSpace)) // of ln in the line
 	ln = strings.TrimSpace(ln)
 	n := len(ln)
+	lineEnd := base + n
 	if n == 0 {
-		return nil, nil
+		return nil, lineEnd, nil
 	}
 
 	if ln[0] == '$' {
@@ -59,13 +80,13 @@ func ExecWords(ln string) ([]string, error) {
 		ln = strings.TrimSpace(rest)
 		n = len(ln)
 		if n == 0 {
-			return nil, nil
+			return nil, lineEnd, nil
 		}
 		if ln[n-1] == '$' {
 			ln = strings.TrimSpace(ln[:n-1])
 			n = len(ln)
 			if n == 0 {
-				return nil, nil
+				return nil, lineEnd, nil
 			}
 		}
 	}
@@ -79,13 +100,21 @@ func ExecWords(ln string) ([]string, error) {
 	brack := 0
 	redir := false
 
-	var words []string
+	var words []execWord
+	start := 0 // offset of the word
+	add := func(at int, s string) {
+		if word == "" {
+			start = at
+		}
+		word += s
+	}
+	end := base // of the current char
 	addWord := func() {
 		if brace > 0 { // always accum into one token inside brace
 			return
 		}
 		if len(word) > 0 {
-			words = append(words, word)
+			words = append(words, execWord{text: word, start: start, end: end})
 			word = ""
 		}
 	}
@@ -94,7 +123,8 @@ func ExecWords(ln string) ([]string, error) {
 	quoteStart, brackStart := 0, 0 // offsets of an open quote and [
 	sbrack := (ln[0] == '[')
 	if sbrack {
-		word = "["
+		add(base, "[")
+		end++
 		addWord()
 		brack++
 		brackStart = base
@@ -104,11 +134,14 @@ func ExecWords(ln string) ([]string, error) {
 	}
 
 	for i, r := range ln {
+		at := base + i
+		end = at
 		quote := dQuote || bQuote || sQuote
 		// A // that starts a word outside of quotes and Go code starts a
 		// comment, which has no words: an apostrophe in it, as in
 		// // don't, is not a quote.
 		if !quote && !esc && brace == 0 && word == "" && strings.HasPrefix(ln[i:], "//") {
+			lineEnd = at
 			break
 		}
 		if !quote && (r == '"' || r == '`' || r == '\'' && brace == 0) {
@@ -121,12 +154,12 @@ func ExecWords(ln string) ([]string, error) {
 		if redir {
 			redir = false
 			if r == '&' {
-				word += string(r)
+				add(at, string(r))
 				addWord()
 				continue
 			}
 			if r == '>' {
-				word += string(r)
+				add(at, string(r))
 				redir = true
 				continue
 			}
@@ -138,54 +171,57 @@ func ExecWords(ln string) ([]string, error) {
 			if r == '\'' {
 				sQuote = false
 			}
-			word += string(r)
+			add(at, string(r))
 		case esc:
 			// an escaped char outside of quotes and Go code is literal, as in
 			// bash: the escape is removed, and the word is quoted later.
 			if brace == 0 && !quote {
 				word = word[:len(word)-1]
 			}
-			word += string(r)
+			add(at, string(r))
 			esc = false
 		case r == '\\' && !quote && brace == 0 && !Escapes(nextRune(ln[i+1:])):
-			word += string(r) // literal (see BackslashLiteral)
+			add(at, string(r)) // literal (see BackslashLiteral)
 		case r == '\\' && !bQuote: // literal in a raw string
 			esc = true
-			word += string(r)
+			add(at, string(r))
 		case r == '"':
 			if !bQuote {
 				dQuote = !dQuote
 			}
-			word += string(r)
+			add(at, string(r))
 		case r == '`':
 			if !dQuote {
 				bQuote = !bQuote
 			}
-			word += string(r)
+			add(at, string(r))
 		case r == '\'' && !quote && brace == 0:
 			sQuote = true
-			word += string(r)
+			add(at, string(r))
 		case quote: // absorbs quote -- no need to check below
-			word += string(r)
+			add(at, string(r))
 		case unicode.IsSpace(r):
 			addWord()
 			continue // don't reset at start
 		case r == '{':
 			if brace == 0 {
 				addWord()
-				word = "{"
+				add(at, "{")
+				end++
 				addWord()
+				start = at + 1
 			}
 			brace++
 		case r == '}':
 			brace--
 			if brace == 0 {
 				addWord()
-				word = "}"
+				add(at, "}")
+				end++
 				addWord()
 			}
 		case r == '[':
-			word += string(r)
+			add(at, string(r))
 			if atStart && brack == 0 {
 				sbrack = true
 				addWord()
@@ -195,41 +231,43 @@ func ExecWords(ln string) ([]string, error) {
 			brack--
 			if brack == 0 && sbrack { // only point of tracking brack is to get this end guy
 				addWord()
-				word = "]"
+				add(at, "]")
+				end++
 				addWord()
 			} else {
-				word += string(r)
+				add(at, string(r))
 			}
 		case r == '<' || r == '>' || r == '|':
 			addWord()
-			word += string(r)
+			add(at, string(r))
 			redir = true
 		case r == '&': // known to not be redir
 			addWord()
-			word += string(r)
+			add(at, string(r))
 		case r == ';':
 			addWord()
-			word += string(r)
+			add(at, string(r))
 			addWord()
 			atStart = true
 			continue // avoid reset
 		default:
-			word += string(r)
+			add(at, string(r))
 		}
 		atStart = false
 	}
+	end = base + len(ln)
 	addWord()
 	switch {
 	case dQuote:
-		return words, &WordsError{Pos: quoteStart, Msg: "unterminated \" string"}
+		return words, lineEnd, &WordsError{Pos: quoteStart, Msg: "unterminated \" string"}
 	case bQuote:
-		return words, &WordsError{Pos: quoteStart, Msg: "unterminated ` string"}
+		return words, lineEnd, &WordsError{Pos: quoteStart, Msg: "unterminated ` string"}
 	case sQuote:
-		return words, &WordsError{Pos: quoteStart, Msg: "unterminated ' string"}
+		return words, lineEnd, &WordsError{Pos: quoteStart, Msg: "unterminated ' string"}
 	case brack > 0:
-		return words, &WordsError{Pos: brackStart, Msg: "missing closing ]"}
+		return words, lineEnd, &WordsError{Pos: brackStart, Msg: "missing closing ]"}
 	}
-	return words, nil
+	return words, lineEnd, nil
 }
 
 // nextRune returns the first rune of s, or 0 if it is empty.

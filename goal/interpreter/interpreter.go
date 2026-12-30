@@ -120,6 +120,7 @@ func (in *Interpreter) SetIO(stdin io.Reader, stdout, stderr io.Writer) {
 // their package names (see [basesymbols.Import]).
 func (in *Interpreter) Use(values ...map[string]map[string]reflect.Value) {
 	basesymbols.Import(in.Interp, values...)
+	in.setTypes()
 }
 
 // Prompt returns the appropriate REPL prompt to show the user.

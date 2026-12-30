@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package transpile
+package transpile_test
 
 import (
 	"os"
@@ -12,13 +12,31 @@ import (
 	"strings"
 	"testing"
 
+	"cogentcore.org/lab/goal/transpile"
+	"cogentcore.org/lab/goal/transpile/typeload"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/tools/imports"
 )
+
+// scriptImports are the imports of the scripts, before removing those that are not
+// used, as finding them is slow: see TestGoFile for that.
+var scriptImports = append([]string{
+	`"errors"`, `"fmt"`, `"math"`, `"math/bits"`, `"os"`, `"slices"`, `"strconv"`, `"strings"`,
+	`"cogentcore.org/lab/matrix"`, `"cogentcore.org/lab/stats/metric"`, `"cogentcore.org/lab/stats/stats"`,
+	`"cogentcore.org/lab/table"`, `"cogentcore.org/lab/tensor/tmath"`, `"cogentcore.org/lab/tensorfs"`,
+}, transpile.ScriptImports...)
 
 // TestGoalFiles transpiles each testdata/*.goal file to Go, builds them,
 // and runs each, checking that its output is that of testdata/*.want,
-// if it exists.
-func TestGoalFiles(t *testing.T) {
+// if it exists. It is without the types of the package, as in the interpreter.
+func TestGoalFiles(t *testing.T) { testGoalFiles(t, false) }
+
+// TestGoalFilesTypes is TestGoalFiles with the types of the package, as in
+// goal build, for the files that have other code with them.
+func TestGoalFilesTypes(t *testing.T) { testGoalFiles(t, true) }
+
+func testGoalFiles(t *testing.T, withTypes bool) {
 	if testing.Short() {
 		t.Skip("builds Go programs")
 	}
@@ -29,15 +47,37 @@ func TestGoalFiles(t *testing.T) {
 	dir, err := os.MkdirTemp("testdata", "build")
 	assert.NoError(t, err)
 	defer os.RemoveAll(dir)
+	var pk *typeload.Package
+	opts := transpile.GoOptions{Imports: scriptImports}
+	if withTypes {
+		pk, err = typeload.Load("testdata", opts)
+		require.NoError(t, err)
+	}
 	var names []string
 	for _, f := range files {
 		name := strings.TrimSuffix(filepath.Base(f), ".goal")
+		src, err := os.ReadFile(f)
+		require.NoError(t, err)
+		code := transpile.TranspileGo(string(src), f, opts).Code
+		if withTypes {
+			prev := code
+			opts := opts
+			opts.Types, err = pk.Types(f)
+			require.NoError(t, err)
+			code = transpile.TranspileGo(string(src), f, opts).Code
+			if code == prev {
+				continue
+			}
+		}
 		pdir := filepath.Join(dir, name)
-		assert.NoError(t, os.Mkdir(pdir, 0755))
-		st := NewState()
-		assert.NoError(t, st.TranspileFile(f, filepath.Join(pdir, "main.go")), name)
+		require.NoError(t, os.Mkdir(pdir, 0755))
+		out := filepath.Join(pdir, "main.go")
+		res, err := imports.Process(out, []byte(code), nil) // removes those that are not used
+		require.NoError(t, err, name)
+		require.NoError(t, os.WriteFile(out, res, 0666))
 		names = append(names, name)
 	}
+	require.NotEmpty(t, names)
 
 	bin := filepath.Join(dir, "bin") + string(filepath.Separator)
 	built := buildGoalFiles(t, dir, bin, names)

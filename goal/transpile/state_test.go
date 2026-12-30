@@ -121,10 +121,10 @@ func TestTensorfsCommands(t *testing.T) {
 		{"# ls a b", `tensorfs.List("a", "b")`},
 		{"# cd ..", `tensorfs.Chdir("..")`},
 		{"# cd {name}", `tensorfs.Chdir(name)`},
-		{`# mkdir {label + "/In67"}`, `tensorfs.Mkdir(label+"/In67")`},
+		{`# mkdir {label + "/In67"}`, `tensorfs.Mkdir(label + "/In67")`},
 		{"# ls -l {dir}", `tensorfs.List("-l", dir)`},
 		{"# pushd jobs", `tensorfs.Pushd("jobs")`},
-		{"# pushd {filepath.Join(a, b)}", `tensorfs.Pushd(filepath.Join(a,b))`},
+		{"# pushd {filepath.Join(a, b)}", `tensorfs.Pushd(filepath.Join(a, b))`},
 		{"# popd", `tensorfs.Popd()`},
 		{"# persist jobs", `tensorfs.Persist("jobs")`},
 		{"# persist", `tensorfs.Persist("")`},
@@ -136,4 +136,42 @@ func TestTensorfsCommands(t *testing.T) {
 	st := NewState()
 	st.TranspileCode("# mkdir")
 	assert.NotEmpty(t, st.Errors, "mkdir needs a name")
+}
+
+// TestLineByLine tests that code that is transpiled one line at a time, as in
+// an interactive shell, is the same as that of all of the lines at once.
+func TestLineByLine(t *testing.T) {
+	files, err := filepath.Glob("testdata/*.goal")
+	assert.NoError(t, err)
+	assert.NotEmpty(t, files)
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		assert.NoError(t, err)
+		src := strings.TrimRight(string(b), "\n")
+		all := NewState()
+		all.TranspileCode(src)
+		st := NewState()
+		for _, ln := range strings.Split(src, "\n") {
+			st.TranspileCode(ln)
+		}
+		assert.Equal(t, 0, st.TotalDepth(), f)
+		assert.Equal(t, all.Code(), st.Code(), f)
+		assert.Equal(t, all.Errors, st.Errors, f)
+		assert.Equal(t, all.Chunks, st.Chunks, f)
+	}
+}
+
+// TestIncomplete tests that a statement that is not complete continues on the
+// next line, without an error until it is complete.
+func TestIncomplete(t *testing.T) {
+	st := NewState()
+	st.TranspileCode("# x := a +")
+	assert.Equal(t, 1, st.TotalDepth())
+	assert.Empty(t, st.Errors)
+	assert.ErrorContains(t, st.UnclosedError(), "missing operand after +")
+	st.TranspileCode("b")
+	assert.Equal(t, 0, st.TotalDepth())
+	assert.NoError(t, st.UnclosedError())
+	assert.Empty(t, st.Errors)
+	assert.Equal(t, "x := tensor.Tensor(tmath.Add(tensor.ToTensor(a),\ntensor.ToTensor(b)))", st.Code())
 }

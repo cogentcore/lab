@@ -8,16 +8,6 @@ import (
 	"go/token"
 )
 
-// ReplaceIdentAt replaces an identifier spanning n tokens
-// starting at given index, with a single identifier with given string.
-// This is used in Exec mode for dealing with identifiers and paths that are
-// separately-parsed by Go.
-func (tk Tokens) ReplaceIdentAt(at int, str string, n int) Tokens {
-	ntk := append(tk[:at], &Token{Tok: token.IDENT, Str: str})
-	ntk = append(ntk, tk[at+n:]...)
-	return ntk
-}
-
 // Path extracts a standard path or URL expression from the current
 // list of tokens (starting at index 0), returning the path string
 // and the number of tokens included in the path.

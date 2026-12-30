@@ -23,18 +23,16 @@ func TestTranspileGo(t *testing.T) {
 	assert.Equal(t, "func main() {", gc.Lines[gc.Offset-3])
 	// each line of the source is a line of the Go code
 	assert.Equal(t, "x := 10", gc.Lines[gc.Offset+1])
-	assert.Equal(t, `fmt.Println("héllo", i)`, gc.Lines[gc.Offset+3])
+	assert.Equal(t, "\tfmt.Println(\"héllo\", i)", gc.Lines[gc.Offset+3])
 	assert.Equal(t, `goalrun.Run("ls", "-la")`, gc.Lines[gc.Offset+5])
 	assert.Equal(t, "}", gc.Lines[gc.Offset+7])
 	assert.Empty(t, gc.Errors)
 
-	// positions are mapped both ways, in runes, through the tokens,
-	// including the indentation that the Go code does not have
+	// positions are mapped both ways, in runes, and are the same for Go code
 	pos := func(ln, ch int) textpos.Pos { return textpos.Pos{Line: ln, Char: ch} }
 	goal := []textpos.Pos{pos(1, 0), pos(1, 5), pos(3, 1), pos(3, 6), pos(3, 22), pos(3, 24)}
-	gos := []textpos.Pos{pos(1, 0), pos(1, 5), pos(3, 0), pos(3, 5), pos(3, 21), pos(3, 23)}
-	for i, gp := range goal {
-		want := gos[i]
+	for _, gp := range goal {
+		want := gp
 		want.Line += gc.Offset
 		p, ok := gc.ToGo(gp)
 		assert.True(t, ok)
@@ -43,8 +41,6 @@ func TestTranspileGo(t *testing.T) {
 		assert.True(t, ok)
 		assert.Equal(t, gp, p, "ToGoal %v", want)
 	}
-	// a position at a space is after the token before it, as for
-	// the type of x, after it
 	p, ok := gc.ToGoal(pos(gc.Offset+1, 1))
 	assert.True(t, ok)
 	assert.Equal(t, pos(1, 1), p)
@@ -70,13 +66,11 @@ func TestTranspileGoPackage(t *testing.T) {
 	assert.Equal(t, "}", gc.Lines[gc.Offset+6])
 	p, ok := gc.ToGoal(textpos.Pos{Line: 6, Char: 4})
 	assert.True(t, ok)
-	assert.Equal(t, textpos.Pos{Line: 5, Char: 5}, p)
+	assert.Equal(t, textpos.Pos{Line: 5, Char: 4}, p)
 }
 
-// TestTranspileGoTokenStart tests that the tokens after a space that has
-// the column of the token after it, as before a type, and the & that the
-// Go code has spaces around, are at their positions in the source. They
-// were one character after them, as the semantic tokens of Goal files.
+// TestTranspileGoTokenStart tests that types and the & operator are at their
+// positions in the source, as for the semantic tokens of Goal files.
 func TestTranspileGoTokenStart(t *testing.T) {
 	src := "package x\n\nfunc f(a *T, b uint32) {\n\tvar caP, caD float32\n\tg(a, &caP, &caD)\n}\n"
 	gc := TranspileGo(src, filepath.Join(t.TempDir(), "test.go"), GoOptions{})
