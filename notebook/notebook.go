@@ -17,7 +17,10 @@ import (
 	"slices"
 	"strings"
 
+	_ "cogentcore.org/lab/docs/translations" // of the text of lab
+
 	"cogentcore.org/core/base/errors"
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/icons"
 	"cogentcore.org/core/mvmcore"
@@ -589,7 +592,7 @@ func (nb *Notebook) ShowOutput() *Output { //types:add
 		})
 		if op != nil {
 			nb.output = op
-			ts.SelectTabByName("Output: " + nb.name())
+			ts.SelectTabByName(translate.Sprintf("Output: %s", nb.name()))
 			ts.Update() // makes the content of a new output
 			op.Refresh()
 		}
@@ -599,7 +602,7 @@ func (nb *Notebook) ShowOutput() *Output { //types:add
 		nb.output.Refresh()
 		return nb.output
 	}
-	b := core.NewBody("Output: " + nb.name())
+	b := core.NewBody(translate.Sprintf("Output: %s", nb.name()))
 	op := NewOutput(b).SetNotebook(nb)
 	b.AddTopBar(func(bar *core.Frame) {
 		core.NewToolbar(bar).Maker(op.MakeToolbar)

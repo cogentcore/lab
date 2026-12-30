@@ -19,10 +19,13 @@ import (
 	"strings"
 	"time"
 
+	_ "cogentcore.org/lab/docs/translations" // of the text of lab
+
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/fsx"
 	"cogentcore.org/core/base/metadata"
 	"cogentcore.org/core/base/reflectx"
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
@@ -576,7 +579,7 @@ func (pl *Editor) makeColumns(p *tree.Plan) {
 						pl.Update()
 						pl.AsyncUnlock()
 					}
-					d := core.NewBody(cnm + " style properties")
+					d := core.NewBody(translate.Sprintf("%s style properties", cnm))
 					fm := core.NewForm(d).SetStruct(cst)
 					fm.Modified = mods
 					fm.OnChange(func(e events.Event) {
@@ -931,7 +934,7 @@ func (pl *Editor) MakeToolbar(p *tree.Plan) {
 		w.SetText("Table").SetIcon(icons.Edit).
 			SetTooltip("open a Table window of the data").
 			OnClick(func(e events.Event) {
-				d := core.NewBody(pl.Name + " Data")
+				d := core.NewBody(translate.Sprintf("%s Data", pl.Name))
 				tv := tensorcore.NewTable(d).SetTable(pl.table)
 				d.AddTopBar(func(bar *core.Frame) {
 					core.NewToolbar(bar).Maker(tv.MakeToolbar)

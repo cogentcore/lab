@@ -27,7 +27,7 @@ type TextStyle struct { //types:add -setters
 	Size units.Value
 
 	// Family name for font (inherited): ordered list of comma-separated names
-	// from more general to more specific to use. Use split on, to parse.
+	// from more general to more specific to use. The names are separated by commas.
 	Family rich.Family
 
 	// Color of text.

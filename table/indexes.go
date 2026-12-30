@@ -151,7 +151,7 @@ func (dt *Table) SortStableFunc(cmp func(dt *Table, i, j int) int) *Table {
 
 // SortColumns sorts the indexes into our Table according to values in
 // given column names, using either ascending or descending order,
-// (use [tensor.Ascending] or [tensor.Descending] for self-documentation,
+// (use [tensor.Ascending] or [tensor.Descending] for self-documentation),
 // and optionally using a stable sort.
 // Uses first cell of higher dimensional data.
 // returns the table itself, for chaining operations.

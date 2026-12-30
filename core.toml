@@ -1,0 +1,4 @@
+[Translate]
+Dir = "docs/translations" # for the website
+URL = "https://cogentcore.org/lab/translations"
+Exclude = ["docs"]

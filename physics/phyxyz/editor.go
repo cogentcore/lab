@@ -8,6 +8,9 @@ import (
 	"fmt"
 	"time"
 
+	_ "cogentcore.org/lab/docs/translations" // of the text of lab
+
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
@@ -255,8 +258,8 @@ func (pe *Editor) MakeToolbar(p *tree.Plan) {
 		nm := fmt.Sprintf("Step %d", n)
 		tree.AddAt(p, nm, func(w *core.Button) {
 			w.FirstStyler(func(s *styles.Style) { s.SetEnabled(!pe.isRunning) })
-			w.SetText(nm).SetIcon(icons.PlayArrow).
-				SetTooltip(fmt.Sprintf("Step state %d times", n)).
+			w.SetText(translate.Sprintf("Step %d", n)).SetIcon(icons.PlayArrow).
+				SetTooltip(translate.Plural(n, "Step state %d time", "Step state %d times", n)).
 				OnClick(func(e events.Event) {
 					if pe.isRunning {
 						fmt.Println("still running...")

@@ -562,7 +562,7 @@ var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/plot.pitem", IDName:
 
 var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/plot.mainGroup", IDName: "main-group", Doc: "the colors of the main plotters in each split group,\nwhich their secondary plotters share", Fields: []types.Field{{Name: "main"}, {Name: "gp"}}})
 
-var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/plot.TextStyle", IDName: "text-style", Doc: "TextStyle specifies styling parameters for Text elements.", Directives: []types.Directive{{Tool: "types", Directive: "add", Args: []string{"-setters"}}}, Fields: []types.Field{{Name: "Size", Doc: "Size of font to render. Default is 16dp"}, {Name: "Family", Doc: "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. Use split on, to parse."}, {Name: "Color", Doc: "Color of text."}, {Name: "Align", Doc: "Align specifies how to align text along the relevant\ndimension for the text element."}, {Name: "Padding", Doc: "Padding is used in a case-dependent manner to add\nspace around text elements."}, {Name: "Rotation", Doc: "Rotation of the text, in degrees."}, {Name: "Offset", Doc: "Offset is added directly to the final label location."}}})
+var _ = types.AddType(&types.Type{Name: "cogentcore.org/lab/plot.TextStyle", IDName: "text-style", Doc: "TextStyle specifies styling parameters for Text elements.", Directives: []types.Directive{{Tool: "types", Directive: "add", Args: []string{"-setters"}}}, Fields: []types.Field{{Name: "Size", Doc: "Size of font to render. Default is 16dp"}, {Name: "Family", Doc: "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas."}, {Name: "Color", Doc: "Color of text."}, {Name: "Align", Doc: "Align specifies how to align text along the relevant\ndimension for the text element."}, {Name: "Padding", Doc: "Padding is used in a case-dependent manner to add\nspace around text elements."}, {Name: "Rotation", Doc: "Rotation of the text, in degrees."}, {Name: "Offset", Doc: "Offset is added directly to the final label location."}}})
 
 // SetSize sets the [TextStyle.Size]:
 // Size of font to render. Default is 16dp
@@ -570,7 +570,7 @@ func (t *TextStyle) SetSize(v units.Value) *TextStyle { t.Size = v; return t }
 
 // SetFamily sets the [TextStyle.Family]:
 // Family name for font (inherited): ordered list of comma-separated names
-// from more general to more specific to use. Use split on, to parse.
+// from more general to more specific to use. The names are separated by commas.
 func (t *TextStyle) SetFamily(v rich.Family) *TextStyle { t.Family = v; return t }
 
 // SetColor sets the [TextStyle.Color]:

@@ -404,7 +404,7 @@ func (tb *TensorEditor) SaveCSV(filename core.Filename) error { //types:add
 	return tensor.SaveCSV(tb.Tensor, fsx.Filename(filename), tensor.Tab)
 }
 
-// OpenCSV reads a tensor from a tab-separated-values (TSV) file.
+// OpenCSV reads a tensor from a tab-separated-values (TSV) file,
 // using the Go standard encoding/csv reader conforming
 // to the official CSV standard.
 // Reads all values and assigns as many as fit.

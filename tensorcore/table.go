@@ -21,6 +21,7 @@ import (
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/fileinfo"
 	"cogentcore.org/core/base/fileinfo/mimedata"
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/icons"
@@ -280,7 +281,7 @@ func (tb *Table) MakeHeader(p *tree.Plan) {
 					}
 					w.Updater(func() {
 						field := tb.Table.Columns.Keys[fli]
-						w.SetText(field).SetTooltip(field + " (click to sort by; shift / ctrl to add to sort)")
+						w.SetText(field).SetTooltip(translate.Mark("(click to sort by; shift / ctrl to add to sort)") + " " + field)
 						tb.headerWidths[fli] = len(field)
 						rank, down := tb.sortOf(fli)
 						if rank >= 0 && len(tb.sorts) > 1 { // the order of the sort
