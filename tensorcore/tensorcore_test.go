@@ -133,7 +133,7 @@ func TestTableColumnWidths(t *testing.T) {
 		src := b.Scene.RenderWindow().SystemWindow.Events()
 		pt := hb.Min.Add(hb.Size().Div(2))
 		src.MouseButton(events.MouseDown, events.Left, pt, 0)
-		time.Sleep(2 * core.TimingSettings.DragStartTime)
+		time.Sleep(2 * core.DynamicsSettings.DragStartTime)
 		for i := 1; i <= 10; i++ {
 			src.MouseMove(pt.Add(image.Pt(4*i, 0)))
 			time.Sleep(20 * time.Millisecond)
