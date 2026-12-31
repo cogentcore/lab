@@ -44,7 +44,7 @@ func (ps *Pose) Move(delta math32.Vector3) {
 
 // MoveOnAxis moves (translates) the specified distance on the specified local axis,
 // relative to the current rotation orientation.
-// The axis is normalized prior to aplying the distance factor.
+// The axis is normalized prior to applying the distance factor.
 // Sets the LinVel to motion vector.
 func (ps *Pose) MoveOnAxis(x, y, z, dist float32) { //types:add
 	delta := ps.Quat.MulVector(math32.Vec3(x, y, z).Normal()).MulScalar(dist)
@@ -52,8 +52,8 @@ func (ps *Pose) MoveOnAxis(x, y, z, dist float32) { //types:add
 }
 
 // MoveOnAxisAbs moves (translates) the specified distance on the specified local axis,
-// in absolute X,Y,Z coordinates (does not apply the Quat rotation factor.
-// The axis is normalized prior to aplying the distance factor.
+// in absolute X,Y,Z coordinates (does not apply the Quat rotation factor).
+// The axis is normalized prior to applying the distance factor.
 // Sets the LinVel to motion vector.
 func (ps *Pose) MoveOnAxisAbs(x, y, z, dist float32) { //types:add
 	delta := math32.Vec3(x, y, z).Normal().MulScalar(dist)

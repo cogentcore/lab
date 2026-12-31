@@ -9,8 +9,11 @@ import (
 	"os"
 	"path/filepath"
 
+	_ "cogentcore.org/lab/docs/translations" // of the text of lab
+
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/core/base/fsx"
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/events"
 	"cogentcore.org/core/styles"
@@ -65,7 +68,7 @@ func (br *Basic) Init() {
 func NewBasicWindow(fsys fs.FS, dataDir string) (*core.Body, *Basic) {
 	startDir, _ := os.Getwd()
 	startDir = errors.Log1(filepath.Abs(startDir))
-	b := core.NewBody("Cogent Lab: " + fsx.DirAndFile(startDir))
+	b := core.NewBody(translate.Sprintf("Cogent Lab: %s", fsx.DirAndFile(startDir)))
 	br := NewBasic(b)
 	b.AddTopBar(func(bar *core.Frame) {
 		tb := core.NewToolbar(bar)

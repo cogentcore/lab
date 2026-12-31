@@ -9,6 +9,7 @@ import (
 	"image"
 	"strings"
 
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/colors"
 	"cogentcore.org/core/content"
 	"cogentcore.org/core/core"
@@ -418,7 +419,7 @@ func (cv *cellView) makeMenu(m *core.Scene) {
 	if c.Kind == Goal {
 		other = Markdown
 	}
-	core.NewButton(m).SetText("Change to " + other.String()).SetIcon(icons.SwapHoriz).OnClick(func(e events.Event) {
+	core.NewButton(m).SetText(translate.Sprintf("Change to %s", other.String())).SetIcon(icons.SwapHoriz).OnClick(func(e events.Event) {
 		pg.SetKind(c, other)
 	})
 	if c.Kind == Goal {

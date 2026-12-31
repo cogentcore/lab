@@ -7,6 +7,7 @@ package plotcore
 import (
 	"slices"
 
+	"cogentcore.org/core/base/translate"
 	"cogentcore.org/core/core"
 	"cogentcore.org/lab/plot"
 	_ "cogentcore.org/lab/plot/plots"
@@ -52,7 +53,7 @@ func (pc *PaletteChooser) Init() {
 	pnms := plot.PaletteNames()
 	items := make([]core.ChooserItem, len(pnms)+1)
 	items[0] = core.ChooserItem{Value: plot.Palette(""), Text: "Default",
-		Tooltip: "the default: plot.DefaultPalette (" + string(plot.DefaultPalette) + " unless set there)"}
+		Tooltip: translate.Sprintf("the default: plot.DefaultPalette (%s unless set there)", string(plot.DefaultPalette))}
 	for i, nm := range pnms {
 		items[i+1].Value = plot.Palette(nm)
 	}

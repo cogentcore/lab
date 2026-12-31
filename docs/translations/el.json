@@ -1,0 +1,4465 @@
+{
+	"Messages": [
+		{
+			"Source": "%s Data",
+			"Text": "Δεδομένα: %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "%s style properties",
+			"Text": "Ιδιότητες στιλ: %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(κλικ για ταξινόμηση, shift / ctrl για προσθήκη στην ταξινόμηση)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "(none)",
+			"Text": "(κανένα)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Add a Goal cell at the end",
+			"Text": "Προσθήκη κελιού Goal στο τέλος",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add a markdown cell at the end",
+			"Text": "Προσθήκη κελιού markdown στο τέλος",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add rows",
+			"Text": "Προσθήκη γραμμών",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "Προσθέτει n γραμμές στο τέλος του υποκείμενου Table και στους δείκτες αυτής της προβολής",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Align",
+			"Text": "Στοίχιση",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Πώς στοιχίζεται το κείμενο κατά την αντίστοιχη\nδιάσταση του στοιχείου κειμένου",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Angle",
+			"Text": "Γωνία",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Angular damping",
+			"Text": "Γωνιακή απόσβεση",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Angular damping is damping of angular motion",
+			"Text": "Απόσβεση της γωνιακής κίνησης",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Ascending",
+			"Text": "Αύξουσα",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks",
+			"Text": "Άξονας • πλήθος υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "Το επιθυμητό πλήθος υποδιαιρέσεων (το πραγματικό πιθανότατα\nθα διαφέρει). Αν είναι < 2, ο άξονας δεν σχεδιάζεται.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line",
+			"Text": "Άξονας • γραμμή",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "Ιδιότητες στιλ για τη γραμμή του άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on",
+			"Text": "Άξονας • ενεργός",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "Αν ο άξονας σχεδιάζεται",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding",
+			"Text": "Άξονας • εσωτερικό περιθώριο",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "Ο χώρος ανάμεσα στη γραμμή του άξονα και τα δεδομένα.\nΜε μη μηδενικό περιθώριο τα δεδομένα δεν σχεδιάζονται ποτέ\nπάνω στον άξονα και έτσι διακρίνονται πιο εύκολα.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale",
+			"Text": "Άξονας • κλίμακα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Πώς κλιμακώνονται οι τιμές κατά μήκος του άξονα:\nγραμμικά, λογαριθμικά, αντίστροφα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text",
+			"Text": "Άξονας • κείμενο",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "Παράμετροι στιλ κειμένου για την ετικέτα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length",
+			"Text": "Άξονας • μήκος υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "Το μήκος των γραμμών υποδιαίρεσης",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line",
+			"Text": "Άξονας • γραμμή υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "Στιλ γραμμής για τη σχεδίαση των υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text",
+			"Text": "Άξονας • κείμενο υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "Στιλ κειμένου για τις ετικέτες των υποδιαιρέσεων·\nχρησιμοποιείται από κοινού και στην πραγματική απόδοση",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Background",
+			"Text": "Φόντο",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "Το φόντο του γραφήματος.\nΗ προεπιλογή είναι [colors.Scheme.Surface].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width",
+			"Text": "Πλάτος ράβδων",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "Το προεπιλεγμένο πλάτος των ράβδων σε ένα ραβδόγραμμα,\nπου πρέπει να είναι μικρότερο από το Stride (συνήθως 1),\nώστε οι ράβδοι να μην επικαλύπτονται. Προεπιλογή: .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bodies N",
+			"Text": "Πλήθος σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Bodies N is number of rigid bodies",
+			"Text": "Αριθμός στερεών σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N",
+			"Text": "Πλήθος ζευγών σύγκρουσης",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "Ο συνολικός αριθμός προϋπολογισμένων ζευγών\nσύγκρουσης προς εξέταση",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max",
+			"Text": "Μέγιστο αρθρώσεων ανά σώμα",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "Ο μέγιστος αριθμός αρθρώσεων ανά σώμα + 1 για το πραγματικό n",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Box",
+			"Text": "Τετράγωνο με γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Box is a filled square",
+			"Text": "Τετράγωνο με γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Break",
+			"Text": "Διακοπή",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "Για τιμές εκτός εύρους, διακόπτει τα συνεχή στοιχεία γραμμής, αλλά δεν σχεδιάζει σημάδι",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark",
+			"Text": "Διακοπή με σημάδι",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "Για τιμές εκτός εύρους, διακόπτει τα συνεχή στοιχεία γραμμής και σχεδιάζει σημάδι",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap",
+			"Text": "Άκρο",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "Το πλάτος των άκρων στην κορυφή των ράβδων σφάλματος.\nΗ προεπιλογή είναι 10dp",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Change to %s",
+			"Text": "Αλλαγή σε %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Circle",
+			"Text": "Κύκλος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Circle is a solid circle",
+			"Text": "Κύκλος με γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Clear",
+			"Text": "Απαλοιφή",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab: %s",
+			"Status": "draft",
+			"Files": [
+				"lab/basic.go"
+			]
+		},
+		{
+			"Source": "Color",
+			"Text": "Χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/line.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar",
+			"Text": "Άξονας χρώματος • γραμμή χρωμάτων",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "Αν σχεδιάζεται η γραμμή χρωμάτων στα δεξιά του γραφήματος·\nαπό προεπιλογή σχεδιάζεται όταν κάποιο στοιχείο του γραφήματος χρησιμοποιεί χρώματα",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map",
+			"Text": "Άξονας χρώματος • χρωματικός χάρτης",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "Το όνομα του χρωματικού χάρτη, από προεπιλογή ColdHot",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label",
+			"Text": "Άξονας χρώματος • ετικέτα",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "Η προαιρετική ετικέτα της γραμμής χρωμάτων",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range",
+			"Text": "Άξονας χρώματος • εύρος",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "Το εύρος τιμών που αντιστοιχίζονται στον χρωματικό χάρτη·\nκάθε άκρο μπορεί να είναι σταθερό, διαφορετικά ισχύει το εύρος των δεδομένων",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale",
+			"Text": "Άξονας χρώματος • κλίμακα",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "Πώς κλιμακώνονται οι τιμές κατά μήκος του χρωματικού χάρτη:\nγραμμικά, λογαριθμικά, αντίστροφα",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width",
+			"Text": "Άξονας χρώματος • πλάτος",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "Το πλάτος της γραμμής χρωμάτων, από προεπιλογή 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Η προδιαγραφή εικόνας για το χρώμα της γραμμής.\nΜε nil η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Color map",
+			"Text": "Χρωματικός χάρτης",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "Το όνομα του χρωματικού χάρτη που μετατρέπει τις τιμές σε χρώματα",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color of text",
+			"Text": "Χρώμα του κειμένου",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "Ορίζει τα χρώματα των σημείων κ.λπ. μέσω του χρωματικού χάρτη του [ColorAxis] του γραφήματος, που εμφανίζεται σε μια γραμμή χρωμάτων.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Column name",
+			"Text": "Όνομα στήλης",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Column rotation",
+			"Text": "Περιστροφή στηλών",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "Η γωνία περιστροφής των ετικετών των στηλών, σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Columns",
+			"Text": "Στήλες",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Comma",
+			"Text": "Κόμμα",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "Διαχωρισμός με κόμμα, για τιμές διαχωρισμένες με κόμμα (CSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Contact margin",
+			"Text": "Περιθώριο επαφής",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "Η πρόσθετη απόσταση γύρω από τα στερεά σώματα για την αρχική ανίχνευση\nσυγκρούσεων (broadphase). Με τιμή > 0 ορισμένες αρθρώσεις μπορεί να γίνουν ασταθείς",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax",
+			"Text": "Χαλάρωση επαφής",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "Σταθερά χαλάρωσης των επαφών στερεών σωμάτων.\nΜεγαλύτερες τιμές προκαλούν σφάλματα",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting",
+			"Text": "Στάθμιση επαφών",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "Αν οι δυνάμεις επαφής εξισορροπούνται",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contacts max",
+			"Text": "Μέγιστο πλήθος επαφών",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contains",
+			"Text": "Περιέχει",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "Η συμβολοσειρά αρκεί να περιέχει τη ζητούμενη συμβολοσειρά·\nαπό προεπιλογή (false) απαιτείται πλήρης ταύτιση",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Control dt",
+			"Text": "dt ελέγχου",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "Το βήμα ολοκλήρωσης στον χρόνο των τιμών ελέγχου θέσης των αρθρώσεων\n[JointTargetPos], ώστε να αποφεύγονται απότομες, μεγάλες αλλαγές δύναμης.\nΓια αρθρώσεις με περισσότερους DoF (π.χ. Ball) μπορεί να είναι σημαντικό για τη\nσταθερότητα, αλλά μπορεί και να μην επιτευχθεί πλήρως η θέση-στόχος.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr",
+			"Text": "Όριο dt ελέγχου",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "Το όριο μεταβολής της τιμής ελέγχου πάνω από το οποίο χρησιμοποιείται\nτο ControlDt. Έχει σημασία κυρίως για μεγάλες αλλαγές και, αν ενεργοποιηθεί\nγια μικρές, μπορεί να μην επιτευχθεί πλήρως ο στόχος.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Cross",
+			"Text": "Χιαστό",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cross is a big X",
+			"Text": "Ένα μεγάλο X",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cur",
+			"Text": "Τρέχον",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dashes",
+			"Text": "Παύλες",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Οι παύλες της γραμμής. Κάθε ζεύγος τιμών ορίζει\nπόσο σχεδιάζεται και μετά πόσο παραλείπεται, σε στιγμές (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Default",
+			"Text": "Προεπιλογή",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "Default means use the default value",
+			"Text": "Χρήση της προεπιλεγμένης τιμής",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Delete",
+			"Text": "Διαγραφή",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Delim",
+			"Text": "Διαχωριστικό",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Detect",
+			"Text": "Ανίχνευση",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "Χρησιμοποιείται κατά την ανάγνωση αρχείου: διαβάζει την πρώτη γραμμή και ανιχνεύει στηλοθέτες ή κόμματα",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs",
+			"Text": "Σύγκριση καταλόγων",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "Εμφανίζει περιήγηση με τις διαφορές ανάμεσα σε δύο επιλεγμένους καταλόγους",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "DiffDirs requires two selected directories",
+			"Text": "Το DiffDirs απαιτεί δύο επιλεγμένους καταλόγους",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Dim extra",
+			"Text": "Πρόσθετος χώρος διάστασης",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "Ο πρόσθετος χώρος στα όρια των διαστάσεων,\nως ποσοστό του συνολικού μεγέθους του πλέγματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dist",
+			"Text": "Απόσταση",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "Σύρετε για ορισμό του πλάτους της στήλης ή κάντε διπλό κλικ για αυτόματο πλάτος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/columnwidths.go"
+			]
+		},
+		{
+			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "Το βήμα ολοκλήρωσης.\nΣε έντονα κινητικές καταστάσεις (π.χ. μπάλες που αναπηδούν γρήγορα)\nχρειάζεται 0.0001 για να καταγράφονται οι επαφές. Με το SubSteps επιτυγχάνετε\nτο επιθυμητό πραγματικό βήμα ανάγνωσης.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Duplicate",
+			"Text": "Δημιουργία διπλοτύπου",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Dynamics N",
+			"Text": "Πλήθος δυναμικών σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "Αριθμός δυναμικών σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Edit",
+			"Text": "Επεξεργασία",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit calls EditFile on selected files",
+			"Text": "Καλεί την EditFile για τα επιλεγμένα αρχεία",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit global style",
+			"Text": "Επεξεργασία γενικού στιλ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit grid style",
+			"Text": "Επεξεργασία στιλ πλέγματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit style",
+			"Text": "Επεξεργασία στιλ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "End",
+			"Text": "End",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Euler rotation",
+			"Text": "Περιστροφή Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "Επιστρέφει την τρέχουσα περιστροφή σε γωνίες Euler (μοίρες)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Exclude",
+			"Text": "Εξαίρεση",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "Εξαιρεί τις αντιστοιχίες·\nαπό προεπιλογή (false) συμπεριλαμβάνονται",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Family",
+			"Text": "Οικογένεια",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Όνομα οικογένειας γραμματοσειράς (κληρονομείται): λίστα ονομάτων χωρισμένων\nμε κόμματα, από το πιο γενικό στο πιο ειδικό.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "File",
+			"Text": "Αρχείο",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "Προσθέτει ένα νέο αρχείο markdown με το δοσμένο όνομα στο σημειωματάριο,\nστον κατάλογό του, ως νέα σελίδα μετά τις άλλες. Αποθηκεύεται μαζί με\nτο σημειωματάριο (δείτε [Notebook.Save]), το οποίο είναι πλέον εκείνο του\nκαταλόγου του.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Filename",
+			"Text": "Όνομα αρχείου",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Fill",
+			"Text": "Γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Το χρώμα για το γέμισμα συμπαγών περιοχών, ανάλογα με το γράφημα\n(π.χ. η περιοχή κάτω από ένα γράφημα γραμμής ή το χρώμα των ράβδων).\nΧρησιμοποιήστε nil για να απενεργοποιήσετε το γέμισμα.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Filter",
+			"Text": "Φίλτρο",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "Φιλτράρει τους δείκτες συγκρίνοντας τις τιμές συμβολοσειράς της στήλης με τη δοσμένη\nσυμβολοσειρά. Περιλαμβάνει τις γραμμές που ταιριάζουν, εκτός αν έχει οριστεί το Exclude.\nΜε το Contains ελέγχεται μόνο αν η γραμμή περιέχει τη συμβολοσειρά·\nμε το IgnoreCase δεν γίνεται διάκριση πεζών-κεφαλαίων, διαφορετικά γίνεται.\nΑπό ανώτερες διαστάσεις χρησιμοποιείται το πρώτο κελί.\nΕπιστρέφει σφάλμα αν δεν βρεθεί το όνομα της στήλης.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Fname",
+			"Text": "Όνομα αρχείου",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Font size",
+			"Text": "Μέγεθος γραμματοσειράς",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "Το μέγεθος γραμματοσειράς των ετικετών, σε τυπικές μονάδες Dp",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "Προσθέτει ένα νέο κελί Goal μετά το κελί που επεξεργαστήκατε τελευταίο, στη σελίδα\nτης επιλεγμένης καρτέλας",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Gravity",
+			"Text": "Βαρύτητα",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Gravity is the gravity acceleration function",
+			"Text": "Η συνάρτηση επιτάχυνσης της βαρύτητας",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Grid",
+			"Text": "Πλέγμα",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid calls GridFile on selected files",
+			"Text": "Καλεί την GridFile για τα επιλεγμένα αρχεία",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid fill",
+			"Text": "Γέμισμα πλέγματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "Το ποσοστό κάθε τετραγώνου του πλέγματος που γεμίζει με χρώμα:\n1 = όλο, .5 = το μισό κ.λπ.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid style",
+			"Text": "Στιλ πλέγματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid • X",
+			"Text": "Πλέγμα • X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "Σχεδιάζει κατακόρυφες γραμμές πλέγματος στις κύριες υποδιαιρέσεις του άξονα X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y",
+			"Text": "Πλέγμα • Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "Σχεδιάζει οριζόντιες γραμμές πλέγματος στις κύριες υποδιαιρέσεις του άξονα Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line",
+			"Text": "Πλέγμα • γραμμή",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "Το στιλ των γραμμών του πλέγματος. Η προεπιλογή είναι μια λεπτή γραμμή\nμε χρώμα [colors.Scheme.OutlineVariant].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Group",
+			"Text": "Ομάδα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "Ορίζει μια ομάδα σχετικών δεδομένων,\nγια γραφήματα [plot.NewTablePlot] από [table.Table],\nόπου διαφορετικές στήλες της ίδιας ομάδας έχουν διαφορετικούς ρόλους.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Headers",
+			"Text": "Κεφαλίδες",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "High",
+			"Text": "Υψηλό",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "High is an upper error bar or region",
+			"Text": "Άνω ράβδος ή περιοχή σφάλματος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Ignore case",
+			"Text": "Χωρίς διάκριση πεζών-κεφαλαίων",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "Οι διαφορές πεζών-κεφαλαίων αγνοούνται στη σύγκριση συμβολοσειρών·\nαπό προεπιλογή (false) λαμβάνονται υπόψη",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Image",
+			"Text": "Εικόνα",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "Εμφανίζει τα δεδομένα ως εικόνα bitmap. Ένας τανυστής 2D δίνει\nεικόνα σε κλίμακα του γκρι. Ένας τανυστής 3D με πρώτη ή τελευταία\nδιάσταση μεγέθους 3 ή 4 δίνει έγχρωμη εικόνα RGB(A).",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Index",
+			"Text": "Δείκτης",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "Δείκτης της τρέχουσας κατάστασης (0 ή 1, εναλλάσσεται με το Next)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "Δείκτης της επόμενης κατάστασης (1 ή 0, εναλλάσσεται με το Cur)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Insert Goal above",
+			"Text": "Εισαγωγή Goal από πάνω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert Goal below",
+			"Text": "Εισαγωγή Goal από κάτω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown above",
+			"Text": "Εισαγωγή markdown από πάνω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown below",
+			"Text": "Εισαγωγή markdown από κάτω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Inverse linear",
+			"Text": "Αντίστροφη γραμμική",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "Αντίστροφη γραμμική κλίμακα άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log",
+			"Text": "Αντίστροφη λογαριθμική",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "Αντίστροφη λογαριθμική κλίμακα άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Iterations",
+			"Text": "Επαναλήψεις",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "Ο αριθμός επαναλήψεων ολοκλήρωσης σε κάθε βήμα\nτου επιλύτη. Οι Muller et al (2020) αναφέρουν ότι το 1 είναι το καλύτερο.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply",
+			"Text": "Γωνιακή ενδοτικότητα αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "Σταθερά γωνιακής ενδοτικότητας των αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax",
+			"Text": "Γωνιακή χαλάρωση αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "Σταθερά γωνιακής χαλάρωσης των αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N",
+			"Text": "Πλήθος DoF αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "Αριθμός DoF (βαθμών ελευθερίας) των αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply",
+			"Text": "Γραμμική ενδοτικότητα αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "Σταθερά γραμμικής ενδοτικότητας των αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax",
+			"Text": "Γραμμική χαλάρωση αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "Σταθερά γραμμικής χαλάρωσης των αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N",
+			"Text": "Πλήθος αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N is number of joints",
+			"Text": "Αριθμός αρθρώσεων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Label",
+			"Text": "Ετικέτα",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "Εναλλακτική ετικέτα για τον άξονα, αν έχει οριστεί",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "Σχεδιάζει μια ετικέτα, συνήθως από δεδομένα συμβολοσειρών, αλλά μπορεί να χρησιμοποιηθεί και για τιμές",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Label size",
+			"Text": "Μέγεθος ετικετών",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "Το προεπιλεγμένο μέγεθος κειμένου των ετικετών για ολόκληρο το γράφημα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label skip",
+			"Text": "Παράλειψη ετικετών",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "Ο αριθμός των σημείων δεδομένων που παραλείπονται ανάμεσα στις ετικέτες.\nΜε 0 σχεδιάζεται ετικέτα σε κάθε σημείο.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Left",
+			"Text": "Αριστερά",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend",
+			"Text": "Υπόμνημα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "Το κείμενο της καταχώρισης αυτού του στοιχείου στο υπόμνημα του\nγραφήματος, αν δεν είναι κενό· στοιχεία με το ίδιο κείμενο έχουν κοινή\nκαταχώριση. Δείτε [plots.XY.AddLegend] κ.λπ. Δεν χρησιμοποιείται σε\nγραφήματα [plot.NewTablePlot] από [table.Table], που δημιουργούν\nτο υπόμνημα από τις στήλες τους.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend position",
+			"Text": "Θέση υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column",
+			"Text": "Υπόμνημα • στήλη",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "Για γραφήματα από πίνακα: η στήλη με τις τιμές του υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill",
+			"Text": "Υπόμνημα • γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "Το χρώμα φόντου του πλαισίου του υπομνήματος,\nαν δεν είναι nil",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • position",
+			"Text": "Υπόμνημα • θέση",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text",
+			"Text": "Υπόμνημα • κείμενο",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "Το στιλ των κειμένων στις καταχωρίσεις του υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width",
+			"Text": "Υπόμνημα • πλάτος μικρογραφιών",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "Το πλάτος των μικρογραφιών του υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Line style",
+			"Text": "Στιλ γραμμής",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line width",
+			"Text": "Πλάτος γραμμής",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "Το προεπιλεγμένο πλάτος των γραμμών δεδομένων\nγια ολόκληρο το γράφημα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line • color",
+			"Text": "Γραμμή • χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Η προδιαγραφή εικόνας για το χρώμα της γραμμής.\nΜε nil η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes",
+			"Text": "Γραμμή • παύλες",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Οι παύλες της γραμμής. Κάθε ζεύγος τιμών ορίζει\nπόσο σχεδιάζεται και μετά πόσο παραλείπεται, σε στιγμές (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill",
+			"Text": "Γραμμή • γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Το χρώμα για το γέμισμα συμπαγών περιοχών, ανάλογα με το γράφημα\n(π.χ. η περιοχή κάτω από ένα γράφημα γραμμής ή το χρώμα των ράβδων).\nΧρησιμοποιήστε nil για να απενεργοποιήσετε το γέμισμα.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X",
+			"Text": "Γραμμή • αρνητικό X",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Αν σχεδιάζονται γραμμές που συνδέουν σημεία με αρνητική κατεύθυνση\nστον άξονα X· διαφορετικά η γραμμή διακόπτεται.\nΗ προεπιλογή είναι το [PlotStyle.NegativeX] του γραφήματος, που αρχικά είναι ανενεργό,\nώστε επαναλαμβανόμενες σειρές δεδομένων στον άξονα X να σχεδιάζονται χωριστά.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on",
+			"Text": "Γραμμή • ενεργή",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on indicates whether to plot lines",
+			"Text": "Αν σχεδιάζονται γραμμές",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step",
+			"Text": "Γραμμή • βήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step specifies how to step the line between points",
+			"Text": "Πώς σχηματίζει βήματα η γραμμή ανάμεσα στα σημεία",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width",
+			"Text": "Γραμμή • πλάτος",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Το πλάτος της γραμμής, από προεπιλογή 1 Pt (στιγμή).\nΜε 0 η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Linear",
+			"Text": "Γραμμική",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Linear is a linear axis scale",
+			"Text": "Γραμμική κλίμακα άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Lines on",
+			"Text": "Γραμμές ενεργές",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "Αν σχεδιάζονται από προεπιλογή γραμμές σε ολόκληρο το γράφημα,\nγια στοιχεία που σχεδιάζουν γραμμές (π.χ. plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Log",
+			"Text": "Λογαριθμική",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Log is a Logarithmic axis scale",
+			"Text": "Λογαριθμική κλίμακα άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Low",
+			"Text": "Χαμηλό",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Low is a lower error bar or region",
+			"Text": "Κάτω ράβδος ή περιοχή σφάλματος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "Δημιουργία στατιστικού γραφήματος των δεδομένων σε νέο γράφημα: μέσος όρος και σφάλμα στηλών, ιστόγραμμα, θηκόγραμμα ή γράφημα βιολιού",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Mark",
+			"Text": "Σημάδι",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "Για τιμές εκτός εύρους, σχεδιάζει σημάδι, αλλά δεν διακόπτει τα συνεχή στοιχεία γραμμής",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "Προσθέτει ένα νέο κελί markdown μετά το κελί που επεξεργαστήκατε τελευταίο, στη\nσελίδα της επιλεγμένης καρτέλας",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Max delta",
+			"Text": "Μέγιστη μεταβολή",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "Η μέγιστη υπολογιζόμενη μεταβολή θέσης,\nπου αποτρέπει ανεξέλεγκτη αριθμητική υπερχείλιση",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force",
+			"Text": "Μέγιστη δύναμη",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "Η μέγιστη υπολογιζόμενη τιμή δύναμης, που αποτρέπει\nανεξέλεγκτη αριθμητική υπερχείλιση",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter",
+			"Text": "Μέγιστες επαναλήψεις γεωμετρίας",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "Αριθμός επαναλήψεων στους υπολογισμούς σύγκρουσης\nμε βάση τη γεωμετρία των σχημάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints",
+			"Text": "Μέγιστο αρθρώσεων ανά αντικείμενο",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints is max number of joints per object",
+			"Text": "Ο μέγιστος αριθμός αρθρώσεων ανά αντικείμενο",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "Ο μέγιστος αριθμός επαφών προς επεξεργασία κάθε στιγμή",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Mid step",
+			"Text": "Ενδιάμεσο βήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "Συνδέει δύο σημεία με τις εξής γραμμές: οριζόντια, κατακόρυφη, οριζόντια. Η κατακόρυφη τοποθετείται στο μέσο του διαστήματος.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Min max",
+			"Text": "Ελάχ./μέγ.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "Το πραγματικό εύρος των δεδομένων, αν δεν χρησιμοποιείται σταθερό εύρος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Move down",
+			"Text": "Μετακίνηση κάτω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Move on axis",
+			"Text": "Μετακίνηση στον άξονα",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs",
+			"Text": "Μετακίνηση στον άξονα (απόλυτη)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Μετακινεί (μεταθέτει) κατά τη δοσμένη απόσταση στον δοσμένο τοπικό άξονα,\nσε απόλυτες συντεταγμένες X,Y,Z (δεν εφαρμόζει την περιστροφή Quat).\nΟ άξονας κανονικοποιείται πριν εφαρμοστεί η απόσταση.\nΟρίζει το LinVel στο διάνυσμα κίνησης.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Μετακινεί (μεταθέτει) κατά τη δοσμένη απόσταση στον δοσμένο τοπικό άξονα,\nσε σχέση με τον τρέχοντα προσανατολισμό.\nΟ άξονας κανονικοποιείται πριν εφαρμοστεί η απόσταση.\nΟρίζει το LinVel στο διάνυσμα κίνησης.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move up",
+			"Text": "Μετακίνηση πάνω",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "N ticks",
+			"Text": "Πλήθος υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "Το επιθυμητό πλήθος υποδιαιρέσεων του άξονα, αν είναι > 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Name",
+			"Text": "Όνομα",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Name contains",
+			"Text": "Το όνομα περιέχει",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Negative X",
+			"Text": "Αρνητικό X",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "Αν σχεδιάζονται από προεπιλογή, για ολόκληρο το γράφημα, γραμμές που συνδέουν\nσημεία με αρνητική κατεύθυνση στον άξονα X, για στοιχεία που σχεδιάζουν γραμμές\n(π.χ. plots.XY)· διαφορετικά η γραμμή διακόπτεται. Από προεπιλογή είναι ανενεργό,\nώστε επαναλαμβανόμενες σειρές δεδομένων στον άξονα X να σχεδιάζονται χωριστά.\nΤο [LineStyle.NegativeX] υπερισχύει για ένα μεμονωμένο στοιχείο.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Αν σχεδιάζονται γραμμές που συνδέουν σημεία με αρνητική κατεύθυνση\nστον άξονα X· διαφορετικά η γραμμή διακόπτεται.\nΗ προεπιλογή είναι το [PlotStyle.NegativeX] του γραφήματος, που αρχικά είναι ανενεργό,\nώστε επαναλαμβανόμενες σειρές δεδομένων στον άξονα X να σχεδιάζονται χωριστά.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "New",
+			"Text": "Δημιουργία",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Next",
+			"Text": "Επόμενο",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "No data in tensor",
+			"Text": "Δεν υπάρχουν δεδομένα στον τανυστή",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "No legend",
+			"Text": "Χωρίς υπόμνημα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "Εξαιρεί αυτό το στοιχείο από το υπόμνημα όταν διαφορετικά θα περιλαμβανόταν,\nγια γραφήματα [plot.NewTablePlot] από [table.Table].\nΟι τιμές με Role = Y περιλαμβάνονται από προεπιλογή στο υπόμνημα.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No role",
+			"Text": "Κανένας ρόλος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No role is the default no-role specified case",
+			"Text": "Η προεπιλογή, όταν δεν έχει οριστεί ρόλος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No step",
+			"Text": "Χωρίς βήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "No step connects two points by simple line",
+			"Text": "Συνδέει δύο σημεία με απλή γραμμή",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Notebook",
+			"Text": "Σημειωματάριο",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "Σημειωματάρια με markdown και κώδικα Goal, σε καρτέλες",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Objects N",
+			"Text": "Πλήθος αντικειμένων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Objects N is number of objects",
+			"Text": "Αριθμός αντικειμένων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Odd row",
+			"Text": "Μονή διάσταση ως γραμμές",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "Οι διαστάσεις ζυγού πλήθους εμφανίζονται ως ορθογώνια Y*X. Εδώ ορίζεται\nκατά ποια διάσταση εμφανίζεται η μονή διάσταση που απομένει:\ntrue = κατακόρυφα, κατά τη διάσταση των γραμμών,\nfalse = οριζόντια, κατά τη διάσταση των στηλών.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Off",
+			"Text": "Ανενεργό",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Off means to override the default and turn Off",
+			"Text": "Παρακάμπτει την προεπιλογή και απενεργοποιεί",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset",
+			"Text": "Μετατόπιση",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "Για ραβδογράμματα: η μετατόπιση που προστίθεται σε κάθε τιμή του άξονα X\nσε σχέση με την τιμή που υπολογίζεται από το Stride (X = offset + index * Stride)\nΠροεπιλογή: 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset is added directly to the final label location",
+			"Text": "Προστίθεται απευθείας στην τελική θέση της ετικέτας",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "On",
+			"Text": "Ενεργό",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "On indicates whether to plot lines",
+			"Text": "Αν σχεδιάζονται γραμμές",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "On means to override the default and turn On",
+			"Text": "Παρακάμπτει την προεπιλογή και ενεργοποιεί",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "Αν σχεδιάζεται αυτό το στοιχείο, για γραφήματα από πίνακα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Open",
+			"Text": "Άνοιγμα",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open CSV",
+			"Text": "Άνοιγμα CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "Ανοίγει τα δεδομένα του Table από αρχείο csv (τιμές διαχωρισμένες με κόμμα ή άλλο διαχωριστικό)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "Διαβάζει έναν πίνακα από αρχείο τιμών διαχωρισμένων με κόμμα (CSV)\n(όπου κόμμα = οποιοδήποτε διαχωριστικό, που ορίζεται στο όρισμα delim),\nμε τον τυπικό αναγνώστη encoding/csv της Go, σύμφωνα με το επίσημο πρότυπο CSV.\nΑν ο πίνακας δεν έχει ακόμη στήλες, η πρώτη γραμμή του αρχείου θεωρείται\nότι περιέχει κεφαλίδες και οι στήλες δημιουργούνται από αυτές.\nΑν το αρχείο αποθηκεύτηκε από πίνακα με κεφαλίδες, αυτές περιέχουν όλες τις\nπληροφορίες για τον τύπο και τις διαστάσεις των τανυστών.\nΑν ο πίνακας ΕΧΕΙ ήδη στήλες, αυτές χρησιμοποιούνται για όσες\nπληροφορίες ταιριάζουν από κάθε γραμμή του αρχείου.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "Διαβάζει έναν τανυστή από αρχείο τιμών διαχωρισμένων με στηλοθέτη (TSV),\nμε τον τυπικό αναγνώστη encoding/csv της Go, σύμφωνα\nμε το επίσημο πρότυπο CSV.\nΔιαβάζει όλες τις τιμές και αναθέτει όσες χωρούν.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "Άνοιγμα νέου, κενού σημειωματαρίου σε νέα καρτέλα",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "Άνοιγμα αρχείου markdown σημειωματαρίου σε νέα καρτέλα",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open notebook",
+			"Text": "Άνοιγμα σημειωματαρίου",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "Ανοίγει το σημειωματάριο του δοσμένου καταλόγου ή αρχείου markdown και\nτο εκτελεί (δείτε [Notebook.RunAll]). Το σημειωματάριο ενός καταλόγου έχει ως\nσελίδες όλα τα αρχεία markdown του. Ένα αρχείο markdown ανοίγει ως το\nσημειωματάριο του καταλόγου του, με επιλεγμένη τη σελίδα του, αν ο κατάλογος\nείναι σημειωματαρίου, δηλαδή έχει κατάλογο δεδομένων ή αρχείο markdown με After\nή Requires στα αρχικά του μεταδεδομένα (δείτε [Meta]).",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "Άνοιγμα του σημειωματαρίου ενός καταλόγου ή αρχείου markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Opts",
+			"Text": "Επιλογές",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Out of range",
+			"Text": "Εκτός εύρους",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color",
+			"Text": "Σημάδι εκτός εύρους • χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func",
+			"Text": "Σημάδι εκτός εύρους • συνάρτηση χρώματος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Αν δεν είναι nil, χρησιμοποιείται αντί του [PointStyle.Color].\nΗ συνάρτηση επιστρέφει το χρώμα της πινελιάς για τον δοσμένο δείκτη σημείου.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Η προδιαγραφή εικόνας για το χρώμα της πινελιάς.\nΜε nil η πινελιά απενεργοποιείται. Δείτε επίσης [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill",
+			"Text": "Σημάδι εκτός εύρους • γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func",
+			"Text": "Σημάδι εκτός εύρους • συνάρτηση γεμίσματος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Αν δεν είναι nil, χρησιμοποιείται αντί του [PointStyle.Fill].\nΗ συνάρτηση επιστρέφει το χρώμα γεμίσματος για τον δοσμένο δείκτη σημείου.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Το χρώμα για το γέμισμα των σημείων.\nΧρησιμοποιήστε nil για να απενεργοποιήσετε το γέμισμα. Δείτε επίσης [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on",
+			"Text": "Σημάδι εκτός εύρους • ενεργό",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "Αν σχεδιάζονται σημεία",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape",
+			"Text": "Σημάδι εκτός εύρους • σχήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape to draw",
+			"Text": "Το σχήμα που σχεδιάζεται",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size",
+			"Text": "Σημάδι εκτός εύρους • μέγεθος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Το μέγεθος του σχήματος που σχεδιάζεται για κάθε σημείο.\nΠροεπιλογή: 3 Pt (στιγμές).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width",
+			"Text": "Σημάδι εκτός εύρους • πλάτος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Το πλάτος γραμμής για τα σύμβολα των σημείων, από προεπιλογή 1 Pt (στιγμή).\nΜε 0 η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "Πώς αντιμετωπίζονται οι τιμές εκτός εύρους, όταν έχει οριστεί\nεύρος με σταθερές τιμές Min ή Max που αποκλείουν ορισμένα\nσημεία δεδομένων",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Output",
+			"Text": "Έξοδος",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "Εμφανίζει την έξοδο του σημειωματαρίου: σε άλλη καρτέλα του lab,\nαν βρίσκεται σε καρτέλες του lab, διαφορετικά σε νέο παράθυρο",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output: %s",
+			"Text": "Έξοδος: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "Αποθηκεύει την έξοδο ως PDF, στον κατάλογο του σημειωματαρίου, και\nτο ανοίγει",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "Αποθηκεύει την έξοδο του σημειωματαρίου ως PDF, στον κατάλογό του, και\nτο ανοίγει",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Pad",
+			"Text": "Συμπλήρωμα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "Για ραβδογράμματα: πρόσθετος χώρος στην αρχή / στο τέλος του εύρους δεδομένων,\nώστε οι ράβδοι να μην ξεπερνούν τα άκρα. Αφαιρείται από το Offset\nκαι προστίθεται στο (len(Values)-1)*Stride. Δεν υπάρχει άλλη πρόβλεψη για το\nπλάτος των ράβδων, οπότε πρέπει να συνυπολογιστεί και αυτό εδώ.\nΠροεπιλογή: 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Padding",
+			"Text": "Εσωτερικό περιθώριο",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Προσθέτει χώρο γύρω από τα στοιχεία κειμένου,\nμε τρόπο που εξαρτάται από την περίπτωση",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Palette",
+			"Text": "Παλέτα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "Η παλέτα των χρωμάτων που παίρνουν με τη σειρά τα στοιχεία του\nγραφήματος όταν δεν έχει οριστεί το χρώμα τους, μία από τις [Palettes]:\nαν είναι κενή, η [DefaultPalette]",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Physics params",
+			"Text": "Παράμετροι φυσικής",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Plot",
+			"Text": "Γράφημα",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go",
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Plot calls PlotFile on selected files",
+			"Text": "Καλεί την PlotFile για τα επιλεγμένα αρχεία",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Plot style",
+			"Text": "Στιλ γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plot type",
+			"Text": "Τύπος γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plotter",
+			"Text": "Σχεδιαστής",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "Ο προεπιλεγμένος τύπος σχεδιαστή για τις στήλες αριθμών σε γραφήματα\n[NewTablePlot] από [table.Table]. Χρησιμοποιείται για όσες έχουν κενό το δικό τους\n[Style.Plotter], οπότε αλλάζει τον τύπο γραφήματος όλων τους,\nπ.χ. από XY σε Bar. Κενό σημαίνει XY. Για στήλες συμβολοσειρών\nη προεπιλογή είναι Labels.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "Ο τύπος σχεδιαστή για αυτά τα δεδομένα,\nσε γραφήματα [plot.NewTablePlot] από [table.Table].\nΚενό σημαίνει την προεπιλογή: [PlotStyle.Plotter] για αριθμούς\n(XY, εκτός αν έχει οριστεί εκεί) και Labels για συμβολοσειρές.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plus",
+			"Text": "Συν",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Plus is a plus sign",
+			"Text": "Σύμβολο συν",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point size",
+			"Text": "Μέγεθος σημείων",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "Το προεπιλεγμένο μέγεθος σημείων για ολόκληρο το γράφημα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point • color",
+			"Text": "Σημείο • χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func",
+			"Text": "Σημείο • συνάρτηση χρώματος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Αν δεν είναι nil, χρησιμοποιείται αντί του [PointStyle.Color].\nΗ συνάρτηση επιστρέφει το χρώμα της πινελιάς για τον δοσμένο δείκτη σημείου.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Η προδιαγραφή εικόνας για το χρώμα της πινελιάς.\nΜε nil η πινελιά απενεργοποιείται. Δείτε επίσης [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill",
+			"Text": "Σημείο • γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func",
+			"Text": "Σημείο • συνάρτηση γεμίσματος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Αν δεν είναι nil, χρησιμοποιείται αντί του [PointStyle.Fill].\nΗ συνάρτηση επιστρέφει το χρώμα γεμίσματος για τον δοσμένο δείκτη σημείου.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Το χρώμα για το γέμισμα των σημείων.\nΧρησιμοποιήστε nil για να απενεργοποιήσετε το γέμισμα. Δείτε επίσης [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on",
+			"Text": "Σημείο • ενεργό",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on indicates whether to plot points",
+			"Text": "Αν σχεδιάζονται σημεία",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape",
+			"Text": "Σημείο • σχήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape to draw",
+			"Text": "Το σχήμα που σχεδιάζεται",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size",
+			"Text": "Σημείο • μέγεθος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Το μέγεθος του σχήματος που σχεδιάζεται για κάθε σημείο.\nΠροεπιλογή: 3 Pt (στιγμές).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width",
+			"Text": "Σημείο • πλάτος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Το πλάτος γραμμής για τα σύμβολα των σημείων, από προεπιλογή 1 Pt (στιγμή).\nΜε 0 η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Points on",
+			"Text": "Σημεία ενεργά",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "Αν σχεδιάζονται από προεπιλογή σημεία σε ολόκληρο το γράφημα,\nγια στοιχεία που σχεδιάζουν σημεία (π.χ. plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Post step",
+			"Text": "Βήμα μετά",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "Συνδέει δύο σημεία με τις εξής γραμμές: οριζόντια, κατακόρυφη",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step",
+			"Text": "Βήμα πριν",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "Συνδέει δύο σημεία με τις εξής γραμμές: κατακόρυφη, οριζόντια",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pyramid",
+			"Text": "Πυραμίδα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Pyramid is a filled triangle",
+			"Text": "Τρίγωνο με γέμισμα",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Range",
+			"Text": "Εύρος",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "Το πραγματικό εύρος δεδομένων του γραφήματος· κάθε άκρο μπορεί να είναι σταθερό.\nΓια τα δεδομένα εκτός σταθερού εύρους, δείτε [OutofRange].",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Range to plot",
+			"Text": "Εύρος γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Rebuild",
+			"Text": "Αναδημιουργία",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "Αναδημιουργία του περιβάλλοντος, όταν αλλάζετε παραμέτρους",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Refresh",
+			"Text": "Ανανέωση",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "Εμφανίζει τα τρέχοντα κελιά του σημειωματαρίου, αν άλλαξαν, και εκτελεί\nτον κώδικά τους όπως το [Notebook.RunAll]: από τα αποθηκευμένα δεδομένα του\nσημειωματαρίου, χωρίς τις σελίδες που δεν εκτελούνται εδώ, των οποίων εμφανίζεται\nο κώδικας. Κάθε μπλοκ κώδικα εκτελείται ως κελί του σημειωματαρίου.",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Replica:",
+			"Text": "Αντίγραφο:",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Reset physics state back to starting.",
+			"Text": "Επαναφορά της κατάστασης φυσικής στην αρχική.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restart",
+			"Text": "Επανεκκίνηση",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restitution",
+			"Text": "Συντελεστής αναπήδησης",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "Λαμβάνει υπόψη πόσο αναπηδούν τα αντικείμενα",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Right Y",
+			"Text": "Δεξιός Y",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "Να χρησιμοποιείται ο εναλλακτικός άξονας Y στη δεξιά πλευρά",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Ring",
+			"Text": "Δακτύλιος",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Ring is the outline of a circle",
+			"Text": "Το περίγραμμα ενός κύκλου",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Role",
+			"Text": "Ρόλος",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "Πώς χρησιμοποιείται μια στήλη δεδομένων,\nσε γραφήματα [plot.NewTablePlot] από [table.Table]. Ο ρόλος X\nκαθορίζεται από τη ρύθμιση XAxis.Column του [plot.PlotStyle]·\nο καλύτερος τρόπος να τον αλλάξετε είναι η ενέργεια «Ορισμός X»\n(στο [plotcore.Editor]).",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Rotate euler",
+			"Text": "Περιστροφή κατά Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "Περιστρέφει κατά τις δοσμένες γωνίες Euler (σε μοίρες), σε σχέση με την υπάρχουσα περιστροφή",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis",
+			"Text": "Περιστροφή γύρω από άξονα",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "Περιστρέφει γύρω από τον δοσμένο τοπικό άξονα κατά τη δοσμένη γωνία, σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotation",
+			"Text": "Περιστροφή",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Rotation of the text, in degrees",
+			"Text": "Περιστροφή του κειμένου, σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Run",
+			"Text": "Εκτέλεση",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Run all",
+			"Text": "Εκτέλεση όλων",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "Εκτελεί όλα τα κελιά Goal όλων των σελίδων, με τη σειρά των σελίδων\n(δείτε [Meta]), σε νέο διερμηνέα, αφού διαγράψει όλα τα δεδομένα του\nσημειωματαρίου (δείτε [Notebook.DataDir]) και φορτώσει τα αποθηκευμένα\nδεδομένα του (δείτε [SaveData]). Μια σελίδα με Requires που δεν διαθέτει\nο διερμηνέας δεν εκτελείται, όπως φαίνεται στο πάνω μέρος της. Δεν εκτελείται\nτίποτα αν τα After των σελίδων σχηματίζουν κύκλο.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run physics until Stop is pressed.",
+			"Text": "Εκτέλεση της φυσικής μέχρι να πατηθεί το «Διακοπή».",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Same color",
+			"Text": "Ίδιο χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "Αν αυτό το στοιχείο παίρνει το ίδιο χρώμα της παλέτας με το προηγούμενο\nστοιχείο, αντί για το επόμενο, όπως οι ακραίες τιμές ενός\nθηκογράμματος (δείτε [PaletteUser])",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Save",
+			"Text": "Αποθήκευση",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV",
+			"Text": "Αποθήκευση CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "Αποθηκεύει τα δεδομένα του Table σε αρχείο csv (τιμές διαχωρισμένες με κόμμα ή άλλο διαχωριστικό) με κεφαλίδες",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "Γράφει έναν πίνακα σε αρχείο τιμών διαχωρισμένων με κόμμα (CSV)\n(όπου κόμμα = οποιοδήποτε διαχωριστικό, που ορίζεται στο όρισμα delim).\nΑν headers = true, δημιουργεί κεφαλίδες στηλών με τον τύπο και τη\nγεωμετρία των κελιών τανυστή, ώστε να είναι δυνατή η πλήρης φόρτωση\nτου ίδιου ακριβώς πίνακα με μορφή και δεδομένα (συνιστάται).\nΔιαφορετικά, γράφονται μόνο τα δεδομένα.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "Γράφει έναν τανυστή σε αρχείο τιμών διαχωρισμένων με στηλοθέτη (TSV).\nΟι εξωτερικές διαστάσεις είναι οι γραμμές του αρχείου και η εσωτερική οι στήλες.\nΗ ανάγνωση παίρνει απλώς όλες τις τιμές, ανεξάρτητα από το σχήμα.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save PDF",
+			"Text": "Αποθήκευση PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "Αποθηκεύει το γράφημα σε αρχείο PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG",
+			"Text": "Αποθήκευση SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "Αποθηκεύει το γράφημα σε αρχείο SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all",
+			"Text": "Αποθήκευση όλων",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "Αποθηκεύει το τρέχον γράφημα σε png και svg και τα δεδομένα σε tsv (πλήρης αποθήκευση)\nΤυχόν επέκταση αφαιρείται και προστίθενται οι κατάλληλες",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save as",
+			"Text": "Αποθήκευση ως",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "Αποθηκεύει τη σελίδα της επιλεγμένης καρτέλας στο δοσμένο αρχείο markdown,\nπου γίνεται το αρχείο της",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save image",
+			"Text": "Αποθήκευση εικόνας",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "Αποθηκεύει το τρέχον γράφημα ως εικόνα (π.χ. png).",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "Αποθηκεύει όλες τις σελίδες του σημειωματαρίου στα αρχεία τους, ως markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save scale",
+			"Text": "Κλίμακα αποθήκευσης",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "Πολλαπλασιάζει το Scale του γραφήματος κατά την αποθήκευση με\n[Plot.SaveImage] ή [Plot.SaveSVG]. Έτσι μεγαλώνει το κείμενο σε σχέση με\nτο μέγεθός του, αλλά όχι το πλάτος των γραμμών, για μια εικόνα\nπου θα σμικρυνθεί, π.χ. σε δημοσίευση (το 2 είναι κατάλληλο για αυτό).\nΤο γράφημα όπως εμφανίζεται, ή σε PDF, δεν αλλάζει.\nΜε 0 (προεπιλογή) χρησιμοποιείται το γενικό [Save scale].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale",
+			"Text": "Κλίμακα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "Πολλαπλασιάζει το μέγεθος του κειμένου του γραφήματος και όσων\nπροσαρμόζονται σε αυτό: περιθώρια, υποδιαιρέσεις, σημεία και μήκη\nπαυλών. Δεν αλλάζει το πλάτος των γραμμών, οπότε δεν είναι το ίδιο\nμε διαφορετικό DPI, που κλιμακώνει τα πάντα.\nΣυνήθως χρησιμοποιούνται μεγαλύτερες τιμές για γραφήματα που προορίζονται για\nέγγραφα ή άλλες περιπτώσεις όπου το γράφημα θα είναι μικρό,\nώστε το κείμενο να παραμένει ευανάγνωστο.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Πώς κλιμακώνονται οι τιμές κατά μήκος του άξονα:\nγραμμικά, λογαριθμικά, αντίστροφα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Search",
+			"Text": "Αναζήτηση",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Select columns by column name",
+			"Text": "Επιλογή στηλών κατά όνομα στήλης",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set X",
+			"Text": "Ορισμός X",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation",
+			"Text": "Ορισμός περιστροφής γύρω από άξονα",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "Ορίζει την περιστροφή από τοπικό άξονα και γωνία σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set columns by name",
+			"Text": "Ορισμός στηλών κατά όνομα",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "Ενεργοποιεί ή απενεργοποιεί τις στήλες των οποίων το όνομα περιέχει\nτη δοσμένη συμβολοσειρά",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation",
+			"Text": "Ορισμός περιστροφής Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "Ορίζει την περιστροφή σε γωνίες Euler (μοίρες)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "Ορισμός του τύπου γραφήματος για όλες τις στήλες με αριθμούς, π.χ. XY ή Bar (το Plotter του στιλ γραφήματος)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Show errors",
+			"Text": "Εμφάνιση σφαλμάτων",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "Αν αναφέρονται τα σφάλματα διαμόρφωσης του γραφήματος.\nΕίναι σημαντικό κυρίως για γραφήματα από πίνακα (π.χ. [plotcore.Editor]),\nαλλά δεν είναι ενεργό από προεπιλογή, επειδή συχνά υπάρχουν μεταβατικές\nκαταστάσεις με γνωστά σφάλματα που προκαλούν ψευδείς ειδοποιήσεις.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Simulation is still running...",
+			"Text": "Η προσομοίωση εκτελείται ακόμη...",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Size",
+			"Text": "Μέγεθος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/text.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Size axis",
+			"Text": "Άξονας μεγέθους",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "Ιδιότητες σε επίπεδο γραφήματος για τον εικονικό άξονα Size",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size controls the size of points etc",
+			"Text": "Καθορίζει το μέγεθος των σημείων κ.λπ.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Size of font to render. Default is 16dp",
+			"Text": "Το μέγεθος γραμματοσειράς του κειμένου. Προεπιλογή: 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "Ορίζει το ελάχιστο και το μέγιστο μέγεθος των τετραγώνων του πλέγματος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Soft relax",
+			"Text": "Χαλάρωση μαλακών σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "Σταθερά χαλάρωσης των μαλακών σωμάτων",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sort",
+			"Text": "Ταξινόμηση",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "Ταξινομεί τους δείκτες του Table σύμφωνα με τις τιμές των\nδοσμένων στηλών, σε αύξουσα ή φθίνουσα σειρά\n(χρησιμοποιήστε [tensor.Ascending] ή [tensor.Descending] για ευανάγνωστο κώδικα)\nκαι προαιρετικά με σταθερή ταξινόμηση.\nΑπό δεδομένα ανώτερων διαστάσεων χρησιμοποιεί το πρώτο κελί.\nΕπιστρέφει τον ίδιο τον πίνακα, για αλυσιδωτές κλήσεις.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Space",
+			"Text": "Διάστημα",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "Διαχωρισμός με διάστημα, για τιμές διαχωρισμένες με διάστημα (SSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Split",
+			"Text": "Διαχωρισμός",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "Ειδικός ρόλος για γραφήματα από πίνακα. Οι μοναδικές τιμές αυτών των δεδομένων χωρίζουν τα υπόλοιπα δεδομένα του γραφήματος σε ομάδες, και κάθε ομάδα προστίθεται στο υπόμνημα. Κάθε ομάδα παίρνει διαφορετικό προεπιλεγμένο χρώμα.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Square",
+			"Text": "Τετράγωνο",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Square is the outline of a square",
+			"Text": "Το περίγραμμα ενός τετραγώνου",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Stable",
+			"Text": "Σταθερή",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stats",
+			"Text": "Στατιστικά",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Step",
+			"Text": "Βήμα",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step %d",
+			"Text": "Βήμα %d",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Step specifies how to step the line between points",
+			"Text": "Πώς σχηματίζει βήματα η γραμμή ανάμεσα στα σημεία",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step state %d time",
+			"Plural": "Step state %d times",
+			"Forms": {
+				"one": "Προώθηση της κατάστασης κατά %d βήμα",
+				"other": "Προώθηση της κατάστασης κατά %d βήματα"
+			},
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop",
+			"Text": "Διακοπή",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop running",
+			"Text": "Διακοπή της εκτέλεσης",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Str",
+			"Text": "Συμβολοσειρά",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stretch",
+			"Text": "Επέκταση",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "Επεκτείνει το εύρος ώστε να περιλαμβάνει όλες τις τιμές, οπότε δεν υπάρχουν τιμές εκτός εύρους",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride",
+			"Text": "Βήμα ράβδων",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "Για ραβδογράμματα: η απόσταση ανάμεσα στις ράβδους. Προεπιλογή: 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "String match",
+			"Text": "Αντιστοίχιση συμβολοσειρών",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Style",
+			"Text": "Στιλ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Style for how the plot is rendered",
+			"Text": "Στιλ για την απόδοση του γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Sub steps",
+			"Text": "Υποβήματα",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "Ο αριθμός βημάτων ολοκλήρωσης σε κάθε κλήση της\nσυνάρτησης Step(). Τα υποβήματα εκτελούνται χωρίς συγχρονισμό\nμε την GPU και είναι επομένως πολύ ταχύτερα.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Tab",
+			"Text": "Στηλοθέτης",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "Διαχωρισμός με στηλοθέτη, για τιμές διαχωρισμένες με στηλοθέτη (TSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Table",
+			"Text": "Πίνακας",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Tensor editor",
+			"Text": "Επεξεργασία τανυστή",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "Ανοίγει ένα παράθυρο επεξεργασίας για τον τανυστή",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor grid style",
+			"Text": "Στιλ πλέγματος τανυστή",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Text style",
+			"Text": "Στιλ κειμένου",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align",
+			"Text": "Κείμενο • στοίχιση",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Πώς στοιχίζεται το κείμενο κατά την αντίστοιχη\nδιάσταση του στοιχείου κειμένου",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color",
+			"Text": "Κείμενο • χρώμα",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color of text",
+			"Text": "Το χρώμα του κειμένου",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family",
+			"Text": "Κείμενο • οικογένεια",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Όνομα οικογένειας γραμματοσειράς (κληρονομείται): λίστα ονομάτων χωρισμένων\nμε κόμματα, από το πιο γενικό στο πιο ειδικό.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset",
+			"Text": "Κείμενο • μετατόπιση",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset is added directly to the final label location",
+			"Text": "Προστίθεται απευθείας στην τελική θέση της ετικέτας",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding",
+			"Text": "Κείμενο • εσωτερικό περιθώριο",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Προσθέτει χώρο γύρω από τα στοιχεία κειμένου,\nμε τρόπο που εξαρτάται από την περίπτωση",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation",
+			"Text": "Κείμενο • περιστροφή",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation of the text, in degrees",
+			"Text": "Η περιστροφή του κειμένου, σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size",
+			"Text": "Κείμενο • μέγεθος",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "Το μέγεθος γραμματοσειράς του κειμένου. Προεπιλογή: 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "Το μενού του κελιού (σύρετε τη γραμμή για να μετακινήσετε το κελί ή, με Shift, για να το αντιγράψετε)",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Tick offset",
+			"Text": "Μετατόπιση υποδιαιρέσεων",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "Προστίθεται στις θέσεις των ετικετών υποδιαίρεσης του άξονα κατηγοριών\nσε ένα ραβδόγραμμα ή θηκόγραμμα, ώστε να κεντράρονται σε μια ομάδα τέτοιων\nγραφημάτων το ένα δίπλα στο άλλο, όπως ορίζεται από το [NewTablePlot]\nγια πολλά τέτοια γραφήματα",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Title",
+			"Text": "Τίτλος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "Ειδικός ρόλος για γραφήματα από πίνακα: η τιμή αυτής της στήλης (συμβολοσειρά) στην τελευταία γραμμή του πίνακα είναι ο τίτλος του γραφήματος, εκτός αν τον ορίζει το στιλ γραφήματος. Έτσι ο τίτλος μπορεί να προέρχεται από τα δεδομένα, π.χ. το όνομα της τρέχουσας δοκιμής μιας προσομοίωσης.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Title is the overall title of the plot",
+			"Text": "Ο συνολικός τίτλος του γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style",
+			"Text": "Στιλ τίτλου",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style is the text styling parameters for the title",
+			"Text": "Παράμετροι στιλ κειμένου για τον τίτλο",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Top",
+			"Text": "Πάνω",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top and Left specify the location of the legend",
+			"Text": "Τα Top και Left ορίζουν τη θέση του υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top zero",
+			"Text": "Μηδέν στην κορυφή",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "Η συντεταγμένη Y=0 εμφανίζεται στην κορυφή, με κατεύθυνση προς τα κάτω·\nδιαφορετικά εμφανίζεται στη βάση, με κατεύθυνση προς τα πάνω,\nόπως συνηθίζεται για μοτίβα δικτύων emergent",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size",
+			"Text": "Συνολικό μέγεθος",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "Το συνολικό προτιμώμενο μέγεθος εμφάνισης κατά τη μεγαλύτερη διάσταση.\nΤα τετράγωνα του πλέγματος προσαρμόζονται σε αυτό το μέγεθος,\nμε την επιφύλαξη των περιορισμών Size.Min / Max, που έχουν προτεραιότητα.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Triangle",
+			"Text": "Τρίγωνο",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Triangle is the outline of a triangle",
+			"Text": "Το περίγραμμα ενός τριγώνου",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Turn all columns off",
+			"Text": "Απενεργοποίηση όλων των στηλών",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Turn this column on or off",
+			"Text": "Ενεργοποίηση ή απενεργοποίηση αυτής της στήλης",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type",
+			"Text": "Τύπος",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "Ορίζει τον τύπο γραφήματος για όλες τις στήλες με αριθμούς\n(όχι συμβολοσειρές), π.χ. για αλλαγή του γραφήματος από XY σε Bar:\nτο [plot.PlotStyle.Plotter] του [Editor.PlotStyle], που είναι η προεπιλογή\nγια τις στήλες. Το δικό τους [plot.Style.Plotter] διαγράφεται, ώστε να τη\nχρησιμοποιούν. Για την εκδοχή για πίνακες, δείτε [plot.SetPlotters].",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "Η συνιστώσα X ενός διανύσματος ή το πρώτο τεταρτημόριο σε θηκόγραμμα κ.λπ.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Unfilter",
+			"Text": "Κατάργηση φίλτρου",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "Ορίζει τους δείκτες σε nil, οπότε η πρόσβαση στον τανυστή γίνεται σειριακά ανά γραμμή.\nΕπιστρέφει τον ίδιο τον πίνακα, για αλυσιδωτές κλήσεις.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Update",
+			"Text": "Ενημέρωση",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Update files Updates the files list",
+			"Text": "Ενημερώνει τη λίστα αρχείων",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go"
+			]
+		},
+		{
+			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "Για να δείτε έναν κατάλογο, χρησιμοποιήστε την «Επεξεργασία» αντί για το «Πλέγμα»",
+			"Status": "draft",
+			"Files": [
+				"lab/tabs.go"
+			]
+		},
+		{
+			"Source": "Use this column as the X axis of the plot",
+			"Text": "Χρήση αυτής της στήλης ως άξονα X του γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "Η συνιστώσα Y ενός διανύσματος ή το τρίτο τεταρτημόριο σε θηκόγραμμα κ.λπ.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
+			"Files": [
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Virtual axis style",
+			"Text": "Στιλ εικονικού άξονα",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "W is the Z component of a vector",
+			"Text": "Η συνιστώσα Z ενός διανύσματος",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Width",
+			"Text": "Πλάτος",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "Για ραβδογράμματα: το πλάτος των ράβδων, ως κλάσμα του Stride,\nώστε οι ράβδοι να μην επικαλύπτονται. Προεπιλογή: .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width has various plot width properties",
+			"Text": "Διάφορες ιδιότητες πλάτους του γραφήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Το πλάτος της γραμμής, από προεπιλογή 1 Pt (στιγμή).\nΜε 0 η γραμμή απενεργοποιείται.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Width style",
+			"Text": "Στιλ πλάτους",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "X axis",
+			"Text": "Άξονας X",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "X axis • column",
+			"Text": "Άξονας X • στήλη",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "Η στήλη που χρησιμοποιείται για τον κοινό άξονα X,\nσε γραφήματα [plot.NewTablePlot] από [table.Table].\nΑν είναι κενή, οι ρόλοι αντιστοιχίζονται ανά ομάδα (Group): χρησιμοποιείται η τελευταία\nστήλη της ίδιας ομάδας με Role=X.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label",
+			"Text": "Άξονας X • ετικέτα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "Η προαιρετική ετικέτα του άξονα X αντί της προεπιλογής",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range",
+			"Text": "Άξονας X • εύρος",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "Το πραγματικό εύρος δεδομένων του άξονα X στο γράφημα· κάθε άκρο μπορεί να είναι σταθερό",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation",
+			"Text": "Άξονας X • περιστροφή",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "Η περιστροφή των ετικετών του άξονα X, σε μοίρες",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale",
+			"Text": "Άξονας X • κλίμακα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "Πώς κλιμακώνονται οι τιμές κατά μήκος του άξονα X:\nγραμμικά, λογαριθμικά, αντίστροφα",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X offs",
+			"Text": "Μετατόπιση X",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "Τα XOffs και YOffs προστίθενται στην τελική θέση του υπομνήματος,\nσε σχέση με τη θέση αγκύρωσης. Σε ποσοστιαίες μονάδες (Pw, Ph)\nαναφέρονται στο μέγεθος του γραφήματος και έτσι λειτουργούν σε κάθε\nμέγεθος, ακόμη και σε PDF, π.χ. YOffs.Ph(40)· τα σταθερά μεγέθη όχι.\nΤο υπόμνημα παραμένει μέσα στο γράφημα.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "Τα XOffs και YOffs προστίθενται στην τελική θέση του υπομνήματος,\nσε σχέση με τη θέση αγκύρωσης. Σε ποσοστιαίες μονάδες (Pw, Ph)\nαναφέρονται στο μέγεθος του γραφήματος και έτσι λειτουργούν σε κάθε\nμέγεθος, ακόμη και σε PDF, π.χ. YOffs.Ph(40)· τα σταθερά μεγέθη όχι.\nΤο υπόμνημα παραμένει μέσα στο γράφημα.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Y axis",
+			"Text": "Άξονας Y",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Y axis label",
+			"Text": "Ετικέτα άξονα Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "Η προαιρετική ετικέτα του άξονα Y αντί της προεπιλογής",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y offs",
+			"Text": "Μετατόπιση Y",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Z axis",
+			"Text": "Άξονας Z",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "no column",
+			"Text": "καμία στήλη",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "open a Table window of the data",
+			"Text": "άνοιγμα παραθύρου πίνακα με τα δεδομένα",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "position of the legend",
+			"Text": "η θέση του υπομνήματος",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "η προεπιλογή: plot.DefaultPalette (%s, εκτός αν έχει οριστεί εκεί)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "η προεπιλογή: το Plotter του στιλ γραφήματος για αριθμούς (XY, εκτός αν έχει οριστεί εκεί), Labels για συμβολοσειρές",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "ενεργοποίηση ή απενεργοποίηση ζουμ και μετατόπισης της προβολής",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "επανασχεδιάζει πλήρως την εμφάνιση, ώστε να ισχύσουν τυχόν νέες ρυθμίσεις κ.λπ.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		}
+	]
+}

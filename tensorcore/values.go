@@ -8,6 +8,7 @@ import (
 	"cogentcore.org/core/base/metadata"
 	"cogentcore.org/core/core"
 	"cogentcore.org/core/icons"
+	_ "cogentcore.org/lab/docs/translations" // of the text of lab
 	"cogentcore.org/lab/table"
 	"cogentcore.org/lab/tensor"
 )

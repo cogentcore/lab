@@ -7,5 +7,8 @@ Name = "Cogent Lab Docs"
 AppGoSymlink = false
 
 [Web]
+  # the translations of the text of lab, which its apps download (made by core translate)
+  Files = ["translations/*.json"]
+
   # mvm is loaded when code is first edited (see interp.go)
   DeferredFunctions = ["cogentcore.org/lab/mvmlab.BindTextEditor"]

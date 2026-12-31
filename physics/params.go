@@ -45,10 +45,10 @@ type PhysicsParams struct {
 	ContactMargin float32 `default:"0,0.1"`
 
 	// ContactRelax is rigid contact relaxation constant.
-	// Higher values cause errros
+	// Higher values cause errors
 	ContactRelax float32 `default:"0.8"` // 0.8 def
 
-	// Contact weighting: balances contact forces?
+	// Contact weighting: whether to balance the contact forces.
 	ContactWeighting slbool.Bool `default:"true"` // true
 
 	// Restitution takes into account bounciness of objects.
