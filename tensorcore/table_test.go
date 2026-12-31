@@ -411,9 +411,14 @@ func TestTableGridStyle(t *testing.T) {
 			fm.SendChange()
 			core.ButtonByText(sc, "Edit global style").Send(events.Click)
 		})()
-	}, core.Locked(b, func() {
-		assert.NotNil(t, tw.ColumnGridStyle[2], "set by the change")
-	}))
+	}, func() {
+		// (the table is updated in another goroutine, see [updateFrom])
+		assert.Eventually(t, func() bool {
+			b.AsyncLock()
+			defer b.AsyncUnlock()
+			return tw.ColumnGridStyle[2] != nil
+		}, 5*time.Second, time.Millisecond, "set by the change")
+	})
 }
 
 // findWidget returns the first widget of the given type in the given
