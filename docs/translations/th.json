@@ -1,0 +1,4464 @@
+{
+	"Messages": [
+		{
+			"Source": "%s Data",
+			"Text": "ข้อมูล %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "%s style properties",
+			"Text": "คุณสมบัติสไตล์ของ %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(คลิกเพื่อจัดเรียงตามคอลัมน์นี้ กด Shift / Ctrl ค้างไว้เพื่อเพิ่มลงในการจัดเรียง)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "(none)",
+			"Text": "(ไม่มี)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Add a Goal cell at the end",
+			"Text": "เพิ่มเซลล์ Goal ต่อท้าย",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add a markdown cell at the end",
+			"Text": "เพิ่มเซลล์ Markdown ต่อท้าย",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add rows",
+			"Text": "เพิ่มแถว",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "เพิ่ม n แถวต่อท้ายตารางข้อมูล และเพิ่มลงในดัชนีของมุมมองนี้",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Align",
+			"Text": "การจัดแนว",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "วิธีจัดแนวข้อความตามมิติที่เกี่ยวข้อง\nขององค์ประกอบข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Angle",
+			"Text": "มุม",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Angular damping",
+			"Text": "การหน่วงเชิงมุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Angular damping is damping of angular motion",
+			"Text": "การหน่วงของการเคลื่อนที่เชิงมุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Ascending",
+			"Text": "จากน้อยไปมาก",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks",
+			"Text": "แกน • จำนวนขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "จำนวนขีดแบ่งที่ต้องการ (จำนวนจริง\nอาจต่างออกไป) หากน้อยกว่า 2 จะไม่วาดแกน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line",
+			"Text": "แกน • เส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "คุณสมบัติสไตล์ของเส้นแกน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on",
+			"Text": "แกน • เปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "กำหนดว่าจะแสดงแกนหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding",
+			"Text": "แกน • ระยะห่างภายใน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "ระยะห่างระหว่างเส้นแกนกับข้อมูล\nค่าที่ไม่ใช่ศูนย์ช่วยให้ข้อมูลไม่ถูกวาด\nทับแกน จึงมองเห็นได้ง่ายขึ้น",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale",
+			"Text": "แกน • มาตราส่วน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "วิธีปรับมาตราส่วนของค่าตามแกน:\nเชิงเส้น ลอการิทึม หรือกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text",
+			"Text": "แกน • ข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "พารามิเตอร์สไตล์ข้อความของป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length",
+			"Text": "แกน • ความยาวขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "ความยาวของขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line",
+			"Text": "แกน • เส้นขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "สไตล์เส้นสำหรับวาดขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text",
+			"Text": "แกน • ข้อความขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "สไตล์ข้อความสำหรับแสดงป้ายกำกับขีดแบ่ง\nซึ่งใช้ร่วมกันในการแสดงผลจริง",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Background",
+			"Text": "พื้นหลัง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "พื้นหลังของกราฟ\nค่าเริ่มต้นคือ [colors.Scheme.Surface]",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width",
+			"Text": "ความกว้างของแท่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "ความกว้างเริ่มต้นของแท่งในกราฟแท่ง\nซึ่งควรน้อยกว่า Stride (โดยทั่วไปคือ 1) เพื่อไม่ให้\nแท่งซ้อนทับกัน ค่าเริ่มต้นคือ .8",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bodies N",
+			"Text": "จำนวนวัตถุ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Bodies N is number of rigid bodies",
+			"Text": "จำนวนวัตถุแข็งเกร็ง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N",
+			"Text": "จำนวนคู่วัตถุที่ชนกัน",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "จำนวนคู่การชนทั้งหมดที่คำนวณไว้ล่วงหน้า\nซึ่งจะต้องตรวจสอบ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max",
+			"Text": "จำนวนข้อต่อสูงสุดต่อวัตถุ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "จำนวนข้อต่อสูงสุดต่อวัตถุ + 1 สำหรับค่า n จริง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Box",
+			"Text": "สี่เหลี่ยมทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Box is a filled square",
+			"Text": "สี่เหลี่ยมจัตุรัสทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Break",
+			"Text": "ตัดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "ตัดเส้นที่ต่อเนื่องกันเมื่อพบค่าที่อยู่นอกช่วง แต่ไม่แสดงเครื่องหมาย",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark",
+			"Text": "ตัดเส้นพร้อมเครื่องหมาย",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "ตัดเส้นที่ต่อเนื่องกันและแสดงเครื่องหมายสำหรับค่าที่อยู่นอกช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap",
+			"Text": "ขีดปลาย",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "ความกว้างของขีดที่วาดปลายแถบค่าคลาดเคลื่อน\nค่าเริ่มต้นคือ 10dp",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Change to %s",
+			"Text": "เปลี่ยนเป็น %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Circle",
+			"Text": "วงกลมทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Circle is a solid circle",
+			"Text": "วงกลมทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Clear",
+			"Text": "ล้าง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab: %s",
+			"Status": "draft",
+			"Files": [
+				"lab/basic.go"
+			]
+		},
+		{
+			"Source": "Color",
+			"Text": "สี",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/line.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar",
+			"Text": "แกนสี • แถบ",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "กำหนดว่าจะวาดแถบสีทางด้านขวาของกราฟหรือไม่\nโดยค่าเริ่มต้นจะวาดเมื่อมีองค์ประกอบใดๆ ของกราฟใช้สี",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map",
+			"Text": "แกนสี • แผนที่สี",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "ชื่อของแผนที่สี ค่าเริ่มต้นคือ ColdHot",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label",
+			"Text": "แกนสี • ป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "ป้ายกำกับของแถบสี (ไม่บังคับ)",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range",
+			"Text": "แกนสี • ช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "ช่วงของค่าที่แปลงเป็นแผนที่สี\nโดยกำหนดค่าปลายแต่ละด้านให้คงที่ได้ มิฉะนั้นจะใช้ช่วงของข้อมูล",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale",
+			"Text": "แกนสี • มาตราส่วน",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "วิธีปรับมาตราส่วนของค่าตามแผนที่สี:\nเชิงเส้น ลอการิทึม หรือกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width",
+			"Text": "แกนสี • ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "ความกว้างของแถบสี ค่าเริ่มต้นคือ 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "ข้อกำหนดรูปภาพสีของเส้น\nตั้งเป็น nil เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Color map",
+			"Text": "แผนที่สี",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "ชื่อของแผนที่สีที่ใช้แปลงค่าเป็นสี",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color of text",
+			"Text": "สีของข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "กำหนดสีของจุดและองค์ประกอบอื่นๆ ผ่านแผนที่สีของ [ColorAxis] ของกราฟ ซึ่งแสดงในแถบสี",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Column name",
+			"Text": "ชื่อคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Column rotation",
+			"Text": "การหมุนคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "มุมหมุนของป้ายกำกับคอลัมน์เป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Columns",
+			"Text": "คอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Comma",
+			"Text": "จุลภาค",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "ใช้จุลภาคเป็นตัวคั่น สำหรับ CSV (ค่าที่คั่นด้วยจุลภาค)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Contact margin",
+			"Text": "ระยะเผื่อการสัมผัส",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "ระยะเพิ่มเติมสำหรับการตรวจการชนแบบหยาบ\nรอบวัตถุแข็งเกร็ง หากมากกว่า 0 อาจทำให้ข้อต่อบางจุดไม่เสถียร",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax",
+			"Text": "การผ่อนคลายการสัมผัส",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "ค่าคงที่การผ่อนคลายของการสัมผัสแบบแข็งเกร็ง\nค่าที่สูงขึ้นทำให้เกิดข้อผิดพลาด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting",
+			"Text": "การถ่วงน้ำหนักการสัมผัส",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "กำหนดว่าจะปรับสมดุลแรงสัมผัสหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contacts max",
+			"Text": "จำนวนการสัมผัสสูงสุด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contains",
+			"Text": "มีคำว่า",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "สตริงเพียงแค่ต้องมีสตริงเป้าหมายอยู่ด้วย\nค่าเริ่มต้น (false) คือต้องตรงกันทั้งสตริง",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Control dt",
+			"Text": "dt ของการควบคุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "ขนาดขั้นในการอินทิเกรตค่าควบคุมตำแหน่งข้อต่อ\n[JointTargetPos] ตามเวลา เพื่อหลีกเลี่ยงการเปลี่ยนแปลงแรงอย่างฉับพลัน\nสำหรับข้อต่อที่มีองศาอิสระสูง (เช่น Ball) ค่านี้อาจสำคัญต่อความเสถียร\nแต่ก็อาจทำให้ไปไม่ถึงตำแหน่งเป้าหมายได้",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr",
+			"Text": "เกณฑ์ dt ของการควบคุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "เกณฑ์ของผลต่างการควบคุม ซึ่งหากเกินค่านี้จะใช้\nControlDt โดย ControlDt สำคัญที่สุดเมื่อมีการเปลี่ยนแปลงมาก\nและอาจทำให้ไปไม่ถึงเป้าหมายหากใช้กับการเปลี่ยนแปลงเล็กน้อย",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Cross",
+			"Text": "กากบาท",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cross is a big X",
+			"Text": "รูป X ขนาดใหญ่",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cur",
+			"Text": "ปัจจุบัน",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dashes",
+			"Text": "รูปแบบเส้นประ",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "รูปแบบเส้นประของเส้น ค่าแต่ละคู่ระบุ\nความยาวที่วาดและความยาวที่เว้น ในหน่วยพอยต์ (Pt)",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Default",
+			"Text": "ค่าเริ่มต้น",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "Default means use the default value",
+			"Text": "ใช้ค่าเริ่มต้น",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Delete",
+			"Text": "ลบ",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Delim",
+			"Text": "ตัวคั่น",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Detect",
+			"Text": "ตรวจหา",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "ใช้ขณะอ่านไฟล์ โดยอ่านบรรทัดแรกแล้วตรวจหาแท็บหรือจุลภาค",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs",
+			"Text": "เปรียบเทียบไดเรกทอรี",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "แสดงเบราว์เซอร์ที่มีความแตกต่างระหว่างสองไดเรกทอรีที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "DiffDirs requires two selected directories",
+			"Text": "DiffDirs ต้องเลือกสองไดเรกทอรี",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Dim extra",
+			"Text": "ระยะเพิ่มระหว่างมิติ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "พื้นที่ว่างที่เพิ่มตรงขอบเขตของมิติ\nเป็นสัดส่วนของขนาดกริดทั้งหมด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dist",
+			"Text": "ระยะทาง",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "ลากเพื่อกำหนดความกว้างของคอลัมน์ หรือดับเบิลคลิกเพื่อใช้ความกว้างอัตโนมัติ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/columnwidths.go"
+			]
+		},
+		{
+			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "ขนาดขั้นของการอินทิเกรต\nสำหรับสถานการณ์ที่เคลื่อนที่เร็วมาก (เช่น ลูกบอลที่กระดอนเร็ว)\nต้องใช้ 0.0001 เพื่อให้ตรวจพบการสัมผัสได้ ใช้ SubSteps เพื่อ\nให้ได้ขนาดขั้นของการอ่านค่าตามเป้าหมาย",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Duplicate",
+			"Text": "ทำสำเนา",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Dynamics N",
+			"Text": "จำนวนวัตถุพลวัต",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "จำนวนวัตถุพลวัต",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Edit",
+			"Text": "แก้ไข",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit calls EditFile on selected files",
+			"Text": "เรียกใช้ EditFile กับไฟล์ที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit global style",
+			"Text": "แก้ไขสไตล์รวม",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit grid style",
+			"Text": "แก้ไขสไตล์กริด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit style",
+			"Text": "แก้ไขสไตล์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "End",
+			"Text": "ท้ายบรรทัด",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Euler rotation",
+			"Text": "การหมุนแบบออยเลอร์",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "ส่งกลับการหมุนปัจจุบันเป็นมุมออยเลอร์ (องศา)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Exclude",
+			"Text": "ไม่รวม",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "ไม่รวมรายการที่ตรงกัน\nค่าเริ่มต้น (false) คือรวม",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Family",
+			"Text": "ตระกูล",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "ชื่อตระกูลแบบอักษร (สืบทอด): รายการชื่อที่จะใช้ตามลำดับ\nจากทั่วไปไปหาเฉพาะเจาะจง โดยคั่นชื่อด้วยจุลภาค",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "File",
+			"Text": "ไฟล์",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "เพิ่มไฟล์ Markdown ใหม่ตามชื่อที่กำหนดลงในสมุดบันทึก\nในไดเรกทอรีของสมุดบันทึก เป็นหน้าใหม่ต่อจากหน้าอื่นๆ ซึ่งจะบันทึกพร้อมกับ\nสมุดบันทึก (ดู [Notebook.Save]) จากนั้นสมุดบันทึกจะเป็นของ\nไดเรกทอรีนั้น",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Filename",
+			"Text": "ชื่อไฟล์",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Fill",
+			"Text": "การเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "สีที่ใช้เติมพื้นที่ทึบ ตามแบบเฉพาะของแต่ละกราฟ\n(เช่น พื้นที่ใต้กราฟเส้น หรือสีของแท่ง)\nใช้ nil เพื่อปิดการเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Filter",
+			"Text": "กรอง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "กรองดัชนีโดยเปรียบเทียบค่าสตริงในคอลัมน์กับสตริงที่กำหนด\nรวมแถวที่มีค่าตรงกัน เว้นแต่จะตั้งค่าตัวเลือก “ไม่รวม”\nหากตั้งค่าตัวเลือก “มีคำว่า” จะตรวจเพียงว่าแถวมีสตริงนั้นหรือไม่\nหากตั้งค่า “ไม่สนใจตัวพิมพ์ใหญ่-เล็ก” จะไม่แยกตัวพิมพ์ มิฉะนั้นจะแยกตัวพิมพ์\nใช้เซลล์แรกของมิติที่สูงกว่า\nส่งกลับข้อผิดพลาดหากไม่พบชื่อคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Fname",
+			"Text": "ชื่อไฟล์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Font size",
+			"Text": "ขนาดแบบอักษร",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "ขนาดแบบอักษรของป้ายกำกับในหน่วย Dp มาตรฐาน",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "เพิ่มเซลล์ Goal ใหม่หลังเซลล์ที่แก้ไขล่าสุด ในหน้า\nของแท็บที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Gravity",
+			"Text": "แรงโน้มถ่วง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Gravity is the gravity acceleration function",
+			"Text": "ฟังก์ชันความเร่งเนื่องจากแรงโน้มถ่วง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Grid",
+			"Text": "กริด",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid calls GridFile on selected files",
+			"Text": "เรียกใช้ GridFile กับไฟล์ที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid fill",
+			"Text": "การเติมกริด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "สัดส่วนของช่องกริดที่เติมด้วยบล็อกสี:\n1 = ทั้งหมด, .5 = ครึ่งหนึ่ง ฯลฯ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid style",
+			"Text": "สไตล์กริด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid • X",
+			"Text": "กริด • X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "วาดเส้นกริดแนวตั้งที่ขีดแบ่งหลักของแกน X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y",
+			"Text": "กริด • Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "วาดเส้นกริดแนวนอนที่ขีดแบ่งหลักของแกน Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line",
+			"Text": "กริด • เส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "สไตล์ของเส้นกริด ค่าเริ่มต้นคือเส้นบาง\nสี [colors.Scheme.OutlineVariant]",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Group",
+			"Text": "กลุ่ม",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "กลุ่มของรายการข้อมูลที่เกี่ยวข้องกัน\nสำหรับกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot]\nซึ่งคอลัมน์ข้อมูลต่างๆ ในกลุ่มเดียวกันมีบทบาทต่างกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Headers",
+			"Text": "ส่วนหัว",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "High",
+			"Text": "สูง",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "High is an upper error bar or region",
+			"Text": "แถบหรือพื้นที่ค่าคลาดเคลื่อนด้านบน",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Ignore case",
+			"Text": "ไม่สนใจตัวพิมพ์ใหญ่-เล็ก",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "ไม่สนใจความแตกต่างของตัวพิมพ์ใหญ่-เล็กเมื่อเปรียบเทียบสตริง\nค่าเริ่มต้น (false) คือแยกตัวพิมพ์",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Image",
+			"Text": "รูปภาพ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "แสดงข้อมูลเป็นรูปภาพบิตแมป หากเป็นเทนเซอร์ 2 มิติจะเป็น\nรูปภาพระดับสีเทา หากเป็นเทนเซอร์ 3 มิติที่มิติแรก\nหรือมิติสุดท้ายมีขนาด 3 หรือ 4 จะเป็นรูปภาพสี RGB(A)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Index",
+			"Text": "ดัชนี",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "ดัชนีของสถานะปัจจุบัน (0 หรือ 1 สลับกับถัดไป)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "ดัชนีของสถานะถัดไป (1 หรือ 0 สลับกับปัจจุบัน)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Insert Goal above",
+			"Text": "แทรก Goal ด้านบน",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert Goal below",
+			"Text": "แทรก Goal ด้านล่าง",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown above",
+			"Text": "แทรก Markdown ด้านบน",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown below",
+			"Text": "แทรก Markdown ด้านล่าง",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Inverse linear",
+			"Text": "เชิงเส้นกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "มาตราส่วนแกนเชิงเส้นแบบกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log",
+			"Text": "ลอการิทึมกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "มาตราส่วนแกนลอการิทึมแบบกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Iterations",
+			"Text": "จำนวนรอบ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "จำนวนรอบการอินทิเกรตที่ทำ\nในแต่ละขั้นของตัวแก้สมการ Muller et al (2020) รายงานว่า 1 ดีที่สุด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply",
+			"Text": "ความหยุ่นเชิงมุมของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "ค่าคงที่ความหยุ่นเชิงมุมของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax",
+			"Text": "การผ่อนคลายเชิงมุมของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "ค่าคงที่การผ่อนคลายเชิงมุมของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N",
+			"Text": "จำนวนองศาอิสระของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "จำนวนองศาอิสระ (DoF) ของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply",
+			"Text": "ความหยุ่นเชิงเส้นของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "ค่าคงที่ความหยุ่นเชิงเส้นของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax",
+			"Text": "การผ่อนคลายเชิงเส้นของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "ค่าคงที่การผ่อนคลายเชิงเส้นของข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N",
+			"Text": "จำนวนข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N is number of joints",
+			"Text": "จำนวนข้อต่อ",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Label",
+			"Text": "ป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "ป้ายกำกับอื่นที่จะใช้กับแกน หากตั้งค่าไว้",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "แสดงป้ายกำกับ โดยทั่วไปมาจากข้อมูลสตริง แต่ใช้กับค่าได้เช่นกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Label size",
+			"Text": "ขนาดป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "ขนาดข้อความเริ่มต้นของป้ายกำกับในระดับกราฟโดยรวม",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label skip",
+			"Text": "การข้ามป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "จำนวนจุดข้อมูลที่ข้ามระหว่างป้ายกำกับ\n0 หมายถึงแสดงป้ายกำกับที่ทุกจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Left",
+			"Text": "ซ้าย",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend",
+			"Text": "คำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "ข้อความของรายการสำหรับองค์ประกอบนี้ในคำอธิบายสัญลักษณ์\nของกราฟ หากไม่ว่าง โดยองค์ประกอบที่มีข้อความเดียวกัน\nจะอยู่ในรายการเดียวกัน ดู [plots.XY.AddLegend] ฯลฯ ไม่ใช้กับ\nกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot] ซึ่งสร้าง\nคำอธิบายสัญลักษณ์จากคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend position",
+			"Text": "ตำแหน่งคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column",
+			"Text": "คำอธิบายสัญลักษณ์ • คอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "สำหรับกราฟที่สร้างจากตาราง ระบุคอลัมน์ที่มีค่าของคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill",
+			"Text": "คำอธิบายสัญลักษณ์ • การเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "สีเติมพื้นหลังของกล่องคำอธิบายสัญลักษณ์\nหากไม่ใช่ nil",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • position",
+			"Text": "คำอธิบายสัญลักษณ์ • ตำแหน่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text",
+			"Text": "คำอธิบายสัญลักษณ์ • ข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "สไตล์ของข้อความในรายการคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width",
+			"Text": "คำอธิบายสัญลักษณ์ • ความกว้างภาพขนาดย่อ",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "ความกว้างของภาพขนาดย่อในคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Line style",
+			"Text": "สไตล์เส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line width",
+			"Text": "ความกว้างของเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "ความกว้างเริ่มต้นของเส้นข้อมูล\nในระดับกราฟโดยรวม",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line • color",
+			"Text": "เส้น • สี",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "ข้อกำหนดรูปภาพสีของเส้น\nตั้งเป็น nil เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes",
+			"Text": "เส้น • รูปแบบเส้นประ",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "รูปแบบเส้นประของเส้น ค่าแต่ละคู่ระบุ\nความยาวที่วาดและความยาวที่เว้น ในหน่วยพอยต์ (Pt)",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill",
+			"Text": "เส้น • การเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "สีที่ใช้เติมพื้นที่ทึบ ตามแบบเฉพาะของแต่ละกราฟ\n(เช่น พื้นที่ใต้กราฟเส้น หรือสีของแท่ง)\nใช้ nil เพื่อปิดการเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X",
+			"Text": "เส้น • X ย้อนกลับ",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "กำหนดว่าจะวาดเส้นเชื่อมจุดที่มีทิศทางย้อนกลับตามแกน X\nหรือไม่ มิฉะนั้นเส้นจะขาดตอน\nค่าเริ่มต้นใช้ [PlotStyle.NegativeX] ของกราฟ ซึ่งปิดไว้\nเพื่อให้ชุดข้อมูลที่ซ้ำกันตามแกน X แสดงแยกจากกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on",
+			"Text": "เส้น • เปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on indicates whether to plot lines",
+			"Text": "กำหนดว่าจะแสดงเส้นหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step",
+			"Text": "เส้น • ขั้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step specifies how to step the line between points",
+			"Text": "วิธีลากเส้นแบบขั้นบันไดระหว่างจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width",
+			"Text": "เส้น • ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "ความกว้างของเส้น ค่าเริ่มต้นคือ 1 Pt (พอยต์)\nตั้งเป็น 0 เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Linear",
+			"Text": "เชิงเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Linear is a linear axis scale",
+			"Text": "มาตราส่วนแกนเชิงเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Lines on",
+			"Text": "เปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "กำหนดว่าจะแสดงเส้นโดยค่าเริ่มต้นในระดับกราฟโดยรวมหรือไม่\nสำหรับองค์ประกอบที่วาดเส้น (เช่น plots.XY)",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Log",
+			"Text": "ลอการิทึม",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Log is a Logarithmic axis scale",
+			"Text": "มาตราส่วนแกนลอการิทึม",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Low",
+			"Text": "ต่ำ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Low is a lower error bar or region",
+			"Text": "แถบหรือพื้นที่ค่าคลาดเคลื่อนด้านล่าง",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "สร้างกราฟทางสถิติของข้อมูลในกราฟใหม่: ค่าเฉลี่ยและค่าคลาดเคลื่อนของคอลัมน์ ฮิสโทแกรม แผนภาพกล่อง หรือแผนภาพไวโอลิน",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Mark",
+			"Text": "เครื่องหมาย",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "แสดงเครื่องหมายสำหรับค่าที่อยู่นอกช่วง แต่ไม่ตัดเส้นที่ต่อเนื่องกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "เพิ่มเซลล์ Markdown ใหม่หลังเซลล์ที่แก้ไขล่าสุด ใน\nหน้าของแท็บที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Max delta",
+			"Text": "การเปลี่ยนแปลงสูงสุด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "ขนาดการเปลี่ยนตำแหน่งสูงสุดที่คำนวณได้\nซึ่งป้องกันไม่ให้ค่าตัวเลขล้นเกินควบคุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force",
+			"Text": "แรงสูงสุด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "ค่าแรงสูงสุดที่คำนวณได้ ซึ่งป้องกัน\nไม่ให้ค่าตัวเลขล้นเกินควบคุม",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter",
+			"Text": "จำนวนรอบเรขาคณิตสูงสุด",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "จำนวนรอบที่ทำในการคำนวณการชน\nทางเรขาคณิตตามรูปร่าง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints",
+			"Text": "จำนวนข้อต่อสูงสุดต่อออบเจ็กต์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints is max number of joints per object",
+			"Text": "จำนวนข้อต่อสูงสุดต่อออบเจ็กต์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "จำนวนการสัมผัสสูงสุดที่จะประมวลผล ณ ช่วงเวลาใดเวลาหนึ่ง",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Mid step",
+			"Text": "ขั้นตรงกลาง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "เชื่อมสองจุดด้วยเส้นตามลำดับ: แนวนอน แนวตั้ง แนวนอน โดยเส้นแนวตั้งอยู่ตรงกลางของช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Min max",
+			"Text": "ต่ำสุด สูงสุด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "ช่วงจริงของข้อมูล หากไม่ได้ใช้ช่วงคงที่",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Move down",
+			"Text": "ย้ายลง",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Move on axis",
+			"Text": "เคลื่อนที่ตามแกน",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs",
+			"Text": "เคลื่อนที่ตามแกน (สัมบูรณ์)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "เคลื่อนที่ (เลื่อนตำแหน่ง) ตามระยะที่ระบุบนแกนท้องถิ่นที่ระบุ\nในพิกัดสัมบูรณ์ X,Y,Z (ไม่ใช้ตัวคูณการหมุน Quat)\nแกนจะถูกทำให้เป็นหน่วยก่อนใช้ตัวคูณระยะ\nตั้งค่า LinVel เป็นเวกเตอร์การเคลื่อนที่",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "เคลื่อนที่ (เลื่อนตำแหน่ง) ตามระยะที่ระบุบนแกนท้องถิ่นที่ระบุ\nโดยสัมพันธ์กับทิศทางการหมุนปัจจุบัน\nแกนจะถูกทำให้เป็นหน่วยก่อนใช้ตัวคูณระยะ\nตั้งค่า LinVel เป็นเวกเตอร์การเคลื่อนที่",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move up",
+			"Text": "ย้ายขึ้น",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "N ticks",
+			"Text": "จำนวนขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "จำนวนขีดแบ่งที่ต้องการสำหรับแกน หากมากกว่า 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Name",
+			"Text": "ชื่อ",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Name contains",
+			"Text": "ชื่อมีคำว่า",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Negative X",
+			"Text": "X ย้อนกลับ",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "กำหนดว่าจะวาดเส้นที่เชื่อมจุดซึ่งมีทิศทางย้อนกลับตามแกน X\nโดยค่าเริ่มต้นในระดับกราฟโดยรวมหรือไม่ สำหรับ\nองค์ประกอบที่วาดเส้น (เช่น plots.XY) มิฉะนั้นเส้น\nจะขาดตอน ค่าเริ่มต้นคือปิด เพื่อให้ชุดข้อมูลที่ซ้ำกัน\nตามแกน X แสดงแยกจากกัน [LineStyle.NegativeX]\nใช้แทนค่านี้สำหรับแต่ละองค์ประกอบได้",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "กำหนดว่าจะวาดเส้นเชื่อมจุดที่มีทิศทางย้อนกลับตามแกน X\nหรือไม่ มิฉะนั้นเส้นจะขาดตอน\nค่าเริ่มต้นใช้ [PlotStyle.NegativeX] ของกราฟ ซึ่งปิดไว้\nเพื่อให้ชุดข้อมูลที่ซ้ำกันตามแกน X แสดงแยกจากกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "New",
+			"Text": "ใหม่",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Next",
+			"Text": "ถัดไป",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "No data in tensor",
+			"Text": "ไม่มีข้อมูลในเทนเซอร์",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "No legend",
+			"Text": "ไม่อยู่ในคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "ไม่รวมรายการนี้ในคำอธิบายสัญลักษณ์ในกรณีที่ปกติจะรวมไว้\nสำหรับกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot]\nโดยค่าเริ่มต้น ค่าที่มีบทบาทเป็น Y จะรวมอยู่ในคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No role",
+			"Text": "ไม่มีบทบาท",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No role is the default no-role specified case",
+			"Text": "กรณีเริ่มต้นที่ไม่ได้ระบุบทบาท",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No step",
+			"Text": "ไม่มีขั้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "No step connects two points by simple line",
+			"Text": "เชื่อมสองจุดด้วยเส้นธรรมดา",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Notebook",
+			"Text": "สมุดบันทึก",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "สมุดบันทึกของ Markdown และโค้ด Goal ในแท็บ",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Objects N",
+			"Text": "จำนวนออบเจ็กต์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Objects N is number of objects",
+			"Text": "จำนวนออบเจ็กต์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Odd row",
+			"Text": "มิติคี่ตามแถว",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "มิติที่เป็นเลขคู่จะแสดงเป็นสี่เหลี่ยม Y*X\nตัวเลือกนี้กำหนดว่าจะแสดงมิติคี่ที่เหลือตามมิติใด:\ntrue = จัดเรียงแนวตั้งตามมิติแถว\nfalse = จัดเรียงแนวนอนตามมิติคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Off",
+			"Text": "ปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Off means to override the default and turn Off",
+			"Text": "ใช้แทนค่าเริ่มต้นและปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset",
+			"Text": "ระยะเลื่อน",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "ระยะเลื่อนที่เพิ่มให้กับค่าแกน X แต่ละค่าของกราฟแท่ง\nโดยสัมพันธ์กับค่าที่คำนวณจาก Stride (X = offset + index * Stride)\nค่าเริ่มต้นคือ 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset is added directly to the final label location",
+			"Text": "ค่าที่เพิ่มโดยตรงให้กับตำแหน่งสุดท้ายของป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "On",
+			"Text": "เปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "On indicates whether to plot lines",
+			"Text": "กำหนดว่าจะแสดงเส้นหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "On means to override the default and turn On",
+			"Text": "ใช้แทนค่าเริ่มต้นและเปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "กำหนดว่าจะแสดงรายการนี้หรือไม่ สำหรับกราฟที่สร้างจากตาราง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Open",
+			"Text": "เปิด",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open CSV",
+			"Text": "เปิด CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "เปิดข้อมูลตารางจากไฟล์ csv (ค่าที่คั่นด้วยจุลภาค) หรือตัวคั่นอื่นใด",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "อ่านตารางจากไฟล์ค่าที่คั่นด้วยจุลภาค (CSV)\n(จุลภาคหมายถึงตัวคั่นใดก็ได้ที่ระบุในอาร์กิวเมนต์ delim)\nโดยใช้ตัวอ่าน encoding/csv มาตรฐานของ Go ซึ่งเป็นไปตามมาตรฐาน CSV\nหากตารางยังไม่มีคอลัมน์ จะถือว่าแถวแรกของไฟล์\nเป็นส่วนหัว และสร้างคอลัมน์จากแถวนั้น\nหากไฟล์บันทึกจากตารางพร้อมส่วนหัว ส่วนหัวจะมีข้อมูลครบถ้วน\nเกี่ยวกับชนิดและจำนวนมิติของเทนเซอร์\nหากตารางมีคอลัมน์อยู่แล้ว จะใช้คอลัมน์เหล่านั้นอย่างยืดหยุ่น\nกับข้อมูลที่ใส่ได้จากแต่ละแถวของไฟล์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "อ่านเทนเซอร์จากไฟล์ค่าที่คั่นด้วยแท็บ (TSV)\nโดยใช้ตัวอ่าน encoding/csv มาตรฐานของ Go\nซึ่งเป็นไปตามมาตรฐาน CSV\nอ่านค่าทั้งหมดและกำหนดค่าให้มากที่สุดเท่าที่ใส่ได้",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "เปิดสมุดบันทึกใหม่ที่ว่างเปล่าในแท็บใหม่",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "เปิดไฟล์ Markdown ของสมุดบันทึกในแท็บใหม่",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open notebook",
+			"Text": "เปิดสมุดบันทึก",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "เปิดสมุดบันทึกของไดเรกทอรีหรือไฟล์ Markdown ที่กำหนด แล้ว\nเรียกใช้ (ดู [Notebook.RunAll]) สมุดบันทึกของไดเรกทอรีมีไฟล์ Markdown\nทั้งหมดในไดเรกทอรีนั้นเป็นหน้าต่างๆ ส่วนไฟล์ Markdown จะเปิดเป็น\nสมุดบันทึกของไดเรกทอรีที่ไฟล์อยู่โดยเลือกหน้าของไฟล์นั้นไว้ หากไดเรกทอรี\nเป็นของสมุดบันทึกที่มีไดเรกทอรีข้อมูล หรือมีไฟล์ Markdown ที่มี After\nหรือ Requires ในส่วน front matter (ดู [Meta])",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "เปิดสมุดบันทึกของไดเรกทอรีหรือไฟล์ Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Opts",
+			"Text": "ตัวเลือก",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Out of range",
+			"Text": "นอกช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color",
+			"Text": "เครื่องหมายนอกช่วง • สี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func",
+			"Text": "เครื่องหมายนอกช่วง • ฟังก์ชันสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "หากไม่ใช่ nil จะใช้แทน [PointStyle.Color]\nฟังก์ชันจะส่งกลับสีเส้นที่จะใช้สำหรับดัชนีของจุดที่กำหนด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "ข้อกำหนดรูปภาพสีของเส้น\nตั้งเป็น nil เพื่อปิดเส้น ดู [PointStyle.ColorFunc] ด้วย",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill",
+			"Text": "เครื่องหมายนอกช่วง • การเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func",
+			"Text": "เครื่องหมายนอกช่วง • ฟังก์ชันการเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "หากไม่ใช่ nil จะใช้แทน [PointStyle.Fill]\nฟังก์ชันจะส่งกลับสีเติมที่จะใช้สำหรับดัชนีของจุดที่กำหนด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "สีที่ใช้เติมจุด\nใช้ nil เพื่อปิดการเติมสี ดู [PointStyle.FillFunc] ด้วย",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on",
+			"Text": "เครื่องหมายนอกช่วง • เปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "กำหนดว่าจะแสดงจุดหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape",
+			"Text": "เครื่องหมายนอกช่วง • รูปร่าง",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape to draw",
+			"Text": "รูปร่างที่จะวาด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size",
+			"Text": "เครื่องหมายนอกช่วง • ขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "ขนาดของรูปร่างที่วาดสำหรับแต่ละจุด\nค่าเริ่มต้นคือ 3 Pt (พอยต์)",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width",
+			"Text": "เครื่องหมายนอกช่วง • ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "ความกว้างของเส้นสำหรับสัญลักษณ์ของจุด ค่าเริ่มต้นคือ 1 Pt (พอยต์)\nตั้งเป็น 0 เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "วิธีจัดการค่าที่อยู่นอกช่วง เมื่อกำหนด\nช่วงด้วยค่า Min หรือ Max คงที่ซึ่งไม่รวม\nจุดข้อมูลบางจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Output",
+			"Text": "เอาต์พุต",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "แสดงเอาต์พุตของสมุดบันทึก: ในแท็บอื่นของแท็บ Lab\nหากสมุดบันทึกอยู่ในแท็บ Lab มิฉะนั้นจะแสดงในหน้าต่างใหม่",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output: %s",
+			"Text": "เอาต์พุต: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "บันทึกเอาต์พุตเป็น PDF ในไดเรกทอรีของสมุดบันทึก แล้ว\nเปิดไฟล์",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "บันทึกเอาต์พุตของสมุดบันทึกเป็น PDF ในไดเรกทอรีของสมุดบันทึก แล้ว\nเปิดไฟล์",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Pad",
+			"Text": "ระยะขอบเผื่อ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "พื้นที่เพิ่มเติมที่จุดเริ่มต้น / สิ้นสุดของช่วงข้อมูลในกราฟแท่ง\nเพื่อไม่ให้แท่งล้นออกจากขอบ ค่านี้จะถูกลบออกจาก Offset\nและบวกเข้ากับ (len(Values)-1)*Stride โดยไม่มีการเผื่ออื่นใดสำหรับ\nความกว้างของแท่ง จึงควรรวมไว้ในค่านี้ด้วย\nค่าเริ่มต้นคือ 1",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Padding",
+			"Text": "ระยะห่างภายใน",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "ใช้เพิ่มพื้นที่ว่างรอบองค์ประกอบข้อความ\nตามแต่ละกรณี",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Palette",
+			"Text": "จานสี",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "จานสีที่องค์ประกอบของกราฟใช้ตามลำดับ\nเมื่อไม่ได้กำหนดสีไว้ โดยเป็นหนึ่งใน [Palettes]:\nใช้ [DefaultPalette] หากว่างอยู่",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Physics params",
+			"Text": "พารามิเตอร์ฟิสิกส์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Plot",
+			"Text": "กราฟ",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go",
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Plot calls PlotFile on selected files",
+			"Text": "เรียกใช้ PlotFile กับไฟล์ที่เลือก",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Plot style",
+			"Text": "สไตล์กราฟ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plot type",
+			"Text": "ชนิดกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plotter",
+			"Text": "ตัววาดกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "ชนิดเริ่มต้นของตัววาดกราฟสำหรับคอลัมน์ตัวเลขใน\nกราฟที่สร้างจาก [table.Table] ด้วย [NewTablePlot] ใช้กับคอลัมน์ที่\n[Style.Plotter] ของตัวเองว่างอยู่ จึงเปลี่ยนชนิดกราฟของทุกคอลัมน์\nดังกล่าว เช่น จาก XY เป็น Bar หากว่างหมายถึง XY คอลัมน์สตริง\nมีค่าเริ่มต้นเป็น Labels",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "ชนิดของตัววาดกราฟที่ใช้แสดงข้อมูลนี้\nสำหรับกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot]\nหากว่างจะใช้ค่าเริ่มต้น: [PlotStyle.Plotter] สำหรับตัวเลข\n(XY หากไม่ได้ตั้งไว้ที่นั่น) และ Labels สำหรับสตริง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plus",
+			"Text": "เครื่องหมายบวก",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Plus is a plus sign",
+			"Text": "เครื่องหมายบวก",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point size",
+			"Text": "ขนาดจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "ขนาดเริ่มต้นของจุดในระดับกราฟโดยรวม",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point • color",
+			"Text": "จุด • สี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func",
+			"Text": "จุด • ฟังก์ชันสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "หากไม่ใช่ nil จะใช้แทน [PointStyle.Color]\nฟังก์ชันจะส่งกลับสีเส้นที่จะใช้สำหรับดัชนีของจุดที่กำหนด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "ข้อกำหนดรูปภาพสีของเส้น\nตั้งเป็น nil เพื่อปิดเส้น ดู [PointStyle.ColorFunc] ด้วย",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill",
+			"Text": "จุด • การเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func",
+			"Text": "จุด • ฟังก์ชันการเติมสี",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "หากไม่ใช่ nil จะใช้แทน [PointStyle.Fill]\nฟังก์ชันจะส่งกลับสีเติมที่จะใช้สำหรับดัชนีของจุดที่กำหนด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "สีที่ใช้เติมจุด\nใช้ nil เพื่อปิดการเติมสี ดู [PointStyle.FillFunc] ด้วย",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on",
+			"Text": "จุด • เปิด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on indicates whether to plot points",
+			"Text": "กำหนดว่าจะแสดงจุดหรือไม่",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape",
+			"Text": "จุด • รูปร่าง",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape to draw",
+			"Text": "รูปร่างที่จะวาด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size",
+			"Text": "จุด • ขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "ขนาดของรูปร่างที่วาดสำหรับแต่ละจุด\nค่าเริ่มต้นคือ 3 Pt (พอยต์)",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width",
+			"Text": "จุด • ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "ความกว้างของเส้นสำหรับสัญลักษณ์ของจุด ค่าเริ่มต้นคือ 1 Pt (พอยต์)\nตั้งเป็น 0 เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Points on",
+			"Text": "เปิดจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "กำหนดว่าจะแสดงจุดโดยค่าเริ่มต้นใน\nระดับกราฟโดยรวมหรือไม่ สำหรับองค์ประกอบที่วาดจุด (เช่น plots.XY)",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Post step",
+			"Text": "ขั้นด้านหลัง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "เชื่อมสองจุดด้วยเส้นตามลำดับ: แนวนอน แนวตั้ง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step",
+			"Text": "ขั้นด้านหน้า",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "เชื่อมสองจุดด้วยเส้นตามลำดับ: แนวตั้ง แนวนอน",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pyramid",
+			"Text": "สามเหลี่ยมทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Pyramid is a filled triangle",
+			"Text": "สามเหลี่ยมทึบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Range",
+			"Text": "ช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "ช่วงของข้อมูลที่จะแสดงในกราฟ โดยกำหนดค่าปลายแต่ละด้านให้คงที่ได้\nดู [OutofRange] สำหรับการแสดงข้อมูลที่อยู่นอกช่วงคงที่",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Range to plot",
+			"Text": "ช่วงที่จะแสดง",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Rebuild",
+			"Text": "สร้างใหม่",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "สร้างสภาพแวดล้อมใหม่ เมื่อคุณเปลี่ยนพารามิเตอร์",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Refresh",
+			"Text": "รีเฟรช",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "แสดงเซลล์ปัจจุบันของสมุดบันทึกหากมีการเปลี่ยนแปลง และ\nเรียกใช้โค้ดของเซลล์เช่นเดียวกับ [Notebook.RunAll]: จากข้อมูลที่บันทึกไว้\nของสมุดบันทึก โดยไม่รวมหน้าที่เรียกใช้ที่นี่ไม่ได้ซึ่งจะแสดงโค้ดแทน\nและแต่ละบล็อกโค้ดจะทำงานเป็นเซลล์หนึ่งของสมุดบันทึก",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Replica:",
+			"Text": "เรพลิกา:",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Reset physics state back to starting.",
+			"Text": "รีเซ็ตสถานะฟิสิกส์กลับไปยังจุดเริ่มต้น",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restart",
+			"Text": "เริ่มใหม่",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restitution",
+			"Text": "การคืนตัว",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "คำนึงถึงความสามารถในการกระดอนของออบเจ็กต์",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Right Y",
+			"Text": "แกน Y ด้านขวา",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "ใช้แกน Y สำรองทางด้านขวา",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Ring",
+			"Text": "วงแหวน",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Ring is the outline of a circle",
+			"Text": "วงกลมที่มีเฉพาะเส้นขอบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Role",
+			"Text": "บทบาท",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "วิธีใช้คอลัมน์ข้อมูลแต่ละคอลัมน์\nสำหรับกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot] โปรดทราบว่า\nบทบาท X ควบคุมด้วยการตั้งค่า XAxis.Column ของ [plot.PlotStyle]\nและคำสั่งตั้งค่า X (ใน [plotcore.Editor]) เป็นวิธีที่ดีที่สุด\nในการเปลี่ยน",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Rotate euler",
+			"Text": "หมุนแบบออยเลอร์",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "หมุนตามมุมออยเลอร์ที่กำหนด (เป็นองศา) โดยสัมพันธ์กับการหมุนที่มีอยู่",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis",
+			"Text": "หมุนรอบแกน",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "หมุนรอบแกนท้องถิ่นที่ระบุตามมุมที่ระบุเป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotation",
+			"Text": "การหมุน",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Rotation of the text, in degrees",
+			"Text": "การหมุนของข้อความเป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Run",
+			"Text": "เรียกใช้",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Run all",
+			"Text": "เรียกใช้ทั้งหมด",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "เรียกใช้เซลล์ Goal ทั้งหมดของทุกหน้าตามลำดับหน้า\n(ดู [Meta]) ในอินเทอร์พรีเตอร์ใหม่ หลังจากลบข้อมูลทั้งหมด\nของสมุดบันทึก (ดู [Notebook.DataDir]) และโหลดข้อมูลที่บันทึกไว้\n(ดู [SaveData]) หน้าที่มี Requires ซึ่งอินเทอร์พรีเตอร์ไม่มี\nจะไม่ทำงาน โดยจะแสดงไว้ที่ด้านบนของหน้า และจะไม่เรียกใช้เลย\nหาก After ของหน้าต่างๆ วนเป็นวงรอบ",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run physics until Stop is pressed.",
+			"Text": "เรียกใช้ฟิสิกส์จนกว่าจะกดหยุด",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Same color",
+			"Text": "สีเดียวกัน",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "กำหนดว่าองค์ประกอบนี้จะใช้สีเดียวกันในจานสีกับ\nองค์ประกอบก่อนหน้าแทนสีถัดไปหรือไม่ เช่นเดียวกับค่าผิดปกติของ\nแผนภาพกล่อง (ดู [PaletteUser])",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Save",
+			"Text": "บันทึก",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV",
+			"Text": "บันทึก CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "บันทึกข้อมูลตารางลงในไฟล์ csv (ค่าที่คั่นด้วยจุลภาค) พร้อมส่วนหัว (ใช้ตัวคั่นใดก็ได้)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "เขียนตารางลงในไฟล์ค่าที่คั่นด้วยจุลภาค (CSV)\n(จุลภาคหมายถึงตัวคั่นใดก็ได้ที่ระบุในอาร์กิวเมนต์ delim)\nหาก headers = true จะสร้างส่วนหัวของคอลัมน์ที่เก็บชนิด\nและโครงสร้างเซลล์เทนเซอร์ของคอลัมน์ ทำให้โหลดตารางกลับมา\nได้ในรูปแบบและข้อมูลเดิมทุกประการ (แนะนำ)\nมิฉะนั้นจะเขียนเฉพาะข้อมูล",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "เขียนเทนเซอร์ลงในไฟล์ค่าที่คั่นด้วยแท็บ (TSV)\nมิตินอกสุดคือแถวในไฟล์ และมิติในสุดคือคอลัมน์\nการอ่านจะรับค่าทั้งหมดโดยไม่สนใจรูปทรง",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save PDF",
+			"Text": "บันทึก PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "บันทึกกราฟลงในไฟล์ PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG",
+			"Text": "บันทึก SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "บันทึกกราฟลงในไฟล์ SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all",
+			"Text": "บันทึกทั้งหมด",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "บันทึกกราฟปัจจุบันเป็น png และ svg และบันทึกข้อมูลเป็น tsv (บันทึกแบบครบถ้วน)\nนามสกุลไฟล์ใดๆ จะถูกนำออกและเพิ่มนามสกุลที่เหมาะสมให้",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save as",
+			"Text": "บันทึกเป็น",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "บันทึกหน้าของแท็บที่เลือกลงในไฟล์ Markdown ที่กำหนด\nซึ่งจะกลายเป็นไฟล์ของหน้านั้น",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save image",
+			"Text": "บันทึกรูปภาพ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "บันทึกกราฟปัจจุบันเป็นรูปภาพ (เช่น png)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "บันทึกทุกหน้าของสมุดบันทึกลงในไฟล์ของแต่ละหน้าเป็น Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save scale",
+			"Text": "มาตราส่วนเมื่อบันทึก",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "คูณมาตราส่วนของกราฟเมื่อบันทึกด้วย\n[Plot.SaveImage] หรือ [Plot.SaveSVG] ซึ่งทำให้ข้อความใหญ่ขึ้น\nเมื่อเทียบกับขนาดของกราฟ แต่ไม่เปลี่ยนความกว้างของเส้น สำหรับรูปภาพ\nที่จะถูกย่อ เช่น ในสิ่งพิมพ์ (ค่า 2 เหมาะสำหรับกรณีนี้)\nกราฟที่แสดงหรืออยู่ใน PDF จะไม่เปลี่ยนแปลง\n0 (ค่าเริ่มต้น) ใช้ [Save scale] ส่วนกลาง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale",
+			"Text": "มาตราส่วน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "คูณขนาดของข้อความในกราฟ และของสิ่งที่มีขนาด\nสอดคล้องกับข้อความ: ระยะห่างภายใน ขีดแบ่ง จุด และความยาวของ\nเส้นประ แต่ไม่เปลี่ยนความกว้างของเส้น จึงไม่เหมือน\nกับการใช้ DPI อื่นซึ่งปรับมาตราส่วนทุกอย่าง\nโดยทั่วไปให้ใช้ตัวเลขที่มากขึ้นเมื่อสร้างกราฟเพื่อใส่ใน\nเอกสารหรือกรณีอื่นที่ขนาดโดยรวมของกราฟจะเล็ก\nเพื่อให้ยังอ่านข้อความได้",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "วิธีปรับมาตราส่วนของค่าตามแกน:\nเชิงเส้น ลอการิทึม หรือกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Search",
+			"Text": "ค้นหา",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Select columns by column name",
+			"Text": "เลือกคอลัมน์ตามชื่อคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set X",
+			"Text": "ตั้งค่า X",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation",
+			"Text": "ตั้งค่าการหมุนรอบแกน",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "ตั้งค่าการหมุนจากแกนท้องถิ่นและมุมเป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set columns by name",
+			"Text": "ตั้งค่าคอลัมน์ตามชื่อ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "เปิดหรือปิดคอลัมน์ที่มีชื่อ\nประกอบด้วยสตริงที่กำหนด",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation",
+			"Text": "ตั้งค่าการหมุนแบบออยเลอร์",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "ตั้งค่าการหมุนเป็นมุมออยเลอร์ (องศา)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "ตั้งค่าชนิดกราฟของทุกคอลัมน์ที่เป็นตัวเลข เช่น XY หรือ Bar (Plotter ในสไตล์กราฟ)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Show errors",
+			"Text": "แสดงข้อผิดพลาด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "ตั้งค่าให้รายงานข้อผิดพลาดในการกำหนดค่ากราฟ\nซึ่งสำคัญอย่างยิ่งสำหรับกราฟที่สร้างจากตาราง (เช่น [plotcore.Editor])\nแต่ไม่ได้เปิดไว้โดยค่าเริ่มต้น เพราะมักมีสถานะระหว่างทาง\nที่มีข้อผิดพลาดซึ่งทราบอยู่แล้วและอาจทำให้เตือนผิดพลาด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Simulation is still running...",
+			"Text": "การจำลองยังทำงานอยู่...",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Size",
+			"Text": "ขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/text.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Size axis",
+			"Text": "แกนขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "คุณสมบัติระดับกราฟเฉพาะของแกนเสมือนสำหรับขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size controls the size of points etc",
+			"Text": "ควบคุมขนาดของจุดและองค์ประกอบอื่นๆ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Size of font to render. Default is 16dp",
+			"Text": "ขนาดแบบอักษรที่จะแสดง ค่าเริ่มต้นคือ 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "ขนาดต่ำสุดและสูงสุดของช่องกริด",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Soft relax",
+			"Text": "การผ่อนคลายแบบอ่อน",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "ค่าคงที่การผ่อนคลายของวัตถุอ่อน",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sort",
+			"Text": "จัดเรียง",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "จัดเรียงดัชนีของตารางตามค่าใน\nคอลัมน์ที่กำหนด โดยใช้ลำดับจากน้อยไปมากหรือจากมากไปน้อย\n(ใช้ [tensor.Ascending] หรือ [tensor.Descending] เพื่อให้อ่านเข้าใจได้)\nและเลือกใช้การจัดเรียงแบบเสถียรได้\nใช้เซลล์แรกของข้อมูลที่มีมิติสูงกว่า\nส่งกลับตารางเพื่อให้เรียกใช้คำสั่งต่อเนื่องได้",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Space",
+			"Text": "ช่องว่าง",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "ใช้ช่องว่างเป็นตัวคั่น สำหรับ SSV (ค่าที่คั่นด้วยช่องว่าง)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Split",
+			"Text": "แยกกลุ่ม",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "บทบาทพิเศษสำหรับกราฟที่สร้างจากตาราง ค่าที่ไม่ซ้ำกันของข้อมูลนี้ใช้แยกข้อมูลกราฟอื่นออกเป็นกลุ่ม โดยแต่ละกลุ่มจะเพิ่มลงในคำอธิบายสัญลักษณ์ และใช้สีเริ่มต้นต่างกันสำหรับแต่ละกลุ่ม",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Square",
+			"Text": "สี่เหลี่ยม",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Square is the outline of a square",
+			"Text": "สี่เหลี่ยมจัตุรัสที่มีเฉพาะเส้นขอบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Stable",
+			"Text": "แบบเสถียร",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stats",
+			"Text": "สถิติ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Step",
+			"Text": "ขั้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step %d",
+			"Text": "ขั้นที่ %d",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Step specifies how to step the line between points",
+			"Text": "วิธีลากเส้นแบบขั้นบันไดระหว่างจุด",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step state %d time",
+			"Plural": "Step state %d times",
+			"Forms": {
+				"other": "เลื่อนสถานะไป %d ขั้น"
+			},
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop",
+			"Text": "หยุด",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop running",
+			"Text": "หยุดการทำงาน",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Str",
+			"Text": "สตริง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stretch",
+			"Text": "ขยายช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "ขยายช่วงให้รวมค่าทั้งหมด จึงไม่มีปัญหาค่าที่อยู่นอกช่วงเลย",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride",
+			"Text": "ระยะระหว่างแท่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "ระยะระหว่างแท่งในกราฟแท่ง ค่าเริ่มต้นคือ 1",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "String match",
+			"Text": "การจับคู่สตริง",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Style",
+			"Text": "สไตล์",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Style for how the plot is rendered",
+			"Text": "สไตล์การแสดงผลของกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Sub steps",
+			"Text": "ขั้นย่อย",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "จำนวนขั้นการอินทิเกรตต่อการเรียกฟังก์ชัน Step()\nหนึ่งครั้ง ขั้นย่อยเหล่านี้ทำโดยไม่ซิงค์ข้อมูลไป/กลับ\nกับ GPU จึงเร็วกว่ามาก",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Tab",
+			"Text": "แท็บ",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "ใช้แท็บเป็นตัวคั่น สำหรับ TSV (ค่าที่คั่นด้วยแท็บ)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Table",
+			"Text": "ตาราง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Tensor editor",
+			"Text": "ตัวแก้ไขเทนเซอร์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "เปิดตัวแก้ไขเทนเซอร์สำหรับเทนเซอร์นี้",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor grid style",
+			"Text": "สไตล์กริดเทนเซอร์",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Text style",
+			"Text": "สไตล์ข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align",
+			"Text": "ข้อความ • การจัดแนว",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "วิธีจัดแนวข้อความตามมิติที่เกี่ยวข้อง\nขององค์ประกอบข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color",
+			"Text": "ข้อความ • สี",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color of text",
+			"Text": "สีของข้อความ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family",
+			"Text": "ข้อความ • ตระกูล",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "ชื่อตระกูลแบบอักษร (สืบทอด): รายการชื่อที่จะใช้ตามลำดับ\nจากทั่วไปไปหาเฉพาะเจาะจง โดยคั่นชื่อด้วยจุลภาค",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset",
+			"Text": "ข้อความ • ระยะเลื่อน",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset is added directly to the final label location",
+			"Text": "ค่าที่เพิ่มโดยตรงให้กับตำแหน่งสุดท้ายของป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding",
+			"Text": "ข้อความ • ระยะห่างภายใน",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "ใช้เพิ่มพื้นที่ว่างรอบองค์ประกอบข้อความ\nตามแต่ละกรณี",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation",
+			"Text": "ข้อความ • การหมุน",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation of the text, in degrees",
+			"Text": "การหมุนของข้อความเป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size",
+			"Text": "ข้อความ • ขนาด",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "ขนาดแบบอักษรที่จะแสดง ค่าเริ่มต้นคือ 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "เมนูของเซลล์ (ลากเส้นเพื่อย้ายเซลล์ หรือลากพร้อมกด Shift เพื่อคัดลอก)",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Tick offset",
+			"Text": "ระยะเลื่อนขีดแบ่ง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "ค่าที่เพิ่มให้กับตำแหน่งของป้ายกำกับขีดแบ่งบนแกนหมวดหมู่\nของกราฟแท่งหรือแผนภาพกล่อง เพื่อจัดให้อยู่กึ่งกลางของกลุ่มกราฟ\nที่อยู่ติดกัน โดย [NewTablePlot] เป็นผู้ตั้งค่าเมื่อมี\nกราฟแบบนี้หลายกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Title",
+			"Text": "ชื่อเรื่อง",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "บทบาทพิเศษสำหรับกราฟที่สร้างจากตาราง: ค่าของคอลัมน์ (สตริง) นี้ในแถวสุดท้ายของตารางคือชื่อเรื่องของกราฟ เว้นแต่จะตั้งไว้ในสไตล์กราฟ ทำให้ชื่อเรื่องมาจากข้อมูลได้ เช่น ชื่อของการทดลองปัจจุบันในการจำลอง",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Title is the overall title of the plot",
+			"Text": "ชื่อเรื่องโดยรวมของกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style",
+			"Text": "สไตล์ชื่อเรื่อง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style is the text styling parameters for the title",
+			"Text": "พารามิเตอร์สไตล์ข้อความของชื่อเรื่อง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Top",
+			"Text": "บน",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top and Left specify the location of the legend",
+			"Text": "“บน” และ “ซ้าย” ระบุตำแหน่งของคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top zero",
+			"Text": "ศูนย์อยู่ด้านบน",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "แสดงพิกัด Y=0 จากบนลงล่าง\nมิฉะนั้นจะแสดงพิกัด Y=0 จากล่างขึ้นบน\nซึ่งเป็นแบบทั่วไปสำหรับรูปแบบของเครือข่าย emergent",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size",
+			"Text": "ขนาดรวม",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "ขนาดรวมที่ต้องการแสดงตามมิติที่ใหญ่ที่สุด\nช่องกริดจะปรับขนาดให้พอดีกับขนาดนี้\nภายใต้ข้อจำกัด Size.Min / Max ซึ่งมีความสำคัญกว่า",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Triangle",
+			"Text": "สามเหลี่ยม",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Triangle is the outline of a triangle",
+			"Text": "สามเหลี่ยมที่มีเฉพาะเส้นขอบ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Turn all columns off",
+			"Text": "ปิดทุกคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Turn this column on or off",
+			"Text": "เปิดหรือปิดคอลัมน์นี้",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type",
+			"Text": "ชนิด",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "ตั้งค่าชนิดกราฟของทุกคอลัมน์ที่เป็นตัวเลข\n(ไม่ใช่สตริง) เป็นชนิดที่กำหนด เช่น เพื่อเปลี่ยนกราฟจาก XY เป็น Bar:\nคือ [plot.PlotStyle.Plotter] ของ [Editor.PlotStyle] ซึ่งเป็นค่าเริ่มต้น\nของคอลัมน์ โดย [plot.Style.Plotter] ของแต่ละคอลัมน์จะถูกล้างเพื่อให้\nใช้ค่านี้ ดู [plot.SetPlotters] สำหรับเวอร์ชันที่ใช้กับตาราง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "องค์ประกอบ X ของเวกเตอร์ หรือควอร์ไทล์ที่หนึ่งในแผนภาพกล่อง ฯลฯ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Unfilter",
+			"Text": "ยกเลิกการกรอง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "ตั้งค่าดัชนีเป็น nil ทำให้เข้าถึงเทนเซอร์ตามลำดับแถว\nส่งกลับตารางเพื่อให้เรียกใช้คำสั่งต่อเนื่องได้",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Update",
+			"Text": "อัปเดต",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Update files Updates the files list",
+			"Text": "อัปเดตรายการไฟล์",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go"
+			]
+		},
+		{
+			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "ใช้คำสั่งแก้ไขแทนกริดเพื่อดูไดเรกทอรี",
+			"Status": "draft",
+			"Files": [
+				"lab/tabs.go"
+			]
+		},
+		{
+			"Source": "Use this column as the X axis of the plot",
+			"Text": "ใช้คอลัมน์นี้เป็นแกน X ของกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "องค์ประกอบ Y ของเวกเตอร์ หรือควอร์ไทล์ที่สามในแผนภาพกล่อง ฯลฯ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
+			"Files": [
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Virtual axis style",
+			"Text": "สไตล์แกนเสมือน",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "W is the Z component of a vector",
+			"Text": "องค์ประกอบ Z ของเวกเตอร์",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Width",
+			"Text": "ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "ความกว้างของแท่งในกราฟแท่ง เป็นสัดส่วนของ Stride\nเพื่อไม่ให้แท่งซ้อนทับกัน ค่าเริ่มต้นคือ .8",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width has various plot width properties",
+			"Text": "คุณสมบัติต่างๆ เกี่ยวกับความกว้างของกราฟ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "ความกว้างของเส้น ค่าเริ่มต้นคือ 1 Pt (พอยต์)\nตั้งเป็น 0 เพื่อปิดเส้น",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Width style",
+			"Text": "สไตล์ความกว้าง",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "X axis",
+			"Text": "แกน X",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "X axis • column",
+			"Text": "แกน X • คอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "คอลัมน์ที่ใช้เป็นแกน X ร่วมกัน\nสำหรับกราฟที่สร้างจาก [table.Table] ด้วย [plot.NewTablePlot]\nหากว่างจะใช้การจับคู่บทบาทตามกลุ่มแบบมาตรฐาน: ใช้คอลัมน์สุดท้าย\nในกลุ่มเดียวกันที่มี Role=X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label",
+			"Text": "แกน X • ป้ายกำกับ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "ป้ายกำกับที่จะใช้กับแกน X แทนค่าเริ่มต้น (ไม่บังคับ)",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range",
+			"Text": "แกน X • ช่วง",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "ช่วงของข้อมูลแกน X ที่จะแสดงในกราฟ โดยกำหนดค่าปลายแต่ละด้านให้คงที่ได้",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation",
+			"Text": "แกน X • การหมุน",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "การหมุนของป้ายกำกับแกน X เป็นองศา",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale",
+			"Text": "แกน X • มาตราส่วน",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "วิธีปรับมาตราส่วนของค่าตามแกน X:\nเชิงเส้น ลอการิทึม หรือกลับด้าน",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X offs",
+			"Text": "ระยะเลื่อน X",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs และ YOffs จะเพิ่มให้กับตำแหน่งสุดท้ายของคำอธิบายสัญลักษณ์\nโดยสัมพันธ์กับตำแหน่งจุดยึดที่เกี่ยวข้อง หากใช้หน่วยเปอร์เซ็นต์ (Pw, Ph)\nจะเทียบกับขนาดของกราฟ จึงใช้ได้กับกราฟทุกขนาด\nเช่น ใน PDF ดังตัวอย่าง YOffs.Ph(40) ส่วนขนาดคงที่จะไม่เป็นเช่นนั้น และ\nคำอธิบายสัญลักษณ์จะอยู่ภายในกราฟเสมอ",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs และ YOffs จะเพิ่มให้กับตำแหน่งสุดท้ายของคำอธิบายสัญลักษณ์\nโดยสัมพันธ์กับตำแหน่งจุดยึดที่เกี่ยวข้อง หากใช้หน่วยเปอร์เซ็นต์ (Pw, Ph)\nจะเทียบกับขนาดของกราฟ จึงใช้ได้กับกราฟทุกขนาด\nเช่น ใน PDF ดังตัวอย่าง YOffs.Ph(40) ส่วนขนาดคงที่จะไม่เป็นเช่นนั้น และ\nคำอธิบายสัญลักษณ์จะอยู่ภายในกราฟเสมอ",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Y axis",
+			"Text": "แกน Y",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Y axis label",
+			"Text": "ป้ายกำกับแกน Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "ป้ายกำกับที่จะใช้กับแกน Y แทนค่าเริ่มต้น (ไม่บังคับ)",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y offs",
+			"Text": "ระยะเลื่อน Y",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Z axis",
+			"Text": "แกน Z",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "no column",
+			"Text": "ไม่มีคอลัมน์",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "open a Table window of the data",
+			"Text": "เปิดหน้าต่างตารางของข้อมูล",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "position of the legend",
+			"Text": "ตำแหน่งของคำอธิบายสัญลักษณ์",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "ค่าเริ่มต้น: plot.DefaultPalette (%s หากไม่ได้ตั้งไว้ที่นั่น)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "ค่าเริ่มต้น: Plotter ในสไตล์กราฟสำหรับตัวเลข (XY หากไม่ได้ตั้งไว้ที่นั่น) และ Labels สำหรับสตริง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "เปิดหรือปิดความสามารถในการซูมและเลื่อนมุมมอง",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "วาดการแสดงผลใหม่ทั้งหมด โดยใช้การตั้งค่าใหม่ใดๆ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		}
+	]
+}
