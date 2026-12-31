@@ -1,0 +1,4464 @@
+{
+	"Messages": [
+		{
+			"Source": "%s Data",
+			"Text": "Dữ liệu %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "%s style properties",
+			"Text": "Thuộc tính kiểu của %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(bấm để sắp xếp theo cột này; Shift / Ctrl để thêm vào tiêu chí sắp xếp)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "(none)",
+			"Text": "(không có)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Add a Goal cell at the end",
+			"Text": "Thêm một ô Goal vào cuối",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add a markdown cell at the end",
+			"Text": "Thêm một ô markdown vào cuối",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add rows",
+			"Text": "Thêm hàng",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "Thêm n hàng vào cuối bảng bên dưới và vào các chỉ mục trong khung nhìn này",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Align",
+			"Text": "Căn chỉnh",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Cách căn chỉnh văn bản theo chiều\ntương ứng của phần tử văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Angle",
+			"Text": "Góc",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Angular damping",
+			"Text": "Lực cản góc",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Angular damping is damping of angular motion",
+			"Text": "Lực cản của chuyển động góc",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Ascending",
+			"Text": "Tăng dần",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks",
+			"Text": "Trục • Số vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "Số vạch chia mong muốn trên trục (số thực tế\ncó thể khác). Nếu < 2 thì trục sẽ không được vẽ.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line",
+			"Text": "Trục • đường",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "Các thuộc tính kiểu của đường trục",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on",
+			"Text": "Trục • bật",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "Quyết định có kết xuất trục hay không",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding",
+			"Text": "Trục • khoảng đệm",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "Khoảng đệm giữa đường trục và dữ liệu. Khoảng đệm\nkhác 0 đảm bảo dữ liệu không bao giờ được vẽ\nđè lên trục, nhờ đó dễ nhìn hơn.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale",
+			"Text": "Trục • thang đo",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Cách chia tỷ lệ các giá trị dọc theo trục:\nLinear, Log, Inverted",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text",
+			"Text": "Trục • văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "Các tham số kiểu văn bản của nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length",
+			"Text": "Trục • độ dài vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "Độ dài của các vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line",
+			"Text": "Trục • đường vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "Kiểu đường dùng để vẽ các vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text",
+			"Text": "Trục • văn bản vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "Kiểu văn bản để kết xuất nhãn vạch chia,\nđược dùng chung khi kết xuất thực tế",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Background",
+			"Text": "Nền",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "Nền của biểu đồ.\nMặc định là [colors.Scheme.Surface].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width",
+			"Text": "Chiều rộng cột",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "Chiều rộng mặc định của các cột trong biểu đồ cột,\nnên nhỏ hơn Bước (thường là 1) để tránh\ncác cột chồng lên nhau. Mặc định là .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bodies N",
+			"Text": "Số vật thể",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Bodies N is number of rigid bodies",
+			"Text": "Số vật rắn",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N",
+			"Text": "Số cặp vật thể va chạm",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "Tổng số cặp va chạm được tính trước\ncần kiểm tra",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max",
+			"Text": "Số khớp tối đa của vật thể",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "Số khớp tối đa trên mỗi vật thể + 1 cho n thực tế",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Box",
+			"Text": "Hộp",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Box is a filled square",
+			"Text": "Hình vuông được tô kín",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Break",
+			"Text": "Ngắt",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "Ngắt các phần tử đường liên tục nhưng không vẽ dấu cho các giá trị ngoài phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark",
+			"Text": "Ngắt và đánh dấu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "Ngắt các phần tử đường liên tục và vẽ dấu cho các giá trị ngoài phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap",
+			"Text": "Đầu nét",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "Chiều rộng của đầu nét vẽ ở đỉnh các thanh sai số.\nMặc định là 10dp",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Change to %s",
+			"Text": "Đổi thành %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Circle",
+			"Text": "Hình tròn",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Circle is a solid circle",
+			"Text": "Hình tròn đặc",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Clear",
+			"Text": "Xóa",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab: %s",
+			"Status": "draft",
+			"Files": [
+				"lab/basic.go"
+			]
+		},
+		{
+			"Source": "Color",
+			"Text": "Màu",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/line.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar",
+			"Text": "Trục màu • thanh",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "Có vẽ thanh màu ở bên phải biểu đồ hay không;\nmặc định thanh này được vẽ khi có phần tử biểu đồ dùng màu",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map",
+			"Text": "Trục màu • bảng màu",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "Tên của bảng màu, mặc định là ColdHot",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label",
+			"Text": "Trục màu • nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "Nhãn tùy chọn của thanh màu",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range",
+			"Text": "Trục màu • phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "Phạm vi giá trị được ánh xạ lên bảng màu,\ncó thể cố định một trong hai đầu; nếu không thì là phạm vi của dữ liệu",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale",
+			"Text": "Trục màu • thang đo",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "Cách chia tỷ lệ các giá trị dọc theo bảng màu:\nLinear, Log, Inverted",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width",
+			"Text": "Trục màu • chiều rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "Chiều rộng của thanh màu, mặc định là 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Hình ảnh màu của nét viền.\nĐặt thành nil để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Color map",
+			"Text": "Bảng màu",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "Tên của bảng màu dùng để chuyển giá trị thành màu",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color of text",
+			"Text": "Màu của văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "Đặt màu của các điểm, v.v. qua bảng màu của [ColorAxis] trong biểu đồ, được hiện trên thanh màu.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Column name",
+			"Text": "Tên cột",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Column rotation",
+			"Text": "Góc xoay cột",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "Góc xoay của nhãn cột, tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Columns",
+			"Text": "Cột",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Comma",
+			"Text": "Dấu phẩy",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "Dấu phân tách là rune dấu phẩy, dùng cho CSV (giá trị phân tách bằng dấu phẩy)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Contact margin",
+			"Text": "Biên tiếp xúc",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "Khoảng cách bổ sung quanh các vật rắn khi phát hiện va chạm\nở pha thô. Nếu > 0, một số khớp có thể mất ổn định",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax",
+			"Text": "Hệ số giảm dư tiếp xúc",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "Hằng số giảm dư của tiếp xúc vật rắn.\nGiá trị cao hơn gây ra lỗi",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting",
+			"Text": "Cân bằng tiếp xúc",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "Có cân bằng các lực tiếp xúc hay không",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contacts max",
+			"Text": "Số tiếp xúc tối đa",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contains",
+			"Text": "Chứa",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "Chuỗi chỉ cần chứa chuỗi cần tìm;\nmặc định (false) yêu cầu khớp hoàn toàn với cả chuỗi",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Control dt",
+			"Text": "Dt điều khiển",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "Bước thời gian để tích phân các giá trị vị trí điều khiển khớp\n[JointTargetPos], nhằm tránh lực thay đổi mạnh đột ngột.\nVới các khớp nhiều bậc tự do (ví dụ: khớp cầu), tham số này có thể quan trọng đối với độ ổn định,\nnhưng cũng có thể làm vị trí không đạt tới đích.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr",
+			"Text": "Ngưỡng dt điều khiển",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "Ngưỡng thay đổi điều khiển mà khi vượt quá,\nControlDt sẽ được dùng. ControlDt quan trọng nhất đối với các thay đổi lớn,\nvà có thể làm vị trí không đạt tới đích nếu dùng cho các thay đổi nhỏ.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Cross",
+			"Text": "Dấu chéo",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cross is a big X",
+			"Text": "Chữ X lớn",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cur",
+			"Text": "Hiện tại",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dashes",
+			"Text": "Nét đứt",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Kiểu nét đứt của nét viền. Mỗi cặp giá trị chỉ định\nđộ dài vẽ rồi đến độ dài bỏ trống, tính bằng point (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Default",
+			"Text": "Mặc định",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "Default means use the default value",
+			"Text": "Dùng giá trị mặc định",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Delete",
+			"Text": "Xóa",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Delim",
+			"Text": "Dấu phân tách",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Detect",
+			"Text": "Tự phát hiện",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "Dùng khi đọc tệp -- đọc dòng đầu tiên và phát hiện dấu tab hoặc dấu phẩy",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs",
+			"Text": "So sánh thư mục",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "Hiện trình duyệt với các khác biệt giữa hai thư mục đã chọn",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "DiffDirs requires two selected directories",
+			"Text": "Cần chọn hai thư mục để so sánh",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Dim extra",
+			"Text": "Khoảng thêm giữa các chiều",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "Khoảng trống thêm vào tại ranh giới giữa các chiều,\ntheo tỷ lệ với tổng kích thước lưới",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dist",
+			"Text": "Khoảng cách",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "Kéo để đặt chiều rộng cột, hoặc bấm đúp để dùng chiều rộng tự động",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/columnwidths.go"
+			]
+		},
+		{
+			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "Bước thời gian tích phân.\nVới các tình huống chuyển động mạnh (ví dụ: bóng nảy di chuyển nhanh),\ncần dùng 0.0001 để đảm bảo ghi nhận tiếp xúc. Dùng SubSteps để\nđạt được bước đọc kết quả hiệu dụng mong muốn.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Duplicate",
+			"Text": "Nhân đôi",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Dynamics N",
+			"Text": "Số vật thể động",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "Số vật thể động lực học",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Edit",
+			"Text": "Sửa",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit calls EditFile on selected files",
+			"Text": "Gọi EditFile trên các tệp đã chọn",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit global style",
+			"Text": "Sửa kiểu chung",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit grid style",
+			"Text": "Sửa kiểu lưới",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit style",
+			"Text": "Sửa kiểu",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "End",
+			"Text": "Cuối",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Euler rotation",
+			"Text": "Góc xoay Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "Trả về góc xoay hiện tại dưới dạng góc Euler (độ)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Exclude",
+			"Text": "Loại trừ",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "Loại trừ các kết quả khớp;\nmặc định (false) là bao gồm",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Family",
+			"Text": "Họ phông",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Tên họ phông chữ (được kế thừa): danh sách có thứ tự các tên phân tách bằng dấu phẩy,\ntừ tổng quát đến cụ thể hơn. Các tên được phân tách bằng dấu phẩy.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "File",
+			"Text": "Tệp",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "Thêm một tệp markdown mới có tên đã cho vào sổ tay,\ntrong thư mục của sổ tay, thành trang mới sau các trang khác; trang này được lưu cùng\nsổ tay (xem [Notebook.Save]). Khi đó sổ tay là sổ tay của\nthư mục chứa nó.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Filename",
+			"Text": "Tên tệp",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Fill",
+			"Text": "Tô",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Màu tô các vùng đặc, tùy theo loại\nbiểu đồ (ví dụ: vùng bên dưới biểu đồ đường, màu cột).\nDùng nil để tắt tô.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Filter",
+			"Text": "Lọc",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "Lọc các chỉ mục bằng cách so sánh giá trị chuỗi trong cột với chuỗi\nđã cho. Bao gồm các hàng có giá trị khớp, trừ khi đặt tùy chọn Exclude.\nNếu đặt tùy chọn Contains, chỉ kiểm tra xem hàng có chứa chuỗi hay không;\nnếu đặt IgnoreCase thì không phân biệt chữ hoa/thường, nếu không thì có phân biệt.\nDùng ô đầu tiên của các chiều cao hơn.\nTrả về lỗi nếu không tìm thấy tên cột.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Fname",
+			"Text": "Tên tệp",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Font size",
+			"Text": "Cỡ chữ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "Cỡ chữ của nhãn, tính theo đơn vị Dp chuẩn",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "Thêm một ô Goal mới sau ô được sửa gần nhất, trong trang của\ntab đã chọn",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Gravity",
+			"Text": "Trọng lực",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Gravity is the gravity acceleration function",
+			"Text": "Hàm gia tốc trọng trường",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Grid",
+			"Text": "Lưới",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid calls GridFile on selected files",
+			"Text": "Gọi GridFile trên các tệp đã chọn",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid fill",
+			"Text": "Tỷ lệ tô ô lưới",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "Tỷ lệ ô lưới được khối màu tô kín:\n1 = toàn bộ, .5 = một nửa, v.v.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid style",
+			"Text": "Kiểu lưới",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid • X",
+			"Text": "Lưới • X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "Vẽ các đường lưới dọc tại các vạch chia chính của trục X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y",
+			"Text": "Lưới • Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "Vẽ các đường lưới ngang tại các vạch chia chính của trục Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line",
+			"Text": "Lưới • đường",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "Kiểu của các đường lưới. Mặc định là đường mảnh\ncó màu [colors.Scheme.OutlineVariant].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Group",
+			"Text": "Nhóm",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "Nhóm các mục dữ liệu liên quan,\ncho các biểu đồ [plot.NewTablePlot] dựa trên [table.Table],\ntrong đó các cột dữ liệu khác nhau trong cùng một nhóm giữ các vai trò khác nhau.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Headers",
+			"Text": "Tiêu đề cột",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "High",
+			"Text": "Cao",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "High is an upper error bar or region",
+			"Text": "Thanh sai số hoặc vùng phía trên",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Ignore case",
+			"Text": "Không phân biệt chữ hoa/thường",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "Bỏ qua khác biệt chữ hoa/thường khi so sánh chuỗi;\nmặc định (false) là có phân biệt",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Image",
+			"Text": "Hình ảnh",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "Hiện dữ liệu dưới dạng ảnh bitmap. Nếu là tensor 2D thì sẽ là\nảnh thang độ xám. Nếu là tensor 3D có kích thước của chiều đầu\nhoặc chiều cuối là 3 hoặc 4 thì đó là ảnh màu RGB(A).",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Index",
+			"Text": "Chỉ mục",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "Chỉ mục của trạng thái hiện tại (0 hoặc 1, luân phiên với Tiếp theo)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "Chỉ mục của trạng thái tiếp theo (1 hoặc 0, luân phiên với Hiện tại)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Insert Goal above",
+			"Text": "Chèn ô Goal ở trên",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert Goal below",
+			"Text": "Chèn ô Goal ở dưới",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown above",
+			"Text": "Chèn ô markdown ở trên",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown below",
+			"Text": "Chèn ô markdown ở dưới",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Inverse linear",
+			"Text": "Tuyến tính đảo ngược",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "Thang đo trục tuyến tính đảo ngược",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log",
+			"Text": "Logarit đảo ngược",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "Thang đo trục logarit đảo ngược",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Iterations",
+			"Text": "Số lần lặp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "Số lần lặp tích phân thực hiện\ntrong mỗi bước giải. Muller và cộng sự (2020) cho biết 1 là tốt nhất.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply",
+			"Text": "Độ mềm góc của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "Hằng số độ mềm góc của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax",
+			"Text": "Hệ số giảm dư góc của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "Hằng số giảm dư góc của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N",
+			"Text": "Số bậc tự do của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "Số bậc tự do (DoF) của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply",
+			"Text": "Độ mềm tuyến tính của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "Hằng số độ mềm tuyến tính của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax",
+			"Text": "Hệ số giảm dư tuyến tính của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "Hằng số giảm dư tuyến tính của khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N",
+			"Text": "Số khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N is number of joints",
+			"Text": "Số khớp",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Label",
+			"Text": "Nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "Nhãn thay thế dùng cho trục, nếu được đặt",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "Hiện nhãn, thường lấy từ dữ liệu chuỗi, nhưng cũng có thể dùng cho giá trị",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Label size",
+			"Text": "Cỡ nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "Cỡ chữ mặc định của nhãn ở cấp toàn bộ biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label skip",
+			"Text": "Bỏ qua nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "Số điểm dữ liệu bỏ qua giữa các nhãn.\n0 nghĩa là hiện nhãn tại mọi điểm.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Left",
+			"Text": "Trái",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend",
+			"Text": "Chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "Văn bản của mục ứng với phần tử này trong chú giải của\nbiểu đồ, nếu không trống; các phần tử có cùng văn bản\nđược gộp vào một mục. Xem [plots.XY.AddLegend], v.v. Không dùng cho\ncác biểu đồ [plot.NewTablePlot] dựa trên [table.Table], vốn tạo\nchú giải từ các cột.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend position",
+			"Text": "Vị trí chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column",
+			"Text": "Chú giải • cột",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "Dùng cho biểu đồ dựa trên bảng, chỉ định cột chứa các giá trị chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill",
+			"Text": "Chú giải • tô",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "Màu nền của hộp chú giải,\nnếu khác nil",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • position",
+			"Text": "Chú giải • vị trí",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text",
+			"Text": "Chú giải • văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "Kiểu của văn bản các mục chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width",
+			"Text": "Chú giải • chiều rộng hình thu nhỏ",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "Chiều rộng của hình thu nhỏ trong chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Line style",
+			"Text": "Kiểu đường",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line width",
+			"Text": "Độ rộng đường",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "Độ rộng mặc định của các đường dữ liệu ở\ncấp toàn bộ biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line • color",
+			"Text": "Đường • màu",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Hình ảnh màu của nét viền.\nĐặt thành nil để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes",
+			"Text": "Đường • nét đứt",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Kiểu nét đứt của đường. Mỗi cặp giá trị chỉ định\nđộ dài vẽ rồi đến độ dài bỏ trống, tính bằng point (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill",
+			"Text": "Đường • tô",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Màu tô các vùng đặc, tùy theo loại\nbiểu đồ (ví dụ: vùng bên dưới biểu đồ đường, màu cột).\nDùng nil để tắt tô.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X",
+			"Text": "Đường • X âm",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Có vẽ các đường nối những điểm theo hướng âm của\ntrục X hay không; nếu không, đường sẽ bị ngắt tại đó.\nMặc định dùng [PlotStyle.NegativeX] của biểu đồ, vốn được tắt theo mặc định,\nđể các chuỗi dữ liệu lặp lại dọc trục X được vẽ riêng.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on",
+			"Text": "Đường • bật",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on indicates whether to plot lines",
+			"Text": "Có vẽ đường hay không",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step",
+			"Text": "Đường • bậc",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step specifies how to step the line between points",
+			"Text": "Cách vẽ đường theo bậc giữa các điểm",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width",
+			"Text": "Đường • độ rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Độ rộng của đường, mặc định là 1 Pt (point).\nĐặt thành 0 để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Linear",
+			"Text": "Tuyến tính",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Linear is a linear axis scale",
+			"Text": "Thang đo trục tuyến tính",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Lines on",
+			"Text": "Bật đường",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "Có vẽ đường theo mặc định ở cấp toàn bộ biểu đồ\nhay không, cho các phần tử vẽ đường (ví dụ: plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Log",
+			"Text": "Logarit",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Log is a Logarithmic axis scale",
+			"Text": "Thang đo trục logarit",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Low",
+			"Text": "Thấp",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Low is a lower error bar or region",
+			"Text": "Thanh sai số hoặc vùng phía dưới",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "Tạo biểu đồ thống kê của dữ liệu trong một biểu đồ mới: giá trị trung bình và sai số của các cột, biểu đồ tần suất, biểu đồ hộp hoặc biểu đồ vĩ cầm",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Mark",
+			"Text": "Đánh dấu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "Vẽ dấu cho các giá trị ngoài phạm vi nhưng không ngắt các phần tử đường liên tục",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "Thêm một ô markdown mới sau ô được sửa gần nhất, trong\ntrang của tab đã chọn",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Max delta",
+			"Text": "Delta tối đa",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "Mức thay đổi vị trí tối đa được tính,\nnhằm ngăn tràn số mất kiểm soát",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force",
+			"Text": "Lực tối đa",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "Giá trị lực tối đa được tính, nhằm ngăn\ntràn số mất kiểm soát",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter",
+			"Text": "Số lần lặp hình học tối đa",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "Số lần lặp thực hiện khi tính\nva chạm theo hình dạng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints",
+			"Text": "Số khớp tối đa của đối tượng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints is max number of joints per object",
+			"Text": "Số khớp tối đa trên mỗi đối tượng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "Số tiếp xúc tối đa được xử lý tại một thời điểm",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Mid step",
+			"Text": "Bậc ở giữa",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "Nối hai điểm bằng các đường lần lượt: ngang, dọc, ngang. Đường dọc nằm ở giữa khoảng.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Min max",
+			"Text": "Tối thiểu, tối đa",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "Phạm vi thực tế của dữ liệu, nếu không dùng phạm vi cố định",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Move down",
+			"Text": "Di chuyển xuống",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Move on axis",
+			"Text": "Di chuyển theo trục",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs",
+			"Text": "Di chuyển theo trục (tuyệt đối)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Di chuyển (tịnh tiến) một khoảng cách đã cho theo trục cục bộ đã cho,\ntrong tọa độ X,Y,Z tuyệt đối (không áp dụng phép xoay Quat).\nTrục được chuẩn hóa trước khi áp dụng khoảng cách.\nĐặt LinVel thành vectơ chuyển động.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Di chuyển (tịnh tiến) một khoảng cách đã cho theo trục cục bộ đã cho,\ntương đối với hướng xoay hiện tại.\nTrục được chuẩn hóa trước khi áp dụng khoảng cách.\nĐặt LinVel thành vectơ chuyển động.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move up",
+			"Text": "Di chuyển lên",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "N ticks",
+			"Text": "Số vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "Số vạch chia mong muốn của trục, nếu > 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Name",
+			"Text": "Tên",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Name contains",
+			"Text": "Tên chứa",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Negative X",
+			"Text": "X âm",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "Có vẽ các đường nối những điểm theo hướng âm của\ntrục X hay không theo mặc định ở cấp toàn bộ biểu đồ, cho các\nphần tử vẽ đường (ví dụ: plots.XY); nếu không, đường sẽ bị ngắt\ntại đó. Tùy chọn này được tắt theo mặc định để các chuỗi dữ liệu lặp lại\ndọc trục X được vẽ riêng. [LineStyle.NegativeX]\nthay thế giá trị này cho một phần tử.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Có vẽ các đường nối những điểm theo hướng âm của\ntrục X hay không; nếu không, đường sẽ bị ngắt tại đó.\nMặc định dùng [PlotStyle.NegativeX] của biểu đồ, vốn được tắt theo mặc định,\nđể các chuỗi dữ liệu lặp lại dọc trục X được vẽ riêng.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "New",
+			"Text": "Mới",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Next",
+			"Text": "Tiếp theo",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "No data in tensor",
+			"Text": "Không có dữ liệu trong tensor",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "No legend",
+			"Text": "Không có chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "Loại mục này khỏi chú giải khi lẽ ra nó được đưa vào,\ncho các biểu đồ [plot.NewTablePlot] dựa trên [table.Table].\nCác giá trị có vai trò Y được đưa vào chú giải theo mặc định.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No role",
+			"Text": "Không có vai trò",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No role is the default no-role specified case",
+			"Text": "Trường hợp mặc định, không chỉ định vai trò",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No step",
+			"Text": "Không theo bậc",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "No step connects two points by simple line",
+			"Text": "Nối hai điểm bằng đường thẳng đơn giản",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Notebook",
+			"Text": "Sổ tay",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "Các sổ tay gồm markdown và mã Goal, trong các tab",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Objects N",
+			"Text": "Số đối tượng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Objects N is number of objects",
+			"Text": "Số đối tượng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Odd row",
+			"Text": "Chiều lẻ theo hàng",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "Các chiều có số lượng chẵn được hiện dưới dạng hình chữ nhật Y*X.\nTùy chọn này quyết định chiều lẻ còn lại được hiện\ntheo chiều nào: bật = sắp xếp dọc theo chiều\nhàng, tắt = sắp xếp ngang theo chiều cột.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Off",
+			"Text": "Tắt",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Off means to override the default and turn Off",
+			"Text": "Thay thế giá trị mặc định và tắt",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset",
+			"Text": "Độ lệch",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "Với biểu đồ cột, độ lệch được cộng vào mỗi giá trị trục X\nso với giá trị tính theo Bước (X = độ lệch + chỉ mục * Bước)\nMặc định là 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset is added directly to the final label location",
+			"Text": "Được cộng trực tiếp vào vị trí cuối cùng của nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "On",
+			"Text": "Giá trị khi bật",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "On indicates whether to plot lines",
+			"Text": "Có vẽ đường hay không",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "On means to override the default and turn On",
+			"Text": "Thay thế giá trị mặc định và bật",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "Có vẽ mục này hay không, cho biểu đồ dựa trên bảng",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Open",
+			"Text": "Mở",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open CSV",
+			"Text": "Mở CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "Mở dữ liệu bảng từ tệp csv (giá trị phân tách bằng dấu phẩy, hoặc bất kỳ dấu phân tách nào)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "Đọc bảng từ tệp giá trị phân tách bằng dấu phẩy (CSV)\n(dấu phẩy = bất kỳ dấu phân tách nào, chỉ định trong đối số delim),\ndùng trình đọc encoding/csv chuẩn của Go tuân theo chuẩn CSV chính thức.\nNếu bảng hiện chưa có cột nào, hàng đầu tiên của tệp\nđược coi là tiêu đề và các cột được tạo từ đó.\nNếu tệp được lưu từ bảng có tiêu đề thì các tiêu đề chứa đầy đủ thông tin\ncấu hình về kiểu tensor và số chiều.\nNếu bảng ĐÃ có các cột thì các cột đó được dùng một cách linh hoạt\ncho mọi thông tin phù hợp từ mỗi hàng của tệp.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "Đọc tensor từ tệp giá trị phân tách bằng tab (TSV),\ndùng trình đọc encoding/csv chuẩn của Go tuân theo\nchuẩn CSV chính thức.\nĐọc tất cả các giá trị và gán nhiều nhất có thể.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "Mở sổ tay mới, trống trong một tab mới",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "Mở tệp markdown của sổ tay trong một tab mới",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open notebook",
+			"Text": "Mở sổ tay",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "Mở sổ tay của thư mục hoặc tệp markdown đã cho và\nchạy nó (xem [Notebook.RunAll]). Sổ tay của một thư mục có tất cả\ncác tệp markdown của thư mục làm trang; một tệp markdown được mở dưới dạng\nsổ tay của thư mục chứa nó, với trang của tệp được chọn, nếu thư mục đó\nlà thư mục của sổ tay, có thư mục dữ liệu, hoặc có tệp markdown chứa After\nhoặc Requires trong phần đầu tệp (xem [Meta]).",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "Mở sổ tay của một thư mục hoặc tệp markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Opts",
+			"Text": "Tùy chọn",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Out of range",
+			"Text": "Ngoài phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color",
+			"Text": "Dấu ngoài phạm vi • màu",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func",
+			"Text": "Dấu ngoài phạm vi • hàm màu",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Nếu khác nil, được dùng thay cho [PointStyle.Color].\nHàm trả về màu nét viền dùng cho chỉ mục điểm đã cho.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Hình ảnh màu của nét viền.\nĐặt thành nil để tắt nét viền. Xem thêm [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill",
+			"Text": "Dấu ngoài phạm vi • tô",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func",
+			"Text": "Dấu ngoài phạm vi • hàm tô",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Nếu khác nil, được dùng thay cho [PointStyle.Fill].\nHàm trả về màu tô dùng cho chỉ mục điểm đã cho.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Màu tô các điểm.\nDùng nil để tắt tô. Xem thêm [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on",
+			"Text": "Dấu ngoài phạm vi • bật",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "Có vẽ điểm hay không",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape",
+			"Text": "Dấu ngoài phạm vi • hình dạng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape to draw",
+			"Text": "Hình dạng cần vẽ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size",
+			"Text": "Dấu ngoài phạm vi • kích thước",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Kích thước của hình vẽ tại mỗi điểm.\nMặc định là 3 Pt (point).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width",
+			"Text": "Dấu ngoài phạm vi • độ rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Độ rộng đường của ký hiệu điểm, mặc định là 1 Pt (point).\nĐặt thành 0 để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "Cách xử lý các giá trị ngoài phạm vi, khi\nphạm vi được đặt với giá trị Min hoặc Max cố định loại bỏ một số\nđiểm dữ liệu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Output",
+			"Text": "Kết quả",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "Hiện kết quả của sổ tay: trong một tab khác của nhóm tab\nlab, nếu sổ tay nằm trong đó, nếu không thì trong một cửa sổ mới",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output: %s",
+			"Text": "Kết quả: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "Lưu kết quả dưới dạng PDF trong thư mục của sổ tay rồi\nmở tệp",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "Lưu kết quả của sổ tay dưới dạng PDF trong thư mục của nó rồi\nmở tệp",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Pad",
+			"Text": "Đệm",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "Với biểu đồ cột, đây là khoảng trống bổ sung ở đầu / cuối phạm vi dữ liệu,\nđể các cột không tràn ra ngoài hai đầu. Giá trị này được trừ khỏi Độ lệch\nvà cộng vào (len(Values)-1)*Stride -- chiều rộng cột không được tính đến\ntheo cách nào khác, vì vậy cần gộp luôn vào giá trị này.\nMặc định là 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Padding",
+			"Text": "Khoảng đệm",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Được dùng tùy từng trường hợp để thêm\nkhoảng trống quanh các phần tử văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Palette",
+			"Text": "Dải màu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "Dải màu mà các phần tử của biểu đồ\nlần lượt dùng khi màu của chúng chưa được đặt, là một trong các [Palettes]:\n[DefaultPalette] nếu để trống",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Physics params",
+			"Text": "Tham số vật lý",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Plot",
+			"Text": "Biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go",
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Plot calls PlotFile on selected files",
+			"Text": "Gọi PlotFile trên các tệp đã chọn",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Plot style",
+			"Text": "Kiểu biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plot type",
+			"Text": "Loại biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plotter",
+			"Text": "Bộ vẽ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "Loại bộ vẽ mặc định cho các cột số trong\ncác biểu đồ [NewTablePlot] dựa trên [table.Table], dùng cho những cột có\n[Style.Plotter] để trống, nhờ đó có thể đổi loại biểu đồ của tất cả\ncác cột này, ví dụ: từ XY sang Bar. Để trống nghĩa là XY. Các cột chuỗi\nmặc định là Labels.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "Loại bộ vẽ dùng để vẽ dữ liệu này,\ncho các biểu đồ [plot.NewTablePlot] dựa trên [table.Table].\nĐể trống nghĩa là dùng mặc định: [PlotStyle.Plotter] cho số\n(XY nếu không đặt ở đó), và Labels cho chuỗi.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plus",
+			"Text": "Dấu cộng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Plus is a plus sign",
+			"Text": "Dấu cộng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point size",
+			"Text": "Cỡ điểm",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "Cỡ điểm mặc định ở cấp toàn bộ biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point • color",
+			"Text": "Điểm • màu",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func",
+			"Text": "Điểm • hàm màu",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Nếu khác nil, được dùng thay cho [PointStyle.Color].\nHàm trả về màu nét viền dùng cho chỉ mục điểm đã cho.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Hình ảnh màu của nét viền.\nĐặt thành nil để tắt nét viền. Xem thêm [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill",
+			"Text": "Điểm • tô",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func",
+			"Text": "Điểm • hàm tô",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Nếu khác nil, được dùng thay cho [PointStyle.Fill].\nHàm trả về màu tô dùng cho chỉ mục điểm đã cho.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Màu tô các điểm.\nDùng nil để tắt tô. Xem thêm [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on",
+			"Text": "Điểm • bật",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on indicates whether to plot points",
+			"Text": "Có vẽ điểm hay không",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape",
+			"Text": "Điểm • hình dạng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape to draw",
+			"Text": "Hình dạng cần vẽ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size",
+			"Text": "Điểm • kích thước",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Kích thước của hình vẽ tại mỗi điểm.\nMặc định là 3 Pt (point).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width",
+			"Text": "Điểm • độ rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Độ rộng đường của ký hiệu điểm, mặc định là 1 Pt (point).\nĐặt thành 0 để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Points on",
+			"Text": "Bật điểm",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "Có vẽ điểm theo mặc định ở cấp\ntoàn bộ biểu đồ hay không, cho các phần tử vẽ điểm (ví dụ: plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Post step",
+			"Text": "Bậc phía sau",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "Nối hai điểm bằng các đường lần lượt: ngang, dọc",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step",
+			"Text": "Bậc phía trước",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "Nối hai điểm bằng các đường lần lượt: dọc, ngang",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pyramid",
+			"Text": "Tam giác đặc",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Pyramid is a filled triangle",
+			"Text": "Hình tam giác được tô kín",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Range",
+			"Text": "Phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "Phạm vi dữ liệu hiệu dụng cần vẽ, có thể cố định một trong hai đầu.\nXem [OutofRange] để biết cách vẽ dữ liệu ngoài phạm vi cố định.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Range to plot",
+			"Text": "Phạm vi cần vẽ",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Rebuild",
+			"Text": "Dựng lại",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "Dựng lại môi trường khi bạn thay đổi tham số",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Refresh",
+			"Text": "Làm mới",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "Hiện các ô hiện tại của sổ tay, nếu chúng đã thay đổi, và\nchạy mã của chúng, như [Notebook.RunAll]: từ dữ liệu đã lưu của\nsổ tay, không có các trang không chạy ở đây (mã của chúng được hiện),\nvà mỗi khối mã chạy như một ô của sổ tay.",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Replica:",
+			"Text": "Bản sao:",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Reset physics state back to starting.",
+			"Text": "Đặt lại trạng thái vật lý về ban đầu.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restart",
+			"Text": "Khởi động lại",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restitution",
+			"Text": "Hệ số phục hồi",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "Tính đến độ nảy của các đối tượng",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Right Y",
+			"Text": "Y bên phải",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "Dùng trục Y thay thế ở bên phải",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Ring",
+			"Text": "Vòng tròn",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Ring is the outline of a circle",
+			"Text": "Đường viền của hình tròn",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Role",
+			"Text": "Vai trò",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "Cách sử dụng một cột dữ liệu cụ thể,\ncho các biểu đồ [plot.NewTablePlot] dựa trên [table.Table]. Lưu ý\nvai trò X do cài đặt XAxis.Column của [plot.PlotStyle]\nquyết định, và thao tác Đặt X (trong [plotcore.Editor]) là cách tốt nhất\nđể thay đổi.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Rotate euler",
+			"Text": "Xoay Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "Xoay theo các góc Euler đã cho (tính bằng độ) so với góc xoay hiện có",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis",
+			"Text": "Xoay quanh trục",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "Xoay quanh trục cục bộ đã cho một góc đã cho, tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotation",
+			"Text": "Góc xoay",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Rotation of the text, in degrees",
+			"Text": "Góc xoay của văn bản, tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Run",
+			"Text": "Chạy",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Run all",
+			"Text": "Chạy tất cả",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "Chạy tất cả các ô Goal của mọi trang, theo thứ tự của\ncác trang (xem [Meta]), trong một trình thông dịch mới, sau khi xóa toàn bộ\ndữ liệu của sổ tay (xem [Notebook.DataDir]) và tải dữ liệu\nđã lưu (xem [SaveData]). Trang có Requires mà trình thông dịch không\nđáp ứng sẽ không chạy, như được hiện ở đầu trang. Không chạy nếu After của\ncác trang tạo thành vòng lặp.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run physics until Stop is pressed.",
+			"Text": "Chạy mô phỏng vật lý cho đến khi nhấn Dừng.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Same color",
+			"Text": "Cùng màu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "Phần tử này có dùng cùng màu trong dải màu\nvới phần tử đứng trước, thay vì màu kế tiếp, hay không, như các giá trị ngoại lai của\nbiểu đồ hộp (xem [PaletteUser])",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Save",
+			"Text": "Lưu",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV",
+			"Text": "Lưu CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "Lưu dữ liệu bảng vào tệp csv (giá trị phân tách bằng dấu phẩy, hoặc bất kỳ dấu phân tách nào) có tiêu đề cột",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "Ghi bảng vào tệp giá trị phân tách bằng dấu phẩy (CSV)\n(dấu phẩy = bất kỳ dấu phân tách nào, chỉ định trong đối số delim).\nNếu headers = true thì tạo tiêu đề cột chứa kiểu\nvà hình dạng ô tensor của các cột, cho phép tải lại đầy đủ\nđúng định dạng bảng và dữ liệu (khuyên dùng).\nNếu không, chỉ dữ liệu được ghi.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "Ghi tensor vào tệp giá trị phân tách bằng tab (TSV).\nCác chiều ngoài cùng là hàng trong tệp, chiều trong cùng là cột --\nkhi đọc chỉ lấy tất cả các giá trị mà không quan tâm đến hình dạng.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save PDF",
+			"Text": "Lưu PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "Lưu biểu đồ vào tệp PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG",
+			"Text": "Lưu SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "Lưu biểu đồ vào tệp SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all",
+			"Text": "Lưu tất cả",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "Lưu biểu đồ hiện tại thành png, svg và dữ liệu thành tsv -- lưu đầy đủ\nMọi phần mở rộng sẽ bị bỏ và phần mở rộng thích hợp được thêm vào",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save as",
+			"Text": "Lưu thành",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "Lưu trang của tab đã chọn vào tệp markdown đã cho;\ntệp này trở thành tệp của trang",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save image",
+			"Text": "Lưu hình ảnh",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "Lưu biểu đồ hiện tại dưới dạng hình ảnh (ví dụ: png).",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "Lưu tất cả các trang của sổ tay vào tệp của chúng, dưới dạng markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save scale",
+			"Text": "Tỷ lệ khi lưu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "Nhân Tỷ lệ của biểu đồ khi lưu bằng\n[Plot.SaveImage] hoặc [Plot.SaveSVG], làm cho văn bản to hơn\nso với kích thước biểu đồ nhưng không đổi độ rộng đường, dành cho hình ảnh\nsẽ được thu nhỏ, như trong ấn phẩm (2 là phù hợp).\nBiểu đồ đang hiển thị hoặc trong PDF không thay đổi.\n0 (mặc định) dùng giá trị [Save scale] toàn cục.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale",
+			"Text": "Tỷ lệ",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "Nhân kích thước văn bản của biểu đồ và những phần có kích thước\ntương ứng: khoảng đệm, vạch chia, điểm và độ dài của\nnét đứt. Không thay đổi độ rộng của đường, nên không giống\nnhư thay đổi DPI, vốn thu phóng mọi thứ.\nThường dùng số lớn hơn khi tạo biểu đồ để đưa vào\ntài liệu hoặc trong các trường hợp biểu đồ có kích thước nhỏ,\nđể văn bản vẫn đọc được.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Cách chia tỷ lệ các giá trị dọc theo trục:\nLinear, Log, Inverted",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Search",
+			"Text": "Tìm kiếm",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Select columns by column name",
+			"Text": "Chọn cột theo tên cột",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set X",
+			"Text": "Đặt X",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation",
+			"Text": "Đặt góc xoay quanh trục",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "Đặt góc xoay từ trục cục bộ và góc tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set columns by name",
+			"Text": "Đặt cột theo tên",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "Bật hoặc tắt các cột có tên chứa\nchuỗi đã cho",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation",
+			"Text": "Đặt góc xoay Euler",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "Đặt góc xoay theo góc Euler (độ)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "Đặt loại biểu đồ cho tất cả các cột chứa số, ví dụ: XY hoặc Bar (Bộ vẽ trong Kiểu của biểu đồ)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Show errors",
+			"Text": "Hiện lỗi",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "Bật để báo cáo các lỗi cấu hình biểu đồ.\nĐiều này đặc biệt quan trọng với các biểu đồ dựa trên bảng (ví dụ: [plotcore.Editor]),\nnhưng không được bật theo mặc định vì thường có những trạng thái chuyển tiếp\nvới các lỗi đã biết, có thể gây báo động sai.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Simulation is still running...",
+			"Text": "Mô phỏng vẫn đang chạy...",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Size",
+			"Text": "Kích thước",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/text.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Size axis",
+			"Text": "Trục kích thước",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "Các thuộc tính cấp biểu đồ dành riêng cho trục ảo Kích thước",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size controls the size of points etc",
+			"Text": "Quyết định kích thước của các điểm, v.v.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Size of font to render. Default is 16dp",
+			"Text": "Cỡ chữ cần kết xuất. Mặc định là 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "Kích thước tối thiểu và tối đa của các ô lưới",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Soft relax",
+			"Text": "Hệ số giảm dư vật mềm",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "Hằng số giảm dư của vật mềm",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sort",
+			"Text": "Sắp xếp",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "Sắp xếp các chỉ mục của bảng theo giá trị trong\ncác cột có tên đã cho, theo thứ tự tăng dần hoặc giảm dần\n(dùng [tensor.Ascending] hoặc [tensor.Descending] cho dễ hiểu),\nvà có thể dùng cách sắp xếp ổn định.\nDùng ô đầu tiên của dữ liệu nhiều chiều hơn.\nTrả về chính bảng đó để nối tiếp các thao tác.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Space",
+			"Text": "Dấu cách",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "Dấu phân tách là rune dấu cách, dùng cho SSV (giá trị phân tách bằng dấu cách)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Split",
+			"Text": "Tách",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "Vai trò đặc biệt cho biểu đồ dựa trên bảng. Các giá trị duy nhất của dữ liệu này được dùng để tách dữ liệu biểu đồ khác thành các nhóm, mỗi nhóm được thêm vào chú giải. Mỗi nhóm sẽ dùng một màu mặc định khác nhau.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Square",
+			"Text": "Hình vuông",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Square is the outline of a square",
+			"Text": "Đường viền của hình vuông",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Stable",
+			"Text": "Ổn định",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stats",
+			"Text": "Thống kê",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Step",
+			"Text": "Bước",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step %d",
+			"Text": "Bước %d",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Step specifies how to step the line between points",
+			"Text": "Cách vẽ đường theo bậc giữa các điểm",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step state %d time",
+			"Plural": "Step state %d times",
+			"Forms": {
+				"other": "Tiến trạng thái %d bước"
+			},
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop",
+			"Text": "Dừng",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop running",
+			"Text": "Dừng chạy",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Str",
+			"Text": "Chuỗi",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stretch",
+			"Text": "Kéo giãn",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "Kéo giãn phạm vi để bao gồm mọi giá trị, tránh hoàn toàn vấn đề giá trị ngoài phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride",
+			"Text": "Bước",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "Với biểu đồ cột, đây là khoảng cách giữa các cột. Mặc định là 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "String match",
+			"Text": "Khớp chuỗi",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Style",
+			"Text": "Kiểu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Style for how the plot is rendered",
+			"Text": "Kiểu kết xuất của biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Sub steps",
+			"Text": "Số bước con",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "Số bước tích phân thực hiện trong mỗi lần gọi\nhàm Step(). Các bước con này được thực hiện mà không đồng bộ với\nGPU nên nhanh hơn nhiều.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Tab",
+			"Text": "Tab",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "Dấu phân tách là rune tab, dùng cho TSV (giá trị phân tách bằng tab)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Table",
+			"Text": "Bảng",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Tensor editor",
+			"Text": "Trình sửa tensor",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "Mở trình sửa cho tensor này",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor grid style",
+			"Text": "Kiểu lưới tensor",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Text style",
+			"Text": "Kiểu văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align",
+			"Text": "Văn bản • căn chỉnh",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Cách căn chỉnh văn bản theo chiều\ntương ứng của phần tử văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color",
+			"Text": "Văn bản • màu",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color of text",
+			"Text": "Màu của văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family",
+			"Text": "Văn bản • họ phông chữ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Tên họ phông chữ (được kế thừa): danh sách có thứ tự các tên phân tách bằng dấu phẩy,\ntừ tổng quát đến cụ thể hơn. Các tên được phân tách bằng dấu phẩy.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset",
+			"Text": "Văn bản • độ lệch",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset is added directly to the final label location",
+			"Text": "Được cộng trực tiếp vào vị trí cuối cùng của nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding",
+			"Text": "Văn bản • khoảng đệm",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Được dùng tùy từng trường hợp để thêm\nkhoảng trống quanh các phần tử văn bản",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation",
+			"Text": "Văn bản • góc xoay",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation of the text, in degrees",
+			"Text": "Góc xoay của văn bản, tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size",
+			"Text": "Văn bản • cỡ chữ",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "Cỡ chữ cần kết xuất. Mặc định là 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "Menu của ô (kéo dòng này để di chuyển ô, hoặc kèm Shift để sao chép ô)",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Tick offset",
+			"Text": "Độ lệch vạch chia",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "Được cộng vào vị trí của các nhãn vạch chia trên trục danh mục\ncủa biểu đồ cột hoặc biểu đồ hộp, để căn giữa chúng theo một nhóm\nbiểu đồ như vậy đặt cạnh nhau, do [NewTablePlot] đặt khi có\nnhiều biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Title",
+			"Text": "Tiêu đề",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "Vai trò đặc biệt cho biểu đồ dựa trên bảng: giá trị của cột (chuỗi) này ở hàng cuối của bảng là tiêu đề của biểu đồ, trừ khi kiểu biểu đồ đã đặt tiêu đề. Nhờ đó tiêu đề có thể lấy từ dữ liệu, ví dụ: tên của lần thử hiện tại trong mô phỏng.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Title is the overall title of the plot",
+			"Text": "Tiêu đề chung của biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style",
+			"Text": "Kiểu tiêu đề",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style is the text styling parameters for the title",
+			"Text": "Các tham số kiểu văn bản của tiêu đề",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Top",
+			"Text": "Trên",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top and Left specify the location of the legend",
+			"Text": "Trên và Trái chỉ định vị trí của chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top zero",
+			"Text": "Số 0 ở trên",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "Tọa độ Y=0 được hiện từ trên xuống;\nnếu không, tọa độ Y=0 được hiện từ dưới lên,\nthường dùng cho các mẫu mạng emergent",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size",
+			"Text": "Tổng kích thước",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "Tổng kích thước hiển thị mong muốn theo chiều lớn nhất.\nCác ô lưới sẽ có kích thước vừa với giá trị này,\ntuân theo giới hạn Size.Min / Max, vốn được ưu tiên.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Triangle",
+			"Text": "Hình tam giác",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Triangle is the outline of a triangle",
+			"Text": "Đường viền của hình tam giác",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Turn all columns off",
+			"Text": "Tắt tất cả các cột",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Turn this column on or off",
+			"Text": "Bật hoặc tắt cột này",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type",
+			"Text": "Loại",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "Đặt loại biểu đồ của tất cả các cột chứa số\n(không phải chuỗi) thành loại đã cho, ví dụ: để chuyển biểu đồ từ XY sang Bar:\ntức là [plot.PlotStyle.Plotter] của [Editor.PlotStyle], giá trị mặc định\ncho các cột; [plot.Style.Plotter] riêng của các cột bị xóa để chúng\ndùng giá trị này. Xem [plot.SetPlotters] cho phiên bản dành cho bảng.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "Thành phần X của vectơ hoặc tứ phân vị thứ nhất trong biểu đồ hộp, v.v.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Unfilter",
+			"Text": "Bỏ lọc",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "Đặt Indexes thành nil, dẫn đến truy cập tuần tự theo hàng vào tensor.\nTrả về chính bảng đó để nối tiếp các thao tác.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Update",
+			"Text": "Cập nhật",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Update files Updates the files list",
+			"Text": "Cập nhật danh sách tệp",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go"
+			]
+		},
+		{
+			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "Dùng Sửa thay cho Lưới để xem thư mục",
+			"Status": "draft",
+			"Files": [
+				"lab/tabs.go"
+			]
+		},
+		{
+			"Source": "Use this column as the X axis of the plot",
+			"Text": "Dùng cột này làm trục X của biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "Thành phần Y của vectơ hoặc tứ phân vị thứ ba trong biểu đồ hộp, v.v.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
+			"Files": [
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Virtual axis style",
+			"Text": "Kiểu trục ảo",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "W is the Z component of a vector",
+			"Text": "Thành phần Z của vectơ",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Width",
+			"Text": "Chiều rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "Với biểu đồ cột, đây là chiều rộng của các cột, theo tỷ lệ của Bước,\nđể tránh các cột chồng lên nhau. Mặc định là .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width has various plot width properties",
+			"Text": "Các thuộc tính chiều rộng khác nhau của biểu đồ",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Độ rộng của đường, mặc định là 1 Pt (point).\nĐặt thành 0 để tắt đường.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Width style",
+			"Text": "Kiểu chiều rộng",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "X axis",
+			"Text": "Trục X",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "X axis • column",
+			"Text": "Trục X • cột",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "Cột dùng cho trục X chung,\ncho các biểu đồ [plot.NewTablePlot] dựa trên [table.Table].\nNếu để trống, vai trò được gán theo nhóm như thông thường: dùng cột cuối cùng\ntrong cùng nhóm có Role=X.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label",
+			"Text": "Trục X • nhãn",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "Nhãn tùy chọn dùng cho trục X thay cho nhãn mặc định",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range",
+			"Text": "Trục X • phạm vi",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "Phạm vi hiệu dụng của dữ liệu trục X cần vẽ, có thể cố định một trong hai đầu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation",
+			"Text": "Trục X • góc xoay",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "Góc xoay của các nhãn trục X, tính bằng độ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale",
+			"Text": "Trục X • thang đo",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "Cách chia tỷ lệ các giá trị dọc theo trục X:\nLinear, Log, Inverted",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X offs",
+			"Text": "Độ lệch X",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs và YOffs được cộng vào vị trí cuối cùng của chú giải,\nso với vị trí neo tương ứng. Với đơn vị phần trăm (Pw, Ph),\nchúng tính theo kích thước của biểu đồ nên dùng được với mọi kích thước\nbiểu đồ, kể cả trong PDF, như YOffs.Ph(40); kích thước cố định thì không, và\nchú giải luôn được giữ bên trong biểu đồ.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs và YOffs được cộng vào vị trí cuối cùng của chú giải,\nso với vị trí neo tương ứng. Với đơn vị phần trăm (Pw, Ph),\nchúng tính theo kích thước của biểu đồ nên dùng được với mọi kích thước\nbiểu đồ, kể cả trong PDF, như YOffs.Ph(40); kích thước cố định thì không, và\nchú giải luôn được giữ bên trong biểu đồ.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Y axis",
+			"Text": "Trục Y",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Y axis label",
+			"Text": "Nhãn trục Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "Nhãn tùy chọn dùng cho trục Y thay cho nhãn mặc định",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y offs",
+			"Text": "Độ lệch Y",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Z axis",
+			"Text": "Trục Z",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "no column",
+			"Text": "không có cột",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "open a Table window of the data",
+			"Text": "mở cửa sổ bảng của dữ liệu",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "position of the legend",
+			"Text": "vị trí của chú giải",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "mặc định: plot.DefaultPalette (%s nếu không đặt ở đó)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "mặc định: Bộ vẽ trong Kiểu của biểu đồ cho số (XY nếu không đặt ở đó), Labels cho chuỗi",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "bật/tắt khả năng thu phóng và dịch khung nhìn",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "vẽ lại toàn bộ, phản ánh mọi cài đặt mới, v.v.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		}
+	]
+}
