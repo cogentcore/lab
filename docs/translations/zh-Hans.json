@@ -2,336 +2,448 @@
 	"Messages": [
 		{
 			"Source": "%s Data",
+			"Text": "%s 数据",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "%s style properties",
+			"Text": "%s 样式属性",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(点击以按此列排序；按住 Shift / Ctrl 点击可添加排序列)",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "(none)",
+			"Text": "(无)",
+			"Status": "draft",
 			"Files": [
 				"plotcore/statsplot.go"
 			]
 		},
 		{
 			"Source": "Add a Goal cell at the end",
+			"Text": "在末尾添加 Goal 单元格",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Add a markdown cell at the end",
+			"Text": "在末尾添加 Markdown 单元格",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Add rows",
+			"Text": "添加行",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "在底层表格末尾添加 n 行，并添加到此视图的索引中",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Align",
+			"Text": "对齐",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "指定文本元素的文本沿相关维度的对齐方式",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Angle",
+			"Text": "角度",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Angular damping",
+			"Text": "角阻尼",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Angular damping is damping of angular motion",
+			"Text": "角运动的阻尼",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Ascending",
+			"Text": "升序",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Axis • N ticks",
+			"Text": "轴 • 刻度数",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "期望的刻度数（实际数量可能不同）。如果 < 2，则不绘制轴。",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • line",
+			"Text": "轴 • 线条",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "轴线的样式属性",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • on",
+			"Text": "轴 • 开",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "是否渲染轴",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • padding",
+			"Text": "轴 • 内边距",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "轴线与数据之间的间距。非零的间距可确保数据不会绘制在轴上，因而更容易看清。",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • scale",
+			"Text": "轴 • 刻度类型",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "指定值沿轴的缩放方式：线性、对数、反向",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • text",
+			"Text": "轴 • 文本",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "文本标签的文本样式参数",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick length",
+			"Text": "轴 • 刻度线长度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "刻度线的长度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick line",
+			"Text": "轴 • 刻度线",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "绘制刻度线所用的线条样式",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick text",
+			"Text": "轴 • 刻度文本",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "渲染刻度标签所用的文本样式，在实际渲染中共用",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Background",
+			"Text": "背景",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "图的背景。\n默认为 [colors.Scheme.Surface]。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Bar width",
+			"Text": "柱宽",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "柱状图中柱的默认宽度，应小于步距（通常为 1），以免柱重叠。默认为 .8。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Bodies N",
+			"Text": "刚体数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Bodies N is number of rigid bodies",
+			"Text": "刚体的数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Body collide pairs N",
+			"Text": "刚体碰撞对数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "预先编译的待检查碰撞对的总数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Body joints max",
+			"Text": "刚体最大关节数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "每个刚体的最大关节数，另加 1 个用于存放实际数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Box",
+			"Text": "实心方形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Box is a filled square",
+			"Text": "填充的正方形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Break",
+			"Text": "断开",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "对超出范围的值，断开连续的线条元素，但不渲染标记",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Break mark",
+			"Text": "断开并标记",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "对超出范围的值，断开连续的线条元素并渲染标记",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Cap",
+			"Text": "端帽",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "误差线顶端的端帽宽度。\n默认为 10dp",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Change to %s",
+			"Text": "更改为 %s",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Circle",
+			"Text": "实心圆",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Circle is a solid circle",
+			"Text": "实心的圆形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Clear",
+			"Text": "清除",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab：%s",
+			"Status": "draft",
 			"Files": [
 				"lab/basic.go"
 			]
 		},
 		{
 			"Source": "Color",
+			"Text": "颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go",
 				"plot/line.go",
@@ -340,108 +452,144 @@
 		},
 		{
 			"Source": "Color axis • bar",
+			"Text": "颜色轴 • 颜色条",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "是否在图的右侧绘制颜色条；只要有绘图元素使用颜色，默认就会绘制",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • color map",
+			"Text": "颜色轴 • 颜色映射",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "颜色映射的名称，默认为 ColdHot",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • label",
+			"Text": "颜色轴 • 标签",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "颜色条的可选标签",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • range",
+			"Text": "颜色轴 • 范围",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "映射到颜色映射的值的范围，两端均可固定；否则为数据的范围",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • scale",
+			"Text": "颜色轴 • 刻度类型",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "指定值沿颜色映射的缩放方式：线性、对数、反向",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • width",
+			"Text": "颜色轴 • 宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "颜色条的宽度，默认为 16dp",
+			"Status": "draft",
 			"Files": [
 				"plot/coloraxis.go"
 			]
 		},
 		{
 			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "描边颜色的图像规格。\n设为 nil 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Color map",
+			"Text": "颜色映射",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "将值转换为颜色时使用的颜色映射的名称",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Color of text",
+			"Text": "文本的颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "通过图的 [ColorAxis] 的颜色映射设置点等元素的颜色，并显示在颜色条中。",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Column name",
+			"Text": "列名",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -449,144 +597,192 @@
 		},
 		{
 			"Source": "Column rotation",
+			"Text": "列标签旋转",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "列标签的旋转角度，单位为度",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Columns",
+			"Text": "列",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Comma",
+			"Text": "逗号",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "逗号分隔符，用于逗号分隔值 (CSV)",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Contact margin",
+			"Text": "接触边距",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "刚体周围用于粗检测阶段碰撞检测的额外距离。如果 > 0，某些关节可能会不稳定",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contact relax",
+			"Text": "接触松弛",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "刚体接触松弛常数。\n较高的值会导致误差",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contact weighting",
+			"Text": "接触加权",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "接触加权：是否平衡接触力",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contacts max",
+			"Text": "最大接触数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Contains",
+			"Text": "包含",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "字符串只需包含目标字符串即可；默认 (false) 要求与整个字符串完全匹配",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Control dt",
+			"Text": "控制 dt",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "随时间积分关节控制位置值 [JointTargetPos] 的步长，用于避免力的突然剧烈变化。\n对于自由度较高的关节（例如球关节），这对稳定性可能很重要，但也可能导致达不到目标位置。",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Control dt thr",
+			"Text": "控制 dt 阈值",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "控制变化量的阈值，超过该值时使用 ControlDt。ControlDt 对较大的变化最为重要，用于较小的变化时可能导致达不到目标。",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Cross",
+			"Text": "叉形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Cross is a big X",
+			"Text": "大的 X 形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Cur",
+			"Text": "当前",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Dashes",
+			"Text": "虚线",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "描边的虚线样式。每对值依次指定绘制的长度和跳过的长度，单位为磅 (Pt)。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Default",
+			"Text": "默认",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go",
 				"plotcore/plotterchooser.go"
@@ -594,18 +790,24 @@
 		},
 		{
 			"Source": "Default means use the default value",
+			"Text": "使用默认值",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Delete",
+			"Text": "删除",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Delim",
+			"Text": "分隔符",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -613,174 +815,232 @@
 		},
 		{
 			"Source": "Detect",
+			"Text": "自动检测",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "在读取文件时使用：读取第一行，并检测制表符或逗号",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Diff Dirs",
+			"Text": "比较目录",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "显示一个浏览器，列出两个所选目录之间的差异",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "DiffDirs requires two selected directories",
+			"Text": "比较目录需要选择两个目录",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Dim extra",
+			"Text": "维度额外间距",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "在维度边界处添加的额外间距，以网格总大小的比例表示",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Dist",
+			"Text": "距离",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "拖动以设置列宽，或双击以使用自动宽度",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/columnwidths.go"
 			]
 		},
 		{
 			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "积分步长。\n对于动能很高的情况（例如快速弹跳的球），需要 0.0001 才能确保检测到接触。使用 SubSteps 可得到所需的有效读出步长。",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Duplicate",
+			"Text": "创建副本",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Dynamics N",
+			"Text": "动力学刚体数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "动力学刚体的数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Edit",
+			"Text": "编辑",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Edit calls EditFile on selected files",
+			"Text": "对所选文件调用 EditFile",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Edit global style",
+			"Text": "编辑全局样式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Edit grid style",
+			"Text": "编辑网格样式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Edit style",
+			"Text": "编辑样式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/tensorgrid.go"
 			]
 		},
 		{
 			"Source": "End",
+			"Text": "末尾",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Euler rotation",
+			"Text": "欧拉旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "以欧拉角（度）返回当前旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Exclude",
+			"Text": "排除",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "排除匹配项；默认 (false) 为包含匹配项",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Family",
+			"Text": "字体系列",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "字体的字体系列名称（可继承）：以逗号分隔的有序名称列表，从较通用到较具体。使用 split on , 进行解析。",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "File",
+			"Text": "文件",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "将给定名称的新 Markdown 文件添加到笔记本所在目录，作为排在其他页面之后的新页面，并随笔记本一起保存（参见 [Notebook.Save]）。此后该笔记本即为其目录的笔记本。",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Filename",
+			"Text": "文件名",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go",
 				"plotcore/editor.go",
@@ -790,18 +1050,24 @@
 		},
 		{
 			"Source": "Fill",
+			"Text": "填充",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "填充实心区域的颜色，具体方式取决于图的类型（例如折线图下方的区域、柱的颜色）。\n使用 nil 可停用填充。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Filter",
+			"Text": "筛选",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -809,6 +1075,8 @@
 		},
 		{
 			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "将列中的字符串值与给定字符串比较，以筛选索引。包括值匹配的行，除非设置了“排除”选项。\n如果设置了“包含”选项，则只检查行是否包含该字符串；如果设置了 IgnoreCase，则忽略大小写，否则筛选区分大小写。\n对于更高维度，使用第一个单元格。\n如果找不到列名，则返回错误。",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -816,24 +1084,32 @@
 		},
 		{
 			"Source": "Fname",
+			"Text": "文件名",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Font size",
+			"Text": "字体大小",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "标签的字体大小，以标准 Dp 单位表示",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go",
 				"notebook/notebook.go"
@@ -841,144 +1117,192 @@
 		},
 		{
 			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "在所选标签页的页面中，于上次编辑的单元格之后添加新的 Goal 单元格",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Gravity",
+			"Text": "重力",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Gravity is the gravity acceleration function",
+			"Text": "重力加速度函数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Grid",
+			"Text": "网格",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Grid calls GridFile on selected files",
+			"Text": "对所选文件调用 GridFile",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Grid fill",
+			"Text": "网格填充",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "颜色块填充网格方格的比例：\n1 = 全部，.5 = 一半，依此类推。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Grid style",
+			"Text": "网格样式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Grid • X",
+			"Text": "网格 • X",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "在 X 轴的主刻度处绘制垂直网格线",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Grid • Y",
+			"Text": "网格 • Y",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "在 Y 轴的主刻度处绘制水平网格线",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Grid • line",
+			"Text": "网格 • 线条",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "网格线的样式。默认为颜色为 [colors.Scheme.OutlineVariant] 的细线。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Group",
+			"Text": "分组",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "指定一组相关的数据项，用于由 [plot.NewTablePlot] [table.Table] 驱动的图，其中同一分组内的不同数据列担任不同的角色。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Headers",
+			"Text": "列标题",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "High",
+			"Text": "上限",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "High is an upper error bar or region",
+			"Text": "误差线或区域的上限",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Ignore case",
+			"Text": "忽略大小写",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "比较字符串时忽略大小写的差异；默认 (false) 区分大小写",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Image",
+			"Text": "图像",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "将数据显示为位图图像。如果是 2D 张量，则为灰度图像。如果是 3D 张量，且第一个或最后一个维度的大小为 3 或 4，则为 RGB(A) 彩色图像。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Index",
+			"Text": "索引",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go",
 				"tensorcore/tensoreditor.go"
@@ -986,150 +1310,200 @@
 		},
 		{
 			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "当前状态的索引（0 或 1，与 Next 交替）",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "下一状态的索引（1 或 0，与 Cur 交替）",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Insert Goal above",
+			"Text": "在上方插入 Goal",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Insert Goal below",
+			"Text": "在下方插入 Goal",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Insert markdown above",
+			"Text": "在上方插入 Markdown",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Insert markdown below",
+			"Text": "在下方插入 Markdown",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Inverse linear",
+			"Text": "反向线性",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "反向的线性轴刻度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Inverse log",
+			"Text": "反向对数",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "反向的对数轴刻度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Iterations",
+			"Text": "迭代次数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "每个求解器步骤内执行的积分迭代次数。Muller 等人 (2020) 报告称 1 的效果最好。",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint angular comply",
+			"Text": "关节角柔度",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "关节角柔度常数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint angular relax",
+			"Text": "关节角松弛",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "关节角松弛常数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint do fs N",
+			"Text": "关节自由度数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "关节自由度 (DoF) 的数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint linear comply",
+			"Text": "关节线柔度",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "关节线柔度常数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint linear relax",
+			"Text": "关节线松弛",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "关节线松弛常数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joints N",
+			"Text": "关节数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Joints N is number of joints",
+			"Text": "关节的数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Label",
+			"Text": "标签",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go",
 				"plot/style.go"
@@ -1137,288 +1511,384 @@
 		},
 		{
 			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "为轴提供替代标签（如果设置）",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "渲染标签，通常来自字符串数据，但也可用于数值",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Label size",
+			"Text": "标签大小",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "在整个图的级别设置标签文本的默认大小",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Label skip",
+			"Text": "标签间隔",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "两个标签之间跳过的数据点数。\n0 表示在每个点处都绘制标签。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Left",
+			"Text": "左侧",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend",
+			"Text": "图例",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "此元素在图例中的条目文本（如果不为空）；文本相同的元素合并为一个条目。参见 [plots.XY.AddLegend] 等。不用于由 [plot.NewTablePlot] [table.Table] 驱动的图，这类图根据其列生成图例。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Legend position",
+			"Text": "图例位置",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • column",
+			"Text": "图例 • 列",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "用于基于表格的绘图，指定包含图例值的列",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • fill",
+			"Text": "图例 • 填充",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "图例框的背景填充颜色（如果不为 nil）",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • position",
+			"Text": "图例 • 位置",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • text",
+			"Text": "图例 • 文本",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "图例条目文本的样式",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • thumbnail width",
+			"Text": "图例 • 缩略图宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "图例缩略图的宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Line style",
+			"Text": "线条样式",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line width",
+			"Text": "线宽",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "在整个图的级别设置数据绘图线条的默认宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Line • color",
+			"Text": "线条 • 颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "描边颜色的图像规格。\n设为 nil 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • dashes",
+			"Text": "线条 • 虚线",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "描边的虚线样式。每对值依次指定绘制的长度和跳过的长度，单位为磅 (Pt)。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • fill",
+			"Text": "线条 • 填充",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "填充实心区域的颜色，具体方式取决于图的类型（例如折线图下方的区域、柱的颜色）。\n使用 nil 可停用填充。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • negative X",
+			"Text": "线条 • X 负方向",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "是否绘制沿 X 轴负方向连接各点的线条；否则线条会在该处断开。\n默认使用图的 [PlotStyle.NegativeX]，该设置默认关闭，因此沿 X 轴重复的数据系列会分别绘制。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • on",
+			"Text": "线条 • 开",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • on indicates whether to plot lines",
+			"Text": "是否绘制线条",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • step",
+			"Text": "线条 • 阶梯",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • step specifies how to step the line between points",
+			"Text": "指定点与点之间线条的阶梯方式",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • width",
+			"Text": "线条 • 宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "线条宽度，默认为 1 Pt（磅）。\n设为 0 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Linear",
+			"Text": "线性",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Linear is a linear axis scale",
+			"Text": "线性轴刻度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Lines on",
+			"Text": "显示线条",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "对于可绘制线条的元素（例如 plots.XY），在整个图的级别决定默认是否绘制线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Log",
+			"Text": "对数",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Log is a Logarithmic axis scale",
+			"Text": "对数轴刻度",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Low",
+			"Text": "下限",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Low is a lower error bar or region",
+			"Text": "误差线或区域的下限",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "用数据在新图中绘制统计图：各列的均值和误差、直方图、箱线图或小提琴图",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Mark",
+			"Text": "标记",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "对超出范围的值渲染标记，但不断开连续的线条元素",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go",
 				"notebook/notebook.go"
@@ -1426,156 +1896,208 @@
 		},
 		{
 			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "在所选标签页的页面中，于上次编辑的单元格之后添加新的 Markdown 单元格",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Max delta",
+			"Text": "最大变化量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "计算所得位置变化幅度的最大值，用于防止数值溢出失控",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max force",
+			"Text": "最大力",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "计算所得力的最大值，用于防止数值溢出失控",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max geom iter",
+			"Text": "几何最大迭代次数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "基于形状的几何碰撞计算中执行的迭代次数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max object joints",
+			"Text": "物体最大关节数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Max object joints is max number of joints per object",
+			"Text": "每个物体的最大关节数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "任一时刻可处理的最大接触数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Mid step",
+			"Text": "中间阶梯",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "用以下线条连接两点：水平、垂直、水平。垂直线位于区间的中间。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Min max",
+			"Text": "最小值/最大值",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "数据的实际范围（未使用固定范围时）",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Move down",
+			"Text": "下移",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Move on axis",
+			"Text": "沿轴移动",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Move on axis abs",
+			"Text": "沿轴移动（绝对）",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "沿指定的局部轴移动（平移）指定距离，使用绝对的 X、Y、Z 坐标（不应用 Quat 旋转系数）。\n在应用距离系数之前，会先将轴归一化。\n将 LinVel 设为运动向量。",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "沿指定的局部轴移动（平移）指定距离，相对于当前的旋转方向。\n在应用距离系数之前，会先将轴归一化。\n将 LinVel 设为运动向量。",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Move up",
+			"Text": "上移",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "N ticks",
+			"Text": "刻度数",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "设置轴的期望刻度数（如果 > 0）",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Name",
+			"Text": "名称",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Name contains",
+			"Text": "名称包含",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Negative X",
+			"Text": "X 负方向",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go",
 				"plot/plot.go"
@@ -1583,72 +2105,96 @@
 		},
 		{
 			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "对于可绘制线条的元素（例如 plots.XY），在整个图的级别决定默认是否绘制沿 X 轴负方向连接各点的线条；否则线条会在该处断开。默认关闭，因此沿 X 轴重复的数据系列会分别绘制。单个元素可用 [LineStyle.NegativeX] 覆盖此设置。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "是否绘制沿 X 轴负方向连接各点的线条；否则线条会在该处断开。\n默认使用图的 [PlotStyle.NegativeX]，该设置默认关闭，因此沿 X 轴重复的数据系列会分别绘制。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "New",
+			"Text": "新建",
+			"Status": "draft",
 			"Files": [
 				"notebook/lab.go"
 			]
 		},
 		{
 			"Source": "Next",
+			"Text": "下一个",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "No data in tensor",
+			"Text": "张量中没有数据",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "No legend",
+			"Text": "无图例",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "对于由 [plot.NewTablePlot] [table.Table] 驱动的图，将本应包含在图例中的此项排除。\nRole = Y 的值默认包含在图例中。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "No role",
+			"Text": "无角色",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "No role is the default no-role specified case",
+			"Text": "默认情况，即未指定角色",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "No step",
+			"Text": "无阶梯",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "No step connects two points by simple line",
+			"Text": "用直线连接两点",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Notebook",
+			"Text": "笔记本",
+			"Status": "draft",
 			"Files": [
 				"lab/browser.go",
 				"notebook/lab.go"
@@ -1656,6 +2202,8 @@
 		},
 		{
 			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "由 Markdown 和 Goal 代码组成的笔记本，显示在标签页中",
+			"Status": "draft",
 			"Files": [
 				"lab/browser.go",
 				"notebook/lab.go"
@@ -1663,42 +2211,56 @@
 		},
 		{
 			"Source": "Objects N",
+			"Text": "物体数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Objects N is number of objects",
+			"Text": "物体的数量",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Odd row",
+			"Text": "奇数维作为行",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "偶数个维度显示为 Y*X 矩形。\n此选项决定剩余的奇数维沿哪个维度显示：true = 沿行维度垂直排列，false = 沿列维度水平排列。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Off",
+			"Text": "关",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Off means to override the default and turn Off",
+			"Text": "覆盖默认值并关闭",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Offset",
+			"Text": "偏移",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go",
 				"plot/text.go"
@@ -1706,18 +2268,24 @@
 		},
 		{
 			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "柱状图中为每个 X 轴值添加的偏移量，相对于由步距计算出的值 (X = offset + index * Stride)。\n默认为 0",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Offset is added directly to the final label location",
+			"Text": "直接加到标签的最终位置上的偏移量",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "On",
+			"Text": "开",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go",
 				"plot/style.go",
@@ -1726,24 +2294,32 @@
 		},
 		{
 			"Source": "On indicates whether to plot lines",
+			"Text": "是否绘制线条",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "On means to override the default and turn On",
+			"Text": "覆盖默认值并打开",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "是否绘制此项，用于基于表格的图",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Open",
+			"Text": "打开",
+			"Status": "draft",
 			"Files": [
 				"notebook/lab.go",
 				"notebook/notebook.go"
@@ -1751,6 +2327,8 @@
 		},
 		{
 			"Source": "Open CSV",
+			"Text": "打开 CSV",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go",
@@ -1759,54 +2337,72 @@
 		},
 		{
 			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "从 csv（逗号分隔值）文件（或任意分隔符）打开表格数据",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "从逗号分隔值 (CSV) 文件读取表格（其中的逗号可以是 delim 参数指定的任意分隔符），使用符合官方 CSV 标准的 Go 标准 encoding/csv 读取器。\n如果表格当前没有任何列，则将文件的第一行视为标题，并据此创建列。\n如果文件是从带标题的表格保存的，则标题中包含张量类型和维度的完整配置信息。\n如果表格已有列，则使用这些列，尽可能读入文件每一行中适合的信息。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "从制表符分隔值 (TSV) 文件读取张量，使用符合官方 CSV 标准的 Go 标准 encoding/csv 读取器。\n读取所有值，并尽可能多地赋值。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/tensoreditor.go"
 			]
 		},
 		{
 			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "在新标签页中打开新的空白笔记本",
+			"Status": "draft",
 			"Files": [
 				"notebook/lab.go"
 			]
 		},
 		{
 			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "在新标签页中打开笔记本 Markdown 文件",
+			"Status": "draft",
 			"Files": [
 				"notebook/lab.go"
 			]
 		},
 		{
 			"Source": "Open notebook",
+			"Text": "打开笔记本",
+			"Status": "draft",
 			"Files": [
 				"notebook/lab.go"
 			]
 		},
 		{
 			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "打开给定目录或 Markdown 文件的笔记本，并运行它（参见 [Notebook.RunAll]）。目录的笔记本以其中的所有 Markdown 文件作为页面。如果 Markdown 文件所在的目录是笔记本目录（带有数据目录，或其中有 Markdown 文件在 front matter 中包含 After 或 Requires，参见 [Meta]），则会打开该目录的笔记本，并选择该文件的页面。",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "打开目录或 Markdown 文件的笔记本",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Opts",
+			"Text": "选项",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -1814,132 +2410,176 @@
 		},
 		{
 			"Source": "Out of range",
+			"Text": "超出范围",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • color",
+			"Text": "超出范围标记 • 颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • color func",
+			"Text": "超出范围标记 • 颜色函数",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "如果不为 nil，则使用此函数代替 [PointStyle.Color]。\n该函数返回给定点索引所用的描边颜色。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "描边颜色的图像规格。\n设为 nil 可关闭描边。另请参见 [PointStyle.ColorFunc]。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • fill",
+			"Text": "超出范围标记 • 填充",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • fill func",
+			"Text": "超出范围标记 • 填充函数",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "如果不为 nil，则使用此函数代替 [PointStyle.Fill]。\n该函数返回给定点索引所用的填充颜色。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "填充点的颜色。\n使用 nil 可停用填充。另请参见 [PointStyle.FillFunc]。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • on",
+			"Text": "超出范围标记 • 开",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "是否绘制点",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • shape",
+			"Text": "超出范围标记 • 形状",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • shape to draw",
+			"Text": "要绘制的形状",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • size",
+			"Text": "超出范围标记 • 大小",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "为每个点绘制的形状的大小。\n默认为 3 Pt（磅）。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • width",
+			"Text": "超出范围标记 • 宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "点符号的线条宽度，默认为 1 Pt（磅）。\n设为 0 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "当范围设置了固定的 Min 或 Max 值而排除了某些数据点时，如何处理超出范围的值",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Output",
+			"Text": "输出",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "显示笔记本的输出：如果笔记本位于 lab 标签页中，则显示在另一个标签页中，否则显示在新窗口中",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Output: %s",
+			"Text": "输出：%s",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go",
 				"notebook/output.go"
@@ -1947,60 +2587,80 @@
 		},
 		{
 			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "将输出保存为 PDF，存放在笔记本的目录中，并打开它",
+			"Status": "draft",
 			"Files": [
 				"notebook/output.go"
 			]
 		},
 		{
 			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "将笔记本的输出保存为 PDF，存放在笔记本的目录中，并打开它",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Pad",
+			"Text": "边距",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "柱状图中数据范围起始 / 结束处的额外空间，防止柱超出两端。从 Offset 中减去此值，并将其加到 (len(Values)-1)*Stride 上；此外不会为柱宽预留空间，因此该值也应将柱宽考虑在内。\n默认为 1。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Padding",
+			"Text": "内边距",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "根据具体情况在文本元素周围添加的空间",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Palette",
+			"Text": "调色板",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "未设置颜色时，图中各元素依次使用的调色板，为 [Palettes] 之一；如果为空，则使用 [DefaultPalette]",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Physics params",
+			"Text": "物理参数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Plot",
+			"Text": "绘图",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go",
 				"plotcore/statsplot.go"
@@ -2008,12 +2668,16 @@
 		},
 		{
 			"Source": "Plot calls PlotFile on selected files",
+			"Text": "对所选文件调用 PlotFile",
+			"Status": "draft",
 			"Files": [
 				"lab/filetree.go"
 			]
 		},
 		{
 			"Source": "Plot style",
+			"Text": "图样式",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go",
 				"plotcore/editor.go"
@@ -2021,12 +2685,16 @@
 		},
 		{
 			"Source": "Plot type",
+			"Text": "图类型",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Plotter",
+			"Text": "绘图器",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go",
 				"plot/style.go"
@@ -2034,186 +2702,248 @@
 		},
 		{
 			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "由 [NewTablePlot] [table.Table] 驱动的图中，数字列的默认绘图器类型，用于自身 [Style.Plotter] 为空的列；因此更改它会更改所有这些列的图类型，例如从 XY 改为 Bar。空表示 XY。字符串列默认为 Labels。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "由 [plot.NewTablePlot] [table.Table] 驱动的图中，绘制此数据所用的绘图器类型。\n空表示使用默认值：数字使用 [PlotStyle.Plotter]（未设置时为 XY），字符串使用 Labels。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Plus",
+			"Text": "加号",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Plus is a plus sign",
+			"Text": "加号形状",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point size",
+			"Text": "点大小",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "在整个图的级别设置点的默认大小",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Point • color",
+			"Text": "点 • 颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • color func",
+			"Text": "点 • 颜色函数",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "如果不为 nil，则使用此函数代替 [PointStyle.Color]。\n该函数返回给定点索引所用的描边颜色。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "描边颜色的图像规格。\n设为 nil 可关闭描边。另请参见 [PointStyle.ColorFunc]。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • fill",
+			"Text": "点 • 填充",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • fill func",
+			"Text": "点 • 填充函数",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "如果不为 nil，则使用此函数代替 [PointStyle.Fill]。\n该函数返回给定点索引所用的填充颜色。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "填充点的颜色。\n使用 nil 可停用填充。另请参见 [PointStyle.FillFunc]。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • on",
+			"Text": "点 • 开",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • on indicates whether to plot points",
+			"Text": "是否绘制点",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • shape",
+			"Text": "点 • 形状",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • shape to draw",
+			"Text": "要绘制的形状",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • size",
+			"Text": "点 • 大小",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "为每个点绘制的形状的大小。\n默认为 3 Pt（磅）。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • width",
+			"Text": "点 • 宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "点符号的线条宽度，默认为 1 Pt（磅）。\n设为 0 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Points on",
+			"Text": "显示点",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "对于可绘制点的元素（例如 plots.XY），在整个图的级别决定默认是否绘制点。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Post step",
+			"Text": "后置阶梯",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "用以下线条连接两点：水平、垂直",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Pre step",
+			"Text": "前置阶梯",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "用以下线条连接两点：垂直、水平",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Pyramid",
+			"Text": "实心三角形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Pyramid is a filled triangle",
+			"Text": "填充的三角形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Range",
+			"Text": "范围",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go",
 				"tensorcore/gridstyle.go"
@@ -2221,144 +2951,192 @@
 		},
 		{
 			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "要绘制的数据的有效范围，两端均可固定。\n有关固定范围之外的数据的绘制行为，参见 [OutofRange]。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Range to plot",
+			"Text": "要绘制的范围",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Rebuild",
+			"Text": "重新构建",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "更改参数后，重新构建环境",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Refresh",
+			"Text": "刷新",
+			"Status": "draft",
 			"Files": [
 				"notebook/output.go"
 			]
 		},
 		{
 			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "如果笔记本的单元格已更改，则显示当前单元格，并像 [Notebook.RunAll] 那样运行其代码：使用笔记本已保存的数据，不包括无法在此处运行的页面（仅显示其代码），每个代码块都作为笔记本的一个单元格运行。",
+			"Status": "draft",
 			"Files": [
 				"notebook/output.go"
 			]
 		},
 		{
 			"Source": "Replica:",
+			"Text": "副本：",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Reset physics state back to starting.",
+			"Text": "将物理状态重置为初始状态。",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Restart",
+			"Text": "重新开始",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Restitution",
+			"Text": "恢复系数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "考虑物体的弹性",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Right Y",
+			"Text": "右侧 Y",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "使用右侧的备用 Y 轴",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Ring",
+			"Text": "圆环",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Ring is the outline of a circle",
+			"Text": "圆形的轮廓",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Role",
+			"Text": "角色",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "指定特定数据列的使用方式，用于由 [plot.NewTablePlot] [table.Table] 驱动的图。请注意，X 角色由 [plot.PlotStyle] 的 XAxis.Column 设置控制，更改它的最佳方式是使用“设为 X”操作（位于 [plotcore.Editor] 中）。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Rotate euler",
+			"Text": "欧拉角旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "相对于现有旋转，按给定的欧拉角（度）旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Rotate on axis",
+			"Text": "绕轴旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "绕指定的局部轴旋转指定的角度（度）",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Rotation",
+			"Text": "旋转",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Rotation of the text, in degrees",
+			"Text": "文本的旋转角度，单位为度",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Run",
+			"Text": "运行",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go",
 				"phyxyz/editor.go"
@@ -2366,36 +3144,48 @@
 		},
 		{
 			"Source": "Run all",
+			"Text": "全部运行",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "先删除笔记本的所有数据（参见 [Notebook.DataDir]）并加载其已保存的数据（参见 [SaveData]），然后在新的解释器中按页面顺序（参见 [Meta]）运行所有页面的所有 Goal 单元格。如果解释器不具备某页面 Requires 的内容，则该页面不会运行，并在页面顶部注明。如果各页面的 After 形成循环，则不会运行。",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Run physics until Stop is pressed.",
+			"Text": "运行物理模拟，直到按下“停止”。",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Same color",
+			"Text": "相同颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "此元素是否与前一个元素使用调色板中的相同颜色，而不使用下一个颜色，例如箱线图的离群值（参见 [PaletteUser]）",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Save",
+			"Text": "保存",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go",
 				"plotcore/editor.go"
@@ -2403,6 +3193,8 @@
 		},
 		{
 			"Source": "Save CSV",
+			"Text": "保存 CSV",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go",
@@ -2411,102 +3203,136 @@
 		},
 		{
 			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "将表格数据保存为带标题的 csv（逗号分隔值）文件（或任意分隔符）",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "将表格写入逗号分隔值 (CSV) 文件（其中的逗号可以是 delim 参数指定的任意分隔符）。\n如果 headers = true，则生成包含各列类型和张量单元格几何信息的列标题，以便完整地重新加载完全相同的表格格式和数据（推荐）。\n否则只写入数据。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "将张量写入制表符分隔值 (TSV) 文件。\n最外层维度为文件中的行，最内层为列；读取时只获取所有值，不考虑形状。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/tensoreditor.go"
 			]
 		},
 		{
 			"Source": "Save PDF",
+			"Text": "保存 PDF",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "将图保存为 PDF 文件",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save SVG",
+			"Text": "保存 SVG",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "将图保存为 SVG 文件",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save all",
+			"Text": "全部保存",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "将当前图保存为 png 和 svg，并将数据保存为 tsv，即完整保存。\n会移除已有的扩展名并添加相应的扩展名",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save as",
+			"Text": "另存为",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "将所选标签页的页面保存到给定的 Markdown 文件，该文件随后成为此页面的文件",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Save image",
+			"Text": "保存图像",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "将当前图保存为图像（例如 png）。",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "将笔记本的所有页面以 Markdown 格式保存到各自的文件",
+			"Status": "draft",
 			"Files": [
 				"notebook/notebook.go"
 			]
 		},
 		{
 			"Source": "Save scale",
+			"Text": "保存缩放",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "使用 [Plot.SaveImage] 或 [Plot.SaveSVG] 保存图时，将图的 Scale 乘以此值，使文本相对于图的大小变大，但不改变线条宽度；适用于会被缩小的图像，例如用于出版物（2 比较合适）。\n显示的图或 PDF 中的图不会改变。\n0（默认）使用全局的 [Save scale]。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Scale",
+			"Text": "缩放",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go",
 				"plot/plot.go"
@@ -2514,96 +3340,128 @@
 		},
 		{
 			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "将图中文本以及随文本调整大小的元素（内边距、刻度线、点和虚线长度）的大小乘以此值。它不改变线条宽度，因此与使用不同的 DPI（会缩放所有内容）不同。\n在生成用于文档的图，或图的整体尺寸较小的其他情况下，通常使用较大的数值，以保证文本仍然可读。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "指定值沿轴的缩放方式：线性、对数、反向",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "Search",
+			"Text": "搜索",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Select columns by column name",
+			"Text": "按列名选择列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Set X",
+			"Text": "设为 X",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Set axis rotation",
+			"Text": "设置轴旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "根据局部轴和角度（度）设置旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Set columns by name",
+			"Text": "按名称设置列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "打开或关闭名称包含给定字符串的列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Set euler rotation",
+			"Text": "设置欧拉旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "以欧拉角（度）设置旋转",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go"
 			]
 		},
 		{
 			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "设置所有数字列的图类型，例如 XY 或 Bar（图样式的绘图器）",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Show errors",
+			"Text": "显示错误",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "报告图的配置错误。\n这对由表格驱动的图（例如 [plotcore.Editor]）尤其重要，但默认不启用，因为经常存在带有已知错误的过渡状态，可能导致误报。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Simulation is still running...",
+			"Text": "模拟仍在运行…",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Size",
+			"Text": "大小",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go",
 				"plot/text.go",
@@ -2612,120 +3470,160 @@
 		},
 		{
 			"Source": "Size axis",
+			"Text": "大小轴",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "大小虚拟轴专用的图级别属性",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Size controls the size of points etc",
+			"Text": "控制点等元素的大小",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Size of font to render. Default is 16dp",
+			"Text": "要渲染的字体的大小。默认为 16dp",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "设置网格方格的最小和最大大小",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Soft relax",
+			"Text": "软体松弛",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "软体松弛常数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Sort",
+			"Text": "排序",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "根据给定列中的值对表格的索引进行升序或降序排序（为使代码易读，可使用 [tensor.Ascending] 或 [tensor.Descending]），并可选择使用稳定排序。\n对于更高维度的数据，使用第一个单元格。\n返回表格本身，以便链式操作。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Space",
+			"Text": "空格",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "空格分隔符，用于空格分隔值 (SSV)",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Split",
+			"Text": "拆分",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "用于基于表格的图的特殊角色。使用此数据的唯一值将其他绘图数据拆分为若干组，每组都会添加到图例中，并使用不同的默认颜色。",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Square",
+			"Text": "正方形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Square is the outline of a square",
+			"Text": "正方形的轮廓",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Stable",
+			"Text": "稳定排序",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go"
 			]
 		},
 		{
 			"Source": "Stats",
+			"Text": "统计",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Step",
+			"Text": "步进",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Step %d",
+			"Text": "步进 %d",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Step specifies how to step the line between points",
+			"Text": "指定点与点之间线条的阶梯方式",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
@@ -2733,24 +3631,34 @@
 		{
 			"Source": "Step state %d time",
 			"Plural": "Step state %d times",
+			"Forms": {
+				"other": "将状态步进 %d 次"
+			},
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Stop",
+			"Text": "停止",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Stop running",
+			"Text": "停止运行",
+			"Status": "draft",
 			"Files": [
 				"phyxyz/editor.go"
 			]
 		},
 		{
 			"Source": "Str",
+			"Text": "字符串",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -2758,36 +3666,48 @@
 		},
 		{
 			"Source": "Stretch",
+			"Text": "拉伸",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "拉伸范围以包含所有值，从而完全避免值超出范围的问题",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Stride",
+			"Text": "步距",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "柱状图中柱与柱之间的距离。默认为 1。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "String match",
+			"Text": "字符串匹配",
+			"Status": "draft",
 			"Files": [
 				"tensor/rows.go"
 			]
 		},
 		{
 			"Source": "Style",
+			"Text": "样式",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go",
 				"plotcore/editor.go"
@@ -2795,54 +3715,72 @@
 		},
 		{
 			"Source": "Style for how the plot is rendered",
+			"Text": "图的渲染样式",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Sub steps",
+			"Text": "子步数",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "每次调用 Step() 函数时执行的积分步数。这些子步执行时不与 GPU 来回同步，因此速度快得多。",
+			"Status": "draft",
 			"Files": [
 				"physics/params.go"
 			]
 		},
 		{
 			"Source": "Tab",
+			"Text": "制表符",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "制表符分隔符，用于制表符分隔值 (TSV)",
+			"Status": "draft",
 			"Files": [
 				"tensor/io.go"
 			]
 		},
 		{
 			"Source": "Table",
+			"Text": "表格",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Tensor editor",
+			"Text": "张量编辑器",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/tensorgrid.go"
 			]
 		},
 		{
 			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "打开此张量的张量编辑器",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/tensorgrid.go"
 			]
 		},
 		{
 			"Source": "Tensor grid style",
+			"Text": "张量网格样式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/table.go",
 				"tensorcore/tensorgrid.go"
@@ -2850,114 +3788,152 @@
 		},
 		{
 			"Source": "Text style",
+			"Text": "文本样式",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • align",
+			"Text": "文本 • 对齐",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "指定文本元素的文本沿相关维度的对齐方式",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • color",
+			"Text": "文本 • 颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • color of text",
+			"Text": "文本的颜色",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • family",
+			"Text": "文本 • 字体系列",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "字体的字体系列名称（可继承）：以逗号分隔的有序名称列表，从较通用到较具体。使用 split on , 进行解析。",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • offset",
+			"Text": "文本 • 偏移",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • offset is added directly to the final label location",
+			"Text": "直接加到标签的最终位置上的偏移量",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • padding",
+			"Text": "文本 • 内边距",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "根据具体情况在文本元素周围添加的空间",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • rotation",
+			"Text": "文本 • 旋转",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • rotation of the text, in degrees",
+			"Text": "文本的旋转角度，单位为度",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • size",
+			"Text": "文本 • 大小",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "要渲染的字体的大小。默认为 16dp",
+			"Status": "draft",
 			"Files": [
 				"plot/text.go"
 			]
 		},
 		{
 			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "单元格的菜单（拖动线条可移动单元格，按住 Shift 拖动则复制单元格）",
+			"Status": "draft",
 			"Files": [
 				"notebook/cellview.go"
 			]
 		},
 		{
 			"Source": "Tick offset",
+			"Text": "刻度偏移",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "添加到柱状图或箱线图类别轴刻度标签位置的偏移量，用于使标签在一组并排的此类图上居中；有多个此类图时由 [NewTablePlot] 设置",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Title",
+			"Text": "标题",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go",
 				"plot/plot.go"
@@ -2965,114 +3941,152 @@
 		},
 		{
 			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "用于基于表格的图的特殊角色：以表格最后一行中此（字符串）列的值作为图的标题，除非图样式已设置标题。这样标题就可以来自数据，例如模拟的当前试次名称。",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Title is the overall title of the plot",
+			"Text": "图的总标题",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Title style",
+			"Text": "标题样式",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Title style is the text styling parameters for the title",
+			"Text": "标题的文本样式参数",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Top",
+			"Text": "顶部",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Top and Left specify the location of the legend",
+			"Text": "Top 和 Left 指定图例的位置",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Top zero",
+			"Text": "顶部为零",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "Y=0 坐标从上往下显示；否则 Y=0 坐标从下往上显示，这是 emergent 网络模式的常见方式",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Total size",
+			"Text": "总大小",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "沿最大维度的首选总显示大小。\n网格方格的大小会调整以适合此大小，但须遵守优先级更高的 Size.Min / Max 限制。",
+			"Status": "draft",
 			"Files": [
 				"tensorcore/gridstyle.go"
 			]
 		},
 		{
 			"Source": "Triangle",
+			"Text": "三角形",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Triangle is the outline of a triangle",
+			"Text": "三角形的轮廓",
+			"Status": "draft",
 			"Files": [
 				"plot/point.go"
 			]
 		},
 		{
 			"Source": "Turn all columns off",
+			"Text": "关闭所有列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Turn this column on or off",
+			"Text": "打开或关闭此列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Type",
+			"Text": "类型",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "将所有数字列（非字符串列）的图类型设为给定类型，例如将图从 XY 切换为 Bar：即 [Editor.PlotStyle] 的 [plot.PlotStyle.Plotter]，它是各列的默认值；各列自身的 [plot.Style.Plotter] 会被清除，以便使用该默认值。用于表格的版本参见 [plot.SetPlotters]。",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "向量的 X 分量，或箱线图中的第一四分位数等",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Unfilter",
+			"Text": "取消筛选",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -3080,6 +4094,8 @@
 		},
 		{
 			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "将 Indexes 设为 nil，从而按行顺序访问张量。\n返回表格本身，以便链式操作。",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go",
 				"tensorcore/table.go"
@@ -3087,66 +4103,88 @@
 		},
 		{
 			"Source": "Update",
+			"Text": "更新",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "Update files Updates the files list",
+			"Text": "更新文件列表",
+			"Status": "draft",
 			"Files": [
 				"lab/browser.go"
 			]
 		},
 		{
 			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "要查看目录，请使用“编辑”而不是“网格”",
+			"Status": "draft",
 			"Files": [
 				"lab/tabs.go"
 			]
 		},
 		{
 			"Source": "Use this column as the X axis of the plot",
+			"Text": "使用此列作为图的 X 轴",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "向量的 Y 分量，或箱线图中的第三四分位数等",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
 			"Files": [
 				"slvec/slvec.go"
 			]
 		},
 		{
 			"Source": "Virtual axis style",
+			"Text": "虚拟轴样式",
+			"Status": "draft",
 			"Files": [
 				"plot/axis.go"
 			]
 		},
 		{
 			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "W is the Z component of a vector",
+			"Text": "向量的 Z 分量",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Width",
+			"Text": "宽度",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go",
 				"plot/style.go"
@@ -3154,30 +4192,40 @@
 		},
 		{
 			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "柱状图中柱的宽度，以步距的比例表示，用于防止柱重叠。默认为 .8。",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Width has various plot width properties",
+			"Text": "图的各种宽度属性",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "线条宽度，默认为 1 Pt（磅）。\n设为 0 可关闭线条。",
+			"Status": "draft",
 			"Files": [
 				"plot/line.go"
 			]
 		},
 		{
 			"Source": "Width style",
+			"Text": "宽度样式",
+			"Status": "draft",
 			"Files": [
 				"plot/style.go"
 			]
 		},
 		{
 			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go",
 				"plot/data.go",
@@ -3186,90 +4234,120 @@
 		},
 		{
 			"Source": "X axis",
+			"Text": "X 轴",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "X axis • column",
+			"Text": "X 轴 • 列",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "指定用作公共 X 轴的列，用于由 [plot.NewTablePlot] [table.Table] 驱动的图。\n如果为空，则使用标准的基于分组的角色绑定：使用同一分组中 Role=X 的最后一列。",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • label",
+			"Text": "X 轴 • 标签",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "代替默认标签用于 X 轴的可选标签",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • range",
+			"Text": "X 轴 • 范围",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "要绘制的 X 轴数据的有效范围，两端均可固定",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • rotation",
+			"Text": "X 轴 • 旋转",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "X 轴标签的旋转角度，单位为度",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • scale",
+			"Text": "X 轴 • 刻度类型",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "指定值沿 X 轴的缩放方式：线性、对数、反向",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "X offs",
+			"Text": "X 偏移",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs 和 YOffs 会加到图例的最终位置上，相对于相应的锚点位置。使用百分比单位 (Pw, Ph) 时，它们相对于图的大小，因此适用于任何大小的图（包括 PDF 中的图），例如 YOffs.Ph(40)；固定大小则不然，图例会保持在图的范围内。",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs 和 YOffs 会加到图例的最终位置上，相对于相应的锚点位置。使用百分比单位 (Pw, Ph) 时，它们相对于图的大小，因此适用于任何大小的图（包括 PDF 中的图），例如 YOffs.Ph(40)；固定大小则不然，图例会保持在图的范围内。",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go",
 				"plot/data.go",
@@ -3278,30 +4356,40 @@
 		},
 		{
 			"Source": "Y axis",
+			"Text": "Y 轴",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "Y axis label",
+			"Text": "Y 轴标签",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "代替默认标签用于 Y 轴的可选标签",
+			"Status": "draft",
 			"Files": [
 				"plot/plot.go"
 			]
 		},
 		{
 			"Source": "Y offs",
+			"Text": "Y 偏移",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
 			"Files": [
 				"builder/pose.go",
 				"plot/data.go",
@@ -3310,48 +4398,64 @@
 		},
 		{
 			"Source": "Z axis",
+			"Text": "Z 轴",
+			"Status": "draft",
 			"Files": [
 				"plot/data.go"
 			]
 		},
 		{
 			"Source": "no column",
+			"Text": "无列",
+			"Status": "draft",
 			"Files": [
 				"plotcore/statsplot.go"
 			]
 		},
 		{
 			"Source": "open a Table window of the data",
+			"Text": "打开数据的表格窗口",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "position of the legend",
+			"Text": "图例的位置",
+			"Status": "draft",
 			"Files": [
 				"plot/legend.go"
 			]
 		},
 		{
 			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "默认：plot.DefaultPalette（未在其中设置时为 %s）",
+			"Status": "draft",
 			"Files": [
 				"plotcore/plotterchooser.go"
 			]
 		},
 		{
 			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "默认：数字使用图样式的绘图器（未在其中设置时为 XY），字符串使用 Labels",
+			"Status": "draft",
 			"Files": [
 				"plotcore/plotterchooser.go"
 			]
 		},
 		{
 			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "开启或关闭视图的缩放和平移功能",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
 		},
 		{
 			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "完全重绘显示内容，以反映所有新设置等",
+			"Status": "draft",
 			"Files": [
 				"plotcore/editor.go"
 			]
