@@ -1,0 +1,4469 @@
+{
+	"Messages": [
+		{
+			"Source": "%s Data",
+			"Text": "بيانات %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "%s style properties",
+			"Text": "خصائص نمط %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(انقر للفرز حسب هذا العمود؛ Shift أو Ctrl للإضافة إلى الفرز)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "(none)",
+			"Text": "(لا شيء)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Add a Goal cell at the end",
+			"Text": "إضافة خلية Goal في النهاية",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add a markdown cell at the end",
+			"Text": "إضافة خلية Markdown في النهاية",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add rows",
+			"Text": "إضافة صفوف",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "يضيف n من الصفوف إلى نهاية الجدول الأساسي وإلى الفهارس في هذا العرض",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Align",
+			"Text": "المحاذاة",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "يحدد كيفية محاذاة النص على امتداد البعد\nذي الصلة لعنصر النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Angle",
+			"Text": "الزاوية",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Angular damping",
+			"Text": "التخميد الزاوي",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Angular damping is damping of angular motion",
+			"Text": "تخميد الحركة الزاوية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Ascending",
+			"Text": "تصاعدي",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks",
+			"Text": "المحور • عدد التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "عدد التدريجات المطلوب (سيختلف العدد الفعلي\nعلى الأرجح). إذا كان < 2 فلن يُرسم المحور.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line",
+			"Text": "المحور • الخط",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "خصائص نمط خط المحور",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on",
+			"Text": "المحور • مفعّل",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "يحدد ما إذا كان المحور سيُعرض",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding",
+			"Text": "المحور • الحشو",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "الحشو بين خط المحور والبيانات. يضمن وجود\nحشو غير صفري عدم رسم البيانات أبدًا\nعلى المحور، ما يسهّل رؤيتها.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale",
+			"Text": "المحور • المقياس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "يحدد كيفية تدريج القيم على امتداد المحور:\nخطي، لوغاريتمي، معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text",
+			"Text": "المحور • النص",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "معاملات نمط النص لتسمية المحور",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length",
+			"Text": "المحور • طول التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "طول خطوط التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line",
+			"Text": "المحور • خط التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "نمط الخط المستخدم لرسم خطوط التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text",
+			"Text": "المحور • نص التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "نمط النص لعرض تسميات التدريجات،\nوهو مشترك في العرض الفعلي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Background",
+			"Text": "الخلفية",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "خلفية المخطط.\nالقيمة الافتراضية هي [colors.Scheme.Surface].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width",
+			"Text": "عرض الأعمدة",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "يعيّن العرض الافتراضي للأعمدة في المخطط العمودي،\nوينبغي أن يكون أقل من Stride (1 عادةً) لمنع\nتداخل الأعمدة. القيمة الافتراضية .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bodies N",
+			"Text": "عدد الأجسام",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Bodies N is number of rigid bodies",
+			"Text": "عدد الأجسام الصلبة",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N",
+			"Text": "عدد أزواج تصادم الأجسام",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "العدد الإجمالي لأزواج التصادم المُعدّة مسبقًا\nالمراد فحصها",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max",
+			"Text": "الحد الأقصى لمفاصل الجسم",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "الحد الأقصى لعدد المفاصل لكل جسم + 1 للعدد الفعلي n",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Box",
+			"Text": "مربع",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Box is a filled square",
+			"Text": "مربع معبأ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Break",
+			"Text": "انقطاع",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "يقطع أي عناصر خطية متصلة، لكنه لا يعرض علامة للقيم الخارجة عن النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark",
+			"Text": "انقطاع مع علامة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "يقطع أي عناصر خطية متصلة ويعرض علامة للقيم الخارجة عن النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap",
+			"Text": "الغطاء",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "عرض الأغطية المرسومة في أعلى أشرطة الخطأ.\nالقيمة الافتراضية 10dp",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Change to %s",
+			"Text": "التغيير إلى %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Circle",
+			"Text": "دائرة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Circle is a solid circle",
+			"Text": "دائرة معبأة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Clear",
+			"Text": "مسح",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab: %s",
+			"Status": "draft",
+			"Files": [
+				"lab/basic.go"
+			]
+		},
+		{
+			"Source": "Color",
+			"Text": "اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/line.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar",
+			"Text": "محور الألوان • الشريط",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "يحدد ما إذا كان شريط الألوان سيُرسم على يمين المخطط،\nويُرسم افتراضيًا كلما استخدم أي عنصر في المخطط الألوان",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map",
+			"Text": "محور الألوان • خريطة الألوان",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "اسم خريطة الألوان، وهي ColdHot افتراضيًا",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label",
+			"Text": "محور الألوان • التسمية",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "التسمية الاختيارية لشريط الألوان",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range",
+			"Text": "محور الألوان • النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "نطاق القيم المقابلة لخريطة الألوان،\nويمكن تثبيت أي من طرفيه؛ وإلا فهو نطاق البيانات",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale",
+			"Text": "محور الألوان • المقياس",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "يحدد كيفية تدريج القيم على امتداد خريطة الألوان:\nخطي، لوغاريتمي، معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width",
+			"Text": "محور الألوان • العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "عرض شريط الألوان، وهو 16dp افتراضيًا",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "مواصفات صورة لون الحد.\nيؤدي التعيين إلى nil إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Color map",
+			"Text": "خريطة الألوان",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "اسم خريطة الألوان المستخدمة لتحويل القيم إلى ألوان",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color of text",
+			"Text": "لون النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "يعيّن ألوان النقاط وغيرها عبر خريطة الألوان الخاصة بـ [ColorAxis] في المخطط، والتي تظهر في شريط ألوان.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Column name",
+			"Text": "اسم العمود",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Column rotation",
+			"Text": "تدوير الأعمدة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "زاوية تدوير تسميات الأعمدة بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Columns",
+			"Text": "الأعمدة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Comma",
+			"Text": "فاصلة",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "محرف الفاصلة كمحدِّد، لقيم CSV المفصولة بفواصل",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Contact margin",
+			"Text": "هامش التلامس",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "المسافة الإضافية حول الأجسام الصلبة لمرحلة التصادم\nالواسعة. قد تجعل بعض المفاصل غير مستقرة إذا كانت > 0",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax",
+			"Text": "استرخاء التلامس",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "ثابت استرخاء تلامس الأجسام الصلبة.\nتسبب القيم الأعلى أخطاء",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting",
+			"Text": "ترجيح التلامس",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "ما إذا كانت قوى التلامس ستُوازَن",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contacts max",
+			"Text": "الحد الأقصى لنقاط التلامس",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contains",
+			"Text": "يحتوي على",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "يعني أن السلسلة النصية يكفي أن تحتوي على السلسلة المستهدفة،\nبينما تتطلب القيمة الافتراضية (false) تطابقًا تامًا مع السلسلة كاملة",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Control dt",
+			"Text": "Dt التحكم",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "حجم الخطوة لمكاملة قيم التحكم في موضع المفصل\n[JointTargetPos] عبر الزمن، لتجنب التغيرات القوية المفاجئة في القوة.\nقد يكون هذا مهمًا للاستقرار في المفاصل ذات درجات الحرية الأعلى (مثل Ball)،\nلكنه قد يؤدي أيضًا إلى عدم بلوغ الموضع المستهدف.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr",
+			"Text": "عتبة Dt التحكم",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "عتبة تغيّر التحكم التي يُستخدم ControlDt\nعند تجاوزها. تكمن أهمية ControlDt في التغيرات الكبيرة،\nوقد يؤدي إلى عدم بلوغ الهدف إذا استُخدم للتغيرات الصغيرة.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Cross",
+			"Text": "صليب",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cross is a big X",
+			"Text": "علامة X كبيرة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cur",
+			"Text": "الحالي",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dashes",
+			"Text": "الشرطات",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "شرطات الحد. يحدد كل زوج من القيم\nالمقدار المراد رسمه ثم المقدار المراد تخطيه، بالنقاط (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Default",
+			"Text": "الافتراضي",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "Default means use the default value",
+			"Text": "استخدام القيمة الافتراضية",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Delete",
+			"Text": "حذف",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Delim",
+			"Text": "المحدِّد",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Detect",
+			"Text": "كشف",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "يُستخدم أثناء قراءة ملف؛ يقرأ السطر الأول ويكشف عن علامات الجدولة أو الفواصل",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs",
+			"Text": "مقارنة المجلدات",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "يعرض متصفحًا بالفروق بين مجلدين محددين",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "DiffDirs requires two selected directories",
+			"Text": "يتطلب DiffDirs تحديد مجلدين",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Dim extra",
+			"Text": "مسافة الأبعاد الإضافية",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "مقدار المسافة الإضافية عند حدود الأبعاد،\nكنسبة من الحجم الإجمالي للشبكة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dist",
+			"Text": "المسافة",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "اسحب لتعيين عرض العمود، أو انقر نقرًا مزدوجًا للعرض التلقائي",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/columnwidths.go"
+			]
+		},
+		{
+			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "حجم خطوة التكامل.\nللحالات عالية الحركة (مثل الكرات المرتدة السريعة)\nيلزم 0.0001 لضمان تسجيل التلامس. استخدم SubSteps\nللوصول إلى حجم خطوة القراءة الفعلي المستهدف.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Duplicate",
+			"Text": "تكرار",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Dynamics N",
+			"Text": "عدد الأجسام الديناميكية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "عدد الأجسام الديناميكية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Edit",
+			"Text": "تحرير",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit calls EditFile on selected files",
+			"Text": "يستدعي EditFile على الملفات المحددة",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit global style",
+			"Text": "تحرير النمط العام",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit grid style",
+			"Text": "تحرير نمط الشبكة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit style",
+			"Text": "تحرير النمط",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "End",
+			"Text": "النهاية",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Euler rotation",
+			"Text": "دوران أويلر",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "يُرجع الدوران الحالي بزوايا أويلر (بالدرجات)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Exclude",
+			"Text": "استبعاد",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "يعني استبعاد التطابقات،\nوالافتراضي (false) هو تضمينها",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Family",
+			"Text": "العائلة",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "اسم عائلة الخط (موروث): قائمة مرتبة بأسماء مفصولة بفواصل\nمن الأعم إلى الأخص للاستخدام. تُفصل الأسماء بفواصل.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "File",
+			"Text": "ملف",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "يضيف ملف Markdown جديدًا بالاسم المحدد إلى الدفتر،\nفي مجلده، كصفحة جديدة بعد الصفحات الأخرى، ويُحفظ مع\nالدفتر (راجع [Notebook.Save]). يصبح الدفتر بعد ذلك دفتر\nمجلده.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Filename",
+			"Text": "اسم الملف",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Fill",
+			"Text": "التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "لون تعبئة المناطق المصمتة، بطريقة خاصة\nبالمخطط (مثل المساحة تحت المخطط الخطي أو لون الأعمدة).\nاستخدم nil لتعطيل التعبئة.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Filter",
+			"Text": "تصفية",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "يصفّي الفهارس بمقارنة القيم النصية في العمود بالسلسلة\nالمحددة. يتضمن الصفوف ذات القيم المطابقة ما لم يُعيَّن الخيار \"استبعاد\".\nإذا عُيّن الخيار \"يحتوي على\"، فيتحقق فقط مما إذا كان الصف يحتوي على السلسلة؛\nوإذا عُيّن \"تجاهل حالة الأحرف\" فتُتجاهل حالة الأحرف، وإلا فالتصفية حساسة لها.\nيستخدم الخلية الأولى من الأبعاد الأعلى.\nيُرجع خطأ إذا لم يُعثر على اسم العمود.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Fname",
+			"Text": "اسم الملف",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Font size",
+			"Text": "حجم الخط",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "حجم خط التسميات بوحدات Dp القياسية",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "يضيف خلية Goal جديدة بعد آخر خلية تم تحريرها، في صفحة\nعلامة التبويب المحددة",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Gravity",
+			"Text": "الجاذبية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Gravity is the gravity acceleration function",
+			"Text": "دالة تسارع الجاذبية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Grid",
+			"Text": "الشبكة",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid calls GridFile on selected files",
+			"Text": "يستدعي GridFile على الملفات المحددة",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid fill",
+			"Text": "تعبئة الشبكة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "يعيّن نسبة مربع الشبكة التي تملؤها كتلة اللون:\n1 = الكل، .5 = النصف، وما إلى ذلك.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid style",
+			"Text": "نمط الشبكة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid • X",
+			"Text": "الشبكة • X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "يرسم خطوط شبكة رأسية عند التدريجات الرئيسية للمحور X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y",
+			"Text": "الشبكة • Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "يرسم خطوط شبكة أفقية عند التدريجات الرئيسية للمحور Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line",
+			"Text": "الشبكة • الخط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "نمط خطوط الشبكة. الافتراضي خط رفيع\nباللون [colors.Scheme.OutlineVariant].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Group",
+			"Text": "المجموعة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "يحدد مجموعة من عناصر البيانات المترابطة،\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot]،\nحيث تؤدي أعمدة البيانات المختلفة ضمن المجموعة نفسها أدوارًا مختلفة.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Headers",
+			"Text": "الرؤوس",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "High",
+			"Text": "الأعلى",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "High is an upper error bar or region",
+			"Text": "شريط خطأ أو منطقة علوية",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Ignore case",
+			"Text": "تجاهل حالة الأحرف",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "يعني تجاهل الفروق في حالة الأحرف عند مقارنة السلاسل النصية،\nبينما تراعي القيمة الافتراضية (false) حالة الأحرف",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Image",
+			"Text": "صورة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "يعرض البيانات كصورة نقطية. إذا كان الموتر ثنائي الأبعاد، فستكون\nصورة بتدرج الرمادي. وإذا كان ثلاثي الأبعاد وكان حجم البعد الأول\nأو الأخير 3 أو 4، فهي صورة ملونة RGB(A).",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Index",
+			"Text": "الفهرس",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "فهرس الحالة الحالية (0 أو 1، بالتناوب مع التالي)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "فهرس الحالة التالية (1 أو 0، بالتناوب مع الحالي)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Insert Goal above",
+			"Text": "إدراج Goal أعلاه",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert Goal below",
+			"Text": "إدراج Goal أدناه",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown above",
+			"Text": "إدراج Markdown أعلاه",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown below",
+			"Text": "إدراج Markdown أدناه",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Inverse linear",
+			"Text": "خطي معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "مقياس محور خطي معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log",
+			"Text": "لوغاريتمي معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "مقياس محور لوغاريتمي معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Iterations",
+			"Text": "التكرارات",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "عدد تكرارات التكامل المراد إجراؤها\nضمن كل خطوة من خطوات الحل. يفيد Muller et al (2020) بأن 1 هو الأفضل.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply",
+			"Text": "المطاوعة الزاوية للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "ثابت المطاوعة الزاوية للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax",
+			"Text": "الاسترخاء الزاوي للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "ثابت الاسترخاء الزاوي للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N",
+			"Text": "عدد درجات حرية المفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "عدد درجات حرية المفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply",
+			"Text": "المطاوعة الخطية للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "ثابت المطاوعة الخطية للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax",
+			"Text": "الاسترخاء الخطي للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "ثابت الاسترخاء الخطي للمفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N",
+			"Text": "عدد المفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N is number of joints",
+			"Text": "عدد المفاصل",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Label",
+			"Text": "التسمية",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "يوفر تسمية بديلة للمحور، إذا عُيّنت",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "يعرض تسمية، من بيانات نصية عادةً، لكن يمكن استخدامها للقيم أيضًا",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Label size",
+			"Text": "حجم التسميات",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "يعيّن الحجم الافتراضي لنص التسميات على مستوى المخطط ككل",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label skip",
+			"Text": "تخطي التسميات",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "عدد نقاط البيانات المراد تخطيها بين التسميات.\nيعني 0 رسم التسمية عند كل نقطة.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Left",
+			"Text": "يسار",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend",
+			"Text": "وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "نص إدخال هذا العنصر في وسيلة إيضاح\nالمخطط، إذا لم يكن فارغًا، وتُجمع العناصر ذات النص نفسه\nفي إدخال واحد. راجع [plots.XY.AddLegend] وغيره. لا يُستخدم\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot]، التي تنشئ\nوسائل الإيضاح من أعمدتها.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend position",
+			"Text": "موضع وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column",
+			"Text": "وسيلة الإيضاح • العمود",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "للرسم المعتمد على الجداول، يحدد العمود الذي يحتوي على قيم وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill",
+			"Text": "وسيلة الإيضاح • التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "يحدد لون تعبئة خلفية مربع وسيلة الإيضاح،\nإذا لم يكن nil",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • position",
+			"Text": "وسيلة الإيضاح • الموضع",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text",
+			"Text": "وسيلة الإيضاح • النص",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "النمط المطبَّق على نصوص إدخالات وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width",
+			"Text": "وسيلة الإيضاح • عرض المصغّرات",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "عرض الصور المصغّرة في وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Line style",
+			"Text": "نمط الخط",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line width",
+			"Text": "عرض الخط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "يعيّن عرض الخط الافتراضي لخطوط رسم البيانات على\nمستوى المخطط ككل",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line • color",
+			"Text": "الخط • اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "مواصفات صورة لون الحد.\nيؤدي التعيين إلى nil إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes",
+			"Text": "الخط • الشرطات",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "شرطات الحد. يحدد كل زوج من القيم\nالمقدار المراد رسمه ثم المقدار المراد تخطيه، بالنقاط (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill",
+			"Text": "الخط • التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "لون تعبئة المناطق المصمتة، بطريقة خاصة\nبالمخطط (مثل المساحة تحت المخطط الخطي أو لون الأعمدة).\nاستخدم nil لتعطيل التعبئة.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X",
+			"Text": "الخط • X سالب",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "يحدد ما إذا كانت ستُرسم خطوط تصل بين النقاط ذات الاتجاه\nالسالب على المحور X؛ وإلا يحدث انقطاع في الخط.\nتُستخدم افتراضيًا قيمة [PlotStyle.NegativeX] الخاصة بالمخطط، وهي معطّلة افتراضيًا،\nبحيث تُرسم سلاسل البيانات المتكررة على المحور X بشكل منفصل.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on",
+			"Text": "الخط • مفعّل",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on indicates whether to plot lines",
+			"Text": "يشير إلى ما إذا كانت الخطوط ستُرسم",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step",
+			"Text": "الخط • التدرّج",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step specifies how to step the line between points",
+			"Text": "يحدد كيفية تدرّج الخط بين النقاط على شكل درجات",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width",
+			"Text": "الخط • العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "عرض الخط، والقيمة الافتراضية 1 Pt (نقطة).\nيؤدي التعيين إلى 0 إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Linear",
+			"Text": "خطي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Linear is a linear axis scale",
+			"Text": "مقياس محور خطي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Lines on",
+			"Text": "تفعيل الخطوط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "يحدد ما إذا كانت الخطوط ستُرسم افتراضيًا على مستوى\nالمخطط ككل، للعناصر التي ترسم خطوطًا (مثل plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Log",
+			"Text": "لوغاريتمي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Log is a Logarithmic axis scale",
+			"Text": "مقياس محور لوغاريتمي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Low",
+			"Text": "الأدنى",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Low is a lower error bar or region",
+			"Text": "شريط خطأ أو منطقة سفلية",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "إنشاء مخطط إحصائي للبيانات في مخطط جديد: متوسط الأعمدة وخطؤها، أو مدرج تكراري، أو مخطط صندوقي، أو مخطط كماني",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Mark",
+			"Text": "علامة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "يعرض علامة للقيم الخارجة عن النطاق، لكنه لا يقطع عناصر الخط المتصلة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "يضيف خلية Markdown جديدة بعد آخر خلية تم تحريرها، في\nصفحة علامة التبويب المحددة",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Max delta",
+			"Text": "الحد الأقصى للتغيّر",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "الحد الأقصى المحسوب للتغيّر في مقدار الموضع،\nويمنع الفيضان العددي غير المنضبط",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force",
+			"Text": "الحد الأقصى للقوة",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "الحد الأقصى المحسوب لقيمة القوة، ويمنع\nالفيضان العددي غير المنضبط",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter",
+			"Text": "الحد الأقصى للتكرارات الهندسية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "عدد التكرارات المراد إجراؤها في حسابات\nتصادم الأشكال الهندسية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints",
+			"Text": "الحد الأقصى لمفاصل الكائن",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints is max number of joints per object",
+			"Text": "الحد الأقصى لعدد المفاصل لكل كائن",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "الحد الأقصى لعدد نقاط التلامس المراد معالجتها في أي وقت",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Mid step",
+			"Text": "تدرّج في المنتصف",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "يصل بين نقطتين بالخطوط التالية: أفقي، رأسي، أفقي. يوضع الخط الرأسي في منتصف الفاصل.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Min max",
+			"Text": "الأدنى والأقصى",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "يحتوي على النطاق الفعلي للبيانات، إذا لم يُستخدم نطاق ثابت",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Move down",
+			"Text": "نقل لأسفل",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Move on axis",
+			"Text": "تحريك على المحور",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs",
+			"Text": "تحريك على المحور (مطلق)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "يحرّك (يزيح) المسافة المحددة على المحور المحلي المحدد،\nبإحداثيات X,Y,Z مطلقة (دون تطبيق معامل الدوران Quat).\nيُسوّى المحور قبل تطبيق معامل المسافة.\nيعيّن LinVel إلى متجه الحركة.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "يحرّك (يزيح) المسافة المحددة على المحور المحلي المحدد،\nبالنسبة إلى اتجاه الدوران الحالي.\nيُسوّى المحور قبل تطبيق معامل المسافة.\nيعيّن LinVel إلى متجه الحركة.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move up",
+			"Text": "نقل لأعلى",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "N ticks",
+			"Text": "عدد التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "يعيّن عدد التدريجات المطلوب للمحور، إذا كان > 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Name",
+			"Text": "الاسم",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Name contains",
+			"Text": "الاسم يحتوي على",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Negative X",
+			"Text": "X سالب",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "يحدد ما إذا كانت الخطوط التي تصل بين النقاط ذات الاتجاه\nالسالب على المحور X ستُرسم افتراضيًا على مستوى المخطط ككل،\nللعناصر التي ترسم خطوطًا (مثل plots.XY)؛ وإلا يحدث انقطاع\nفي الخط. يكون معطّلًا افتراضيًا، بحيث تُرسم سلاسل البيانات\nالمتكررة على المحور X بشكل منفصل. يتجاوزه [LineStyle.NegativeX]\nلعنصر معين.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "يحدد ما إذا كانت ستُرسم خطوط تصل بين النقاط ذات الاتجاه\nالسالب على المحور X؛ وإلا يحدث انقطاع في الخط.\nتُستخدم افتراضيًا قيمة [PlotStyle.NegativeX] الخاصة بالمخطط، وهي معطّلة افتراضيًا،\nبحيث تُرسم سلاسل البيانات المتكررة على المحور X بشكل منفصل.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "New",
+			"Text": "جديد",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Next",
+			"Text": "التالي",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "No data in tensor",
+			"Text": "لا توجد بيانات في الموتر",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "No legend",
+			"Text": "بلا وسيلة إيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "يستبعد هذا العنصر من وسيلة الإيضاح عندما كان سيُدرج فيها لولا ذلك،\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot].\nتُدرج القيم ذات الدور Y في وسيلة الإيضاح افتراضيًا.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No role",
+			"Text": "بلا دور",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No role is the default no-role specified case",
+			"Text": "الحالة الافتراضية عند عدم تحديد دور",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No step",
+			"Text": "بلا تدرّج",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "No step connects two points by simple line",
+			"Text": "يصل بين نقطتين بخط بسيط",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Notebook",
+			"Text": "دفتر",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "دفاتر من نصوص Markdown وكود Goal، في علامات تبويب",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Objects N",
+			"Text": "عدد الكائنات",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Objects N is number of objects",
+			"Text": "عدد الكائنات",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Odd row",
+			"Text": "صف فردي",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "يعني أن الأبعاد ذات الأرقام الزوجية تُعرض كمستطيلات Y*X.\nيحدد هذا البعد الذي يُعرض على امتداده أي\nبعد فردي متبقٍ: true = الترتيب رأسيًا على امتداد بعد\nالصفوف، false = الترتيب أفقيًا عبر بعد الأعمدة.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Off",
+			"Text": "معطّل",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Off means to override the default and turn Off",
+			"Text": "يعني تجاوز القيمة الافتراضية والتعطيل",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset",
+			"Text": "الإزاحة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "الإزاحة المضافة إلى كل قيمة على المحور X في المخطط العمودي\nبالنسبة إلى القيمة المحسوبة من Stride (X = offset + index * Stride)\nالقيمة الافتراضية 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset is added directly to the final label location",
+			"Text": "تُضاف مباشرةً إلى الموضع النهائي للتسمية",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "On",
+			"Text": "مفعّل",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "On indicates whether to plot lines",
+			"Text": "يشير إلى ما إذا كانت الخطوط ستُرسم",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "On means to override the default and turn On",
+			"Text": "يعني تجاوز القيمة الافتراضية والتفعيل",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "يحدد ما إذا كان هذا العنصر سيُرسم، للمخططات المعتمدة على الجداول",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Open",
+			"Text": "فتح",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open CSV",
+			"Text": "فتح CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "يفتح بيانات الجدول من ملف csv (قيم مفصولة بفواصل) (أو بأي محدِّد)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "يقرأ جدولًا من ملف قيم مفصولة بفواصل (CSV)\n(حيث الفاصلة = أي محدِّد يُعيَّن في الوسيطة delim)،\nباستخدام قارئ encoding/csv القياسي في Go المتوافق مع معيار CSV الرسمي.\nإذا لم تكن في الجدول أي أعمدة حاليًا، فيُفترض أن الصف الأول من الملف\nرؤوس، وتُنشأ الأعمدة منه.\nإذا حُفظ الملف من جدول مع رؤوس، فتحتوي هذه الرؤوس على معلومات التكوين\nالكاملة لنوع الموتر وأبعاده.\nأما إذا كانت في الجدول أعمدة موجودة، فتُستخدم بمرونة\nلكل ما يناسبها من معلومات كل صف في الملف.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "يقرأ موترًا من ملف قيم مفصولة بعلامات جدولة (TSV)،\nباستخدام قارئ encoding/csv القياسي في Go المتوافق\nمع معيار CSV الرسمي.\nيقرأ كل القيم ويعيّن ما يتسع منها.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "فتح دفتر جديد فارغ في علامة تبويب جديدة",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "فتح ملف Markdown لدفتر في علامة تبويب جديدة",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open notebook",
+			"Text": "فتح دفتر",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "يفتح دفتر المجلد أو ملف Markdown المحدد،\nويشغّله (راجع [Notebook.RunAll]). يحتوي دفتر المجلد على كل\nملفات Markdown الموجودة فيه كصفحات، ويُفتح ملف Markdown\nكدفتر مجلده مع تحديد صفحته، إذا كان مجلده\nمجلد دفتر يحتوي على مجلد بيانات، أو على ملف Markdown فيه After\nأو Requires في مقدمته (راجع [Meta]).",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "فتح دفتر مجلد أو ملف Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Opts",
+			"Text": "الخيارات",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Out of range",
+			"Text": "خارج النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color",
+			"Text": "علامة خارج النطاق • اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func",
+			"Text": "علامة خارج النطاق • دالة اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "تُستخدم بدلًا من [PointStyle.Color] إذا لم تكن nil.\nتُرجع الدالة لون الحد المراد استخدامه لفهرس نقطة معينة.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "مواصفات صورة لون الحد.\nيؤدي التعيين إلى nil إلى إيقاف الحد. راجع أيضًا [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill",
+			"Text": "علامة خارج النطاق • التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func",
+			"Text": "علامة خارج النطاق • دالة التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "تُستخدم بدلًا من [PointStyle.Fill] إذا لم تكن nil.\nتُرجع الدالة لون التعبئة المراد استخدامه لفهرس نقطة معينة.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "لون تعبئة النقاط.\nاستخدم nil لتعطيل التعبئة. راجع أيضًا [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on",
+			"Text": "علامة خارج النطاق • مفعّل",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "يشير إلى ما إذا كانت النقاط ستُرسم",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape",
+			"Text": "علامة خارج النطاق • الشكل",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape to draw",
+			"Text": "الشكل المراد رسمه",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size",
+			"Text": "علامة خارج النطاق • الحجم",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "حجم الشكل المراد رسمه لكل نقطة.\nالقيمة الافتراضية 3 Pt (نقاط).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width",
+			"Text": "علامة خارج النطاق • العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "عرض خط أشكال النقاط، والقيمة الافتراضية 1 Pt (نقطة).\nيؤدي التعيين إلى 0 إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "يحدد كيفية معالجة القيم الخارجة عن النطاق، عند\nتعيين نطاق بقيم دنيا أو قصوى ثابتة تستبعد بعض\nنقاط البيانات",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Output",
+			"Text": "المخرجات",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "يعرض مخرجات الدفتر: في علامة تبويب أخرى من علامات تبويب\nالمختبر إذا كان ضمنها، وإلا ففي نافذة جديدة",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output: %s",
+			"Text": "المخرجات: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "يحفظ المخرجات كملف PDF في مجلد الدفتر،\nويفتحه",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "يحفظ مخرجات الدفتر كملف PDF في مجلده،\nويفتحه",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Pad",
+			"Text": "الحشو",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "مسافة إضافية للمخطط العمودي في بداية / نهاية نطاق البيانات،\nلمنع الأعمدة من تجاوز الأطراف. يُطرح هذا المقدار من Offset\nويُضاف إلى (len(Values)-1)*Stride؛ ولا يُراعى عرض الأعمدة\nبأي طريقة أخرى، لذا ينبغي تضمينه في هذه القيمة أيضًا.\nالقيمة الافتراضية 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Padding",
+			"Text": "الحشو",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "يُستخدم بحسب الحالة لإضافة\nمسافة حول عناصر النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Palette",
+			"Text": "لوحة الألوان",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "لوحة الألوان التي تأخذ منها عناصر المخطط ألوانها\nبالتناوب عندما لا تكون ألوانها معيّنة، وهي إحدى [Palettes]:\nوتكون [DefaultPalette] إذا كانت فارغة",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Physics params",
+			"Text": "معاملات الفيزياء",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Plot",
+			"Text": "مخطط",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go",
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Plot calls PlotFile on selected files",
+			"Text": "يستدعي PlotFile على الملفات المحددة",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Plot style",
+			"Text": "نمط المخطط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plot type",
+			"Text": "نوع المخطط",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plotter",
+			"Text": "الراسم",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "نوع الراسم الافتراضي لأعمدة الأرقام في\nالمخططات المعتمدة على [table.Table] عبر [NewTablePlot]، ويُستخدم للأعمدة التي\nيكون [Style.Plotter] الخاص بها فارغًا، بحيث يغيّر نوع المخطط لها\nكلها، مثلًا من XY إلى Bar. الفارغ يعني XY. أما أعمدة السلاسل النصية\nفالافتراضي لها Labels.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "نوع الراسم المستخدم لرسم هذه البيانات،\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot].\nالفارغ يعني استخدام الافتراضي: [PlotStyle.Plotter] للأرقام\n(XY ما لم يُعيَّن هناك)، وLabels للسلاسل النصية.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plus",
+			"Text": "زائد",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Plus is a plus sign",
+			"Text": "علامة زائد",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point size",
+			"Text": "حجم النقاط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "يعيّن حجم النقاط الافتراضي على مستوى المخطط ككل",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point • color",
+			"Text": "النقطة • اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func",
+			"Text": "النقطة • دالة اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "تُستخدم بدلًا من [PointStyle.Color] إذا لم تكن nil.\nتُرجع الدالة لون الحد المراد استخدامه لفهرس نقطة معينة.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "مواصفات صورة لون الحد.\nيؤدي التعيين إلى nil إلى إيقاف الحد. راجع أيضًا [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill",
+			"Text": "النقطة • التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func",
+			"Text": "النقطة • دالة التعبئة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "تُستخدم بدلًا من [PointStyle.Fill] إذا لم تكن nil.\nتُرجع الدالة لون التعبئة المراد استخدامه لفهرس نقطة معينة.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "لون تعبئة النقاط.\nاستخدم nil لتعطيل التعبئة. راجع أيضًا [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on",
+			"Text": "النقطة • مفعّل",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on indicates whether to plot points",
+			"Text": "يشير إلى ما إذا كانت النقاط ستُرسم",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape",
+			"Text": "النقطة • الشكل",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape to draw",
+			"Text": "الشكل المراد رسمه",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size",
+			"Text": "النقطة • الحجم",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "حجم الشكل المراد رسمه لكل نقطة.\nالقيمة الافتراضية 3 Pt (نقاط).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width",
+			"Text": "النقطة • العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "عرض خط أشكال النقاط، والقيمة الافتراضية 1 Pt (نقطة).\nيؤدي التعيين إلى 0 إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Points on",
+			"Text": "تفعيل النقاط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "يحدد ما إذا كانت النقاط ستُرسم افتراضيًا على\nمستوى المخطط ككل، للعناصر التي ترسم نقاطًا (مثل plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Post step",
+			"Text": "تدرّج لاحق",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "يصل بين نقطتين بالخطوط التالية: أفقي، رأسي",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step",
+			"Text": "تدرّج سابق",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "يصل بين نقطتين بالخطوط التالية: رأسي، أفقي",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pyramid",
+			"Text": "هرم",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Pyramid is a filled triangle",
+			"Text": "مثلث معبأ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Range",
+			"Text": "النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "النطاق الفعلي للبيانات المراد رسمها، ويمكن تثبيت أي من طرفيه.\nراجع [OutofRange] لمعرفة كيفية رسم البيانات الخارجة عن النطاق الثابت.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Range to plot",
+			"Text": "النطاق المراد رسمه",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Rebuild",
+			"Text": "إعادة البناء",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "إعادة بناء البيئة عند تغيير المعاملات",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Refresh",
+			"Text": "تحديث",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "يعرض خلايا الدفتر الحالية إذا تغيّرت،\nويشغّل كودها كما يفعل [Notebook.RunAll]: من بيانات الدفتر\nالمحفوظة، دون الصفحات التي لا تعمل هنا، والتي يُعرض كودها،\nوتعمل كل كتلة كود كخلية من خلايا الدفتر.",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Replica:",
+			"Text": "النسخة المماثلة:",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Reset physics state back to starting.",
+			"Text": "إعادة تعيين حالة الفيزياء إلى البداية.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restart",
+			"Text": "إعادة التشغيل",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restitution",
+			"Text": "معامل الارتداد",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "يأخذ في الحسبان ارتدادية الكائنات",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Right Y",
+			"Text": "Y على اليمين",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "يحدد أن هذا العنصر يستخدم المحور Y البديل على الجانب الأيمن",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Ring",
+			"Text": "حلقة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Ring is the outline of a circle",
+			"Text": "محيط دائرة",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Role",
+			"Text": "الدور",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "يحدد كيفية استخدام عمود معين من البيانات،\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot]. لاحظ أن\nالدور X يتحكم فيه الإعداد XAxis.Column في [plot.PlotStyle]،\nوأن الإجراء \"تعيين X\" (في [plotcore.Editor]) هو أفضل\nطريقة لتغييره.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Rotate euler",
+			"Text": "تدوير (أويلر)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "يدوّر بزوايا أويلر المحددة (بالدرجات) بالنسبة إلى الدوران الحالي",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis",
+			"Text": "تدوير حول المحور",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "يدوّر حول المحور المحلي المحدد بالزاوية المحددة بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotation",
+			"Text": "الدوران",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Rotation of the text, in degrees",
+			"Text": "دوران النص بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Run",
+			"Text": "تشغيل",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Run all",
+			"Text": "تشغيل الكل",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "يشغّل جميع خلايا Goal في كل الصفحات، بترتيب\nالصفحات (راجع [Meta])، في مفسّر جديد، بعد حذف كل\nبيانات الدفتر (راجع [Notebook.DataDir]) وتحميل بياناته\nالمحفوظة (راجع [SaveData]). لا تعمل الصفحة التي لا يتوفر في المفسّر\nما تتطلبه Requires، كما يظهر في أعلاها. ولا يعمل إذا كانت قيم After\nللصفحات تشكّل حلقة.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run physics until Stop is pressed.",
+			"Text": "تشغيل الفيزياء حتى الضغط على \"إيقاف\".",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Same color",
+			"Text": "اللون نفسه",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "ما إذا كان هذا العنصر يأخذ اللون نفسه من لوحة الألوان\nالذي أخذه العنصر السابق له، بدلًا من اللون التالي، كما تفعل القيم الشاذة\nفي المخطط الصندوقي (راجع [PaletteUser])",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Save",
+			"Text": "حفظ",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV",
+			"Text": "حفظ CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "يحفظ بيانات الجدول في ملف csv (قيم مفصولة بفواصل) مع رؤوس (أي محدِّد)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "يكتب جدولًا في ملف قيم مفصولة بفواصل (CSV)\n(حيث الفاصلة = أي محدِّد يُعيَّن في الوسيطة delim).\nإذا كان headers = true فتُنشأ رؤوس أعمدة تتضمن نوع\nالأعمدة وهندسة خلايا الموتر، ما يتيح إعادة تحميل كاملة\nللجدول بالتنسيق والبيانات نفسها تمامًا (مستحسن).\nوإلا فتُكتب البيانات فقط.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "يكتب موترًا في ملف قيم مفصولة بعلامات جدولة (TSV).\nالأبعاد الخارجية هي الصفوف في الملف، والبعد الداخلي هو العمود؛\nوتأخذ القراءة كل القيم دون اعتبار للشكل.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save PDF",
+			"Text": "حفظ PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "يحفظ المخطط في ملف PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG",
+			"Text": "حفظ SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "يحفظ المخطط في ملف SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all",
+			"Text": "حفظ الكل",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "يحفظ المخطط الحالي في png وsvg، والبيانات في tsv (حفظ كامل)\nيُزال أي امتداد وتُضاف الامتدادات المناسبة",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save as",
+			"Text": "حفظ باسم",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "يحفظ صفحة علامة التبويب المحددة في ملف Markdown المحدد،\nالذي يصبح ملفها",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save image",
+			"Text": "حفظ الصورة",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "يحفظ المخطط الحالي كصورة (مثل png).",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "يحفظ جميع صفحات الدفتر في ملفاتها، بتنسيق Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save scale",
+			"Text": "مقياس الحفظ",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "يضرب مقياس المخطط عند حفظه باستخدام\n[Plot.SaveImage] أو [Plot.SaveSVG]، ما يجعل نصه أكبر\nبالنسبة إلى حجمه، دون عرض خطوطه، لصورة\nسيتم تصغيرها، كما في المنشورات (القيمة 2 مناسبة لذلك).\nلا يتغير المخطط كما يظهر أو في ملف PDF.\nيستخدم 0 (الافتراضي) القيمة العامة [Save scale].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale",
+			"Text": "المقياس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "يضرب حجم نص المخطط، وحجم ما\nيتناسب معه: الحشو وعلامات التدريج والنقاط وأطوال\nالشرطات. لا يغيّر عرض الخطوط، لذا فهو ليس كتغيير\nDPI الذي يغيّر مقياس كل شيء.\nاستخدم عادةً أرقامًا أكبر عند إنشاء مخططات لتضمينها في\nالمستندات أو في الحالات الأخرى التي يكون فيها حجم المخطط صغيرًا،\nليظل النص مقروءًا.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "يحدد كيفية تدريج القيم على امتداد المحور:\nخطي، لوغاريتمي، معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Search",
+			"Text": "بحث",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Select columns by column name",
+			"Text": "تحديد الأعمدة حسب اسم العمود",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set X",
+			"Text": "تعيين X",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation",
+			"Text": "تعيين الدوران حول المحور",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "يعيّن الدوران من محور محلي وزاوية بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set columns by name",
+			"Text": "تعيين الأعمدة بالاسم",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "يفعّل الأعمدة أو يعطّلها إذا كان اسمها يحتوي على\nالسلسلة المحددة",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation",
+			"Text": "تعيين دوران أويلر",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "يعيّن الدوران بزوايا أويلر (بالدرجات)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "تعيين نوع المخطط لجميع الأعمدة التي تحتوي على أرقام، مثل XY أو Bar (الراسم في نمط المخطط)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Show errors",
+			"Text": "إظهار الأخطاء",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "يمكن تعيينه للإبلاغ عن أخطاء تكوين المخطط.\nهذا مهم خصوصًا للمخططات المعتمدة على الجداول (مثل [plotcore.Editor])،\nلكنه غير مفعّل افتراضيًا لوجود حالات انتقالية كثيرًا\nفيها أخطاء معروفة قد تؤدي إلى إنذارات كاذبة.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Simulation is still running...",
+			"Text": "لا تزال المحاكاة قيد التشغيل...",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Size",
+			"Text": "الحجم",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/text.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Size axis",
+			"Text": "محور الحجم",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "خصائص محور الحجم الافتراضي (Size) على مستوى المخطط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size controls the size of points etc",
+			"Text": "يتحكم في حجم النقاط وغيرها",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Size of font to render. Default is 16dp",
+			"Text": "حجم الخط المراد عرضه. القيمة الافتراضية 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "يعيّن الحد الأدنى والأقصى لحجم مربعات الشبكة",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Soft relax",
+			"Text": "استرخاء الأجسام اللينة",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "ثابت استرخاء الأجسام اللينة",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sort",
+			"Text": "فرز",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "يفرز الفهارس في الجدول حسب القيم الموجودة في\nالأعمدة المحددة بالاسم، بترتيب تصاعدي أو تنازلي\n(استخدم [tensor.Ascending] أو [tensor.Descending] لوضوح الكود)،\nمع خيار استخدام فرز مستقر.\nيستخدم الخلية الأولى من البيانات ذات الأبعاد الأعلى.\nيُرجع الجدول نفسه لتسلسل العمليات.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Space",
+			"Text": "مسافة",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "محرف المسافة كمحدِّد، لقيم SSV المفصولة بمسافات",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Split",
+			"Text": "تقسيم",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "دور خاص للمخططات المعتمدة على الجداول. تُستخدم القيم الفريدة لهذه البيانات لتقسيم بيانات المخطط الأخرى إلى مجموعات، وتُضاف كل مجموعة إلى وسيلة الإيضاح. يُستخدم لون افتراضي مختلف لكل مجموعة.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Square",
+			"Text": "مربع مفرّغ",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Square is the outline of a square",
+			"Text": "محيط مربع",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Stable",
+			"Text": "مستقر",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stats",
+			"Text": "إحصاءات",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Step",
+			"Text": "التدرّج",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step %d",
+			"Text": "خطوة %d",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Step specifies how to step the line between points",
+			"Text": "يحدد كيفية تدرّج الخط بين النقاط على شكل درجات",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step state %d time",
+			"Plural": "Step state %d times",
+			"Forms": {
+				"few": "تقديم الحالة %d خطوات",
+				"many": "تقديم الحالة %d خطوة",
+				"one": "تقديم الحالة خطوة واحدة (%d)",
+				"other": "تقديم الحالة %d خطوة",
+				"two": "تقديم الحالة خطوتين (%d)",
+				"zero": "تقديم الحالة %d خطوة"
+			},
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop",
+			"Text": "إيقاف",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop running",
+			"Text": "إيقاف التشغيل",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Str",
+			"Text": "النص",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stretch",
+			"Text": "تمديد",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "يمدد النطاق ليشمل جميع القيم، متجنبًا مشكلة القيم الخارجة عن النطاق كليًا",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride",
+			"Text": "التباعد بين الأعمدة",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "المسافة بين الأعمدة في المخطط العمودي. القيمة الافتراضية 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "String match",
+			"Text": "مطابقة النص",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Style",
+			"Text": "النمط",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Style for how the plot is rendered",
+			"Text": "نمط عرض المخطط",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Sub steps",
+			"Text": "الخطوات الفرعية",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "عدد خطوات التكامل لكل استدعاء للدالة\n‎Step(). تُنفَّذ هذه الخطوات الفرعية دون أي مزامنة مع\nوحدة معالجة الرسومات، لذا فهي أسرع بكثير.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Tab",
+			"Text": "علامة جدولة",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "محرف علامة الجدولة كمحدِّد، لقيم TSV المفصولة بعلامات جدولة",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Table",
+			"Text": "جدول",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Tensor editor",
+			"Text": "محرر الموتر",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "يفتح محررًا للموتر الخاص بنا",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor grid style",
+			"Text": "نمط شبكة الموتر",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Text style",
+			"Text": "نمط النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align",
+			"Text": "النص • المحاذاة",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "يحدد كيفية محاذاة النص على امتداد البعد\nذي الصلة لعنصر النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color",
+			"Text": "النص • اللون",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color of text",
+			"Text": "لون النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family",
+			"Text": "النص • العائلة",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "اسم عائلة الخط (موروث): قائمة مرتبة بأسماء مفصولة بفواصل\nمن الأعم إلى الأخص للاستخدام. تُفصل الأسماء بفواصل.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset",
+			"Text": "النص • الإزاحة",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset is added directly to the final label location",
+			"Text": "تُضاف مباشرةً إلى الموضع النهائي للتسمية",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding",
+			"Text": "النص • الحشو",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "يُستخدم بحسب الحالة لإضافة\nمسافة حول عناصر النص",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation",
+			"Text": "النص • الدوران",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation of the text, in degrees",
+			"Text": "دوران النص بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size",
+			"Text": "النص • الحجم",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "حجم الخط المراد عرضه. القيمة الافتراضية 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "قائمة الخلية (اسحب الخط لنقل الخلية، أو مع Shift لنسخها)",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Tick offset",
+			"Text": "إزاحة التدريجات",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "تُضاف إلى مواضع تسميات تدريجات محور الفئات\nفي المخطط العمودي أو الصندوقي، لتوسيطها على مجموعة من هذه\nالمخططات المتجاورة، كما يعيّنها [NewTablePlot] عند وجود\nعدة مخططات من هذا النوع",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Title",
+			"Text": "العنوان",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "دور خاص للمخططات المعتمدة على الجداول: تكون قيمة هذا العمود (النصي) في الصف الأخير من الجدول عنوانًا للمخطط، ما لم يعيّن نمط المخطط عنوانًا. يتيح هذا أن يأتي العنوان من البيانات، مثل اسم التجربة الحالية في محاكاة.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Title is the overall title of the plot",
+			"Text": "العنوان العام للمخطط",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style",
+			"Text": "نمط العنوان",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style is the text styling parameters for the title",
+			"Text": "معاملات تنسيق نص العنوان",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Top",
+			"Text": "أعلى",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top and Left specify the location of the legend",
+			"Text": "يحدد الأعلى واليسار موضع وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top zero",
+			"Text": "الصفر في الأعلى",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "يعني أن الإحداثي Y=0 يُعرض من أعلى إلى أسفل؛\nوإلا يُعرض الإحداثي Y=0 من أسفل إلى أعلى،\nوهو المعتاد لأنماط الشبكات في emergent",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size",
+			"Text": "الحجم الإجمالي",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "يعيّن حجم العرض الإجمالي المفضل على امتداد البعد الأكبر.\nيُحدَّد حجم مربعات الشبكة لتتسع ضمن هذا الحجم،\nمع مراعاة قيود Size.Min / Max التي لها الأولوية.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Triangle",
+			"Text": "مثلث",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Triangle is the outline of a triangle",
+			"Text": "محيط مثلث",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Turn all columns off",
+			"Text": "تعطيل كل الأعمدة",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Turn this column on or off",
+			"Text": "تفعيل هذا العمود أو تعطيله",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type",
+			"Text": "النوع",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "يعيّن نوع المخطط لجميع الأعمدة التي تحتوي على أرقام\n(لا سلاسل نصية) إلى النوع المحدد، مثلًا لتحويل المخطط من XY إلى Bar:\nوهو [plot.PlotStyle.Plotter] في [Editor.PlotStyle]، القيمة الافتراضية\nللأعمدة، ويُمسح [plot.Style.Plotter] الخاص بكل منها لكي\nتستخدمه. راجع [plot.SetPlotters] للنسخة الخاصة بالجداول.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "المكوّن X لمتجه، أو الربيع الأول في المخطط الصندوقي، وما إلى ذلك",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Unfilter",
+			"Text": "إلغاء التصفية",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "يعيّن الفهارس إلى nil، ما يؤدي إلى وصول تسلسلي إلى الموتر صفًا بعد صف.\nيُرجع الجدول نفسه لتسلسل العمليات.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Update",
+			"Text": "تحديث",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Update files Updates the files list",
+			"Text": "يحدّث قائمة الملفات",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go"
+			]
+		},
+		{
+			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "استخدم \"تحرير\" بدلًا من \"الشبكة\" لعرض مجلد",
+			"Status": "draft",
+			"Files": [
+				"lab/tabs.go"
+			]
+		},
+		{
+			"Source": "Use this column as the X axis of the plot",
+			"Text": "استخدام هذا العمود كمحور X للمخطط",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "المكوّن Y لمتجه، أو الربيع الثالث في المخطط الصندوقي، وما إلى ذلك",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
+			"Files": [
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Virtual axis style",
+			"Text": "نمط المحور الافتراضي",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "W is the Z component of a vector",
+			"Text": "المكوّن Z لمتجه",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Width",
+			"Text": "العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "عرض الأعمدة في المخطط العمودي، كنسبة من Stride،\nلمنع تداخل الأعمدة. القيمة الافتراضية .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width has various plot width properties",
+			"Text": "خصائص العرض المختلفة في المخطط",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "عرض الخط، والقيمة الافتراضية 1 Pt (نقطة).\nيؤدي التعيين إلى 0 إلى إيقاف الخط.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Width style",
+			"Text": "نمط العرض",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "X axis",
+			"Text": "المحور X",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "X axis • column",
+			"Text": "المحور X • العمود",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "يحدد العمود المستخدم للمحور X المشترك،\nللمخططات المعتمدة على [table.Table] عبر [plot.NewTablePlot].\nإذا كان فارغًا، يُستخدم ربط الأدوار القياسي المعتمد على المجموعات: العمود الأخير\nضمن المجموعة نفسها ذو Role=X.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label",
+			"Text": "المحور X • التسمية",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "التسمية الاختيارية للمحور X بدلًا من الافتراضية",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range",
+			"Text": "المحور X • النطاق",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "النطاق الفعلي لبيانات المحور X المراد رسمها، ويمكن تثبيت أي من طرفيه",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation",
+			"Text": "المحور X • الدوران",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "دوران تسميات المحور X بالدرجات",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale",
+			"Text": "المحور X • المقياس",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "يحدد كيفية تدريج القيم على امتداد المحور X:\nخطي، لوغاريتمي، معكوس",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X offs",
+			"Text": "إزاحة X",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "تُضاف هذه القيمة وYOffs إلى الموضع النهائي لوسيلة الإيضاح،\nبالنسبة إلى موضع الإرساء المعني. بوحدات النسبة المئوية (Pw وPh)،\nتُحسب من حجم المخطط، لذا تعمل مع أي حجم\nللمخطط، كما في ملف PDF، مثل YOffs.Ph(40)؛ أما الأحجام الثابتة فلا،\nوتبقى وسيلة الإيضاح ضمن المخطط.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "تُضاف هذه القيمة وXOffs إلى الموضع النهائي لوسيلة الإيضاح،\nبالنسبة إلى موضع الإرساء المعني. بوحدات النسبة المئوية (Pw وPh)،\nتُحسب من حجم المخطط، لذا تعمل مع أي حجم\nللمخطط، كما في ملف PDF، مثل YOffs.Ph(40)؛ أما الأحجام الثابتة فلا،\nوتبقى وسيلة الإيضاح ضمن المخطط.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Y axis",
+			"Text": "المحور Y",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Y axis label",
+			"Text": "تسمية المحور Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "التسمية الاختيارية للمحور Y بدلًا من الافتراضية",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y offs",
+			"Text": "إزاحة Y",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Z axis",
+			"Text": "المحور Z",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "no column",
+			"Text": "بلا عمود",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "open a Table window of the data",
+			"Text": "فتح نافذة جدول للبيانات",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "position of the legend",
+			"Text": "موضع وسيلة الإيضاح",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "الافتراضي: plot.DefaultPalette (%s ما لم يُعيَّن هناك)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "الافتراضي: الراسم المحدد في نمط المخطط للأرقام (XY ما لم يُعيَّن هناك)، وLabels للسلاسل النصية",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "تبديل إمكانية تكبير العرض وتحريكه",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "يعيد رسم العرض بالكامل ليعكس أي إعدادات جديدة وغيرها",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		}
+	]
+}
