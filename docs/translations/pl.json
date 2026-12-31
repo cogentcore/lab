@@ -1,0 +1,4466 @@
+{
+	"Messages": [
+		{
+			"Source": "%s Data",
+			"Text": "Dane: %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "%s style properties",
+			"Text": "Właściwości stylu: %s",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "(click to sort by; shift / ctrl to add to sort)",
+			"Text": "(kliknij, aby sortować; Shift / Ctrl – dodaj do sortowania)",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "(none)",
+			"Text": "(brak)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Add a Goal cell at the end",
+			"Text": "Dodaj komórkę Goal na końcu",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add a markdown cell at the end",
+			"Text": "Dodaj komórkę markdown na końcu",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Add rows",
+			"Text": "Dodaj wiersze",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Add rows adds n rows to end of underlying Table, and to the indexes in this view",
+			"Text": "Dodaje n wierszy na końcu tabeli źródłowej i do indeksów w tym widoku",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Align",
+			"Text": "Wyrównanie",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Określa wyrównanie tekstu wzdłuż odpowiedniego\nwymiaru elementu tekstowego",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Angle",
+			"Text": "Kąt",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Angular damping",
+			"Text": "Tłumienie kątowe",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Angular damping is damping of angular motion",
+			"Text": "Tłumienie ruchu kątowego",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Ascending",
+			"Text": "Rosnąco",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks",
+			"Text": "Oś • Liczba znaczników",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • N ticks is the desired number of ticks (actual likely\nwill be different). If < 2 then the axis will not be drawn.",
+			"Text": "Pożądana liczba znaczników osi (rzeczywista zapewne\nbędzie inna). Jeśli < 2, oś nie jest rysowana.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line",
+			"Text": "Oś • Linia",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • line has styling properties for the axis line",
+			"Text": "Właściwości stylu linii osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on",
+			"Text": "Oś • Włączona",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • on determines whether the axis is rendered",
+			"Text": "Określa, czy oś jest rysowana",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding",
+			"Text": "Oś • Dopełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • padding between the axis line and the data.  Having\nnon-zero padding ensures that the data is never drawn\non the axis, thus making it easier to see.",
+			"Text": "Odstęp między linią osi a danymi. Niezerowa wartość\ngwarantuje, że dane nigdy nie są rysowane na osi,\ndzięki czemu lepiej je widać.",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale",
+			"Text": "Oś • Skala",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Określa sposób skalowania wartości wzdłuż osi:\nliniowo, logarytmicznie, odwrotnie",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text",
+			"Text": "Oś • Tekst",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • text has the text style parameters for the text label",
+			"Text": "Parametry stylu tekstu etykiety osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length",
+			"Text": "Oś • Długość znaczników",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick length is the length of tick lines",
+			"Text": "Długość linii znaczników osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line",
+			"Text": "Oś • Linia znaczników",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick line has line style for drawing tick lines",
+			"Text": "Styl linii znaczników osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text",
+			"Text": "Oś • Tekst znaczników",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Axis • tick text has the text style for rendering tick labels,\nand is shared for actual rendering",
+			"Text": "Styl tekstu etykiet znaczników osi,\nwspólny z rzeczywistym renderowaniem",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Background",
+			"Text": "Tło",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Background is the background of the plot.\nThe default is [colors.Scheme.Surface].",
+			"Text": "Tło wykresu.\nDomyślnie [colors.Scheme.Surface].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width",
+			"Text": "Szerokość słupków",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bar width for Bar plot sets the default width of the bars,\nwhich should be less than the Stride (1 typically) to prevent\nbar overlap. Defaults to .8.",
+			"Text": "Domyślna szerokość słupków wykresu słupkowego,\nktóra powinna być mniejsza niż Krok (zwykle 1), aby słupki\nsię nie nakładały. Domyślnie .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Bodies N",
+			"Text": "Liczba brył",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Bodies N is number of rigid bodies",
+			"Text": "Liczba brył sztywnych",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N",
+			"Text": "Liczba par kolizyjnych brył",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body collide pairs N is the total number of pre-compiled collision pairs\nto examine",
+			"Text": "Łączna liczba wstępnie przygotowanych par kolizyjnych\ndo sprawdzenia",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max",
+			"Text": "Maks. przegubów na bryłę",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Body joints max is max number of joints per body + 1 for actual n",
+			"Text": "Maksymalna liczba przegubów na bryłę + 1 na rzeczywistą liczbę n",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Box",
+			"Text": "Kwadrat",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Box is a filled square",
+			"Text": "Wypełniony kwadrat",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Break",
+			"Text": "Przerwa",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break breaks any continuous line elements, but does not render a marker, for out-of-range values",
+			"Text": "Przerywa ciągłe elementy liniowe, ale nie rysuje znacznika dla wartości spoza zakresu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark",
+			"Text": "Przerwa ze znacznikiem",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Break mark breaks any continuous line elements and renders a marker for out-of-range values",
+			"Text": "Przerywa ciągłe elementy liniowe i rysuje znacznik dla wartości spoza zakresu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap",
+			"Text": "Zakończenie",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Cap is the width of the caps drawn at the top of error bars.\nThe default is 10dp",
+			"Text": "Szerokość poprzecznych zakończeń słupków błędów.\nDomyślnie 10dp",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Change to %s",
+			"Text": "Zmień na: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Circle",
+			"Text": "Koło",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Circle is a solid circle",
+			"Text": "Wypełnione koło",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Clear",
+			"Text": "Wyczyść",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Cogent Lab: %s",
+			"Text": "Cogent Lab: %s",
+			"Status": "draft",
+			"Files": [
+				"lab/basic.go"
+			]
+		},
+		{
+			"Source": "Color",
+			"Text": "Kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/line.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar",
+			"Text": "Oś kolorów • Pasek",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • bar specifies whether to draw the color bar at the right of the plot,\nwhich is drawn by default whenever any plot element uses colors",
+			"Text": "Określa, czy po prawej stronie wykresu rysować pasek kolorów;\ndomyślnie jest on rysowany, gdy jakikolwiek element wykresu używa kolorów",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map",
+			"Text": "Oś kolorów • Mapa kolorów",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • color map is the name of the color map, ColdHot by default",
+			"Text": "Nazwa mapy kolorów, domyślnie ColdHot",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label",
+			"Text": "Oś kolorów • Etykieta",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • label is the optional label of the color bar",
+			"Text": "Opcjonalna etykieta paska kolorów",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range",
+			"Text": "Oś kolorów • Zakres",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • range is the range of values mapped onto the color map,\nwhere either end can be fixed; otherwise it is the range of the data",
+			"Text": "Zakres wartości odwzorowywanych na mapę kolorów;\nkażdy koniec można ustalić, w przeciwnym razie jest to zakres danych",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale",
+			"Text": "Oś kolorów • Skala",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • scale specifies how values are scaled along the color map:\nLinear, Log, Inverted",
+			"Text": "Określa sposób skalowania wartości wzdłuż mapy kolorów:\nliniowo, logarytmicznie, odwrotnie",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width",
+			"Text": "Oś kolorów • Szerokość",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color axis • width is the width of the color bar, 16dp by default",
+			"Text": "Szerokość paska kolorów, domyślnie 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/coloraxis.go"
+			]
+		},
+		{
+			"Source": "Color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Obraz koloru kreski.\nWartość nil wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Color map",
+			"Text": "Mapa kolorów",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color map is the name of the color map to use in translating values to colors",
+			"Text": "Nazwa mapy kolorów używanej do zamiany wartości na kolory",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Color of text",
+			"Text": "Kolor tekstu",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Color sets the colors of points etc., via the color map of the [ColorAxis] of the plot, which is shown in a color bar.",
+			"Text": "Ustawia kolory punktów itp. za pomocą mapy kolorów osi [ColorAxis] wykresu, pokazywanej na pasku kolorów.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Column name",
+			"Text": "Nazwa kolumny",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Column rotation",
+			"Text": "Obrót etykiet kolumn",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Column rotation is the rotation angle in degrees for column labels",
+			"Text": "Kąt obrotu etykiet kolumn w stopniach",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Columns",
+			"Text": "Kolumny",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Comma",
+			"Text": "Przecinek",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Comma is the comma rune delimiter, for CSV comma separated values",
+			"Text": "Separator w postaci przecinka, dla wartości rozdzielanych przecinkami (CSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Contact margin",
+			"Text": "Margines kontaktu",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact margin is the extra distance for broadphase collision\naround rigid bodies. This can make some joints potentially unstable if > 0",
+			"Text": "Dodatkowa odległość wokół brył sztywnych w zgrubnej fazie\nwykrywania kolizji. Wartość > 0 może powodować niestabilność niektórych przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax",
+			"Text": "Relaksacja kontaktu",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact relax is rigid contact relaxation constant.\nHigher values cause errors",
+			"Text": "Stała relaksacji sztywnego kontaktu.\nWyższe wartości powodują błędy",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting",
+			"Text": "Ważenie kontaktów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contact weighting: whether to balance the contact forces",
+			"Text": "Określa, czy równoważyć siły kontaktu",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contacts max",
+			"Text": "Maks. kontaktów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Contains",
+			"Text": "Zawiera",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Contains means the string only needs to contain the target string,\nwith the default (false) requiring a complete match to entire string",
+			"Text": "Tekst musi jedynie zawierać szukany ciąg;\ndomyślnie (false) wymagana jest pełna zgodność całego tekstu",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Control dt",
+			"Text": "Krok sterowania",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt is the stepsize for integrating joint control position values\n[JointTargetPos] over time, to avoid sudden strong changes in force.\nFor higher-DoF joints (e.g., Ball), this can be important for stability,\nbut it can also result in under-shoot of the target position.",
+			"Text": "Wielkość kroku całkowania w czasie wartości sterujących położeniem przegubów\n[JointTargetPos], aby uniknąć nagłych, silnych zmian siły.\nW przegubach o większej liczbie stopni swobody (np. Ball) może to być ważne dla stabilności,\nale może też powodować niedojście do położenia docelowego.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr",
+			"Text": "Próg kroku sterowania",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Control dt thr is the threshold on the control delta above which\nControlDt is used. ControlDt is most important for large changes,\nand can result in under-shoot if engaged for small changes.",
+			"Text": "Próg zmiany sterowania, powyżej którego używany jest\nControlDt. ControlDt jest najważniejszy przy dużych zmianach,\na przy małych może powodować niedojście do celu.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Cross",
+			"Text": "Krzyżyk",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cross is a big X",
+			"Text": "Duży znak X",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Cur",
+			"Text": "Bieżący",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dashes",
+			"Text": "Kreskowanie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Kreskowanie linii. Każda para wartości określa\ndługość rysowaną, a potem pomijaną, w punktach (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Default",
+			"Text": "Wartość domyślna",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "Default means use the default value",
+			"Text": "Użyj wartości domyślnej",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Delete",
+			"Text": "Usuń",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Delim",
+			"Text": "Separator",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Detect",
+			"Text": "Wykryj",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Detect is used during reading a file -- reads the first line and detects tabs or commas",
+			"Text": "Używane przy odczycie pliku – odczytuje pierwszy wiersz i wykrywa tabulatory lub przecinki",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs",
+			"Text": "Porównaj katalogi",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Diff Dirs displays a browser with differences between two selected directories",
+			"Text": "Pokazuje przeglądarkę różnic między dwoma wybranymi katalogami",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "DiffDirs requires two selected directories",
+			"Text": "Porównywanie katalogów wymaga wybrania dwóch katalogów",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Dim extra",
+			"Text": "Odstęp między wymiarami",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dim extra is the amount of extra space to add at dimension boundaries,\nas a proportion of total grid size",
+			"Text": "Ilość dodatkowego miejsca na granicach wymiarów\njako część całkowitego rozmiaru siatki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Dist",
+			"Text": "Odległość",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Drag to set the width of the column, or double click for the automatic width",
+			"Text": "Przeciągnij, aby ustawić szerokość kolumny, lub kliknij dwukrotnie, aby dobrać ją automatycznie",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/columnwidths.go"
+			]
+		},
+		{
+			"Source": "Dt",
+			"Text": "Dt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dt is the integration stepsize.\nFor highly kinetic situations (e.g., rapidly moving bouncing balls)\n0.0001 is needed to ensure contact registration. Use SubSteps to\naccomplish a target effective read-out step size.",
+			"Text": "Wielkość kroku całkowania.\nW sytuacjach bardzo dynamicznych (np. szybko poruszające się, odbijające się kule)\npotrzebna jest wartość 0.0001, aby kontakty były wykrywane. Docelowy efektywny\nkrok odczytu uzyskuje się za pomocą SubSteps.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Duplicate",
+			"Text": "Powiel",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Dynamics N",
+			"Text": "Liczba brył dynamicznych",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Dynamics N is number of dynamics bodies",
+			"Text": "Liczba brył dynamicznych",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Edit",
+			"Text": "Edytuj",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit calls EditFile on selected files",
+			"Text": "Wywołuje EditFile dla wybranych plików",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Edit global style",
+			"Text": "Edytuj styl globalny",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit grid style",
+			"Text": "Edytuj styl siatki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Edit style",
+			"Text": "Edytuj styl",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "End",
+			"Text": "Koniec",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Euler rotation",
+			"Text": "Obrót Eulera",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Euler rotation returns the current rotation in Euler angles (degrees)",
+			"Text": "Zwraca bieżący obrót jako kąty Eulera (w stopniach)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Exclude",
+			"Text": "Wyklucz",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Exclude means to exclude matches,\nwith the default (false) being to include",
+			"Text": "Wyklucza dopasowania;\ndomyślnie (false) są one uwzględniane",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Family",
+			"Text": "Rodzina",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Nazwa rodziny czcionek (dziedziczona): uporządkowana lista nazw rozdzielonych przecinkami,\nod bardziej ogólnych do bardziej szczegółowych.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "File",
+			"Text": "Plik",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "File adds a new markdown file with the given name to the notebook,\nin its directory, as a new page after the others, which is saved with\nthe notebook (see [Notebook.Save]). The notebook is then that of its\ndirectory.",
+			"Text": "Dodaje do notatnika nowy plik markdown o podanej nazwie,\nw jego katalogu, jako nową stronę po pozostałych, zapisywaną razem\nz notatnikiem (zob. [Notebook.Save]). Notatnik obejmuje odtąd\nswój katalog.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Filename",
+			"Text": "Nazwa pliku",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Fill",
+			"Text": "Wypełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Kolor wypełnienia obszarów, w sposób zależny od wykresu\n(np. obszar pod wykresem liniowym, kolor słupków).\nWartość nil wyłącza wypełnienie.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Filter",
+			"Text": "Filtruj",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Filter filters the indexes using string values in column compared to given\nstring. Includes rows with matching values unless the Exclude option is set.\nIf Contains option is set, it only checks if row contains string;\nif IgnoreCase, ignores case, otherwise filtering is case sensitive.\nUses first cell from higher dimensions.\nReturns error if column name not found.",
+			"Text": "Filtruje indeksy, porównując wartości tekstowe kolumny z podanym\ntekstem. Uwzględnia wiersze z pasującymi wartościami, chyba że ustawiono Wyklucz.\nJeśli ustawiono Zawiera, sprawdza tylko, czy wiersz zawiera tekst;\njeśli ustawiono Ignoruj wielkość liter, pomija ją, w przeciwnym razie ją uwzględnia.\nPrzy większej liczbie wymiarów używa pierwszej komórki.\nZwraca błąd, jeśli nie znaleziono nazwy kolumny.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Fname",
+			"Text": "Nazwa pliku",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Font size",
+			"Text": "Rozmiar czcionki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Font size is the font size in standard Dp units for labels",
+			"Text": "Rozmiar czcionki etykiet w standardowych jednostkach Dp",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Goal",
+			"Text": "Goal",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Goal adds a new Goal cell after the cell last edited, in the page of\nthe selected tab",
+			"Text": "Dodaje nową komórkę Goal po ostatnio edytowanej komórce, na stronie\nwybranej karty",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Gravity",
+			"Text": "Grawitacja",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Gravity is the gravity acceleration function",
+			"Text": "Funkcja przyspieszenia grawitacyjnego",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Grid",
+			"Text": "Siatka",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid calls GridFile on selected files",
+			"Text": "Wywołuje GridFile dla wybranych plików",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Grid fill",
+			"Text": "Wypełnienie siatki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid fill sets proportion of grid square filled by the color block:\n1 = all, .5 = half, etc.",
+			"Text": "Określa, jaką część pola siatki wypełnia kolorowy blok:\n1 = całość, .5 = połowa itd.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid style",
+			"Text": "Styl siatki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Grid • X",
+			"Text": "Siatka • X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • X draws vertical grid lines at the major ticks of the Grid • X axis",
+			"Text": "Rysuje pionowe linie siatki przy głównych znacznikach osi X",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y",
+			"Text": "Siatka • Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • Y draws horizontal grid lines at the major ticks of the Grid • Y axis",
+			"Text": "Rysuje poziome linie siatki przy głównych znacznikach osi Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line",
+			"Text": "Siatka • Linia",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Grid • line has the style of the grid lines. The default is a thin line\nof the [colors.Scheme.OutlineVariant] color.",
+			"Text": "Styl linii siatki. Domyślnie cienka linia\nw kolorze [colors.Scheme.OutlineVariant].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Group",
+			"Text": "Grupa",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Group specifies a group of related data items,\nfor [plot.NewTablePlot] [table.Table] driven plots,\nwhere different columns of data within the same Group play different Roles.",
+			"Text": "Określa grupę powiązanych danych\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot],\ngdzie różne kolumny danych tej samej grupy pełnią różne role.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Headers",
+			"Text": "Nagłówki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "High",
+			"Text": "Górna",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "High is an upper error bar or region",
+			"Text": "Górny słupek błędu lub granica obszaru",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Ignore case",
+			"Text": "Ignoruj wielkość liter",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Ignore case means that differences in case are ignored in comparing strings,\nwith the default (false) using case",
+			"Text": "Różnice w wielkości liter są pomijane przy porównywaniu tekstów;\ndomyślnie (false) są uwzględniane",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Image",
+			"Text": "Obraz",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Image will display the data as a bitmap image. If a 2D tensor, then it will\nbe a greyscale image. If a 3D tensor with size of either the first\nor last dim = either 3 or 4, then it is a RGB(A) color image.",
+			"Text": "Wyświetla dane jako obraz bitmapowy. Tensor 2D daje\nobraz w odcieniach szarości. Tensor 3D, którego pierwszy\nlub ostatni wymiar = 3 lub 4, daje obraz kolorowy RGB(A).",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Index",
+			"Text": "Indeks",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Index for the current state (0 or 1, alternates with Next)",
+			"Text": "Indeks bieżącego stanu (0 lub 1, na przemian z następnym)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Index for the next state (1 or 0, alternates with Cur)",
+			"Text": "Indeks następnego stanu (1 lub 0, na przemian z bieżącym)",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Insert Goal above",
+			"Text": "Wstaw komórkę Goal powyżej",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert Goal below",
+			"Text": "Wstaw komórkę Goal poniżej",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown above",
+			"Text": "Wstaw komórkę markdown powyżej",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Insert markdown below",
+			"Text": "Wstaw komórkę markdown poniżej",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Inverse linear",
+			"Text": "Odwrócona liniowa",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse linear is an inverted linear axis scale",
+			"Text": "Odwrócona liniowa skala osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log",
+			"Text": "Odwrócona logarytmiczna",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Inverse log is an inverted log axis scale",
+			"Text": "Odwrócona logarytmiczna skala osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Iterations",
+			"Text": "Iteracje",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Iterations is the number of integration iterations to perform\nwithin each solver step. Muller et al (2020) report that 1 is best.",
+			"Text": "Liczba iteracji całkowania wykonywanych\nw każdym kroku solvera. Według Mullera i in. (2020) najlepsza jest wartość 1.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply",
+			"Text": "Podatność kątowa przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular comply is joint angular compliance constant",
+			"Text": "Stała podatności kątowej przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax",
+			"Text": "Relaksacja kątowa przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint angular relax is joint angular relaxation constant",
+			"Text": "Stała relaksacji kątowej przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N",
+			"Text": "Liczba stopni swobody przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint do fs N is number of joint DoFs",
+			"Text": "Liczba stopni swobody (DoF) przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply",
+			"Text": "Podatność liniowa przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear comply is joint linear compliance constant",
+			"Text": "Stała podatności liniowej przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax",
+			"Text": "Relaksacja liniowa przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joint linear relax is joint linear relaxation constant",
+			"Text": "Stała relaksacji liniowej przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N",
+			"Text": "Liczba przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Joints N is number of joints",
+			"Text": "Liczba przegubów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Label",
+			"Text": "Etykieta",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label provides an alternative label to use for axis, if set",
+			"Text": "Alternatywna etykieta osi, jeśli jest ustawiona",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label renders a label, typically from string data, but can also be used for values",
+			"Text": "Rysuje etykietę, zwykle z danych tekstowych, ale można jej też użyć dla wartości",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Label size",
+			"Text": "Rozmiar etykiet",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label size sets the default label text size at the overall Plot level",
+			"Text": "Domyślny rozmiar tekstu etykiet na poziomie całego wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Label skip",
+			"Text": "Pomijanie etykiet",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Label skip is the number of data points to skip between Labels.\n0 means plot the Label at every point.",
+			"Text": "Liczba punktów danych pomijanych między etykietami.\n0 oznacza etykietę przy każdym punkcie.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Left",
+			"Text": "Lewo",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend",
+			"Text": "Legenda",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend is the text of the entry of this element in the legend of the\nplot, if it is not empty, with the elements that have the same text\nin one entry. See [plots.XY.AddLegend] etc. It is not used for\n[plot.NewTablePlot] [table.Table] driven plots, which make their\nlegends from their columns.",
+			"Text": "Tekst pozycji tego elementu w legendzie wykresu,\njeśli nie jest pusty; elementy o tym samym tekście\nmają jedną wspólną pozycję. Zob. [plots.XY.AddLegend] itp. Nie jest używany\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot],\nktórych legendy powstają z kolumn.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Legend position",
+			"Text": "Położenie legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column",
+			"Text": "Legenda • Kolumna",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • column is for table-based plotting, specifying the column with legend values",
+			"Text": "Dla wykresów z tabeli: kolumna zawierająca wartości legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill",
+			"Text": "Legenda • Wypełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • fill specifies the background fill color for the legend box,\nif non-nil",
+			"Text": "Kolor tła ramki legendy,\njeśli jest różny od nil",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • position",
+			"Text": "Legenda • Położenie",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text",
+			"Text": "Legenda • Tekst",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • text is the style given to the legend entry texts",
+			"Text": "Styl tekstów pozycji legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width",
+			"Text": "Legenda • Szerokość miniatur",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Legend • thumbnail width is the width of legend thumbnails",
+			"Text": "Szerokość miniatur w legendzie",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Line style",
+			"Text": "Styl linii",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line width",
+			"Text": "Grubość linii",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line width sets the default line width for data plotting lines at the\noverall Plot level",
+			"Text": "Domyślna grubość linii danych na poziomie\ncałego wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Line • color",
+			"Text": "Linia • Kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • color is the stroke color image specification.\nSetting to nil turns line off.",
+			"Text": "Obraz koloru kreski.\nWartość nil wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes",
+			"Text": "Linia • Kreskowanie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • dashes are the dashes of the stroke. Each pair of values specifies\nthe amount to paint and then the amount to skip, in points (Pt).",
+			"Text": "Kreskowanie linii. Każda para wartości określa\ndługość rysowaną, a potem pomijaną, w punktach (Pt).",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill",
+			"Text": "Linia • Wypełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • fill is the color to fill solid regions, in a plot-specific\nway (e.g., the area below a Line plot, the bar color).\nUse nil to disable filling.",
+			"Text": "Kolor wypełnienia obszarów, w sposób zależny od wykresu\n(np. obszar pod wykresem liniowym, kolor słupków).\nWartość nil wyłącza wypełnienie.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X",
+			"Text": "Linia • Ujemny kierunek X",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Określa, czy rysować linie łączące punkty w ujemnym\nkierunku osi X; w przeciwnym razie linia jest przerywana.\nWartość domyślna pochodzi z [PlotStyle.NegativeX] wykresu i jest wyłączona,\ndzięki czemu powtarzane serie danych wzdłuż osi X są rysowane oddzielnie.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on",
+			"Text": "Linia • Włączona",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • on indicates whether to plot lines",
+			"Text": "Określa, czy rysować linie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step",
+			"Text": "Linia • Stopień",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • step specifies how to step the line between points",
+			"Text": "Określa schodkowe prowadzenie linii między punktami",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width",
+			"Text": "Linia • Grubość",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Line • width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Grubość linii, domyślnie 1 Pt (punkt).\nWartość 0 wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Linear",
+			"Text": "Liniowa",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Linear is a linear axis scale",
+			"Text": "Liniowa skala osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Lines on",
+			"Text": "Linie włączone",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Lines on determines whether lines are plotted by default at the overall,\nPlot level, for elements that plot lines (e.g., plots.XY).",
+			"Text": "Określa, czy na poziomie całego wykresu linie są domyślnie rysowane\ndla elementów, które rysują linie (np. plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Log",
+			"Text": "Logarytmiczna",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Log is a Logarithmic axis scale",
+			"Text": "Logarytmiczna skala osi",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Low",
+			"Text": "Dolna",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Low is a lower error bar or region",
+			"Text": "Dolny słupek błędu lub granica obszaru",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Make a statistical plot of the data in a new plot: the mean and error of columns, a histogram, a box plot, or a violin plot",
+			"Text": "Utwórz w nowym wykresie wykres statystyczny danych: średnia i błąd kolumn, histogram, wykres pudełkowy lub skrzypcowy",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Mark",
+			"Text": "Znacznik",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Mark renders a marker for out-of-range values, but does not break continuous line elements",
+			"Text": "Rysuje znacznik dla wartości spoza zakresu, ale nie przerywa ciągłych elementów liniowych",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Markdown",
+			"Text": "Markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Markdown adds a new markdown cell after the cell last edited, in the\npage of the selected tab",
+			"Text": "Dodaje nową komórkę markdown po ostatnio edytowanej komórce, na\nstronie wybranej karty",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Max delta",
+			"Text": "Maks. zmiana",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max delta is the maximum computed change in position magnitude,\nwhich prevents runaway numerical overflow",
+			"Text": "Maksymalna obliczona wielkość zmiany położenia,\nktóra zapobiega niekontrolowanemu przepełnieniu numerycznemu",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force",
+			"Text": "Maks. siła",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max force is the maximum computed force value, which prevents\nrunaway numerical overflow",
+			"Text": "Maksymalna obliczona wartość siły, która zapobiega\nniekontrolowanemu przepełnieniu numerycznemu",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter",
+			"Text": "Maks. iteracji geometrii",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max geom iter is number of iterations to perform in shape-based\ngeometry collision computations",
+			"Text": "Liczba iteracji w obliczeniach kolizji\nopartych na kształtach",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints",
+			"Text": "Maks. przegubów na obiekt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Max object joints is max number of joints per object",
+			"Text": "Maksymalna liczba przegubów na obiekt",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Maximum number of contacts to process at any given point",
+			"Text": "Maksymalna liczba kontaktów przetwarzanych jednocześnie",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Mid step",
+			"Text": "Stopień w środku",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Mid step connects two points by following lines: horizontal, vertical, horizontal. Vertical line is placed in the middle of the interval.",
+			"Text": "Łączy dwa punkty kolejnymi liniami: poziomą, pionową i poziomą. Linia pionowa znajduje się w środku przedziału.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Min max",
+			"Text": "Min. i maks.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Min max has the actual range of data, if not using fixed Range",
+			"Text": "Rzeczywisty zakres danych, jeśli nie używa się stałego zakresu",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Move down",
+			"Text": "Przenieś w dół",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Move on axis",
+			"Text": "Przesuń wzdłuż osi",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs",
+			"Text": "Przesuń wzdłuż osi (bezwzględnie)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis abs moves (translates) the specified distance on the specified local axis,\nin absolute X,Y,Z coordinates (does not apply the Quat rotation factor.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Przesuwa o podaną odległość wzdłuż podanej osi lokalnej\nw bezwzględnych współrzędnych X,Y,Z (bez współczynnika obrotu Quat).\nPrzed zastosowaniem odległości oś jest normalizowana.\nUstawia LinVel na wektor ruchu.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move on axis moves (translates) the specified distance on the specified local axis,\nrelative to the current rotation orientation.\nThe axis is normalized prior to applying the distance factor.\nSets the LinVel to motion vector.",
+			"Text": "Przesuwa o podaną odległość wzdłuż podanej osi lokalnej,\nwzględem bieżącej orientacji obrotu.\nPrzed zastosowaniem odległości oś jest normalizowana.\nUstawia LinVel na wektor ruchu.",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Move up",
+			"Text": "Przenieś w górę",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "N",
+			"Text": "N",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "N ticks",
+			"Text": "Liczba znaczników osi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "N ticks sets the desired number of ticks for the axis, if > 0",
+			"Text": "Ustawia pożądaną liczbę znaczników osi, jeśli > 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Name",
+			"Text": "Nazwa",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Name contains",
+			"Text": "Nazwa zawiera",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Negative X",
+			"Text": "Ujemny kierunek X",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X determines whether lines that connect points with a negative\nX-axis direction are drawn by default at the overall Plot level, for\nelements that plot lines (e.g., plots.XY); otherwise there is a break\nin the line. It is off by default, so that repeated series of data\nacross the X axis are plotted separately. [LineStyle.NegativeX]\noverrides it for an element.",
+			"Text": "Określa, czy na poziomie całego wykresu domyślnie rysowane są linie łączące punkty\nw ujemnym kierunku osi X, dla elementów, które rysują\nlinie (np. plots.XY); w przeciwnym razie linia jest\nprzerywana. Domyślnie wyłączone, dzięki czemu powtarzane serie danych\nwzdłuż osi X są rysowane oddzielnie. [LineStyle.NegativeX]\nzastępuje to ustawienie dla danego elementu.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Negative X specifies whether to draw lines that connect points with a negative\nX-axis direction; otherwise there is a break in the line.\nDefault uses the [PlotStyle.NegativeX] of the plot, which is off by default,\nso that repeated series of data across the X axis are plotted separately.",
+			"Text": "Określa, czy rysować linie łączące punkty w ujemnym\nkierunku osi X; w przeciwnym razie linia jest przerywana.\nWartość domyślna pochodzi z [PlotStyle.NegativeX] wykresu i jest wyłączona,\ndzięki czemu powtarzane serie danych wzdłuż osi X są rysowane oddzielnie.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "New",
+			"Text": "Nowy",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Next",
+			"Text": "Następny",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "No data in tensor",
+			"Text": "Brak danych w tensorze",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "No legend",
+			"Text": "Bez legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No legend excludes this item from the legend when it otherwise would be included,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nRole = Y values are included in the Legend by default.",
+			"Text": "Wyklucza ten element z legendy, w której w przeciwnym razie by się znalazł,\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot].\nWartości o roli Y są domyślnie uwzględniane w legendzie.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "No role",
+			"Text": "Brak roli",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No role is the default no-role specified case",
+			"Text": "Przypadek domyślny, bez określonej roli",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "No step",
+			"Text": "Bez stopni",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "No step connects two points by simple line",
+			"Text": "Łączy dwa punkty prostą linią",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Notebook",
+			"Text": "Notatnik",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Notebooks of markdown and Goal code, in tabs",
+			"Text": "Notatniki z tekstem markdown i kodem Goal, na kartach",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go",
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Objects N",
+			"Text": "Liczba obiektów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Objects N is number of objects",
+			"Text": "Liczba obiektów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Odd row",
+			"Text": "Nieparzyste jako wiersze",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Odd row means that even-numbered dimensions are displayed as Y*X rectangles.\nThis determines along which dimension to display any remaining\nodd dimension: Odd row = true = organize vertically along row\ndimension, false = organize horizontally across column dimension.",
+			"Text": "Parzysta liczba wymiarów jest wyświetlana jako prostokąty Y*X.\nTo ustawienie określa, wzdłuż którego wymiaru wyświetlać pozostały\nwymiar nieparzysty: true = pionowo, wzdłuż wymiaru\nwierszy, false = poziomo, wzdłuż wymiaru kolumn.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Off",
+			"Text": "Wyłączone",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Off means to override the default and turn Off",
+			"Text": "Zastępuje wartość domyślną i wyłącza",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset",
+			"Text": "Przesunięcie",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Offset for Bar plot is the offset added to each X axis value\nrelative to the Stride computed value (X = offset + index * Stride)\nDefaults to 0",
+			"Text": "Dla wykresu słupkowego: przesunięcie dodawane do każdej wartości osi X\nwyliczonej z kroku (X = offset + index * Stride)\nDomyślnie 0",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Offset is added directly to the final label location",
+			"Text": "Dodawane bezpośrednio do końcowego położenia etykiety",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "On",
+			"Text": "Wartość włączenia",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "On indicates whether to plot lines",
+			"Text": "Określa, czy rysować linie",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "On means to override the default and turn On",
+			"Text": "Zastępuje wartość domyślną i włącza",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "On specifies whether to plot this item, for table-based plots",
+			"Text": "Określa, czy rysować ten element, dla wykresów z tabeli",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Open",
+			"Text": "Otwórz",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go",
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open CSV",
+			"Text": "Otwórz CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open CSV opens the Table data from a csv (comma-separated values) file (or any delim)",
+			"Text": "Otwiera dane tabeli z pliku csv (wartości rozdzielane przecinkami lub innym separatorem)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a table from a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg),\nusing the Go standard encoding/csv reader conforming to the official CSV standard.\nIf the table does not currently have any columns, the first row of the file\nis assumed to be headers, and columns are constructed therefrom.\nIf the file was saved from table with headers, then these have full configuration\ninformation for tensor type and dimensionality.\nIf the table DOES have existing columns, then those are used robustly\nfor whatever information fits from each row of the file.",
+			"Text": "Odczytuje tabelę z pliku wartości rozdzielanych przecinkami (CSV)\n(lub innym separatorem, podanym w argumencie delim),\nużywając standardowego czytnika encoding/csv języka Go, zgodnego z oficjalnym standardem CSV.\nJeśli tabela nie ma jeszcze kolumn, pierwszy wiersz pliku\njest traktowany jako nagłówki, z których tworzone są kolumny.\nJeśli plik zapisano z tabeli z nagłówkami, zawierają one pełne informacje\no typie i wymiarach tensorów.\nJeśli tabela MA już kolumny, są one wypełniane\nwszystkimi pasującymi danymi z każdego wiersza pliku.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Open CSV reads a tensor from a tab-separated-values (TSV) file,\nusing the Go standard encoding/csv reader conforming\nto the official CSV standard.\nReads all values and assigns as many as fit.",
+			"Text": "Odczytuje tensor z pliku wartości rozdzielanych tabulatorami (TSV),\nużywając standardowego czytnika encoding/csv języka Go, zgodnego\nz oficjalnym standardem CSV.\nOdczytuje wszystkie wartości i przypisuje tyle, ile się zmieści.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Open a new, empty notebook in a new tab",
+			"Text": "Otwórz nowy, pusty notatnik na nowej karcie",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open a notebook markdown file in a new tab",
+			"Text": "Otwórz plik markdown notatnika na nowej karcie",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open notebook",
+			"Text": "Otwórz notatnik",
+			"Status": "draft",
+			"Files": [
+				"notebook/lab.go"
+			]
+		},
+		{
+			"Source": "Open opens the notebook of the given directory or markdown file, and\nruns it (see [Notebook.RunAll]). The notebook of a directory has all of\nits markdown files, as pages, and a markdown file is opened as the\nnotebook of its directory, with its page selected, if its directory is\nthat of a notebook, with a data directory, or a markdown file with After\nor Requires in its front matter (see [Meta]).",
+			"Text": "Otwiera notatnik z podanego katalogu lub pliku markdown i\nuruchamia go (zob. [Notebook.RunAll]). Notatnik katalogu obejmuje wszystkie\njego pliki markdown jako strony, a plik markdown jest otwierany jako\nnotatnik swojego katalogu z wybraną jego stroną, jeśli katalog ten jest\nkatalogiem notatnika, z katalogiem danych lub plikiem markdown zawierającym After\nlub Requires w metadanych początkowych (zob. [Meta]).",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Open the notebook of a directory or markdown file",
+			"Text": "Otwórz notatnik z katalogu lub pliku markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Opts",
+			"Text": "Opcje",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Out of range",
+			"Text": "Poza zakresem",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color",
+			"Text": "Znacznik poza zakresem • Kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func",
+			"Text": "Znacznik poza zakresem • Funkcja koloru",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Jeśli jest różna od nil, używana zamiast [PointStyle.Color].\nZwraca kolor kreski dla podanego indeksu punktu.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Obraz koloru kreski.\nWartość nil wyłącza kreskę. Zob. też [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill",
+			"Text": "Znacznik poza zakresem • Wypełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func",
+			"Text": "Znacznik poza zakresem • Funkcja wypełnienia",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Jeśli jest różna od nil, używana zamiast [PointStyle.Fill].\nZwraca kolor wypełnienia dla podanego indeksu punktu.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Kolor wypełnienia punktów.\nWartość nil wyłącza wypełnienie. Zob. też [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on",
+			"Text": "Znacznik poza zakresem • Włączony",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • on indicates whether to plot points",
+			"Text": "Określa, czy rysować punkty",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape",
+			"Text": "Znacznik poza zakresem • Kształt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • shape to draw",
+			"Text": "Rysowany kształt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size",
+			"Text": "Znacznik poza zakresem • Rozmiar",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Rozmiar kształtu rysowanego w każdym punkcie.\nDomyślnie 3 Pt (punkty).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width",
+			"Text": "Znacznik poza zakresem • Grubość",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range mark • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Grubość linii symboli punktów, domyślnie 1 Pt (punkt).\nWartość 0 wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Out of range specifies how to handle out-of-range values, when a\nrange has been set with fixed Min or Max values that exclude some\ndata points",
+			"Text": "Określa postępowanie z wartościami spoza zakresu, gdy\nustawiono zakres ze stałymi wartościami Min lub Max, które\nwykluczają niektóre punkty danych",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Output",
+			"Text": "Wynik",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output shows the output of the notebook: in another tab of its lab\ntabs, if it is in lab tabs, and otherwise in a new window",
+			"Text": "Pokazuje wynik notatnika: na innej karcie jego grupy\nkart, jeśli do niej należy, a w przeciwnym razie w nowym oknie",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Output: %s",
+			"Text": "Wynik: %s",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "PDF",
+			"Text": "PDF",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output as a PDF, in the directory of the notebook, and\nopens it",
+			"Text": "Zapisuje wynik jako plik PDF w katalogu notatnika i\notwiera go",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "PDF saves the output of the notebook as a PDF, in its directory, and\nopens it",
+			"Text": "Zapisuje wynik notatnika jako plik PDF w jego katalogu i\notwiera go",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Pad",
+			"Text": "Zapas",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Pad for Bar plot is additional space at start / end of data range,\nto keep bars from overflowing ends. This amount is subtracted from Offset\nand added to (len(Values)-1)*Stride -- no other accommodation for bar\nwidth is provided, so that should be built into this value as well.\nDefaults to 1.",
+			"Text": "Dla wykresu słupkowego: dodatkowe miejsce na początku / końcu zakresu danych,\naby słupki nie wychodziły poza krawędzie. Wartość ta jest odejmowana od przesunięcia\ni dodawana do (len(Values)-1)*Stride – szerokość słupków nie jest uwzględniana\nw żaden inny sposób, więc ta wartość powinna obejmować także ją.\nDomyślnie 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Padding",
+			"Text": "Dopełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Dodatkowe miejsce wokół elementów tekstowych,\nstosowane zależnie od przypadku",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Palette",
+			"Text": "Paleta",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Palette is the palette of the colors that the elements of the plot\ntake in turn, when their colors are not set, as one of the [Palettes]:\nthe [DefaultPalette] if empty",
+			"Text": "Paleta kolorów, które elementy wykresu przyjmują\nkolejno, gdy ich kolory nie są ustawione, jedna z [Palettes]:\n[DefaultPalette], jeśli jest pusta",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Physics params",
+			"Text": "Parametry fizyki",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Plot",
+			"Text": "Wykres",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go",
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "Plot calls PlotFile on selected files",
+			"Text": "Wywołuje PlotFile dla wybranych plików",
+			"Status": "draft",
+			"Files": [
+				"lab/filetree.go"
+			]
+		},
+		{
+			"Source": "Plot style",
+			"Text": "Styl wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plot type",
+			"Text": "Typ wykresu",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Plotter",
+			"Text": "Rodzaj wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plotter is the default type of plotter for the columns of numbers in\n[NewTablePlot] [table.Table] driven plots, used for those whose own\n[Style.Plotter] is blank, so that it changes the type of plot of all\nof them, e.g., from XY to Bar. Blank means XY. Columns of strings\ndefault to Labels.",
+			"Text": "Domyślny rodzaj wykresu dla kolumn liczbowych na wykresach\ntworzonych z tabeli [table.Table] przez [NewTablePlot], używany dla kolumn, których własny\n[Style.Plotter] jest pusty, dzięki czemu zmienia typ wykresu ich\nwszystkich, np. z XY na Bar. Pusta wartość oznacza XY. Kolumny tekstowe\ndomyślnie używają Labels.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Plotter is the type of plotter to use in plotting this data,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nBlank means use the default: the [PlotStyle.Plotter] for numbers\n(XY unless set there), and Labels for strings.",
+			"Text": "Rodzaj wykresu używany dla tych danych\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot].\nPusta wartość oznacza domyślny: [PlotStyle.Plotter] dla liczb\n(XY, jeśli nie ustawiono tam inaczej) i Labels dla tekstów.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Plus",
+			"Text": "Plus",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Plus is a plus sign",
+			"Text": "Znak plusa",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point size",
+			"Text": "Rozmiar punktów",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point size sets the default point size at the overall Plot level",
+			"Text": "Domyślny rozmiar punktów na poziomie całego wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Point • color",
+			"Text": "Punkt • Kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func",
+			"Text": "Punkt • Funkcja koloru",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color func, if non-nil, is used instead of [PointStyle.Color].\nThe function returns the stroke color to use for a given point index.",
+			"Text": "Jeśli jest różna od nil, używana zamiast [PointStyle.Color].\nZwraca kolor kreski dla podanego indeksu punktu.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • color is the stroke color image specification.\nSetting to nil turns stroke off. See also [PointStyle.ColorFunc].",
+			"Text": "Obraz koloru kreski.\nWartość nil wyłącza kreskę. Zob. też [PointStyle.ColorFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill",
+			"Text": "Punkt • Wypełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func",
+			"Text": "Punkt • Funkcja wypełnienia",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill func, if non-nil, is used instead of [PointStyle.Fill].\nThe function returns the fill color to use for a given point index.",
+			"Text": "Jeśli jest różna od nil, używana zamiast [PointStyle.Fill].\nZwraca kolor wypełnienia dla podanego indeksu punktu.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • fill is the color to fill points.\nUse nil to disable filling. See also [PointStyle.FillFunc].",
+			"Text": "Kolor wypełnienia punktów.\nWartość nil wyłącza wypełnienie. Zob. też [PointStyle.FillFunc].",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on",
+			"Text": "Punkt • Włączony",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • on indicates whether to plot points",
+			"Text": "Określa, czy rysować punkty",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape",
+			"Text": "Punkt • Kształt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • shape to draw",
+			"Text": "Rysowany kształt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size",
+			"Text": "Punkt • Rozmiar",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • size of shape to draw for each point.\nDefaults to 3 Pt (point).",
+			"Text": "Rozmiar kształtu rysowanego w każdym punkcie.\nDomyślnie 3 Pt (punkty).",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width",
+			"Text": "Punkt • Grubość",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Point • width is the line width for point glyphs, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Grubość linii symboli punktów, domyślnie 1 Pt (punkt).\nWartość 0 wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Points on",
+			"Text": "Punkty włączone",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Points on determines whether points are plotted by default at the\noverall Plot level, for elements that plot points (e.g., plots.XY).",
+			"Text": "Określa, czy na poziomie całego wykresu punkty są domyślnie rysowane\ndla elementów, które rysują punkty (np. plots.XY).",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Post step",
+			"Text": "Stopień na końcu",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Post step connects two points by following lines: horizontal, vertical",
+			"Text": "Łączy dwa punkty kolejnymi liniami: poziomą i pionową",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step",
+			"Text": "Stopień na początku",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pre step connects two points by following lines: vertical, horizontal",
+			"Text": "Łączy dwa punkty kolejnymi liniami: pionową i poziomą",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Pyramid",
+			"Text": "Piramida",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Pyramid is a filled triangle",
+			"Text": "Wypełniony trójkąt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Range",
+			"Text": "Zakres",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Range is the effective range of data to plot, where either end can be fixed.\nSee [OutofRange] for plotting behavior for data outside of fixed range.",
+			"Text": "Efektywny zakres rysowanych danych; każdy koniec można ustalić.\nSposób rysowania danych spoza stałego zakresu opisuje [OutofRange].",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Range to plot",
+			"Text": "Rysowany zakres",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Rebuild",
+			"Text": "Przebuduj",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Rebuild the environment, when you change parameters",
+			"Text": "Przebuduj środowisko po zmianie parametrów",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Refresh",
+			"Text": "Odśwież",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Refresh shows the current cells of the notebook, if they changed, and\nruns their code, as [Notebook.RunAll] does: from the saved data of the\nnotebook, without the pages that do not run here, whose code is shown,\nand each code block runs as a cell of the notebook.",
+			"Text": "Pokazuje bieżące komórki notatnika, jeśli się zmieniły, i\nuruchamia ich kod, tak jak [Notebook.RunAll]: na podstawie zapisanych danych\nnotatnika, bez stron, które tutaj się nie uruchamiają (pokazywany jest ich kod),\na każdy blok kodu działa jak komórka notatnika.",
+			"Status": "draft",
+			"Files": [
+				"notebook/output.go"
+			]
+		},
+		{
+			"Source": "Replica:",
+			"Text": "Replika:",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Reset physics state back to starting.",
+			"Text": "Przywróć początkowy stan fizyki.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restart",
+			"Text": "Uruchom ponownie",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Restitution",
+			"Text": "Restytucja",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Restitution takes into account bounciness of objects",
+			"Text": "Uwzględnia sprężystość odbić obiektów",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Right Y",
+			"Text": "Prawa oś Y",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Right Y specifies that this should use the right-side alternate Y axis",
+			"Text": "Określa, że należy użyć alternatywnej osi Y po prawej stronie",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Ring",
+			"Text": "Pierścień",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Ring is the outline of a circle",
+			"Text": "Obrys koła",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Role",
+			"Text": "Rola",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Role specifies how a particular column of data should be used,\nfor [plot.NewTablePlot] [table.Table] driven plots. Note that\nthe X role is controlled by the [plot.PlotStyle] XAxis.Column\nsetting, and the Set X action (in [plotcore.Editor]) is the best\nway to change it.",
+			"Text": "Określa sposób użycia danej kolumny danych\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot]. Uwaga:\nrolę X określa ustawienie XAxis.Column w [plot.PlotStyle],\na najlepiej zmienić ją poleceniem Ustaw X\n(w [plotcore.Editor]).",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Rotate euler",
+			"Text": "Obróć o kąty Eulera",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate euler rotates by given Euler angles (in degrees) relative to existing rotation",
+			"Text": "Obraca o podane kąty Eulera (w stopniach) względem istniejącego obrotu",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis",
+			"Text": "Obróć wokół osi",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotate on axis rotates around the specified local axis the specified angle in degrees",
+			"Text": "Obraca wokół podanej osi lokalnej o podany kąt w stopniach",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Rotation",
+			"Text": "Obrót",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Rotation of the text, in degrees",
+			"Text": "Obrót tekstu w stopniach",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Run",
+			"Text": "Uruchom",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go",
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Run all",
+			"Text": "Uruchom wszystko",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run all runs all of the Goal cells of all of the pages, in the order of\nthe pages (see [Meta]), in a new interpreter, after deleting all of the\ndata of the notebook (see [Notebook.DataDir]), and loading its saved\ndata (see [SaveData]). A page whose Requires the interpreter does not\nhave does not run, as shown at its top. It does not run if the After of\nthe pages make a cycle.",
+			"Text": "Uruchamia wszystkie komórki Goal na wszystkich stronach, w kolejności\nstron (zob. [Meta]), w nowym interpreterze, po usunięciu wszystkich\ndanych notatnika (zob. [Notebook.DataDir]) i wczytaniu jego zapisanych\ndanych (zob. [SaveData]). Strona, której Requires nie jest dostępne w interpreterze,\nnie jest uruchamiana, co pokazano na jej górze. Nic się nie uruchamia, jeśli After\nstron tworzą cykl.",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Run physics until Stop is pressed.",
+			"Text": "Uruchom fizykę do naciśnięcia Zatrzymaj.",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Same color",
+			"Text": "Ten sam kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Same color is whether this element takes the same color of the palette\nas the element before it, instead of the next one, as the outliers of\na box do (see [PaletteUser])",
+			"Text": "Określa, czy ten element przyjmuje ten sam kolor palety\nco element przed nim zamiast następnego, jak wartości odstające\nwykresu pudełkowego (zob. [PaletteUser])",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Save",
+			"Text": "Zapisz",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV",
+			"Text": "Zapisz CSV",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go",
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save CSV saves the Table data to a csv (comma-separated values) file with headers (any delim)",
+			"Text": "Zapisuje dane tabeli w pliku csv (wartości rozdzielane przecinkami lub innym separatorem) z nagłówkami",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a table to a comma-separated-values (CSV) file\n(where comma = any delimiter, specified in the delim arg).\nIf headers = true then generate column headers that capture the type\nand tensor cell geometry of the columns, enabling full reloading\nof exactly the same table format and data (recommended).\nOtherwise, only the data is written.",
+			"Text": "Zapisuje tabelę w pliku wartości rozdzielanych przecinkami (CSV)\n(lub innym separatorem, podanym w argumencie delim).\nJeśli headers = true, tworzy nagłówki kolumn opisujące typ\ni wymiary komórek tensorów, co pozwala później wczytać\ntabelę w dokładnie tym samym formacie i z tymi samymi danymi (zalecane).\nW przeciwnym razie zapisywane są tylko dane.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Save CSV writes a tensor to a tab-separated-values (TSV) file.\nOuter-most dims are rows in the file, and inner-most is column --\nReading just grabs all values and doesn't care about shape.",
+			"Text": "Zapisuje tensor w pliku wartości rozdzielanych tabulatorami (TSV).\nWymiary zewnętrzne to wiersze pliku, a najbardziej wewnętrzny to kolumna –\nprzy odczycie pobierane są po prostu wszystkie wartości, bez względu na kształt.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensoreditor.go"
+			]
+		},
+		{
+			"Source": "Save PDF",
+			"Text": "Zapisz PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save PDF saves the plot to a PDF file",
+			"Text": "Zapisuje wykres w pliku PDF",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG",
+			"Text": "Zapisz SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save SVG saves the plot to an SVG file",
+			"Text": "Zapisuje wykres w pliku SVG",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all",
+			"Text": "Zapisz wszystko",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save all saves the current plot to a png, svg, and the data to a tsv -- full save\nAny extension is removed and appropriate extensions are added",
+			"Text": "Zapisuje bieżący wykres w plikach png i svg, a dane w pliku tsv – pełny zapis\nRozszerzenie nazwy jest usuwane i dodawane są właściwe",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save as",
+			"Text": "Zapisz jako",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save as saves the page of the selected tab to the given markdown file,\nwhich becomes its file",
+			"Text": "Zapisuje stronę wybranej karty w podanym pliku markdown,\nktóry staje się jej plikiem",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save image",
+			"Text": "Zapisz obraz",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save image saves the current plot as an image (e.g., png).",
+			"Text": "Zapisuje bieżący wykres jako obraz (np. png).",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Save saves all of the pages of the notebook to their files, as markdown",
+			"Text": "Zapisuje wszystkie strony notatnika w ich plikach jako markdown",
+			"Status": "draft",
+			"Files": [
+				"notebook/notebook.go"
+			]
+		},
+		{
+			"Source": "Save scale",
+			"Text": "Skala zapisu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Save scale multiplies the Scale of the plot when it is saved with\n[Plot.SaveImage] or [Plot.SaveSVG], which makes its text bigger\nrelative to its size, but not the widths of its lines, for an image\nthat is shrunk, as for a publication (2 is good for that).\nThe plot as shown, or in a PDF, is not changed.\n0 (the default) uses the global [Save scale].",
+			"Text": "Mnoży skalę wykresu przy zapisie za pomocą\n[Plot.SaveImage] lub [Plot.SaveSVG], co powiększa tekst\nwzględem rozmiaru wykresu, ale nie zmienia grubości linii; przydatne dla obrazu,\nktóry będzie pomniejszany, np. w publikacji (dobrą wartością jest 2).\nWykres na ekranie i w pliku PDF się nie zmienia.\n0 (domyślnie) oznacza użycie globalnej wartości [Save scale].",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale",
+			"Text": "Skala",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale multiplies the size of the text of the plot, and of what is\nsized to go with it: padding, tick marks, points, and the lengths of\ndashes. It does not change the widths of lines, so it is not the same\nas a different DPI, which scales everything.\nTypically use larger numbers when generating plots for inclusion in\ndocuments or other cases where the overall plot size will be small,\nso that the text is still readable.",
+			"Text": "Mnoży rozmiar tekstu wykresu i elementów\ndo niego dopasowanych: dopełnienia, znaczników osi, punktów i długości\nkresek. Nie zmienia grubości linii, więc nie jest tym samym\nco inne DPI, które skaluje wszystko.\nWiększych liczb używa się zwykle dla wykresów umieszczanych w\ndokumentach i w innych przypadkach, gdy cały wykres będzie mały,\naby tekst był nadal czytelny.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Scale specifies how values are scaled along the axis:\nLinear, Log, Inverted",
+			"Text": "Określa sposób skalowania wartości wzdłuż osi:\nliniowo, logarytmicznie, odwrotnie",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "Search",
+			"Text": "Szukaj",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Select columns by column name",
+			"Text": "Wybierz kolumny według nazwy",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set X",
+			"Text": "Ustaw X",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation",
+			"Text": "Ustaw obrót wokół osi",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set axis rotation sets rotation from local axis and angle in degrees",
+			"Text": "Ustawia obrót na podstawie osi lokalnej i kąta w stopniach",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set columns by name",
+			"Text": "Ustaw kolumny według nazwy",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set columns by name turns columns on or off if their name contains\nthe given string",
+			"Text": "Włącza lub wyłącza kolumny, których nazwa zawiera\npodany tekst",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation",
+			"Text": "Ustaw kąty Eulera",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set euler rotation sets the rotation in Euler angles (degrees)",
+			"Text": "Ustawia obrót jako kąty Eulera (w stopniach)",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go"
+			]
+		},
+		{
+			"Source": "Set the type of plot of all the columns that hold numbers, e.g., XY or Bar (the Plotter of the plot Style)",
+			"Text": "Ustaw typ wykresu dla wszystkich kolumn liczbowych, np. XY lub Bar (Rodzaj wykresu w ustawieniach Styl)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Show errors",
+			"Text": "Pokazuj błędy",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Show errors can be set to have Plot configuration errors reported.\nThis is particularly important for table-driven plots (e.g., [plotcore.Editor]),\nbut it is not on by default because often there are transitional states\nwith known errors that can lead to false alarms.",
+			"Text": "Włącza zgłaszanie błędów konfiguracji wykresu.\nJest to szczególnie ważne dla wykresów z tabeli (np. [plotcore.Editor]),\nale domyślnie wyłączone, ponieważ często występują stany przejściowe\nze znanymi błędami, które wywołują fałszywe alarmy.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Simulation is still running...",
+			"Text": "Symulacja nadal trwa...",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Size",
+			"Text": "Rozmiar",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/text.go",
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Size axis",
+			"Text": "Oś rozmiaru",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size axis has plot-level properties specific to the Size virtual axis",
+			"Text": "Właściwości wirtualnej osi rozmiaru na poziomie wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Size controls the size of points etc",
+			"Text": "Określa rozmiar punktów itp.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Size of font to render. Default is 16dp",
+			"Text": "Rozmiar renderowanej czcionki. Domyślnie 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Size sets the minimum and maximum size for grid squares",
+			"Text": "Minimalny i maksymalny rozmiar pól siatki",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Soft relax",
+			"Text": "Relaksacja ciał miękkich",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Soft relax is soft-body relaxation constant",
+			"Text": "Stała relaksacji ciał miękkich",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sort",
+			"Text": "Sortuj",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Sort sorts the indexes into our Table according to values in\ngiven column names, using either ascending or descending order,\n(use [tensor.Ascending] or [tensor.Descending] for self-documentation),\nand optionally using a stable sort.\nUses first cell of higher dimensional data.\nreturns the table itself, for chaining operations.",
+			"Text": "Sortuje indeksy tabeli według wartości\nw podanych kolumnach, rosnąco lub malejąco\n(dla czytelności użyj [tensor.Ascending] lub [tensor.Descending]),\nopcjonalnie z sortowaniem stabilnym.\nPrzy większej liczbie wymiarów używa pierwszej komórki.\nZwraca samą tabelę, co umożliwia łączenie operacji.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Space",
+			"Text": "Spacja",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Space is the space rune delimiter, for SSV space separated value",
+			"Text": "Separator w postaci spacji, dla wartości rozdzielanych spacjami (SSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Split",
+			"Text": "Podział",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Split is a special role for table-based plots. The unique values of this data are used to split the other plot data into groups, with each group added to the legend. A different default color will be used for each such group.",
+			"Text": "Specjalna rola dla wykresów z tabeli. Niepowtarzalne wartości tych danych dzielą pozostałe dane wykresu na grupy, z których każda jest dodawana do legendy. Każda taka grupa ma inny kolor domyślny.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Square",
+			"Text": "Kwadrat (obrys)",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Square is the outline of a square",
+			"Text": "Obrys kwadratu",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Stable",
+			"Text": "Stabilne",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stats",
+			"Text": "Statystyki",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Step",
+			"Text": "Stopień",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step %d",
+			"Text": "Krok %d",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Step specifies how to step the line between points",
+			"Text": "Określa schodkowe prowadzenie linii między punktami",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Step state %d time",
+			"Plural": "Step state %d times",
+			"Forms": {
+				"few": "Wykonaj %d kroki symulacji",
+				"many": "Wykonaj %d kroków symulacji",
+				"one": "Wykonaj %d krok symulacji"
+			},
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop",
+			"Text": "Zatrzymaj",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Stop running",
+			"Text": "Zatrzymaj działanie",
+			"Status": "draft",
+			"Files": [
+				"phyxyz/editor.go"
+			]
+		},
+		{
+			"Source": "Str",
+			"Text": "Tekst",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Stretch",
+			"Text": "Rozciągnięcie",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stretch stretches the range to include all values, avoiding the problem of out-of-range values entirely",
+			"Text": "Rozciąga zakres tak, aby objął wszystkie wartości, co całkowicie eliminuje wartości spoza zakresu",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride",
+			"Text": "Krok",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Stride for Bar plot is distance between bars. Defaults to 1.",
+			"Text": "Dla wykresu słupkowego: odległość między słupkami. Domyślnie 1.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "String match",
+			"Text": "Dopasowanie tekstu",
+			"Status": "draft",
+			"Files": [
+				"tensor/rows.go"
+			]
+		},
+		{
+			"Source": "Style",
+			"Text": "Styl",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go",
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Style for how the plot is rendered",
+			"Text": "Styl renderowania wykresu",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Sub steps",
+			"Text": "Podkroki",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Sub steps is the number of integration steps to take per Step()\nfunction call. These sub steps are taken without any sync to/from\nthe GPU and are therefore much faster.",
+			"Text": "Liczba kroków całkowania na jedno wywołanie funkcji\nStep(). Podkroki te są wykonywane bez synchronizacji z\nGPU, dlatego są znacznie szybsze.",
+			"Status": "draft",
+			"Files": [
+				"physics/params.go"
+			]
+		},
+		{
+			"Source": "Tab",
+			"Text": "Tabulator",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Tab is the tab rune delimiter, for TSV tab separated values",
+			"Text": "Separator w postaci tabulatora, dla wartości rozdzielanych tabulatorami (TSV)",
+			"Status": "draft",
+			"Files": [
+				"tensor/io.go"
+			]
+		},
+		{
+			"Source": "Table",
+			"Text": "Tabela",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Tensor editor",
+			"Text": "Edytor tensora",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor editor pulls up a Tensor editor of our tensor",
+			"Text": "Otwiera edytor tego tensora",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Tensor grid style",
+			"Text": "Styl siatki tensora",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/table.go",
+				"tensorcore/tensorgrid.go"
+			]
+		},
+		{
+			"Source": "Text style",
+			"Text": "Styl tekstu",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align",
+			"Text": "Tekst • Wyrównanie",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • align specifies how to align text along the relevant\ndimension for the text element",
+			"Text": "Określa wyrównanie tekstu wzdłuż odpowiedniego\nwymiaru elementu tekstowego",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color",
+			"Text": "Tekst • Kolor",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • color of text",
+			"Text": "Kolor tekstu",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family",
+			"Text": "Tekst • Rodzina czcionek",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • family name for font (inherited): ordered list of comma-separated names\nfrom more general to more specific to use. The names are separated by commas.",
+			"Text": "Nazwa rodziny czcionek (dziedziczona): uporządkowana lista nazw rozdzielonych przecinkami,\nod bardziej ogólnych do bardziej szczegółowych.",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset",
+			"Text": "Tekst • Przesunięcie",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • offset is added directly to the final label location",
+			"Text": "Dodawane bezpośrednio do końcowego położenia etykiety",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding",
+			"Text": "Tekst • Dopełnienie",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • padding is used in a case-dependent manner to add\nspace around text elements",
+			"Text": "Dodatkowe miejsce wokół elementów tekstowych,\nstosowane zależnie od przypadku",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation",
+			"Text": "Tekst • Obrót",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • rotation of the text, in degrees",
+			"Text": "Obrót tekstu w stopniach",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size",
+			"Text": "Tekst • Rozmiar",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "Text • size of font to render. Default is 16dp",
+			"Text": "Rozmiar renderowanej czcionki. Domyślnie 16dp",
+			"Status": "draft",
+			"Files": [
+				"plot/text.go"
+			]
+		},
+		{
+			"Source": "The menu of the cell (drag the line to move the cell, or with Shift, copy it)",
+			"Text": "Menu komórki (przeciągnij linię, aby przenieść komórkę, a z klawiszem Shift – aby ją skopiować)",
+			"Status": "draft",
+			"Files": [
+				"notebook/cellview.go"
+			]
+		},
+		{
+			"Source": "Tick offset",
+			"Text": "Przesunięcie znaczników osi",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Tick offset is added to the positions of the category axis tick\nlabels of a Bar or Box plot, to center them on a group of such\nplots next to each other, as set by [NewTablePlot] for multiple\nsuch plots",
+			"Text": "Dodawane do położenia etykiet znaczników osi kategorii\nwykresu słupkowego lub pudełkowego, aby wyśrodkować je względem grupy takich\nwykresów obok siebie; ustawiane przez [NewTablePlot], gdy jest ich\nkilka",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Title",
+			"Text": "Tytuł",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go",
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title is a special role for table-based plots: the value of this (string) column in the last row of the table is the title of the plot, unless the Plot style sets one. This allows the title to come from the data, e.g., the name of the current trial of a simulation.",
+			"Text": "Specjalna rola dla wykresów z tabeli: wartość tej kolumny (tekstowej) w ostatnim wierszu tabeli jest tytułem wykresu, chyba że tytuł ustawiono w stylu wykresu. Dzięki temu tytuł może pochodzić z danych, np. nazwa bieżącej próby symulacji.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Title is the overall title of the plot",
+			"Text": "Ogólny tytuł wykresu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style",
+			"Text": "Styl tytułu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Title style is the text styling parameters for the title",
+			"Text": "Parametry stylu tekstu tytułu",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Top",
+			"Text": "Góra",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top and Left specify the location of the legend",
+			"Text": "Top i Left określają położenie legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Top zero",
+			"Text": "Zero u góry",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Top zero means that the Y=0 coordinate is displayed from the top-down;\notherwise the Y=0 coordinate is displayed from the bottom up,\nwhich is typical for emergent network patterns",
+			"Text": "Współrzędna Y=0 jest wyświetlana od góry w dół;\nw przeciwnym razie od dołu w górę,\nco jest typowe dla wzorców wyłaniających się w sieciach",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size",
+			"Text": "Rozmiar całkowity",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Total size sets the total preferred display size along largest dimension.\nGrid squares will be sized to fit within this size,\nsubject to the Size.Min / Max constraints, which have precedence.",
+			"Text": "Preferowany całkowity rozmiar wyświetlania wzdłuż największego wymiaru.\nPola siatki są dopasowywane do tego rozmiaru\nz uwzględnieniem ograniczeń Size.Min / Max, które mają pierwszeństwo.",
+			"Status": "draft",
+			"Files": [
+				"tensorcore/gridstyle.go"
+			]
+		},
+		{
+			"Source": "Triangle",
+			"Text": "Trójkąt",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Triangle is the outline of a triangle",
+			"Text": "Obrys trójkąta",
+			"Status": "draft",
+			"Files": [
+				"plot/point.go"
+			]
+		},
+		{
+			"Source": "Turn all columns off",
+			"Text": "Wyłącz wszystkie kolumny",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Turn this column on or off",
+			"Text": "Włącz lub wyłącz tę kolumnę",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type",
+			"Text": "Typ",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Type sets the type of plot of all the columns that hold numbers\n(not strings) to the given type, e.g., to switch the plot from XY to Bar:\nthe [plot.PlotStyle.Plotter] of [Editor.PlotStyle], which is the default\nfor the columns, whose own [plot.Style.Plotter] is cleared so that they\nuse it. See [plot.SetPlotters] for the version for a table.",
+			"Text": "Ustawia podany typ wykresu dla wszystkich kolumn liczbowych\n(nie tekstowych), np. aby zmienić wykres z XY na Bar:\nczyli [plot.PlotStyle.Plotter] w [Editor.PlotStyle], wartość domyślną\ndla kolumn, których własny [plot.Style.Plotter] jest czyszczony, aby\njej używały. Wersję dla tabeli opisuje [plot.SetPlotters].",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "U",
+			"Text": "U",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "U is the X component of a vector or first quartile in Box plot, etc",
+			"Text": "Składowa X wektora lub pierwszy kwartyl na wykresie pudełkowym itp.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Unfilter",
+			"Text": "Usuń filtr",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Unfilter sets Indexes to nil, resulting in sequential row-wise access into tensor.\nreturns the table itself, for chaining operations.",
+			"Text": "Ustawia Indexes na nil, co daje kolejny dostęp do tensora wiersz po wierszu.\nZwraca samą tabelę, co umożliwia łączenie operacji.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go",
+				"tensorcore/table.go"
+			]
+		},
+		{
+			"Source": "Update",
+			"Text": "Aktualizuj",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "Update files Updates the files list",
+			"Text": "Aktualizuje listę plików",
+			"Status": "draft",
+			"Files": [
+				"lab/browser.go"
+			]
+		},
+		{
+			"Source": "Use Edit instead of Grid to view a directory",
+			"Text": "Aby wyświetlić katalog, użyj polecenia Edytuj zamiast Siatka",
+			"Status": "draft",
+			"Files": [
+				"lab/tabs.go"
+			]
+		},
+		{
+			"Source": "Use this column as the X axis of the plot",
+			"Text": "Użyj tej kolumny jako osi X wykresu",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "V",
+			"Text": "V",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "V is the Y component of a vector or third quartile in a Box plot, etc",
+			"Text": "Składowa Y wektora lub trzeci kwartyl na wykresie pudełkowym itp.",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Vector3",
+			"Text": "Vector3",
+			"Status": "draft",
+			"Files": [
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Virtual axis style",
+			"Text": "Styl osi wirtualnej",
+			"Status": "draft",
+			"Files": [
+				"plot/axis.go"
+			]
+		},
+		{
+			"Source": "W",
+			"Text": "W",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "W is the Z component of a vector",
+			"Text": "Składowa Z wektora",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Width",
+			"Text": "Szerokość",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go",
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width for Bar plot is the width of the bars, as a fraction of the Stride,\nto prevent bar overlap. Defaults to .8.",
+			"Text": "Dla wykresu słupkowego: szerokość słupków jako część kroku,\naby słupki się nie nakładały. Domyślnie .8.",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width has various plot width properties",
+			"Text": "Różne właściwości szerokości na wykresie",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "Width is the line width, with a default of 1 Pt (point).\nSetting to 0 turns line off.",
+			"Text": "Grubość linii, domyślnie 1 Pt (punkt).\nWartość 0 wyłącza linię.",
+			"Status": "draft",
+			"Files": [
+				"plot/line.go"
+			]
+		},
+		{
+			"Source": "Width style",
+			"Text": "Styl szerokości",
+			"Status": "draft",
+			"Files": [
+				"plot/style.go"
+			]
+		},
+		{
+			"Source": "X",
+			"Text": "X",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "X axis",
+			"Text": "Oś X",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "X axis • column",
+			"Text": "Oś X • Kolumna",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • column specifies the column to use for the common X axis,\nfor [plot.NewTablePlot] [table.Table] driven plots.\nIf empty, standard Group-based role binding is used: the last column\nwithin the same group with Role=X is used.",
+			"Text": "Kolumna używana jako wspólna oś X\nna wykresach tworzonych z tabeli [table.Table] przez [plot.NewTablePlot].\nJeśli jest pusta, stosowane jest standardowe przypisanie ról w grupach: używana jest ostatnia kolumna\nw tej samej grupie z rolą X.",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label",
+			"Text": "Oś X • Etykieta",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • label is the optional label to use for the XAxis instead of the default",
+			"Text": "Opcjonalna etykieta osi X używana zamiast domyślnej",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range",
+			"Text": "Oś X • Zakres",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • range is the effective range of XAxis data to plot, where either end can be fixed",
+			"Text": "Efektywny zakres rysowanych danych osi X; każdy koniec można ustalić",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation",
+			"Text": "Oś X • Obrót",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • rotation is the rotation of the X Axis labels, in degrees",
+			"Text": "Obrót etykiet osi X w stopniach",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale",
+			"Text": "Oś X • Skala",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X axis • scale specifies how values are scaled along the X axis:\nLinear, Log, Inverted",
+			"Text": "Określa sposób skalowania wartości wzdłuż osi X:\nliniowo, logarytmicznie, odwrotnie",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "X offs",
+			"Text": "Przesunięcie X",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "X offs and YOffs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs i YOffs są dodawane do końcowego położenia legendy\nwzględem odpowiedniego punktu zakotwiczenia. W jednostkach procentowych (Pw, Ph)\nodnoszą się do rozmiaru wykresu, więc działają przy każdym jego\nrozmiarze, także w pliku PDF, jak YOffs.Ph(40); stałe rozmiary tego nie zapewniają,\na legenda pozostaje w granicach wykresu.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "XOffs and Y offs are added to the legend's final position,\nrelative to the relevant anchor position. In percent units (Pw, Ph),\nthey are of the size of the plot, so that they work at any size of\nthe plot, as in a PDF, as in YOffs.Ph(40); fixed sizes do not, and\nthe legend is kept within the plot.",
+			"Text": "XOffs i YOffs są dodawane do końcowego położenia legendy\nwzględem odpowiedniego punktu zakotwiczenia. W jednostkach procentowych (Pw, Ph)\nodnoszą się do rozmiaru wykresu, więc działają przy każdym jego\nrozmiarze, także w pliku PDF, jak YOffs.Ph(40); stałe rozmiary tego nie zapewniają,\na legenda pozostaje w granicach wykresu.",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Y",
+			"Text": "Y",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Y axis",
+			"Text": "Oś Y",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "Y axis label",
+			"Text": "Etykieta osi Y",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y axis label is the optional label to use for the YAxis instead of the default",
+			"Text": "Opcjonalna etykieta osi Y używana zamiast domyślnej",
+			"Status": "draft",
+			"Files": [
+				"plot/plot.go"
+			]
+		},
+		{
+			"Source": "Y offs",
+			"Text": "Przesunięcie Y",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "Z",
+			"Text": "Z",
+			"Status": "draft",
+			"Files": [
+				"builder/pose.go",
+				"plot/data.go",
+				"slvec/slvec.go"
+			]
+		},
+		{
+			"Source": "Z axis",
+			"Text": "Oś Z",
+			"Status": "draft",
+			"Files": [
+				"plot/data.go"
+			]
+		},
+		{
+			"Source": "no column",
+			"Text": "brak kolumny",
+			"Status": "draft",
+			"Files": [
+				"plotcore/statsplot.go"
+			]
+		},
+		{
+			"Source": "open a Table window of the data",
+			"Text": "otwórz okno z tabelą danych",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "position of the legend",
+			"Text": "położenie legendy",
+			"Status": "draft",
+			"Files": [
+				"plot/legend.go"
+			]
+		},
+		{
+			"Source": "the default: plot.DefaultPalette (%s unless set there)",
+			"Text": "domyślnie: plot.DefaultPalette (%s, jeśli nie ustawiono tam inaczej)",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "the default: the Plotter of the plot Style for numbers (XY unless set there), Labels for strings",
+			"Text": "domyślnie: rodzaj wykresu ze stylu wykresu dla liczb (XY, jeśli nie ustawiono tam inaczej), Labels dla tekstów",
+			"Status": "draft",
+			"Files": [
+				"plotcore/plotterchooser.go"
+			]
+		},
+		{
+			"Source": "toggle the ability to zoom and pan the view",
+			"Text": "włącz lub wyłącz możliwość powiększania i przesuwania widoku",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		},
+		{
+			"Source": "update fully redraws display, reflecting any new settings etc",
+			"Text": "całkowicie odświeża widok z uwzględnieniem nowych ustawień itp.",
+			"Status": "draft",
+			"Files": [
+				"plotcore/editor.go"
+			]
+		}
+	]
+}
